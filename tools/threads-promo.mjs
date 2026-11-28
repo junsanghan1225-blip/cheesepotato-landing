@@ -22,7 +22,7 @@ if (TEACH) { J.posts = J.posts.filter((p) => /쓰레드/.test(p.where || '') && 
 const die = (m) => { console.error(`\n✗ ${m}\n`); process.exit(1); };
 const todayKst = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const dayOf = (p) => { const m = /(\d+)\/(\d+)/.exec(p.when); return `2026-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`; };
-const full = (u) => { const [pa, h] = u.split('#'); return `${SITE}${pa}${J.utm}${h ? '#' + h : ''}`; };
+const full = (u) => { const [pa, h] = u.split('#'); return `${SITE}${pa}${pa.includes('?') ? J.utm.replace(/^\?/, '&') : J.utm}${h ? '#' + h : ''}`; };   // 주소에 ? 가 이미 있으면(/?lt=1) utm 은 & 로 잇는다
 const done = (n) => fs.existsSync(path.join(STATE, `${n}.json`));
 
 let post;
