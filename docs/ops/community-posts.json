@@ -1,0 +1,25 @@
+{
+ "_note": "커뮤니티에 운영자가 직접 붙여 넣는 글(2026-11-28 「사이트 살리기」 — 쓰기 집중 · 무료 자료 중심). 사실은 사이트에 있는 것만(문항 수 · 시험 형식 · 무료 범위). 그룹 규칙을 먼저 보고, 홍보 글을 막는 곳에는 올리지 않는다. 한 그룹에 한 번. src 는 utm_source(어디서 왔는지 따로 세려고).",
+ "utm": "?utm_source=community&utm_medium=social&utm_campaign=writing-dec",
+ "posts": [
+  { "n": 1, "when": "페이스북 TOPIK 준비 그룹", "where": "Facebook", "src": "facebook", "link": "/topik-writing/",
+    "en": "For anyone preparing TOPIK II writing: I'm a Korean teacher and I made 200 free practice tasks, 50 each for Q51, Q52, Q53 and Q54.\n\nYou can write on the page and it counts your characters (Q53 needs 200–300, Q54 needs 600–700). Model answers and scoring points are free.\n\nThey are original tasks, not past papers. Feedback welcome!\n\n{link}",
+    "ko": "TOPIK II 쓰기 준비하는 분들께: 한국어 선생님이 51 · 52 · 53 · 54번 연습 문항을 50개씩, 200개 무료로 만들었어요. 쪽에서 바로 쓰면 글자 수를 세 줘요(53번 200~300자 · 54번 600~700자). 모범답안 · 채점 포인트도 무료예요. 기출이 아닌 창작 문항이에요.\n\n{link}",
+    "reply": "" },
+  { "n": 2, "when": "Reddit r/Korean 등 (자료 공유 허용되는 곳만)", "where": "Reddit", "src": "reddit", "link": "/topik-writing/w51-1.html",
+    "en": "TOPIK II Q51 tip that took my students the longest to get: the blank must match the style of the text around it.\n\nIf the notice uses 모집합니다, write 가입하실 수 있습니다, not 가입할 수 있어요.\n\nI put a free practice task here where you can type your answer and compare with model answers: {link}",
+    "ko": "", "reply": "" },
+  { "n": 3, "when": "페이스북 한국어 공부 그룹", "where": "Facebook", "src": "facebook", "link": "/worksheet/26-1.html",
+    "en": "Free printable Korean grammar worksheet (subject particle 이/가): explanation, examples, fill-in-the-blank, writing practice and an answer key. Print it, save as PDF or download Word.\n\nI'm a Korean teacher and use these with my own students. Hope it helps!\n\n{link}",
+    "ko": "무료 인쇄용 한국어 문법 학습지(조사 이/가): 설명 · 예문 · 빈칸 · 쓰기 연습 · 정답지. 인쇄 · PDF · Word 로 받을 수 있어요.\n\n{link}",
+    "reply": "" },
+  { "n": 4, "when": "디스코드 · 카카오 오픈채팅 공부방", "where": "Discord", "src": "discord", "link": "/topik-vocabulary-list/",
+    "en": "Free TOPIK vocabulary lists (TOPIK I and II, with English meanings) as CSV and Anki decks, if anyone wants to import them into their own flashcards: {link}",
+    "ko": "TOPIK I · II 낱말 목록(영어 뜻 포함)을 CSV · Anki 로 무료로 받을 수 있어요. 자기 단어 카드 앱에 넣어 쓰셔도 돼요: {link}",
+    "reply": "" },
+  { "n": 5, "when": "베트남 · 우즈베키스탄 한국어 학습 그룹", "where": "Facebook", "src": "facebook", "link": "/topik-writing/",
+    "en": "Free TOPIK II writing practice (Q51–54, 200 tasks) with model answers. The site menu can be switched to Tiếng Việt and other languages.\n\n{link}",
+    "ko": "TOPIK II 쓰기 연습(51~54번, 200문항) 무료 · 모범답안 포함. 사이트 메뉴를 베트남어 등으로 바꿀 수 있어요.\n\n{link}",
+    "reply": "" }
+ ]
+}

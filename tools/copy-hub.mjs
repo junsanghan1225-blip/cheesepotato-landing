@@ -26,6 +26,7 @@ const tabs = [   // [이름, 만드는 법, 파일 글자, 묶음] — 묶음 �
   ['반값 알림(WEEK50)', () => run('node', ['tools/sale-html.mjs', path.join(tmp, 'p.html')]), 'p', '홍보 글'],   // 2026-11-17~23 책 반값 — 행사 끝나면 이 줄을 뺀다
   ['쓰레드 글', () => run('node', ['tools/threads-html.mjs', path.join(tmp, 'a.html'), ...img]), 'a', '홍보 글'],
   ['교사 글', () => run('node', ['tools/threads-html.mjs', path.join(tmp, 'b.html'), ...img, '--json', 'docs/ops/teacher-posts.json', '--title', '한국어 선생님께 홍보 글']), 'b', '홍보 글'],
+  ['커뮤니티 글', () => run('node', ['tools/threads-html.mjs', path.join(tmp, 'q.html'), '--json', 'docs/ops/community-posts.json', '--title', '커뮤니티에 붙여 넣는 글(페이스북 · 레딧 · 디스코드)']), 'q', '홍보 글'],   // 2026-11-28 사이트 살리기
   ['선물 · 소개 요청', () => run('node', ['tools/gift-html.mjs', path.join(tmp, 'g.html')]), 'g', '홍보 글'],
 ];
 /* 안쪽 쪽은 클립보드를 직접 못 쓰는 브라우저가 있어(파일로 연 쪽) 「복사」 글을 바깥 쪽에 넘겨 거기서 복사한다 */
