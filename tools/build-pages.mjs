@@ -1967,6 +1967,7 @@ const DX_CSS = [
   '@media(max-width:600px){.dx-tabs{top:56px;gap:16px}.dx-map{grid-template-columns:auto 1fr}.dx-mc{grid-column:1;grid-row:1/3;font-size:17px;padding:8px 12px}.dx-ml{grid-column:2;grid-row:1}.dx-mr{grid-column:2;grid-row:2}.dx-ml,.dx-mr{align-items:stretch;padding:0 0 0 14px}.dx-ml .dx-mg{justify-content:flex-start;border-right:0;border-left:1px solid var(--ink)}.dx-ml .dx-mg b{text-align:left}.dx-ml .dx-mg::after{display:none}.dx-ml .dx-mg::before{content:\'\';position:absolute;top:50%;left:-15px;width:14px;border-top:1px solid var(--ink)}.dx-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:15px 0}.dx-head h1{font-size:40px}.dx-en{font-size:19px}}',
 ].join('');
 
+const THIN_DICT = new Set();   // 얇은 사전 쪽(noindex · 사이트맵 뺌) — wordPage 가 채운다
 function wordPage(entry, prev, next) {
   if (VOC.has(entry.head)) return vocabPage(VOC.get(entry.head), prev, next);
   const { head, pos, en } = entry;
@@ -1988,6 +1989,13 @@ function wordPage(entry, prev, next) {
     ? `${senses[0][0]}${senses[0][1] ? ` (${senses[0][1]})` : ''}`
     : `${en || '한국어 낱말'}`) + `. 🔊 Hear it${example ? ', see an example' : ''} and add it to your wordbook. Free, no sign-up.`);
 
+  /* 얇은 쪽 걸러 내기(2026-11-28 운영자 「ㄱㄱ」 — 검색 진단: 색인 12.7K 중 사전 · 영어로 찾기가 1만 3천, 4,112쪽은 구글이 「발견만 하고 안 읽음」).
+     뜻풀이도, 예문(우리 것 · 낱말 예문 · TOPIK 문항 문장)도 없이 영어 한 줄뿐인 쪽은 검색에 넣지 않고(noindex, 링크는 따라가게) 사이트맵에서도 뺀다.
+     쪽은 그대로 열린다 — 사람이 찾아오면 보인다. 내용이 생기면(예문 · 뜻풀이) 다음 빌드에서 저절로 다시 들어간다 */
+  const exsW = [...(example ? [[example.ex, example.en]] : []), ...moreEx(head, pos, example ? [example.ex] : [], example ? 2 : 3)];
+  const trefW = dxTref(head, 'dict-topik');
+  const thin = !(senses?.length) && !exsW.length && !trefW.length;
+  if (thin) THIN_DICT.add(head);
   /* 사전식 쪽(dxBody) — 뜻풀이가 여럿이면 번호, 예문은 뜻 아래 */
   const body = dxBody({
     head, pos, en, src: 'dict',
@@ -1995,8 +2003,8 @@ function wordPage(entry, prev, next) {
     meta: pos ? esc(pos) : '낱말',
     rom: romanize(head),
     senses: senses || [],
-    exs: [...(example ? [[example.ex, example.en]] : []), ...moreEx(head, pos, example ? [example.ex] : [], example ? 2 : 3)],
-    tref: dxTref(head, 'dict-topik'),
+    exs: exsW,
+    tref: trefW,
     addHref: `/#dictionary/${encodeURIComponent(head)}`,
     near: (prev || next) ? '<div class="near">' +
       (prev ? `<a href="/dictionary/${encodeURIComponent(prev.head)}.html"><b>← 이전</b>${esc(prev.head)}</a>` : '<span></span>') +
@@ -2021,6 +2029,7 @@ function wordPage(entry, prev, next) {
     url: `/dictionary/${encodeURIComponent(head)}.html`,
     title, desc, body, jsonld,
     extraCss: VOCAB_CSS + DX_CSS,
+    ...(thin ? { extraHead: '<meta name="robots" content="noindex,follow">' } : {}),
   });
 }
 
@@ -3637,10 +3646,11 @@ PAGE_HEADS.forEach((entry, i) => {
      주소를 풀어 이 파일을 그대로 찾아낸다. */
   writeFileSync(join(OUT_DICT, `${entry.head}.html`),
     wordPage(entry, PAGE_HEADS[i - 1], PAGE_HEADS[i + 1]));
-  urls.push({ loc: `/dictionary/${encodeURIComponent(entry.head)}.html`, freq: 'yearly', pri: '0.5' });
+  if (!THIN_DICT.has(entry.head)) urls.push({ loc: `/dictionary/${encodeURIComponent(entry.head)}.html`, freq: 'yearly', pri: '0.5' });
   nDict++;
 });
 writeFileSync(join(OUT_DICT, 'index.html'), wordHub(PAGE_HEADS));
+console.log(`사전 쪽 ${nDict}개 중 얇은 쪽 ${THIN_DICT.size}개는 검색 제외(noindex · 사이트맵 뺌)`);
 urls.push({ loc: '/dictionary/', freq: 'monthly', pri: '0.8' });
 
 /* ── TOPIK I · II 낱말 목록(주제별) ─────────────────────────── */
