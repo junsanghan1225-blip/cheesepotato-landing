@@ -2211,15 +2211,12 @@ body.hlp-open { overflow:hidden; }
 .hero.hero-steps .hero-go2 { border:2px solid var(--line); background:var(--surface); color:var(--ink); box-shadow:inset 0 -3px 0 var(--line); }
 .hero.hero-steps .hero-go:active, .hero.hero-steps .hero-go2:active { transform:translateY(2px); box-shadow:none; }
 .hero.hero-steps .hero-fine { display:none; }   /* 「문제 하나 풀어 보기」는 둘째 단추로 올렸다 */
-.hero-art img { display:block; width:100%; max-width:460px; height:auto; margin:0 auto; }
-.hero .hs-stack[hidden] { display:none !important; }
 .hm-today2 .hm-today-l b { font-size:13px; letter-spacing:.06em; }
 .hm-today2 .hm-today-l p { font-size:28px; line-height:1.25; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:8px 0 16px; }
 .hm-today2 .hm-today-l a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:2px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:inset 0 -3px 0 var(--line); }
 .hm-proof-line b { font-size:24px; }
 @media (max-width:900px) {
   .hero.hero-steps .hero-in { grid-template-columns:1fr; gap:16px; }
-  .hero-art { order:-1; } .hero-art img { max-width:240px; }
   .hero.hero-steps h1 { font-size:36px; } .hero.hero-steps .hero-sub { font-size:17px; margin-bottom:24px; }
   .hero.hero-steps .hero-acts { max-width:none; }
   .hm-today2 .hm-today-l p { font-size:22px; }
@@ -2522,9 +2519,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </span>
       <a class="hero-trust" href="about.html" data-en="By a Korean teacher · 2,476 original TOPIK questions →">한국어 선생님이 만든 TOPIK 창작 문항 2,476개 →</a>
     </div>
-    <!-- 첫 화면 오른쪽 — 길 넷 목록 대신 우리 캐릭터(치즈 · 감자)를 크게(2026-11-28 시안 「명료하게」). 길 넷은 숨겨 두고(다시 쓸 수 있게) 배우기 → 길에 그대로 있다 -->
-    <div class="hero-art" aria-hidden="true"><img src="logo-clear.png" alt="" width="600" height="600" fetchpriority="high"></div>
-    <div class="hs-stack" aria-label="학습 길" data-en-aria="Learning paths" hidden>
+    <!-- 첫 화면 오른쪽 — 길 넷(운영자 2026-11-29 「캐릭터 그림은 빼고 원래 있던 것으로 · 나머지는 마음에 들어」 — 하루 캐릭터를 두었다가 되돌림) -->
+    <div class="hs-stack" aria-label="학습 길" data-en-aria="Learning paths">
       <button class="hs-card c1" type="button" data-go="pathBasic"><span class="hs-ic" data-lvl="potato:1" aria-hidden="true"></span>
         <span class="hs-t"><small data-en="From Hangul to beginner sentences">한글에서 초급 문장까지</small><b data-en="Basics">기초</b></span></button>
       <button class="hs-card c2" type="button" data-go="pathMid"><span class="hs-ic" data-lvl="potato:5" aria-hidden="true"></span>
