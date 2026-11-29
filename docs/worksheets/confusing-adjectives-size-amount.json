@@ -1,0 +1,227 @@
+{
+  "id": "confusing-adjectives-size-amount",
+  "title": {
+    "en": "Big or many? Confusing adjective pairs",
+    "ko": "크다 · 많다 — 헷갈리는 형용사 짝"
+  },
+  "sub": {
+    "en": "크다 vs 많다, 작다 vs 적다, 길다 vs 멀다, 짧다 vs 가깝다: size, amount and distance",
+    "ko": "크기 · 양 · 거리를 말하는 형용사를 바르게 고르기"
+  },
+  "desc": {
+    "en": "Free printable Korean worksheet comparing confusing adjectives: 크다 vs 많다, 작다 vs 적다, 길다 vs 멀다, 짧다 vs 가깝다, and 키가 크다. Tables, practice and an answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "table",
+      "title": {
+        "en": "Size, amount, length or distance?",
+        "ko": "무엇을 말하나요?"
+      },
+      "cols": [
+        "Adjective",
+        "Talks about",
+        "Example",
+        "English"
+      ],
+      "rows": [
+        [
+          "크다",
+          "size (big)",
+          "가방이 커요.",
+          "The bag is big."
+        ],
+        [
+          "많다",
+          "amount (many, a lot)",
+          "사람이 많아요.",
+          "There are many people."
+        ],
+        [
+          "작다",
+          "size (small)",
+          "방이 작아요.",
+          "The room is small."
+        ],
+        [
+          "적다",
+          "amount (few, little)",
+          "숙제가 적어요.",
+          "There is little homework."
+        ],
+        [
+          "길다",
+          "length (long)",
+          "머리가 길어요.",
+          "My hair is long."
+        ],
+        [
+          "멀다",
+          "distance (far)",
+          "학교가 멀어요.",
+          "School is far."
+        ],
+        [
+          "짧다",
+          "length (short)",
+          "치마가 짧아요.",
+          "The skirt is short."
+        ],
+        [
+          "가깝다",
+          "distance (near)",
+          "역이 가까워요.",
+          "The station is near."
+        ]
+      ],
+      "note": "Ask yourself: can I measure it with a ruler (크다 · 작다 · 길다 · 짧다), count it (많다 · 적다), or walk it (멀다 · 가깝다)?"
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Common mistakes",
+        "ko": "자주 하는 실수"
+      },
+      "cols": [
+        "✗ Wrong",
+        "✓ Right",
+        "Why"
+      ],
+      "rows": [
+        [
+          "사람이 커요. (= many people)",
+          "사람이 많아요.",
+          "Counting people → 많다"
+        ],
+        [
+          "돈이 작아요.",
+          "돈이 적어요.",
+          "Money is an amount → 적다"
+        ],
+        [
+          "집이 길어요. (= far)",
+          "집이 멀어요.",
+          "Distance → 멀다"
+        ],
+        [
+          "동생이 높아요.",
+          "동생이 키가 커요.",
+          "People are tall with 키가 크다"
+        ],
+        [
+          "시간이 작아요.",
+          "시간이 없어요. / 시간이 부족해요.",
+          "Time is not small; use 없다 or 부족하다"
+        ]
+      ],
+      "note": "멀다 and 길다 both become 멀어요 · 길어요 (ㄹ stays). 가깝다 is ㅂ irregular: 가까워요."
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice A: Choose the right adjective",
+        "ko": "알맞은 말 고르기"
+      },
+      "hint": "Write the -아/어요 form.",
+      "items": [
+        {
+          "q": "교실에 학생이 (크다 / 많다).",
+          "a": "많아요"
+        },
+        {
+          "q": "이 신발은 저한테 (크다 / 많다).",
+          "a": "커요"
+        },
+        {
+          "q": "오늘은 숙제가 (작다 / 적다).",
+          "a": "적어요"
+        },
+        {
+          "q": "제 방은 아주 (작다 / 적다).",
+          "a": "작아요"
+        },
+        {
+          "q": "회사가 집에서 (길다 / 멀다).",
+          "a": "멀어요"
+        },
+        {
+          "q": "이 바지는 너무 (길다 / 멀다).",
+          "a": "길어요"
+        },
+        {
+          "q": "편의점이 아주 (짧다 / 가깝다).",
+          "a": "가까워요"
+        },
+        {
+          "q": "영화가 생각보다 (짧다 / 가깝다).",
+          "a": "짧았어요 / 짧아요"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice B: Fix the mistake",
+        "ko": "틀린 곳 고치기"
+      },
+      "items": [
+        {
+          "q": "공원에 사람이 정말 커요.",
+          "a": "공원에 사람이 정말 많아요."
+        },
+        {
+          "q": "지갑에 돈이 작아요.",
+          "a": "지갑에 돈이 적어요."
+        },
+        {
+          "q": "우리 집은 학교에서 길어요.",
+          "a": "우리 집은 학교에서 멀어요."
+        },
+        {
+          "q": "형이 저보다 높아요.",
+          "a": "형이 저보다 키가 커요."
+        },
+        {
+          "q": "이 길은 아주 멀어요. (= the road is long)",
+          "a": "이 길은 아주 길어요."
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice C: Write the opposite",
+        "ko": "반대말 쓰기"
+      },
+      "items": [
+        {
+          "q": "크다 ↔",
+          "a": "작다"
+        },
+        {
+          "q": "많다 ↔",
+          "a": "적다"
+        },
+        {
+          "q": "길다 ↔",
+          "a": "짧다"
+        },
+        {
+          "q": "멀다 ↔",
+          "a": "가깝다"
+        },
+        {
+          "q": "키가 크다 ↔",
+          "a": "키가 작다"
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read table 1 aloud and point to something in the room for each adjective.",
+    "Do Practice A without looking, then check the answer key.",
+    "Make one sentence of your own for each pair."
+  ],
+  "koSummary": "크기(크다 · 작다) · 양(많다 · 적다) · 길이(길다 · 짧다) · 거리(멀다 · 가깝다)를 바르게 고르는 학습지."
+}
