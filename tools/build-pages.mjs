@@ -1011,7 +1011,8 @@ function twPage(it) {
 
 
 /* ── 모음 쪽 공용 조각 ─────────────────────────────────────── */
-const hubWhy = (cells, style = '') => `<ul class="why"${style}>${cells.map(([b, s]) => `<li><b>${b}</b>${s}</li>`).join('')}</ul>`;
+// 세 번째 칸(href)이 있으면 굵은 글자를 링크로 — 2026-11-28 「AI scoring」 글자를 누르고 반응 없음(dead click)
+const hubWhy = (cells, style = '') => `<ul class="why"${style}>${cells.map(([b, s, href]) => `<li><b>${href ? `<a href="${href}">${b} →</a>` : b}</b>${s}</li>`).join('')}</ul>`;
 const hubCtas = (main, alt) => `<div class="ctas"><a class="cta" href="${main[0].replace('/#', '/?utm_source=hub#')}">${main[1]}<span>${main[2]}</span></a>` +
   (alt ? `<a class="cta alt" href="${alt[0]}">${alt[1]}<span>${alt[2]}</span></a>` : '') + '</div>';
 /* 유형마다 처음 n 개만 펼치고 나머지는 접는다 — 200 개를 한 번에 늘어놓으면 무엇부터 할지 모른다. */
@@ -3843,7 +3844,7 @@ HUB_L.en = { home: 'Home', lt: 'Find my TOPIK level in 3 minutes', note: 'Questi
   writing: { name: 'TOPIK Writing', h1: (n) => `TOPIK II Writing Practice — ${n} Questions (Q51–54) with Model Answers`, title: (n) => `TOPIK II Writing Practice: ${n} Questions (51–54) with Model Answers | CheesePotato`,
     lead: 'Practice questions in the exact format of TOPIK II writing questions 51–54 — notice blanks, explanatory-text blanks, describing data, and the essay. Every question has a model answer, scoring points and the common reasons points are lost.<br><b>Original questions, not past papers — written to match the real format.</b>',
     desc: (n) => `${n} TOPIK II writing practice questions for Q51–54, each with a model answer, scoring criteria and common point deductions. Original questions, not past papers. Free.`,
-    why: (n) => [[`${n} questions`, 'Q51–54, exact format'], ['AI scoring', 'AI scoring is a Pro feature'], ['Model answers', 'Scoring points · common mistakes'], ['Browse free', 'Practise right in your browser']], go: 'Write one and get an AI score' },
+    why: (n) => [[`${n} questions`, 'Q51–54, exact format'], ['AI scoring', 'AI scoring is a Pro feature', '/pricing.html?utm_source=hub&amp;utm_content=ai-scoring'], ['Model answers', 'Scoring points · common mistakes'], ['Browse free', 'Practise right in your browser']], go: 'Write one and get an AI score' },
   reading: { name: 'TOPIK Reading', h1: (n) => `TOPIK Reading Practice — ${n} Questions (TOPIK I & II)`, title: (n) => `TOPIK Reading Practice: ${n} Questions with Answers (TOPIK I & II) | CheesePotato`,
     lead: 'TOPIK I and II reading questions by type, each with the answer and an explanation. A wrong answer tells you why right away.<br><b>Original questions, not past papers — written to match the real format.</b>',
     desc: (n) => `${n} TOPIK I and II reading practice questions by type, with answers and explanations. Original questions, not past papers. Free.`,
