@@ -1,0 +1,361 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 52,
+     "sessionsWithMetricPercentage": 9.62,
+     "sessionsWithoutMetricPercentage": 90.38,
+     "pagesViews": 5,
+     "subTotal": 26
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 52,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 52,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 52,
+     "sessionsWithMetricPercentage": 7.69,
+     "sessionsWithoutMetricPercentage": 92.31,
+     "pagesViews": 5,
+     "subTotal": 5
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 52,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 52,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 57.7
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 52,
+     "totalBotSessionCount": 88,
+     "distinctUserCount": 49,
+     "pagesPerSessionPercentage": 1.6730769230769231
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 417,
+     "activeTime": 338
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 22
+    },
+    {
+     "name": "MiuiBrowser",
+     "sessionsCount": 9
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 9
+    },
+    {
+     "name": "Chrome",
+     "sessionsCount": 7
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Safari",
+     "sessionsCount": 1
+    },
+    {
+     "name": "SamsungInternet",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Firefox",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "Mobile",
+     "sessionsCount": 39
+    },
+    {
+     "name": "PC",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 4
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "IOS",
+     "sessionsCount": 26
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 16
+    },
+    {
+     "name": "Windows",
+     "sessionsCount": 8
+    },
+    {
+     "name": "Linux",
+     "sessionsCount": 1
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 12
+    },
+    {
+     "name": "China",
+     "sessionsCount": 11
+    },
+    {
+     "name": "United States",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Germany",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Belgium",
+     "sessionsCount": 3
+    },
+    {
+     "name": "India",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Latvia",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Mongolia",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Austria",
+     "sessionsCount": 1
+    },
+    {
+     "name": "United Kingdom",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 29
+    },
+    {
+     "name": "토픽 쓰기 연습 문제 200개, 모범답안 무료 — TOPIK II 51~54번 | CheesePotato",
+     "sessionsCount": 8
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 4
+    },
+    {
+     "name": "\"library\" in Korean — 도서관 (doseogwan) with examples | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "나비 영어로 · 뜻 — \"butterfly\" (nabi) meaning in Korean",
+     "sessionsCount": 2
+    },
+    {
+     "name": "\"help\" in Korean — 도움 (doum) and 2 more ways to say it | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Everykoreans — Korean Books & Worksheet Shop | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "TOPIK 51번 연습 — 동아리 모집 | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "TOPIK II Writing Practice: 200 Questions (51–54) with Model Answers | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 18
+    },
+    {
+     "name": "www.ecosia.org",
+     "sessionsCount": 5
+    },
+    {
+     "name": "www.google.com",
+     "sessionsCount": 5
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "ca.search.yahoo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "duckduckgo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "search.yahoo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.facebook.com",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 29
+    },
+    {
+     "url": "https://everykoreans.com/topik-writing/",
+     "visitsCount": 8
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 6
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 4
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%82%98%EB%B9%84.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/library.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EA%B5%AC%EB%A6%84.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%8B%B5.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%8F%84%EC%84%9C%EA%B4%80.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%B9%84%EC%86%8D%EC%96%B4.html",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
