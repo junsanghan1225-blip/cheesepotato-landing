@@ -6,7 +6,7 @@
   "title": { "en": "Days, months & dates", "ko": "요일 · 월 · 날짜" },
   "sub":   { "en": "…한 줄 설명(영어)", "ko": "…한 줄 설명(한국어)" },
   "desc":  { "en": "검색 결과에 보일 설명 — 영어 300자 이내" },
-  "level": "A1",                                // A1 A2 B1 B2 all
+  "level": "A1",                                // A1 A2 B1 B2 C1 all
   "sections": [
     { "type": "table", "title": { "en": "Weekdays", "ko": "요일" }, "cols": ["Korean","English","Reading"], "rows": [["월요일","Monday","워료일"]], "note": "선택" },
     { "type": "text", "title": { "en": "Tip" }, "text": "설명 한두 문장" },
