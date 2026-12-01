@@ -1,0 +1,353 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 33,
+     "sessionsWithMetricPercentage": 9.09,
+     "sessionsWithoutMetricPercentage": 90.91,
+     "pagesViews": 4,
+     "subTotal": 8
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 33,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 33,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 33,
+     "sessionsWithMetricPercentage": 6.06,
+     "sessionsWithoutMetricPercentage": 93.94,
+     "pagesViews": 14,
+     "subTotal": 14
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 33,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 33,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 52.84
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 33,
+     "totalBotSessionCount": 76,
+     "distinctUserCount": 26,
+     "pagesPerSessionPercentage": 1.9393939393939394
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 301,
+     "activeTime": 219
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 12
+    },
+    {
+     "name": "Chrome",
+     "sessionsCount": 7
+    },
+    {
+     "name": "MiuiBrowser",
+     "sessionsCount": 5
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 2
+    },
+    {
+     "name": "FirefoxMobile",
+     "sessionsCount": 2
+    },
+    {
+     "name": "YandexBrowser",
+     "sessionsCount": 1
+    },
+    {
+     "name": "GoogleApp",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Firefox",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "Mobile",
+     "sessionsCount": 14
+    },
+    {
+     "name": "PC",
+     "sessionsCount": 11
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 8
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "IOS",
+     "sessionsCount": 14
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 8
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 5
+    },
+    {
+     "name": "Windows",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Linux",
+     "sessionsCount": 2
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "Thailand",
+     "sessionsCount": 7
+    },
+    {
+     "name": "China",
+     "sessionsCount": 7
+    },
+    {
+     "name": "United States",
+     "sessionsCount": 5
+    },
+    {
+     "name": "Mongolia",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Singapore",
+     "sessionsCount": 2
+    },
+    {
+     "name": "India",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Sweden",
+     "sessionsCount": 1
+    },
+    {
+     "name": "United Kingdom",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Viet Nam",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 20
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 5
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 4
+    },
+    {
+     "name": "\"fish\" in Korean — 생선 (saengseon) and 1 more way to say it | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"hold\" in Korean — 들다 (deulda) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"still\" in Korean — 아직 (ajik) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Q51 · Recruiting & inviting 보너스 연습 · Bonus practice — Writing Practice 51–52 (for TOPIK II)",
+     "sessionsCount": 1
+    },
+    {
+     "name": "TOPIK I 읽기 52번 연습 — 계절과 옷 | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "TOPIK writing Q54: how to structure the essay | CheesePotato Blog",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Writing Practice 51–52 (for TOPIK II) — Everykoreans | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 7
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 3
+    },
+    {
+     "name": "duckduckgo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "search.yahoo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.facebook.com",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 20
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 5
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 4
+    },
+    {
+     "url": "https://everykoreans.com/blog/topik-writing-54-structure-english.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/bonus/topik2-writing-51-52/g51-recruit/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/compare/64.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%9D%98%EB%AC%B4%ED%99%94%ED%95%98%EB%8B%A4.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%9E%A5%ED%99%94.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/fish.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/hold.html",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
