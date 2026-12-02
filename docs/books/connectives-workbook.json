@@ -1,0 +1,4853 @@
+{
+ "_note": "책 한 권의 틀 — tools/build-connectives-book.mjs 가 만든다(손으로 고치지 않는다). 판형 · 쪽 모양은 조사 워크북과 같고 색만 다르다. node tools/build-book.mjs connectives-workbook. ISBN · 정가 · 발행일은 비어 있는 자리.",
+ "id": "connectives-workbook",
+ "splitSections": true,
+ "theme": "classic",
+ "series": {
+  "en": "WORKBOOK SERIES",
+  "ko": "워크북 시리즈"
+ },
+ "trim": {
+  "w": 182,
+  "h": 257,
+  "bleed": 3,
+  "paperMm": 0.11
+ },
+ "author": {
+  "en": "Junsang",
+  "ko": "준상"
+ },
+ "authorAbout": {
+  "ko": "준상은 한국어 교사입니다. 약 2년 동안 약 100명의 학생에게 1,700시간이 넘게 한국어를 가르쳤고, 주로 유럽과 미국의 학생들을 만났습니다. 한국어를 가르치는 웹사이트 everykoreans.com 을 운영합니다.",
+  "en": "Junsang is a Korean teacher. In about two years he has taught around 100 students for more than 1,700 hours, mostly from Europe and the United States. He runs everykoreans.com, a website for learning Korean."
+ },
+ "publisher": {
+  "en": "Everykoreans",
+  "ko": "에브리코리안즈"
+ },
+ "web": "everykoreans.com",
+ "howto": {
+  "en": [
+   "Read the tables aloud. Where the sound differs from the spelling, a “reading tip” shows how it is really pronounced.",
+   "Cover the English column with a card and test yourself, then swap, cover the Korean.",
+   "Write your answers on the lines. Use pencil: you will want to do the page again.",
+   "Check the Answer Key at the back. If you missed more than a few, re-read the tables and retry later.",
+   "Look up any word in the Index. It tells you which unit it appears in.",
+   "Free lessons, games and more worksheets: everykoreans.com",
+   "Take charge of your own learning: tick the particle map before you start, write each rule in your own words in the \"My check\" box, come back after 1, 3 and 7 days, and log every mistake in the mistake log at the back."
+  ],
+  "ko": [
+   "표를 소리 내 읽으세요. 소리가 글자와 다른 곳은 「읽기 팁」이 실제 발음을 보여 줍니다.",
+   "카드로 영어 칸을 가리고 스스로 확인한 뒤, 이번엔 한국어 칸을 가려 보세요.",
+   "답은 줄 위에 직접 쓰세요. 다시 풀고 싶어지니 연필로 쓰기를 권합니다.",
+   "뒤쪽 정답으로 확인하세요. 틀린 것이 많으면 표를 다시 읽고 나중에 다시 풀어 보세요.",
+   "낱말이 궁금하면 찾아보기에서 찾으세요. 어느 단원에 나오는지 알려 줍니다.",
+   "무료 레슨 · 게임 · 학습지 더 보기: everykoreans.com",
+   "내 공부는 내가 이끄세요. 시작 전에 「조사 지도」에 표시하고, 단원마다 「나의 점검」에 규칙을 내 말로 쓰고, 1일 · 3일 · 7일 뒤에 다시 보고, 틀린 문장은 뒤쪽 틀린 문장 기록에 남기세요."
+  ]
+ },
+ "airy": true,
+ "reviewer": {
+  "ko": "준상",
+  "en": "Junsang"
+ },
+ "authorBio": {
+  "ko": [
+   "저는 한국어를 우연히 가르치게 되었습니다.",
+   "어릴 때부터 국어는 문법부터 배우는 어려운 과목이었고, 수능을 준비하면서는 더욱 어렵다고만 생각했습니다. 그런 제가 대학교에 다니던 중, 한국어 선생님을 하는 친구를 보고 \"나도 한번 해 볼까\" 하는 마음으로 도전하게 되었습니다.",
+   "처음에는 학생이 한 명도 없었습니다. 말 그대로 파리만 날렸습니다. 그러던 어느 날 제 계정으로 알림이 왔습니다. 한 학생이 수업을 예약했다는 소식이었습니다. 그때부터 가슴이 뛰기 시작했고, 그 학생을 위해 자료를 준비하는 일이 설렜습니다. 어쩌면 그때부터 한국어를 가르치는 일에 빠졌는지도 모르겠습니다.",
+   "재미로, 아르바이트처럼 시작한 일이 2년을 넘었습니다. 그동안 1,700시간이 넘게, 100명의 학생을 가르쳤습니다. 전 세계의 학생들을 만났고, 주로 유럽과 미국의 학생들을 가르쳤습니다.",
+   "가르치다 보면 설명이 안 돼서 답답할 만큼 아름다운 한국어를 만납니다. 그런 한국어를 가르칠 수 있다는 것이 저는 축복이라고 느낍니다. 지금은 한국어를 더 널리 알리기 위해 한국어를 가르치는 웹사이트 everykoreans.com 을 운영하고 있고, 대학교 공부도 함께 하고 있습니다."
+  ],
+  "en": [
+   "I became a Korean teacher by accident.",
+   "Ever since I was a child, Korean class meant learning grammar first, and I thought of it as a hard subject, even more so while preparing for the national college entrance exam. While I was still in university, I saw a friend teaching Korean and thought, \"Why not give it a try?\"",
+   "At first I had no students at all. Truly, not a soul. Then one day a notification arrived on my account: a student had booked a lesson. My heart started to race, and I felt a thrill preparing materials for that student. Maybe that was the moment I fell for teaching Korean.",
+   "What began as a fun side job has now lasted more than two years. In that time I have taught over 1,700 hours to 100 students. I have taught students from all over the world, mostly from Europe and the United States.",
+   "When you teach Korean, you sometimes meet a beauty so deep that it frustrates you because you cannot explain it. I feel blessed to be able to teach that Korean. Today I run everykoreans.com, a website for learning Korean, to spread Korean further, and I am studying at university at the same time."
+  ]
+ },
+ "edition": "Draft proof · 시안",
+ "word": {
+  "ko": "연결 어미",
+  "en": "ending",
+  "ens": "endings"
+ },
+ "title": {
+  "en": "Korean Connecting Endings Workbook",
+  "ko": "한국어 연결 어미 워크북"
+ },
+ "sub": {
+  "en": "17 endings that join sentences — -고, -거나, -지만, -아서, -(으)면 and more.",
+  "ko": "-고 · -거나 · -지만 … 문장을 잇는 어미 17개"
+ },
+ "level": "A1–A2",
+ "preface": {
+  "en": [
+   "Connecting endings are how Korean joins two ideas into one sentence: and, or, but, because, if, while, in order to. English uses a separate word; Korean changes the end of the first verb.",
+   "Each unit takes one ending: its meaning, its form, six examples, the trap to avoid, and practice. The “Choose the right ending” part puts the look-alikes side by side — -아서 vs -(으)니까, -는데 vs -지만 and more — and the mini tests and final test mix everything."
+  ],
+  "ko": [
+   "연결 어미는 두 생각을 한 문장으로 잇는 말입니다. 영어는 and · but · because 같은 낱말을 따로 쓰지만, 한국어는 앞 동사의 끝을 바꿔 잇습니다.",
+   "단원마다 어미 하나씩 — 뜻 · 모양 · 예문 여섯 개 · 조심할 것 · 연습입니다. 「헷갈리는 어미 가르기」에서 -아서와 -(으)니까, -는데와 -지만처럼 비슷한 어미를 나란히 놓고 고르고, 미니 테스트와 최종 연습에서 모두 섞어 풀어 봅니다."
+  ]
+ },
+ "parts": [
+  {
+   "title": {
+    "en": "Start here",
+    "ko": "시작하기"
+   },
+   "units": [
+    "cn-guide"
+   ]
+  },
+  {
+   "title": {
+    "en": "Listing & contrast",
+    "ko": "나열 · 대조"
+   },
+   "units": [
+    "cn-27-1",
+    "cn-27-2",
+    "cn-27-3",
+    "cn-27-4",
+    "rv-1",
+    "mt-2"
+   ]
+  },
+  {
+   "title": {
+    "en": "Reasons & conditions",
+    "ko": "이유 · 조건"
+   },
+   "units": [
+    "cn-32-1",
+    "cn-32-2",
+    "cn-39-1",
+    "cn-39-2",
+    "cn-39-3",
+    "rv-2",
+    "mt-3"
+   ]
+  },
+  {
+   "title": {
+    "en": "Time & order",
+    "ko": "시간 · 순서"
+   },
+   "units": [
+    "cn-28-3",
+    "cn-28-4",
+    "cn-28-6",
+    "cn-28-8",
+    "cn-60-2",
+    "rv-3",
+    "mt-4"
+   ]
+  },
+  {
+   "title": {
+    "en": "Purpose & background",
+    "ko": "목적 · 배경"
+   },
+   "units": [
+    "cn-38-1",
+    "cn-38-2",
+    "cn-37-1",
+    "rv-4",
+    "mt-5"
+   ]
+  },
+  {
+   "title": {
+    "en": "Choose the right ending",
+    "ko": "헷갈리는 어미 가르기"
+   },
+   "units": [
+    "cc-aseo-nikka",
+    "cc-neunde-jiman",
+    "cc-gonaseo-eunhue",
+    "cc-euryeogo-eureo",
+    "cc-gidoemune-aseo",
+    "cc-jamaja-gogoseo"
+   ]
+  },
+  {
+   "title": {
+    "en": "Final practice",
+    "ko": "최종 연습"
+   },
+   "units": [
+    "fin-1"
+   ]
+  }
+ ],
+ "blocks": {
+  "cn-guide:1": "tip",
+  "cn-guide:2": "ref",
+  "cn-guide:3": "ref",
+  "cn-guide:4": "ref",
+  "cn-guide:5": "ref",
+  "cn-27-1:1": "ref",
+  "cn-27-1:2": "tip",
+  "cn-27-1:3": "ref",
+  "cn-27-1:4": "warn",
+  "cn-27-2:1": "ref",
+  "cn-27-2:2": "tip",
+  "cn-27-2:3": "ref",
+  "cn-27-2:4": "warn",
+  "cn-27-3:1": "ref",
+  "cn-27-3:2": "tip",
+  "cn-27-3:3": "ref",
+  "cn-27-3:4": "warn",
+  "cn-27-4:1": "ref",
+  "cn-27-4:2": "tip",
+  "cn-27-4:3": "ref",
+  "cn-27-4:4": "warn",
+  "cn-32-1:1": "ref",
+  "cn-32-1:2": "tip",
+  "cn-32-1:3": "ref",
+  "cn-32-1:4": "warn",
+  "cn-32-2:1": "ref",
+  "cn-32-2:2": "tip",
+  "cn-32-2:3": "ref",
+  "cn-32-2:4": "warn",
+  "cn-39-1:1": "ref",
+  "cn-39-1:2": "tip",
+  "cn-39-1:3": "ref",
+  "cn-39-1:4": "warn",
+  "cn-39-2:1": "ref",
+  "cn-39-2:2": "tip",
+  "cn-39-2:3": "ref",
+  "cn-39-2:4": "warn",
+  "cn-39-3:1": "ref",
+  "cn-39-3:2": "tip",
+  "cn-39-3:3": "ref",
+  "cn-39-3:4": "warn",
+  "cn-28-3:1": "ref",
+  "cn-28-3:2": "tip",
+  "cn-28-3:3": "ref",
+  "cn-28-3:4": "warn",
+  "cn-28-4:1": "ref",
+  "cn-28-4:2": "tip",
+  "cn-28-4:3": "ref",
+  "cn-28-4:4": "warn",
+  "cn-28-6:1": "ref",
+  "cn-28-6:2": "tip",
+  "cn-28-6:3": "ref",
+  "cn-28-6:4": "warn",
+  "cn-28-8:1": "ref",
+  "cn-28-8:2": "tip",
+  "cn-28-8:3": "ref",
+  "cn-28-8:4": "warn",
+  "cn-60-2:1": "ref",
+  "cn-60-2:2": "tip",
+  "cn-60-2:3": "ref",
+  "cn-60-2:4": "warn",
+  "cn-38-1:1": "ref",
+  "cn-38-1:2": "tip",
+  "cn-38-1:3": "ref",
+  "cn-38-1:4": "warn",
+  "cn-38-2:1": "ref",
+  "cn-38-2:2": "tip",
+  "cn-38-2:3": "ref",
+  "cn-38-2:4": "warn",
+  "cn-37-1:1": "ref",
+  "cn-37-1:2": "tip",
+  "cn-37-1:3": "ref",
+  "cn-37-1:4": "warn",
+  "cc-aseo-nikka:1": "ref",
+  "cc-aseo-nikka:2": "warn",
+  "cc-aseo-nikka:3": "ref",
+  "cc-neunde-jiman:1": "ref",
+  "cc-neunde-jiman:2": "warn",
+  "cc-neunde-jiman:3": "ref",
+  "cc-gonaseo-eunhue:1": "ref",
+  "cc-gonaseo-eunhue:2": "warn",
+  "cc-gonaseo-eunhue:3": "ref",
+  "cc-euryeogo-eureo:1": "ref",
+  "cc-euryeogo-eureo:2": "warn",
+  "cc-euryeogo-eureo:3": "ref",
+  "cc-gidoemune-aseo:1": "ref",
+  "cc-gidoemune-aseo:2": "warn",
+  "cc-gidoemune-aseo:3": "ref",
+  "cc-jamaja-gogoseo:1": "ref",
+  "cc-jamaja-gogoseo:2": "warn",
+  "cc-jamaja-gogoseo:3": "ref"
+ },
+ "inline": {
+  "cn-guide": {
+   "id": "cn-guide",
+   "title": {
+    "en": "How to study connecting endings",
+    "ko": "연결 어미, 이렇게 공부하세요"
+   },
+   "sub": {
+    "en": "How endings join two sentences, a five-step loop and a review schedule.",
+    "ko": "두 문장을 잇는 법 · 다섯 단계 · 복습 때"
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "What a connecting ending does",
+      "ko": "연결 어미가 하는 일"
+     },
+     "text": "English joins two sentences with a separate word: and, but, because, if. Korean puts the joining meaning on the end of the first verb or adjective: 먹다 + -고 → 먹고. So you never learn the ending alone — always as a small sentence: 밥을 먹고 자요.\n영어는 and · but · because 같은 낱말로 두 문장을 잇지만, 한국어는 앞 문장 동사 · 형용사의 끝에 어미를 붙여 잇습니다(먹다 → 먹고). 그래서 어미만 외우지 말고 늘 짧은 문장으로 익히세요."
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Three ways an ending attaches",
+      "ko": "어미가 붙는 세 가지 모양"
+     },
+     "cols": [
+      "Type · 모양",
+      "Rule · 규칙",
+      "Example · 예"
+     ],
+     "rows": [
+      [
+       "-고 · -거나 · -지만 · -자마자",
+       "Add to every stem as it is · 줄기에 그대로",
+       "먹고 · 가고 / 먹지만 · 가지만"
+      ],
+      [
+       "-(으)면 · -(으)니까 · -(으)려고",
+       "으 after a final consonant · 받침이 있으면 「으」",
+       "먹으면 · 가면 / 먹으니까 · 가니까"
+      ],
+      [
+       "-아/어서 · -아/어도",
+       "아 after ㅏ/ㅗ, 어 after others, 하 → 해 · ㅏ ㅗ 뒤는 「아」, 나머지는 「어」",
+       "좋아서 · 먹어서 · 공부해서"
+      ]
+     ]
+    },
+    {
+     "type": "flow",
+     "title": {
+      "en": "The five-step loop · about 20 minutes a unit",
+      "ko": "한 단원 다섯 단계 · 약 20분"
+     },
+     "steps": [
+      {
+       "ko": "① 소리 내어 읽기 — 예문 6개",
+       "en": "Read the six examples aloud",
+       "blank": false
+      },
+      {
+       "ko": "② 가리고 떠올리기 — 영어를 보고 한국어로",
+       "en": "Cover the Korean, say it from the English",
+       "blank": false
+      },
+      {
+       "ko": "③ 채우기 · 고치기 — 연필로",
+       "en": "Do the fill-in and fix-the-mistake sets",
+       "blank": true
+      },
+      {
+       "ko": "④ 내 문장 쓰기 — 내 이야기 2문장",
+       "en": "Join two true things about your own life",
+       "blank": true
+      },
+      {
+       "ko": "⑤ 정답 확인 — 틀린 것에 표시",
+       "en": "Check the key and mark every miss",
+       "blank": false
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Spaced review · when to come back",
+      "ko": "다시 보는 때"
+     },
+     "cols": [
+      "When · 언제",
+      "What · 무엇을",
+      "Time · 시간"
+     ],
+     "rows": [
+      [
+       "Next day · 다음 날",
+       "Redo only the questions you missed",
+       "5 min"
+      ],
+      [
+       "Day 3 · 3일 뒤",
+       "Cover the Korean in the example table and say all six aloud",
+       "5 min"
+      ],
+      [
+       "Day 7 · 7일 뒤",
+       "Do the review test for that part",
+       "10 min"
+      ],
+      [
+       "Day 21 · 3주 뒤",
+       "Redo the matching “Choose the right ending” unit",
+       "10 min"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "More practice online",
+      "ko": "사이트에서 더 연습"
+     },
+     "text": "Each ending has more practice sentences, free, at everykoreans.com under Learn → Grammar. Use it for the next-day review.\neverykoreans.com 의 「배우기 → 문법」에서 어미마다 연습 문장을 더 풀 수 있어요(무료). 다음 날 복습에 쓰세요."
+    }
+   ]
+  },
+  "cn-27-1": {
+   "id": "cn-27-1",
+   "title": {
+    "en": "A/V-고",
+    "ko": "A/V-고"
+   },
+   "sub": {
+    "en": "Connects two actions or states side by side, or lists sequential actions.",
+    "ko": "두 가지를 나란히 잇습니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Connects two actions or states side by side, or lists sequential actions.\n두 가지를 나란히 잇습니다. 순서대로 한 일을 이을 때도 씁니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Verb/Adj stem + -고"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "고",
+       "밥을 먹고 자요.",
+       "I eat and sleep."
+      ],
+      [
+       "고",
+       "방이 넓고 밝아요.",
+       "The room is spacious and bright."
+      ],
+      [
+       "고",
+       "노래하고 춤춰요.",
+       "I sing and dance."
+      ],
+      [
+       "고",
+       "손을 씻고 식사를 시작해요.",
+       "I wash my hands and begin the meal."
+      ],
+      [
+       "고",
+       "날씨가 맑고 바람이 시원해요.",
+       "The weather is clear and the wind is cool."
+      ],
+      [
+       "고",
+       "아침에 일어나서 운동을 하고 샤워를 해요.",
+       "I wake up in the morning, exercise, and take a shower."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "The subjects in both clauses can be different, as in 저는 자고 동생은 공부했어요."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -고",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "사과는 달___ 맛있어요.  (The apple is sweet and delicious.)",
+       "a": "고"
+      },
+      {
+       "q": "바람이 불___ 비가 내려요.  (The wind blows and rain falls.)",
+       "a": "고"
+      },
+      {
+       "q": "책을 읽___ 잠을 자요.  (I read a book and sleep.)",
+       "a": "고"
+      },
+      {
+       "q": "물을 끓이___ 차를 타요.  (I boil water and brew tea.)",
+       "a": "고"
+      },
+      {
+       "q": "친구를 만나___ 영화를 봤어요.  (I met a friend and watched a movie.)",
+       "a": "고"
+      },
+      {
+       "q": "숙제를 끝내___ 음악을 들었어요.  (I finished homework and listened to music.)",
+       "a": "고"
+      },
+      {
+       "q": "지수는 노래도 잘 부르___ 춤도 춰요.  (Jisu sings songs well and dances too.)",
+       "a": "고"
+      },
+      {
+       "q": "사과를 깎아서 접시에 담___ 포크를 챙겼어요.  (I peeled apples, put them on plate, and got forks.)",
+       "a": "고"
+      },
+      {
+       "q": "이 식당은 음식이 깔끔하___ 직원들도 친절해요.  (This restaurant has clean food and the staff are kind too.)",
+       "a": "고"
+      },
+      {
+       "q": "도서관에서 책을 빌리___ 서점에 들렀어요.  (I borrowed a book at the library and dropped by the bookstore.)",
+       "a": "고"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I open the window and ventilate.",
+       "a": "창문을 열고 환기해요."
+      },
+      {
+       "q": "I put on shoes and go outside.",
+       "a": "신발을 신고 밖으로 나가요."
+      },
+      {
+       "q": "I took pencil case out of bag and opened notebook.",
+       "a": "가방에서 필통을 꺼내고 공책을 펼쳤어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -고. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -고. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-27-2": {
+   "id": "cn-27-2",
+   "title": {
+    "en": "V-거나",
+    "ko": "V-거나"
+   },
+   "sub": {
+    "en": "One or the other — a choice between two actions.",
+    "ko": "둘 중 하나를 고른다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "One or the other — a choice between two actions.\n둘 중 하나를 고른다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "V + 거나"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "거나",
+       "차를 마시거나 쉬어요.",
+       "I drink tea or rest."
+      ],
+      [
+       "거나",
+       "빵을 먹거나 자요.",
+       "I eat bread or sleep."
+      ],
+      [
+       "거나",
+       "노래를 부르거나 춤춰요.",
+       "I sing or dance."
+      ],
+      [
+       "거나",
+       "저녁에는 공원을 걷거나 자전거를 타요.",
+       "In the evening, I walk in the park or ride a bicycle."
+      ],
+      [
+       "거나",
+       "비가 오면 집에서 쉬거나 책을 읽어요.",
+       "When it rains, I rest at home or read a book."
+      ],
+      [
+       "거나",
+       "스트레스가 쌓이면 매운 음식을 먹거나 푹 자요.",
+       "When stressed, I eat spicy food or get plenty of sleep."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "To join nouns instead, use (이)나: 커피나 차."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -거나",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "편지를 쓰___ 전화해요.  (I write a letter or make a call.)",
+       "a": "거나"
+      },
+      {
+       "q": "뛰___ 천천히 걸어요.  (I run or walk slowly.)",
+       "a": "거나"
+      },
+      {
+       "q": "웃___ 소리 내어 울어요.  (I laugh or cry out loud.)",
+       "a": "거나"
+      },
+      {
+       "q": "사___ 가게에서 빌려요.  (I buy or borrow from a shop.)",
+       "a": "거나"
+      },
+      {
+       "q": "주말에 친구를 만나___ 쇼핑을 해요.  (On weekends, I meet friends or go shopping.)",
+       "a": "거나"
+      },
+      {
+       "q": "아침에 사과를 먹___ 우유를 마셔요.  (In the morning, I eat an apple or drink milk.)",
+       "a": "거나"
+      },
+      {
+       "q": "주말에는 집에서 낮잠을 자___ 책을 읽어요.  (On weekends, I take a nap at home or read books.)",
+       "a": "거나"
+      },
+      {
+       "q": "몸이 아프면 병원에 가___ 푹 쉬세요.  (If your body hurts, go to hospital or rest well.)",
+       "a": "거나"
+      },
+      {
+       "q": "퇴근 후에는 수영장에 가___ 헬스장에서 운동해요.  (After work, I go to the swimming pool or exercise at the gym.)",
+       "a": "거나"
+      },
+      {
+       "q": "외국어를 배울 때는 소리 내어 읽___ 따라 말해요.  (When learning a foreign language, read aloud or repeat.)",
+       "a": "거나"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I win or lose in the game.",
+       "a": "이기거나 게임에서 져요."
+      },
+      {
+       "q": "I receive or directly write a letter.",
+       "a": "받거나 직접 편지를 써요."
+      },
+      {
+       "q": "In summer, I eat cold watermelon or cold noodles.",
+       "a": "여름에는 시원한 수박을 먹거나 냉면을 먹어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -거나. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -거나. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-27-3": {
+   "id": "cn-27-3",
+   "title": {
+    "en": "A/V-지만",
+    "ko": "A/V-지만"
+   },
+   "sub": {
+    "en": "The first half and the second half go against each other.",
+    "ko": "앞과 뒤가 서로 맞서는 내용일 때 씁니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "The first half and the second half go against each other.\n앞과 뒤가 서로 맞서는 내용일 때 씁니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "A/V + 지만 · past -았/었지만"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "지만",
+       "작지만 빨라요.",
+       "It is small but fast."
+      ],
+      [
+       "지만",
+       "맵지만 맛있어요.",
+       "It is spicy but delicious."
+      ],
+      [
+       "지만",
+       "피곤하지만 행복해요.",
+       "I am tired but happy."
+      ],
+      [
+       "지만",
+       "한국어는 어렵지만 아주 재미있어요.",
+       "Korean is difficult but very interesting."
+      ],
+      [
+       "지만",
+       "날씨는 춥지만 하늘은 무척 맑아요.",
+       "The weather is cold, but the sky is very clear."
+      ],
+      [
+       "지만",
+       "시간이 부족했지만 정해진 날짜에 보고서를 냈어요.",
+       "Although time was short, I submitted the report on the set date."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "The plainest way to contrast two things. It never sounds out of place."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -지만",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "바쁘___ 괜찮아요.  (I am busy but it is okay.)",
+       "a": "지만"
+      },
+      {
+       "q": "힘들___ 보람이 있어요.  (It is tough, but rewarding.)",
+       "a": "지만"
+      },
+      {
+       "q": "늦었___ 지금이라도 가요.  (It is late, but I go even now.)",
+       "a": "지만"
+      },
+      {
+       "q": "어둡___ 등불을 켜요.  (It is dark, but I turn on the lamp.)",
+       "a": "지만"
+      },
+      {
+       "q": "가격은 비싸___ 품질이 아주 좋아요.  (The price is high, but the quality is very good.)",
+       "a": "지만"
+      },
+      {
+       "q": "몸은 멀리 있___ 마음은 늘 가까워요.  (We are far apart physically, but close in heart.)",
+       "a": "지만"
+      },
+      {
+       "q": "외모는 무섭___ 성격은 아주 다정해요.  (Appearance is scary, but personality is very tender.)",
+       "a": "지만"
+      },
+      {
+       "q": "일은 고되___ 보수가 꽤 넉넉해요.  (Work is tough, but pay is quite generous.)",
+       "a": "지만"
+      },
+      {
+       "q": "처음에는 서툴렀___ 연습하니까 점점 실력이 늘어요.  (At first I was clumsy, but with practice my skills gradually improve.)",
+       "a": "지만"
+      },
+      {
+       "q": "비가 내렸___ 축제에 참여한 사람들은 즐거워했어요.  (Although it rained, the people at the festival enjoyed themselves.)",
+       "a": "지만"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I am clumsy, but I do my best.",
+       "a": "서툴지만 정성을 다해요."
+      },
+      {
+       "q": "It was cold, but my heart is warm.",
+       "a": "추웠지만 마음은 따뜻해요."
+      },
+      {
+       "q": "This clothing is thin, but warmth retention is superb.",
+       "a": "이 옷은 얇지만 보온성이 참 뛰어나요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -지만. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -지만. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-27-4": {
+   "id": "cn-27-4",
+   "title": {
+    "en": "A/V-(으)ㄴ/는데 ①",
+    "ko": "A/V-(으)ㄴ/는데 ①"
+   },
+   "sub": {
+    "en": "Smoothly connects contrasting clauses.",
+    "ko": "맞서는 내용을 부드럽게 잇습니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Smoothly connects contrasting clauses. It sounds far more natural in conversation than -지만.\n맞서는 내용을 부드럽게 잇습니다. 「-지만」보다 말맛이 훨씬 자연스럽습니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Verb stem + -는데 / Adj stem + -(으)ㄴ데 / Noun + 인데"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "는데",
+       "비가 오는데 우산이 없어요.",
+       "It is raining, but I have no umbrella."
+      ],
+      [
+       "은데",
+       "날씨가 좋은데 산책할까요?",
+       "The weather is nice; shall we take a walk?"
+      ],
+      [
+       "-(으)ㄴ/는데",
+       "바쁜데 잠깐 만나요.",
+       "I am busy, but let's meet briefly."
+      ],
+      [
+       "는데",
+       "옷은 마음에 드는데 값이 비싸요.",
+       "I like the clothes, but the price is expensive."
+      ],
+      [
+       "-(으)ㄴ/는데",
+       "지금 바쁜데 조금 이따가 이야기해요.",
+       "I am busy right now, so let's talk a little later."
+      ],
+      [
+       "는데",
+       "열심히 준비했는데 시험 결과가 아쉬워요.",
+       "I prepared hard, but the exam result is disappointing."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "While -지만 creates a sharp contrast, -는데 introduces a gentle contrast and is much more common in speech."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)ㄴ/는데",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "늦었___ 서둘러 출발해요.  (It is late, so let's start quickly.)",
+       "a": "는데"
+      },
+      {
+       "q": "비가 그쳤___ 이제 우산을 접을까요?  (The rain stopped, shall we fold the umbrella now?)",
+       "a": "는데"
+      },
+      {
+       "q": "약속 시간에 늦었___ 택시를 탈까요?  (We are late for the appointment time, shall we take a taxi?)",
+       "a": "는데"
+      },
+      {
+       "q": "냉장고가 비었___ 장 보러 갈까요?  (The fridge is empty, shall we go grocery shopping?)",
+       "a": "는데"
+      },
+      {
+       "q": "시험공부를 많이 했___ 문제가 어려웠어요.  (I studied a lot for the exam, but the questions were hard.)",
+       "a": "는데"
+      },
+      {
+       "q": "창밖을 보니 눈이 내리___ 정말 예뻐요.  (Looking outside the window, snow is falling and it is really pretty.)",
+       "a": "는데"
+      },
+      {
+       "q": "이 식당은 음식 맛은 좋___ 자리가 좁아요.  (This restaurant's food tastes good, but seating is cramped.)",
+       "a": "은데"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I am hungry; let's eat.",
+       "a": "배고픈데 밥 먹어요."
+      },
+      {
+       "q": "I am thirsty, please give me water.",
+       "a": "목마른데 물 좀 주세요."
+      },
+      {
+       "q": "Korean is difficult, but very interesting.",
+       "a": "한국어는 어려운데 아주 재미있어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -(으)ㄴ/는데. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -(으)ㄴ/는데. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-32-1": {
+   "id": "cn-32-1",
+   "title": {
+    "en": "A/V-아/어서 (이유)",
+    "ko": "A/V-아/어서 (이유)"
+   },
+   "sub": {
+    "en": "States that something happened because of this reason.",
+    "ko": "그래서 이렇게 되었다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "States that something happened because of this reason. It is the most basic way to express cause.\n그래서 이렇게 되었다는 뜻입니다. 가장 기본이 되는 이유 표현입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Adjective/Verb stem + -아서 / -어서"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "-아/어서 (이유)",
+       "비가 와서 추워요.",
+       "It is cold because it is raining."
+      ],
+      [
+       "-아/어서 (이유)",
+       "배가 고파서 밥을 먹어요.",
+       "I eat rice because I am hungry."
+      ],
+      [
+       "아서",
+       "날씨가 좋아서 산책해요.",
+       "I take a walk because the weather is nice."
+      ],
+      [
+       "어서",
+       "바람이 많이 불어서 창문을 닫았어요.",
+       "Because the wind blew heavily, I closed the window."
+      ],
+      [
+       "아서",
+       "신발이 작아서 발이 너무 아파요.",
+       "Because the shoes are small, my feet hurt very much."
+      ],
+      [
+       "일해서",
+       "어젯밤 늦게까지 일해서 아침에 일어나기 힘들었어요.",
+       "Because I worked late last night, it was hard to wake up in the morning."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "It cannot be followed by commands or suggestions. You cannot say 추워서 창문을 닫으세요; use 추우니까 instead."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -아/어서 (이유)",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "가격이 ___ (저렴하다) 바로 샀어요.  (The price was cheap, so I bought it right away.)",
+       "a": "저렴해서"
+      },
+      {
+       "q": "도서관이 ___ (조용하다) 공부하기에 좋아요.  (Because the library is quiet, it is good for studying.)",
+       "a": "조용해서"
+      },
+      {
+       "q": "길이 ___ (복잡하다) 버스 대신 지하철을 탔어요.  (Because roads were crowded, I took the subway instead of the bus.)",
+       "a": "복잡해서"
+      },
+      {
+       "q": "책 내용이 ___ (흥미진진하다) 단숨에 다 읽었어요.  (The book was exciting, so I read it in one breath.)",
+       "a": "흥미진진해서"
+      },
+      {
+       "q": "어제 무리하게 ___ (운동하다) 온몸이 쑤셔요.  (I worked out excessively yesterday, so whole body aches.)",
+       "a": "운동해서"
+      },
+      {
+       "q": "감기 기운이 있___ 오늘은 따뜻한 유자차를 마셔요.  (Because I have a slight cold, I drink warm citron tea today.)",
+       "a": "어서"
+      },
+      {
+       "q": "주말에 백화점에 사람이 너무 많___ 복잡했어요.  (Because there were too many people at the department store on the weekend, it was crowded.)",
+       "a": "아서"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fix the mistake",
+      "ko": "틀린 곳 고치기"
+     },
+     "hint": "Each sentence has one wrong ending. Write the correct sentence.",
+     "items": [
+      {
+       "q": "고치기: 승객이 너무 많어서 다음 지하철을 탔어요. →",
+       "a": "승객이 너무 많아서 다음 지하철을 탔어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I was late because I overslept.",
+       "a": "늦잠을 자서 지각했어요."
+      },
+      {
+       "q": "I am thirsty, so I drink water.",
+       "a": "목이 말라서 물 마셔요."
+      },
+      {
+       "q": "The weather was sultry, so I drank cold drinks.",
+       "a": "날씨가 무더워서 시원한 음료수를 마셨어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -아/어서 (이유). →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -아/어서 (이유). →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-32-2": {
+   "id": "cn-32-2",
+   "title": {
+    "en": "A/V-(으)니까 ①",
+    "ko": "A/V-(으)니까 ①"
+   },
+   "sub": {
+    "en": "Gives a reason.",
+    "ko": "이유를 말합니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Gives a reason. Unlike -아/어서, a request or a suggestion can follow.\n이유를 말합니다. 뒤에 부탁·권유·명령이 올 수 있다는 점이 「-아/어서」와 다릅니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "-니까 after a vowel · -으니까 after a consonant"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "니까",
+       "더우니까 에어컨을 켜요.",
+       "Turn on the air conditioner because it is hot."
+      ],
+      [
+       "니까",
+       "바쁘니까 빨리 가요.",
+       "Let's go quickly because we are busy."
+      ],
+      [
+       "니까",
+       "위험하니까 조심하세요.",
+       "Be careful because it is dangerous."
+      ],
+      [
+       "니까",
+       "비가 오니까 우산을 챙겨 가세요.",
+       "Take an umbrella because it is raining."
+      ],
+      [
+       "니까",
+       "음식이 뜨거우니까 천천히 드세요.",
+       "Eat slowly because the food is hot."
+      ],
+      [
+       "니까",
+       "주말에는 도로가 막히니까 대중교통을 이용하세요.",
+       "Use public transport because roads get jammed on weekends."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "For thanks or apologies use -아/어서: 와 주셔서 감사합니다."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)니까",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "어두우___ 불을 켜세요.  (Turn on the light because it is dark.)",
+       "a": "니까"
+      },
+      {
+       "q": "추우___ 외투를 입으세요.  (It is cold, so please put on a coat.)",
+       "a": "니까"
+      },
+      {
+       "q": "시끄러우___ 조용히 해 주세요.  (It is noisy, so please be quiet.)",
+       "a": "니까"
+      },
+      {
+       "q": "늦었으___ 서둘러 출발해요.  (It is late, so let's start quickly.)",
+       "a": "니까"
+      },
+      {
+       "q": "내일 시험이 있으___ 일찍 자요.  (Sleep early because there is an exam tomorrow.)",
+       "a": "니까"
+      },
+      {
+       "q": "공기가 차가우___ 따뜻하게 입으세요.  (Dress warmly because the air is cold.)",
+       "a": "니까"
+      },
+      {
+       "q": "날씨가 맑으___ 야외에서 점심을 먹어요.  (Since weather is clear, let's eat lunch outside.)",
+       "a": "니까"
+      },
+      {
+       "q": "도서관이___ 휴대전화는 진동으로 바꿔 주세요.  (Because it is library, please set phone to vibrate.)",
+       "a": "니까"
+      },
+      {
+       "q": "밤에는 길이 미끄러우___ 천천히 운전하세요.  (Drive slowly because the road is slippery at night.)",
+       "a": "니까"
+      },
+      {
+       "q": "중요한 약속이___ 늦지 말고 일찍 도착하세요.  (Arrive early without being late because it is an important appointment.)",
+       "a": "니까"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "It is narrow, so please stand in one line.",
+       "a": "좁으니까 한 줄로 서세요."
+      },
+      {
+       "q": "I am sleepy, so let's have a cup of coffee.",
+       "a": "졸리니까 커피 한잔해요."
+      },
+      {
+       "q": "The floor is slippery, so please walk slowly.",
+       "a": "바닥이 미끄러우니까 천천히 걸어가세요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -(으)니까. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -(으)니까. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-39-1": {
+   "id": "cn-39-1",
+   "title": {
+    "en": "A/V-(으)면",
+    "ko": "A/V-(으)면"
+   },
+   "sub": {
+    "en": "Means 'if' or 'when' something happens.",
+    "ko": "그렇게 되면 이라는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Means 'if' or 'when' something happens. Widely used for conditions and suppositions.\n그렇게 되면 이라는 뜻입니다. 조건과 가정에 두루 씁니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Without final consonant: -면 · With final consonant: -으면"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "면",
+       "비가 오면 우산을 써요.",
+       "If it rains, use an umbrella."
+      ],
+      [
+       "면",
+       "더우면 창문을 열어요.",
+       "If it is hot, open the window."
+      ],
+      [
+       "면",
+       "배고프면 밥을 먹어요.",
+       "If you are hungry, eat a meal."
+      ],
+      [
+       "면",
+       "도서관에 가면 조용히 해야 해요.",
+       "If you go to the library, you must be quiet."
+      ],
+      [
+       "으면",
+       "질문이 있으면 손을 드세요.",
+       "If you have questions, please raise your hand."
+      ],
+      [
+       "면",
+       "길을 잃어버리면 경찰관에게 물어보세요.",
+       "If you get lost, please ask a police officer."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "This is the most widely used conditional expression. Adding 만약 in front strengthens the sense of hypothetical condition."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)면",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "추우___ 코트를 입어요.  (If it is cold, wear a coat.)",
+       "a": "면"
+      },
+      {
+       "q": "목마르___ 물을 마셔요.  (If you are thirsty, drink water.)",
+       "a": "면"
+      },
+      {
+       "q": "어두우___ 전등을 켜세요.  (If it is dark, turn on the light.)",
+       "a": "면"
+      },
+      {
+       "q": "졸리___ 잠시 쉬세요.  (If you are sleepy, rest a moment.)",
+       "a": "면"
+      },
+      {
+       "q": "열심히 연습하___ 잘할 수 있어요.  (If you practice hard, you can do well.)",
+       "a": "면"
+      },
+      {
+       "q": "모르는 내용이 나오___ 질문하세요.  (If you encounter unfamiliar content, please ask.)",
+       "a": "면"
+      },
+      {
+       "q": "버스가 오___ 차례대로 탑승하세요.  (When bus arrives, please board in orderly turn.)",
+       "a": "면"
+      },
+      {
+       "q": "서두르___ 중요한 물건을 빠뜨리기 쉬워요.  (If you rush, it is easy to omit important items.)",
+       "a": "면"
+      },
+      {
+       "q": "약속 시간에 늦___ 미리 연락해 주세요.  (If you are late for an appointment, please contact in advance.)",
+       "a": "으면"
+      },
+      {
+       "q": "매일 꾸준히 운동하___ 건강해질 수 있어요.  (If you exercise consistently every day, you can get healthy.)",
+       "a": "면"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fix the mistake",
+      "ko": "틀린 곳 고치기"
+     },
+     "hint": "Each sentence has one wrong ending. Write the correct sentence.",
+     "items": [
+      {
+       "q": "고치기: 주말에 날씨가 좋면 등산해요. →",
+       "a": "주말에 날씨가 좋으면 등산해요."
+      },
+      {
+       "q": "고치기: 날씨가 맑면 빨래를 널어요. →",
+       "a": "날씨가 맑으면 빨래를 널어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "If it snows, let's make a snowman.",
+       "a": "눈 오면 눈사람 만들어요."
+      },
+      {
+       "q": "If you are sick, go to hospital.",
+       "a": "아프면 병원에 가세요."
+      },
+      {
+       "q": "If food is bland, add a little salt.",
+       "a": "음식이 싱거우면 소금을 조금 넣으세요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -(으)면. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -(으)면. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-39-2": {
+   "id": "cn-39-2",
+   "title": {
+    "en": "V-(으)려면",
+    "ko": "V-(으)려면"
+   },
+   "sub": {
+    "en": "If you intend to do that — and what follows is what it takes.",
+    "ko": "그렇게 하려고 한다면 이라는 뜻으로, 뒤에 필요한 일이 옵니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "If you intend to do that — and what follows is what it takes.\n그렇게 하려고 한다면 이라는 뜻으로, 뒤에 필요한 일이 옵니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "-려면 after a vowel · -으려면 after a consonant"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "려면",
+       "살을 빼려면 운동하세요.",
+       "If you want to lose weight, exercise."
+      ],
+      [
+       "려면",
+       "성공하려면 노력해야 해요.",
+       "If you want to succeed, you must make effort."
+      ],
+      [
+       "려면",
+       "들어가려면 표가 필요해요.",
+       "If you want to enter, you need a ticket."
+      ],
+      [
+       "려면",
+       "서울에 가려면 이 버스를 타세요.",
+       "If you want to go to Seoul, take this bus."
+      ],
+      [
+       "려면",
+       "한국어를 잘하려면 매일 소리 내어 읽으세요.",
+       "If you want to speak Korean well, read aloud daily."
+      ],
+      [
+       "려면",
+       "목표를 달성하려면 포기하지 않고 끝까지 달려야 해요.",
+       "If you want to achieve your goal, you must run to the end without giving up."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "Unlike -(으)려고, a command or a suggestion can follow."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)려면",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "이기___ 힘을 내세요.  (If you want to win, cheer up.)",
+       "a": "려면"
+      },
+      {
+       "q": "차를 타___ 줄 서세요.  (To take the bus, stand in line.)",
+       "a": "려면"
+      },
+      {
+       "q": "시험 붙으___ 공부하세요.  (To pass the exam, study hard.)",
+       "a": "려면"
+      },
+      {
+       "q": "건강하___ 잘 먹어야 해요.  (To be healthy, you must eat well.)",
+       "a": "려면"
+      },
+      {
+       "q": "감기를 빨리 낫으___ 푹 쉬어야 해요.  (If you want to recover from a cold quickly, you must rest well.)",
+       "a": "려면"
+      },
+      {
+       "q": "좋은 자리에 앉으___ 일찍 도착해야 해요.  (If you want to sit in a good seat, you must arrive early.)",
+       "a": "려면"
+      },
+      {
+       "q": "부산으로 내려가___ KTX를 이용하세요.  (To head down to Busan, use the KTX.)",
+       "a": "려면"
+      },
+      {
+       "q": "체력을 튼튼하게 기르___ 유산소 운동을 하세요.  (To build stamina robustly, do aerobic exercises.)",
+       "a": "려면"
+      },
+      {
+       "q": "비행기를 놓치지 않으___ 공항에 두 시간 전에 가세요.  (If you don't want to miss the flight, go to the airport 2 hours early.)",
+       "a": "려면"
+      },
+      {
+       "q": "맛있는 찌개를 끓이___ 신선한 재료를 써야 해요.  (If you want to boil delicious stew, you must use fresh ingredients.)",
+       "a": "려면"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "To save money, spend thriftily.",
+       "a": "돈 모으려면 아껴 쓰세요."
+      },
+      {
+       "q": "To open the door, key is needed.",
+       "a": "문 열려면 열쇠가 필요해요."
+      },
+      {
+       "q": "To cook deliciously, control heat well.",
+       "a": "요리를 맛있게 하려면 불 조절을 잘하세요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -(으)려면. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -(으)려면. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-39-3": {
+   "id": "cn-39-3",
+   "title": {
+    "en": "A/V-아/어도",
+    "ko": "A/V-아/어도"
+   },
+   "sub": {
+    "en": "Means that even in such a situation, the outcome remains unchanged.",
+    "ko": "그렇더라도 결과는 달라지지 않는다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Means that even in such a situation, the outcome remains unchanged.\n그렇더라도 결과는 달라지지 않는다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Adjective/Verb stem + -아도 / -어도 · Often used with 아무리 in front"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "-아/어도",
+       "바빠도 아침은 먹어요.",
+       "Even if I am busy, I eat breakfast."
+      ],
+      [
+       "어도",
+       "멀어도 걸어갈 거예요.",
+       "Even if it is far, I will walk."
+      ],
+      [
+       "어도",
+       "힘들어도 포기하지 않아요.",
+       "Even if it is hard, I do not give up."
+      ],
+      [
+       "-아/어도",
+       "비가 와도 축구를 할 거예요.",
+       "Even if it rains, we will play soccer."
+      ],
+      [
+       "어도",
+       "약을 먹어도 열이 안 내려요.",
+       "Even though I took medicine, the fever does not drop."
+      ],
+      [
+       "-아/어도",
+       "시간이 오래 걸려도 직접 만들고 싶어요.",
+       "Even if it takes long time, I want to make it myself."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "If -(으)면 sets a condition, -아/어도 means doing something regardless of that condition."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -아/어도",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "아무리 ___ (피곤하다) 샤워는 하고 자요.  (No matter how tired I am, I take a shower before sleeping.)",
+       "a": "피곤해도"
+      },
+      {
+       "q": "길이 ___ (험하다) 정상을 향해 걸어가요.  (Even if path is rough, I walk toward summit.)",
+       "a": "험해도"
+      },
+      {
+       "q": "여러 번 ___ (실패하다) 다시 도전할 거예요.  (Even if I fail several times, I will challenge again.)",
+       "a": "실패해도"
+      },
+      {
+       "q": "날씨가 ___ (쌀쌀하다) 야외에서 운동을 즐겨요.  (Even if the weather is chilly, I enjoy exercising outdoors.)",
+       "a": "쌀쌀해도"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fix the mistake",
+      "ko": "틀린 곳 고치기"
+     },
+     "hint": "Each sentence has one wrong ending. Write the correct sentence.",
+     "items": [
+      {
+       "q": "고치기: 늦아도 끝까지 해요. →",
+       "a": "늦어도 끝까지 해요."
+      },
+      {
+       "q": "고치기: 돈이 많어도 낭비하면 안 돼요. →",
+       "a": "돈이 많아도 낭비하면 안 돼요."
+      },
+      {
+       "q": "고치기: 날씨가 궂아도 예정대로 여행을 떠나요. →",
+       "a": "날씨가 궂어도 예정대로 여행을 떠나요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "Even if it is cold, I take off coat.",
+       "a": "추워도 외투를 벗어요."
+      },
+      {
+       "q": "Even if it is hot, I do not turn on AC.",
+       "a": "더워도 에어컨을 안 틀어요."
+      },
+      {
+       "q": "Even if much snow falls, I must go to work.",
+       "a": "눈이 많이 내려도 출근은 해야 해요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -아/어도. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -아/어도. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-28-3": {
+   "id": "cn-28-3",
+   "title": {
+    "en": "V-고 나서",
+    "ko": "V-고 나서"
+   },
+   "sub": {
+    "en": "You finish the first thing completely, then do the next.",
+    "ko": "앞의 일을 다"
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "You finish the first thing completely, then do the next.\n앞의 일을 다 끝내고 나서 다음 일을 한다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "V + 고 나서"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "고 나서",
+       "밥을 먹고 나서 걸어요.",
+       "I walk after eating."
+      ],
+      [
+       "고 나서",
+       "일어나고 나서 물을 마셔요.",
+       "I drink water after waking up."
+      ],
+      [
+       "고 나서",
+       "씻고 나서 사과를 먹어요.",
+       "I eat an apple after washing up."
+      ],
+      [
+       "고 나서",
+       "아침을 먹고 나서 신문을 꼼꼼히 읽어요.",
+       "I read the newspaper carefully after eating breakfast."
+      ],
+      [
+       "고 나서",
+       "수업을 마치고 나서 친구와 도서관에 갔어요.",
+       "After finishing class, I went to the library with a friend."
+      ],
+      [
+       "고 나서",
+       "보고서를 완성하고 나서 팀장님께 이메일로 전송했어요.",
+       "After completing the report, I sent it to the team leader by email."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "Makes the finishing clearer than plain -고 does."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -고 나서",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "운동하___ 샤워해요.  (I take a shower after exercising.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "자___ 힘이 나요.  (After sleeping, I feel energetic.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "뛰___ 숨을 골라요.  (After running, I catch breath.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "차를 마시___ 떠나요.  (After drinking tea, I leave.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "영화를 보___ 저녁을 먹으러 가요.  (After watching the movie, we go eat dinner.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "회의를 끝내___ 사무실 정리를 마쳤어요.  (After concluding the meeting, I finished organizing the office.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "따뜻한 차를 마시___ 마음을 진정시켰어요.  (After drinking warm tea, I calmed my mind.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "양치하___ 거울을 보며 웃었어요.  (After brushing teeth, I smiled looking at mirror.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "충분히 휴식을 취하___ 다음 일정을 시작할 계획이에요.  (I plan to start the next schedule after taking sufficient rest.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "신발을 신___ 현관문이 잘 잠겼는지 다시 확인했어요.  (After putting on shoes, I checked again if the front door was locked.)",
+       "a": "고 나서"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "After closing book, I ponder.",
+       "a": "책을 덮고 나서 생각해요."
+      },
+      {
+       "q": "After washing, I set the dining table.",
+       "a": "씻고 나서 밥상 차려요."
+      },
+      {
+       "q": "After finishing piled-up dishes, I rested comfortably.",
+       "a": "밀린 설거지를 끝내고 나서 편안하게 쉬었어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -고 나서. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -고 나서. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-28-4": {
+   "id": "cn-28-4",
+   "title": {
+    "en": "V-아/어서 (순서)",
+    "ko": "V-아/어서 (순서)"
+   },
+   "sub": {
+    "en": "Expresses that the first action is completed and directly connected to the following action.",
+    "ko": "앞의 일을 하고 그것을 이어받아 다음 일을 한다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Expresses that the first action is completed and directly connected to the following action.\n앞의 일을 하고 그것을 이어받아 다음 일을 한다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Verb stem + -아서 / -어서"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "-아/어서 (순서)",
+       "가서 친구를 만나요.",
+       "I go and meet a friend."
+      ],
+      [
+       "어서",
+       "사과를 씻어서 먹어요.",
+       "I wash an apple and eat it."
+      ],
+      [
+       "-아/어서 (순서)",
+       "편지를 써서 보냈어요.",
+       "I wrote a letter and sent it."
+      ],
+      [
+       "-아/어서 (순서)",
+       "도서관에 가서 책을 빌렸어요.",
+       "I went to the library and borrowed a book."
+      ],
+      [
+       "-아/어서 (순서)",
+       "가게에 들러서 빵을 사 왔어요.",
+       "I stopped by the shop and bought bread."
+      ],
+      [
+       "-아/어서 (순서)",
+       "시장에서 신선한 채소를 사서 요리했어요.",
+       "I bought fresh vegetables at the market and cooked."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "-고 merely lists actions, while -아/어서 links them sequentially. 친구를 만나고 밥을 먹었어요 implies eating separately."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -아/어서 (순서)",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "돈 모___ 자전거 사요.  (Save money and buy a bicycle.)",
+       "a": "아서"
+      },
+      {
+       "q": "달걀 삶___ 소금 찍어요.  (Boil egg and dip in salt.)",
+       "a": "아서"
+      },
+      {
+       "q": "편지를 정성껏 접___ 예쁜 봉투에 넣었어요.  (I carefully folded letter and put in pretty envelope.)",
+       "a": "어서"
+      },
+      {
+       "q": "선물을 ___ (포장하다) 리본을 예쁘게 묶었어요.  (I wrapped the gift and tied ribbon prettily.)",
+       "a": "포장해서"
+      },
+      {
+       "q": "방을 깨끗하게 ___ (청소하다) 손님을 맞이했어요.  (I cleaned the room cleanly and welcomed the guests.)",
+       "a": "청소해서"
+      },
+      {
+       "q": "사진을 찍___ 부모님께 바로 보내 드렸어요.  (I took photos and sent them to my parents right away.)",
+       "a": "어서"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fix the mistake",
+      "ko": "틀린 곳 고치기"
+     },
+     "hint": "Each sentence has one wrong ending. Write the correct sentence.",
+     "items": [
+      {
+       "q": "고치기: 앉어서 책을 읽어요. →",
+       "a": "앉아서 책을 읽어요."
+      },
+      {
+       "q": "고치기: 문 열아서 바람 쐬어요. →",
+       "a": "문 열어서 바람 쐬어요."
+      },
+      {
+       "q": "고치기: 당근을 썰아서 냄비에 넣어요. →",
+       "a": "당근을 썰어서 냄비에 넣어요."
+      },
+      {
+       "q": "고치기: 신선한 토마토를 갈어서 시원한 주스를 만들었어요. →",
+       "a": "신선한 토마토를 갈아서 시원한 주스를 만들었어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "Boil water and add ramen.",
+       "a": "물 끓여서 라면 넣어요."
+      },
+      {
+       "q": "Warm milk and make cocoa.",
+       "a": "우유 데워서 코코아 타요."
+      },
+      {
+       "q": "I bought bread at the mart and spread strawberry jam.",
+       "a": "마트에서 식빵을 사서 딸기잼을 발랐어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -아/어서 (순서). →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -아/어서 (순서). →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-28-6": {
+   "id": "cn-28-6",
+   "title": {
+    "en": "V-(으)면서",
+    "ko": "V-(으)면서"
+   },
+   "sub": {
+    "en": "Doing two things at the same time.",
+    "ko": "두 가지를 동시에 한다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Doing two things at the same time.\n두 가지를 동시에 한다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "-면서 after a vowel · -으면서 after a consonant"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "면서",
+       "웃으면서 인사해요.",
+       "I greet with a smile."
+      ],
+      [
+       "면서",
+       "걸으면서 차를 마셔요.",
+       "I drink tea while walking."
+      ],
+      [
+       "면서",
+       "라디오를 들으면서 쉬어요.",
+       "I rest while listening to the radio."
+      ],
+      [
+       "면서",
+       "친구와 손을 잡으면서 길을 걸었어요.",
+       "I walked down the street while holding hands with my friend."
+      ],
+      [
+       "면서",
+       "창밖 풍경을 보면서 따뜻한 차를 마셔요.",
+       "I drink warm tea while watching the view outside."
+      ],
+      [
+       "면서",
+       "아침 일찍 신문을 읽으면서 간단하게 아침 식사를 해요.",
+       "I have a light breakfast while reading the newspaper early in the morning."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "Both halves need the same subject. 제가 자면서 동생이 공부해요 is wrong."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)면서",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "커피를 마시___ 책을 봐요.  (I look at a book while drinking coffee.)",
+       "a": "면서"
+      },
+      {
+       "q": "울___ 이야기를 했어요.  (I talked while crying.)",
+       "a": "면서"
+      },
+      {
+       "q": "노래하___ 기타를 쳐요.  (I play the guitar while singing.)",
+       "a": "면서"
+      },
+      {
+       "q": "손뼉을 치___ 환호해요.  (I cheer while clapping hands.)",
+       "a": "면서"
+      },
+      {
+       "q": "선생님 말씀을 들으___ 공책에 적었어요.  (I wrote down in my notebook while listening to the teacher.)",
+       "a": "면서"
+      },
+      {
+       "q": "신나는 노래를 부르___ 방을 청소해요.  (I clean the room while singing exciting songs.)",
+       "a": "면서"
+      },
+      {
+       "q": "경치를 감상하___ 호숫가를 천천히 걸었어요.  (Appreciating the scenery, I slowly walked the lakeshore.)",
+       "a": "면서"
+      },
+      {
+       "q": "민수는 웃으___ 동료들에게 커피를 건넸어요.  (Smiling, Minsu handed coffee to his colleagues.)",
+       "a": "면서"
+      },
+      {
+       "q": "지하철로 이동하___ 스마트폰으로 한국어 단어를 외워요.  (I memorize Korean words on my smartphone while moving by subway.)",
+       "a": "면서"
+      },
+      {
+       "q": "공원을 산책하___ 맑은 공기를 깊이 들이마셨어요.  (I breathed in the fresh air deeply while taking a walk in the park.)",
+       "a": "면서"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I see off while waving hands.",
+       "a": "손을 흔들면서 배웅해요."
+      },
+      {
+       "q": "We converse while drinking tea.",
+       "a": "차를 마시면서 대화해요."
+      },
+      {
+       "q": "Taking notes, I listened attentively to the meeting.",
+       "a": "메모를 하면서 회의 내용을 귀담아들었어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -(으)면서. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -(으)면서. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-28-8": {
+   "id": "cn-28-8",
+   "title": {
+    "en": "V-자마자",
+    "ko": "V-자마자"
+   },
+   "sub": {
+    "en": "The next thing happens the instant the first one ends.",
+    "ko": "앞의 일이 끝나기가 바쁘게 곧바로 다음 일이 일어난다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "The next thing happens the instant the first one ends.\n앞의 일이 끝나기가 바쁘게 곧바로 다음 일이 일어난다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "V + 자마자"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "자마자",
+       "눈을 뜨자마자 물을 마셔요.",
+       "I drink water as soon as I open my eyes."
+      ],
+      [
+       "자마자",
+       "전화를 받자마자 웃었어요.",
+       "I laughed as soon as I answered the phone."
+      ],
+      [
+       "자마자",
+       "학교에 도착하자마자 쉬었어요.",
+       "I rested as soon as I arrived at school."
+      ],
+      [
+       "자마자",
+       "초인종 소리를 듣자마자 문을 열었어요.",
+       "I opened the door as soon as I heard the doorbell."
+      ],
+      [
+       "자마자",
+       "영화가 시작하자마자 불이 모두 꺼졌어요.",
+       "All lights went out as soon as the movie started."
+      ],
+      [
+       "자마자",
+       "회의가 끝나자마자 다음 약속 장소로 급히 이동했어요.",
+       "As soon as the meeting ended, I moved hurriedly to the next appointment place."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "For almost no gap in time — much faster than -고 나서."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -자마자",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "비가 그치___ 나갔어요.  (I went out as soon as the rain stopped.)",
+       "a": "자마자"
+      },
+      {
+       "q": "앉___ 일어났어요.  (I stood up as soon as I sat down.)",
+       "a": "자마자"
+      },
+      {
+       "q": "닫___ 소리가 났어요.  (A sound was heard as soon as it closed.)",
+       "a": "자마자"
+      },
+      {
+       "q": "듣___ 깜짝 놀랐어요.  (I was startled as soon as I heard it.)",
+       "a": "자마자"
+      },
+      {
+       "q": "식당 문을 열___ 맛있는 냄새가 났어요.  (A delicious smell came out as soon as we opened the restaurant door.)",
+       "a": "자마자"
+      },
+      {
+       "q": "편지를 읽___ 감동의 눈물이 흘렀어요.  (Tears of emotion flowed as soon as I read the letter.)",
+       "a": "자마자"
+      },
+      {
+       "q": "문을 열___ 시원한 바람이 불어왔어요.  (A cool breeze blew in as soon as I opened the door.)",
+       "a": "자마자"
+      },
+      {
+       "q": "침대에 눕___ 깊은 잠에 빠져들었어요.  (I fell into a deep sleep as soon as I lay on bed.)",
+       "a": "자마자"
+      },
+      {
+       "q": "알람이 울리___ 자리에서 일어나 창문을 활짝 열었어요.  (As soon as the alarm rang, I got up and opened the window wide.)",
+       "a": "자마자"
+      },
+      {
+       "q": "퇴근 종이 울리___ 직원들이 가방을 챙겨 나갔어요.  (As soon as the work bell rang, employees packed bags and left.)",
+       "a": "자마자"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I liked it as soon as I saw it.",
+       "a": "보자마자 마음에 들었어요."
+      },
+      {
+       "q": "It departed as soon as I got on.",
+       "a": "타자마자 출발했어요."
+      },
+      {
+       "q": "I hurried to the front door as soon as the bell rang.",
+       "a": "벨이 울리자마자 서둘러 현관으로 나갔어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -자마자. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -자마자. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-60-2": {
+   "id": "cn-60-2",
+   "title": {
+    "en": "-다가",
+    "ko": "-다가"
+   },
+   "sub": {
+    "en": "Indicates that an action was interrupted or changed to another action midway.",
+    "ko": "그 일을 하던 중에 다른 일로 바뀌었다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Indicates that an action was interrupted or changed to another action midway.\n그 일을 하던 중에 다른 일로 바뀌었다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Verb stem + -다가 (After full completion: -았/었다가)"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "다가",
+       "자다가 꿈을 꾸었어요.",
+       "While sleeping, I had a dream."
+      ],
+      [
+       "다가",
+       "뛰어가다가 신발이 벗겨졌어요.",
+       "While running, my shoe slipped off."
+      ],
+      [
+       "다가",
+       "TV를 보다가 깜빡 졸았어요.",
+       "While watching TV, I dozed off for a bit."
+      ],
+      [
+       "다가",
+       "설거지를 하다가 실수로 유리컵을 깨뜨리고 말았어요.",
+       "While doing dishes, I accidentally broke a glass cup."
+      ],
+      [
+       "다가",
+       "과제를 작성하다가 갑자기 컴퓨터 전원이 꺼져 버렸어요.",
+       "While writing the assignment, the computer power suddenly shut down."
+      ],
+      [
+       "다가",
+       "스마트폰 화면을 쳐다보며 길을 걷다가 가로등 기둥에 세게 부딪혔어요.",
+       "While walking looking at smartphone screen, I bumped hard into a lamppost."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "-다가 indicates an interruption midway, whereas -았/었다가 happens after full completion."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -다가",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "음악을 듣___ 눈물을 흘렸어요.  (While listening to music, I shed tears.)",
+       "a": "다가"
+      },
+      {
+       "q": "길을 걷___ 친구를 만났어요.  (While walking the street, I met a friend.)",
+       "a": "다가"
+      },
+      {
+       "q": "텔레비전을 보___ 깜빡 잠이 들었습니다.  (While watching TV, I dozed off.)",
+       "a": "다가"
+      },
+      {
+       "q": "책을 읽___ 커피를 쏟았어요.  (While reading a book, I spilled coffee.)",
+       "a": "다가"
+      },
+      {
+       "q": "전화 통화를 하___ 버스를 잘못 타서 당황했어요.  (While talking on the phone, I got on the wrong bus and panicked.)",
+       "a": "다가"
+      },
+      {
+       "q": "길을 걷___ 문득 고향에 계신 부모님이 생각났어요.  (While walking on the street, I suddenly thought of my parents in hometown.)",
+       "a": "다가"
+      },
+      {
+       "q": "주방에서 요리하___ 뜨거운 냄비 손잡이에 손을 살짝 데었어요.  (While cooking in the kitchen, I slightly burned my hand on the pot handle.)",
+       "a": "다가"
+      },
+      {
+       "q": "도서관에서 공부하___ 머리가 지끈거려 밖으로 바람 쐬러 나왔습니다.  (Studying in the library, my head ached so I came out for fresh air.)",
+       "a": "다가"
+      },
+      {
+       "q": "국을 끓이___ 냄비를 태워 연기가 온 집 안에 가득 찼어요.  (While boiling soup, I burned the pot and smoke filled the house.)",
+       "a": "다가"
+      },
+      {
+       "q": "자전거를 타고 가파른 내리막길을 내려오___ 중심을 잃고 넘어져 무릎을 다쳤어요.  (While riding bicycle down steep hill, I lost balance and hurt my knee.)",
+       "a": "다가"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "While driving, I stopped at the signal.",
+       "a": "운전하다가 신호에 걸려 멈췄습니다."
+      },
+      {
+       "q": "While cleaning, I found my lost ring.",
+       "a": "청소하다가 잃어버린 반지를 찾았어요."
+      },
+      {
+       "q": "Jogging in the park, I sprained my ankle and rested on a bench.",
+       "a": "공원에서 조깅하다가 발목을 삐끗해서 벤치에 앉아 쉬었어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -다가. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -다가. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-38-1": {
+   "id": "cn-38-1",
+   "title": {
+    "en": "V-(으)러 가다/오다",
+    "ko": "V-(으)러 가다/오다"
+   },
+   "sub": {
+    "en": "States that you go or come in order to do something.",
+    "ko": "무엇을 하려고 간다·온다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "States that you go or come in order to do something.\n무엇을 하려고 간다·온다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Without final consonant: -러 · With final consonant: -으러 + 가다 / 오다 / 다니다"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "러",
+       "빵을 사러 가요.",
+       "I go to buy bread."
+      ],
+      [
+       "러",
+       "운동하러 가요.",
+       "I go to exercise."
+      ],
+      [
+       "러",
+       "책을 빌리러 가요.",
+       "I go to borrow a book."
+      ],
+      [
+       "러",
+       "주말에 극장에 영화를 보러 가요.",
+       "On weekends, I go to the cinema to watch a movie."
+      ],
+      [
+       "러",
+       "점심시간에 우체국에 편지를 부치러 가요.",
+       "At lunchtime, I go to the post office to mail a letter."
+      ],
+      [
+       "러",
+       "퇴근 후에 동료들과 함께 저녁을 먹으러 가요.",
+       "After work, I go with colleagues to eat dinner."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "Only movement verbs like 'go' and 'come' can follow. You cannot say 먹으러 공부해요."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)러 가다/오다",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "커피를 마시___ 가요.  (I go to drink coffee.)",
+       "a": "러"
+      },
+      {
+       "q": "밥 먹으___ 가요.  (I am going to eat.)",
+       "a": "러"
+      },
+      {
+       "q": "약 사___ 가요.  (I am going to buy medicine.)",
+       "a": "러"
+      },
+      {
+       "q": "수영하___ 가요.  (I am going to swim.)",
+       "a": "러"
+      },
+      {
+       "q": "백화점에 친구 생일 선물을 사___ 가요.  (I go to the department store to buy a friends birthday gift.)",
+       "a": "러"
+      },
+      {
+       "q": "공원에 시원한 강바람을 쐬___ 가요.  (I go to the park to get some cool river breeze.)",
+       "a": "러"
+      },
+      {
+       "q": "저녁에 친구와 치킨을 먹으___ 가요.  (I go to eat chicken with a friend in evening.)",
+       "a": "러"
+      },
+      {
+       "q": "주말 아침에 약수터로 물을 뜨___ 가요.  (I go to spring to fetch water on weekend morning.)",
+       "a": "러"
+      },
+      {
+       "q": "주말 아침에 가족들과 건강을 위해 등산하___ 가요.  (On weekend mornings, I go hiking with family for health.)",
+       "a": "러"
+      },
+      {
+       "q": "방학 동안 서점에 새 책을 고르___ 가요.  (During vacation, I go to the bookstore to pick out new books.)",
+       "a": "러"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I am going to buy clothes.",
+       "a": "옷 사러 가요."
+      },
+      {
+       "q": "I am going to see flowers.",
+       "a": "꽃 보러 가요."
+      },
+      {
+       "q": "I go to library to find materials for assignment.",
+       "a": "도서관에 과제 자료를 찾으러 가요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -(으)러 가다/오다. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -(으)러 가다/오다. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-38-2": {
+   "id": "cn-38-2",
+   "title": {
+    "en": "V-(으)려고",
+    "ko": "V-(으)려고"
+   },
+   "sub": {
+    "en": "You do something with that intention.",
+    "ko": "그럴 셈으로 무엇을 한다는 뜻입니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "You do something with that intention.\n그럴 셈으로 무엇을 한다는 뜻입니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "-려고 after a vowel · -으려고 after a consonant"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "려고",
+       "밥을 먹으려고 앉았어요.",
+       "I sat down to eat."
+      ],
+      [
+       "려고",
+       "책을 사려고 서점에 가요.",
+       "I go to the bookstore to buy a book."
+      ],
+      [
+       "려고",
+       "일찍 자려고 누웠어요.",
+       "I lay down to sleep early."
+      ],
+      [
+       "려고",
+       "친구에게 줄 생일 카드를 쓰려고 해요.",
+       "I plan to write a birthday card to give to my friend."
+      ],
+      [
+       "려고",
+       "외국인과 자연스럽게 대화하려고 연습해요.",
+       "I practice in order to converse naturally with foreigners."
+      ],
+      [
+       "려고",
+       "자격증 시험에 한 번에 합격하려고 밤늦게까지 공부해요.",
+       "I study until late at night to pass the qualification exam at once."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "No command or suggestion can follow. Use -(으)려면 or -도록 for that."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)려고",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "살을 빼___ 운동해요.  (I exercise to lose weight.)",
+       "a": "려고"
+      },
+      {
+       "q": "편지 쓰___ 펜을 들었어요.  (I picked up a pen to write a letter.)",
+       "a": "려고"
+      },
+      {
+       "q": "차 마시___ 물을 끓여요.  (I boil water to drink tea.)",
+       "a": "려고"
+      },
+      {
+       "q": "옷 사___ 백화점에 가요.  (I go to department store to buy clothes.)",
+       "a": "려고"
+      },
+      {
+       "q": "감기를 예방하___ 매일 따뜻한 물을 마셔요.  (I drink warm water every day to prevent a cold.)",
+       "a": "려고"
+      },
+      {
+       "q": "기차 시간에 늦지 않으___ 서둘러 걸었어요.  (I walked in a hurry so as not to be late for the train.)",
+       "a": "려고"
+      },
+      {
+       "q": "친구에게 줄 선물을 포장하___ 리본을 묶었어요.  (I tied a ribbon to wrap gift for friend.)",
+       "a": "려고"
+      },
+      {
+       "q": "아침 일찍 출근하___ 지하철 첫차를 탔어요.  (I took first subway to commute early in morning.)",
+       "a": "려고"
+      },
+      {
+       "q": "부모님께 기쁜 소식을 전해 드리___ 전화를 걸었어요.  (I made a phone call to deliver joyful news to my parents.)",
+       "a": "려고"
+      },
+      {
+       "q": "새집으로 이사하___ 주말마다 여러 동네를 둘러보고 있어요.  (I am looking around several neighborhoods on weekends to move to a new house.)",
+       "a": "려고"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I sat comfortably on sofa to take a rest.",
+       "a": "쉬려고 소파에 편히 앉았어요."
+      },
+      {
+       "q": "I memorize hard to pass the exam.",
+       "a": "시험 붙으려고 열심히 외워요."
+      },
+      {
+       "q": "I packed a lunchbox myself to save money.",
+       "a": "돈을 절약하려고 점심 도시락을 직접 쌌어요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -(으)려고. →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -(으)려고. →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "cn-37-1": {
+   "id": "cn-37-1",
+   "title": {
+    "en": "A/V-(으)ㄴ/는데 ② (배경)",
+    "ko": "A/V-(으)ㄴ/는데 ② (배경)"
+   },
+   "sub": {
+    "en": "Provides relevant background context before bringing up the main point.",
+    "ko": "본론을 꺼내기 전에 사정을 먼저 깔아 줍니다."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "Meaning",
+      "ko": "뜻"
+     },
+     "text": "Provides relevant background context before bringing up the main point. Used very often in Korean conversation.\n본론을 꺼내기 전에 사정을 먼저 깔아 줍니다. 한국어 대화에서 아주 자주 씁니다."
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Form",
+      "ko": "모양"
+     },
+     "text": "Verbs: -는데 · Adjectives: -(으)ㄴ데 · Noun: -인데"
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예",
+      "English"
+     ],
+     "rows": [
+      [
+       "은데",
+       "날씨가 좋은데 산책해요.",
+       "The weather is nice, let's take a walk."
+      ],
+      [
+       "-(으)ㄴ/는데 (배경)",
+       "배가 고픈데 밥 먹어요.",
+       "I am hungry, let's eat."
+      ],
+      [
+       "는데",
+       "시간이 없는데 빨리 가요.",
+       "There is no time, let's go quickly."
+      ],
+      [
+       "는데",
+       "백화점에 가는데 같이 갈래요?",
+       "I am going to the department store, want to come?"
+      ],
+      [
+       "는데",
+       "한국어를 배우는데 아주 재미있어요.",
+       "I am learning Korean, and it is very fun."
+      ],
+      [
+       "-(으)ㄴ/는데 (배경)",
+       "도서관에 가는 길인데 같이 갈까요?",
+       "I am on my way to the library, shall we go together?"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Watch out",
+      "ko": "조심할 것"
+     },
+     "text": "It sounds especially natural when bringing up a request: 죄송한데 길 좀 여쭤볼게요."
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)ㄴ/는데 (배경)",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "비가 오___ 우산 써요.  (It is raining, so let's use an umbrella.)",
+       "a": "는데"
+      },
+      {
+       "q": "지금 쉬___ 전화할게요.  (I am resting now, I will call you back.)",
+       "a": "는데"
+      },
+      {
+       "q": "밥을 먹___ 같이 먹어요.  (I am having a meal, let's eat together.)",
+       "a": "는데"
+      },
+      {
+       "q": "친구가 왔___ 문 좀 열어 줘요.  (My friend has arrived, please open the door.)",
+       "a": "는데"
+      },
+      {
+       "q": "옷을 샀___ 사이즈가 작아요.  (I bought clothes, but the size is small.)",
+       "a": "는데"
+      },
+      {
+       "q": "이 소설을 다 읽었___ 참 감동적이에요.  (I finished reading this novel, it is deeply touching.)",
+       "a": "는데"
+      },
+      {
+       "q": "방을 청소하고 있___ 창문 좀 열어줘요.  (I am cleaning the room, please open the window.)",
+       "a": "는데"
+      },
+      {
+       "q": "식당을 찾고 있___ 추천해 주실래요?  (I am looking for a restaurant, could you recommend one?)",
+       "a": "는데"
+      },
+      {
+       "q": "회의 자료를 준비하___ 도움이 필요해요.  (I am preparing meeting materials and need help.)",
+       "a": "는데"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fix the mistake",
+      "ko": "틀린 곳 고치기"
+     },
+     "hint": "Each sentence has one wrong ending. Write the correct sentence.",
+     "items": [
+      {
+       "q": "고치기: 음악이 좋는데 같이 들어요. →",
+       "a": "음악이 좋은데 같이 들어요."
+      },
+      {
+       "q": "고치기: 날씨가 맑는데 공원으로 산책하러 가요. →",
+       "a": "날씨가 맑은데 공원으로 산책하러 가요."
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Say it in Korean",
+      "ko": "한국어로 말하기"
+     },
+     "hint": "Model answers are in the Answer Key.",
+     "items": [
+      {
+       "q": "I am thirsty, so let's drink water.",
+       "a": "목이 마른데 물 마셔요."
+      },
+      {
+       "q": "The room is dark, let's turn on light.",
+       "a": "방이 어두운데 불 켜요."
+      },
+      {
+       "q": "I am on my way home, shall we have dinner together?",
+       "a": "퇴근하는 길인데 저녁 같이 먹을까요?"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Your turn",
+      "ko": "내 문장 쓰기"
+     },
+     "hint": "Join two true things about your own life with this ending. Say each one aloud.",
+     "items": [
+      {
+       "q": "Write about your day, using -(으)ㄴ/는데 (배경). →",
+       "a": "(Your own sentence · 내 문장)"
+      },
+      {
+       "q": "Write about a friend or your family, using -(으)ㄴ/는데 (배경). →",
+       "a": "(Your own sentence · 내 문장)"
+      }
+     ]
+    }
+   ]
+  },
+  "rv-1": {
+   "id": "rv-1",
+   "title": {
+    "en": "Review test 1",
+    "ko": "종합 연습 1"
+   },
+   "sub": {
+    "en": "Mixed practice: the endings of “Listing & contrast”.",
+    "ko": "방금 배운 어미 섞어서 풀기"
+   },
+   "sections": [
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -고 · -거나 · -지만 · -(으)ㄴ/는데",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "도서관에서 필요한 자료를 꼼꼼하게 찾___ 메모장에 요약해 두었어요.  (In the library, I meticulously searched needed data and summarized in memo.)",
+       "a": "고"
+      },
+      {
+       "q": "컴퓨터 전원을 켜___ 메일함에 도착한 편지를 확인했어요.  (I turned on the computer and checked the mail in my inbox.)",
+       "a": "고"
+      },
+      {
+       "q": "외국인과 대화할 때는 몸짓을 쓰___ 쉬운 말을 골라요.  (When conversing with foreigners, I use gestures or choose easy words.)",
+       "a": "거나"
+      },
+      {
+       "q": "저녁 식사 후에 산책로를 걷___ 자전거를 타요.  (After dinner, I walk along the trail or ride a bicycle.)",
+       "a": "거나"
+      },
+      {
+       "q": "처음에는 두렵고 막막했___ 동료들의 격려 덕분에 용기를 얻었어요.  (At first fearful and at a loss, gained courage thanks to colleagues' cheers.)",
+       "a": "지만"
+      },
+      {
+       "q": "지수는 몸살감기로 아팠___ 맡은 일을 책임감 있게 완수했어요.  (Jisu was sick with body-ache cold, but responsibly completed assigned work.)",
+       "a": "지만"
+      },
+      {
+       "q": "카페에 손님이 많___ 빈자리가 있는지 살펴봐요.  (There are many guests in the cafe, let's see if there are empty seats.)",
+       "a": "은데"
+      },
+      {
+       "q": "화면이 멈췄___ 전원을 껐다 켜 볼까요?  (The screen froze, shall we turn the power off and on?)",
+       "a": "는데"
+      }
+     ]
+    }
+   ]
+  },
+  "mt-2": {
+   "id": "mt-2",
+   "title": {
+    "en": "Mini test · Part 2: Listing & contrast",
+    "ko": "2부 미니 테스트 · 나열 · 대조"
+   },
+   "sub": {
+    "en": "Which ending fits the sentence?",
+    "ko": "문장에 맞는 어미는?"
+   },
+   "sections": [
+    {
+     "type": "pchoose",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "알맞은 어미 고르기"
+     },
+     "hint": "Read the English line: it tells you which meaning the sentence needs.",
+     "items": [
+      {
+       "q": "비가 그치___ 먹구름이 걷히자 무지개가 떴어요.",
+       "en": "As the rain stopped and clouds cleared, a rainbow appeared.",
+       "opts": [
+        "-거나",
+        "-지만",
+        "-고",
+        "-(으)ㄴ/는데"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "퇴근길에 저녁거리를 사___ 집 앞 공원을 걸었어요.",
+       "en": "On commute, I bought dinner ingredients and walked in the park.",
+       "opts": [
+        "-거나",
+        "-지만",
+        "-(으)ㄴ/는데",
+        "-고"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "선생님은 문제를 설명하시___ 학생들의 질문을 받으셨어요.",
+       "en": "The teacher explained the problems and took students' questions.",
+       "opts": [
+        "-고",
+        "-지만",
+        "-(으)ㄴ/는데",
+        "-거나"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "문제가 생기면 동료와 상의하___ 도움을 청하세요.",
+       "en": "When a problem arises, consult a colleague or ask for help.",
+       "opts": [
+        "-지만",
+        "-거나",
+        "-(으)ㄴ/는데",
+        "-고"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "휴가 기간에는 제주도로 여행을 떠나___ 집에서 조용히 독서해요.",
+       "en": "During vacation, I travel to Jeju Island or read quietly at home.",
+       "opts": [
+        "-지만",
+        "-(으)ㄴ/는데",
+        "-거나",
+        "-고"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "궁금한 내용이 생기면 인터넷으로 검색하___ 도서관 사전에서 찾아요.",
+       "en": "When curious, I search on internet or look up in library dictionaries.",
+       "opts": [
+        "-지만",
+        "-(으)ㄴ/는데",
+        "-고",
+        "-거나"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "개발에 어려움이 따랐___ 성공적으로 완성했어요.",
+       "en": "Though difficulties arose during development, it was completed successfully.",
+       "opts": [
+        "-지만",
+        "-(으)ㄴ/는데",
+        "-고",
+        "-거나"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "목소리는 조금 작았___ 전하고자 하는 뜻은 분명하게 전달되었어요.",
+       "en": "Voice was a bit small, but intended meaning was conveyed clearly.",
+       "opts": [
+        "-(으)ㄴ/는데",
+        "-지만",
+        "-고",
+        "-거나"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "등산로는 험하고 가팔랐___ 정상에서 바라본 풍경은 정말 장관이었어요.",
+       "en": "Hiking trail was rough and steep, but scenery from summit was magnificent.",
+       "opts": [
+        "-(으)ㄴ/는데",
+        "-고",
+        "-지만",
+        "-거나"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "지수가 열심히 설명해 주었___ 내용이 복잡해서 이해하기 어려워요.",
+       "en": "Jisu explained hard, but the content is complex and hard to understand.",
+       "opts": [
+        "-지만",
+        "-고",
+        "-거나",
+        "-(으)ㄴ/는데"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "일이 끝났___ 쉬면서 차 한 잔 하실래요?",
+       "en": "Work is done, would you like to rest and have tea?",
+       "opts": [
+        "-(으)ㄴ/는데",
+        "-고",
+        "-거나",
+        "-지만"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "길이 많이 막히___ 지하철을 타는 게 어때요?",
+       "en": "Traffic is heavily jammed; how about taking the subway?",
+       "opts": [
+        "-고",
+        "-(으)ㄴ/는데",
+        "-거나",
+        "-지만"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Score it",
+      "ko": "점수 매기기"
+     },
+     "text": "Score: ____ / 12\n점수: ____ / 12"
+    }
+   ]
+  },
+  "rv-2": {
+   "id": "rv-2",
+   "title": {
+    "en": "Review test 2",
+    "ko": "종합 연습 2"
+   },
+   "sub": {
+    "en": "Mixed practice: the endings of “Reasons & conditions”.",
+    "ko": "방금 배운 어미 섞어서 풀기"
+   },
+   "sections": [
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -아/어서 (이유) · -(으)니까 · -(으)면 · -(으)려면 · -아/어도",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "계단에서 발목을 삐___ 며칠간 병원에 다녔어요.  (Spraining ankle on stairs, I visited clinic for few days.)",
+       "a": "어서"
+      },
+      {
+       "q": "아침 알람 소리를 전혀 못 들___ 늦잠을 잤어요.  (Not hearing alarm at all in morning, I overslept.)",
+       "a": "어서"
+      },
+      {
+       "q": "눈길에 미끄러질 수 있으___ 안전거리를 확보하세요.  (Road can be slippery with snow, so keep safe distance.)",
+       "a": "니까"
+      },
+      {
+       "q": "영화가 곧 시작하___ 좌석에 앉아 주세요.  (Because movie starts soon, please sit in your seats.)",
+       "a": "니까"
+      },
+      {
+       "q": "책을 많이 읽___ 풍부한 지식을 쌓을 수 있어요.  (Reading books a lot, you can build rich knowledge.)",
+       "a": "으면"
+      },
+      {
+       "q": "무리하게 짐을 들___ 허리를 다칠 수 있어요.  (If you lift luggage excessively, you may hurt back.)",
+       "a": "면"
+      },
+      {
+       "q": "성공적인 협상을 이끌어 내___ 상대방의 의견을 경청하세요.  (To lead successful negotiations, listen to other side.)",
+       "a": "려면"
+      },
+      {
+       "q": "환경 보호를 실천하___ 일회용품 사용을 줄여야 해요.  (To practice environmental care, reduce disposables.)",
+       "a": "려면"
+      },
+      {
+       "q": "먼 거리를 ___ (이동하다) 피곤한 기색 없이 항상 밝아요.  (Even moving long distance, always bright without fatigue.)",
+       "a": "이동해도"
+      },
+      {
+       "q": "여러 번 ___ (거절당하다) 좌절하지 않고 끈기 있게 도전해요.  (Even if rejected multiple times, I challenge tenaciously.)",
+       "a": "거절당해도"
+      }
+     ]
+    }
+   ]
+  },
+  "mt-3": {
+   "id": "mt-3",
+   "title": {
+    "en": "Mini test · Part 3: Reasons & conditions",
+    "ko": "3부 미니 테스트 · 이유 · 조건"
+   },
+   "sub": {
+    "en": "Which ending fits the sentence?",
+    "ko": "문장에 맞는 어미는?"
+   },
+   "sections": [
+    {
+     "type": "pchoose",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "알맞은 어미 고르기"
+     },
+     "hint": "Read the English line: it tells you which meaning the sentence needs.",
+     "items": [
+      {
+       "q": "신선한 재료로 정성껏 ___ (요리하다) 음식이 참 맛있어요.",
+       "en": "Cooked devotedly with fresh ingredients, the food is tasty.",
+       "opts": [
+        "-아/어도",
+        "-(으)니까",
+        "-(으)면",
+        "-아/어서"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "몸에 열이 나___ 오늘은 집에서 푹 쉬세요.",
+       "en": "Since you have fever, please rest well at home today.",
+       "opts": [
+        "-(으)니까",
+        "-아/어서",
+        "-(으)면",
+        "-(으)려면"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "비행기 출발 시간이 임박했으___ 서둘러 탑승하세요.",
+       "en": "Because departure time is imminent, please board quickly.",
+       "opts": [
+        "-아/어도",
+        "-(으)니까",
+        "-(으)면",
+        "-(으)려면"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "컴퓨터 화면이 멈추___ 전원을 다시 껐다 켜 보세요.",
+       "en": "If computer screen freezes, try power cycling it.",
+       "opts": [
+        "-아/어도",
+        "-아/어서",
+        "-(으)면",
+        "-(으)려면"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "비행기 탑승 시간이 다가오___ 탑승구로 이동하세요.",
+       "en": "When flight boarding time draws near, move to gate.",
+       "opts": [
+        "-아/어도",
+        "-아/어서",
+        "-(으)니까",
+        "-(으)면"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "복잡한 문제를 해결하___ 원인을 차분하게 분석하세요.",
+       "en": "To resolve complicated issues, analyze cause calmly.",
+       "opts": [
+        "-(으)려면",
+        "-아/어서",
+        "-(으)니까",
+        "-(으)면"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "악기를 능숙하게 다루___ 매일 꾸준한 연습이 필요해요.",
+       "en": "To play instrument skillfully, daily practice is required.",
+       "opts": [
+        "-아/어도",
+        "-(으)려면",
+        "-(으)니까",
+        "-(으)면"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "겉모습이 화려하지 않___ 내면의 아름다움이 중요해요.",
+       "en": "Even if appearance is not fancy, inner beauty matters.",
+       "opts": [
+        "-(으)려면",
+        "-아/어서",
+        "-아/어도",
+        "-(으)면"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "나이가 들___ 새로운 배움에 대한 열정은 뜨거워요.",
+       "en": "Even as I age, passion for learning remains hot.",
+       "opts": [
+        "-(으)려면",
+        "-아/어서",
+        "-(으)니까",
+        "-아/어도"
+       ],
+       "answer": 4
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Score it",
+      "ko": "점수 매기기"
+     },
+     "text": "Score: ____ / 9\n점수: ____ / 9"
+    }
+   ]
+  },
+  "rv-3": {
+   "id": "rv-3",
+   "title": {
+    "en": "Review test 3",
+    "ko": "종합 연습 3"
+   },
+   "sub": {
+    "en": "Mixed practice: the endings of “Time & order”.",
+    "ko": "방금 배운 어미 섞어서 풀기"
+   },
+   "sections": [
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -고 나서 · -아/어서 (순서) · -(으)면서 · -자마자 · -다가",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "퍼즐을 혼자 힘으로 완성하___ 성취감을 맛보았어요.  (After completing puzzle on my own, tasted sense of achievement.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "준비를 완벽히 마치___ 열쇠를 주머니에 넣었어요.  (After perfectly finishing prep, put key in pocket.)",
+       "a": "고 나서"
+      },
+      {
+       "q": "컴퓨터 화면을 주시하___ 양손으로 키보드를 빠르게 두드렸어요.  (Watching the computer screen, I typed quickly on the keyboard.)",
+       "a": "면서"
+      },
+      {
+       "q": "빗소리를 들으___ 따뜻한 차를 마시는 여유를 즐겼어요.  (Listening to rain, I enjoyed the leisure of drinking warm tea.)",
+       "a": "면서"
+      },
+      {
+       "q": "주문이 들어가___ 주방장이 능숙하게 요리를 시작했어요.  (The chef skillfully began cooking as soon as the order was placed.)",
+       "a": "자마자"
+      },
+      {
+       "q": "알람이 울리___ 이불을 박차고 일어나 세수를 했어요.  (As soon as the alarm rang, I got out of bed and washed my face.)",
+       "a": "자마자"
+      },
+      {
+       "q": "정상으로 올라가___ 갑자기 소나기가 쏟아져 인근 정자로 서둘러 비를 피했습니다.  (Climbing towards peak, sudden showers poured so hurried to shelters.)",
+       "a": "다가"
+      },
+      {
+       "q": "기획안을 작성하___ 막히는 부분이 생겨 선배에게 조언을 구하고 해결책을 찾았어요.  (Writing proposals, got stuck so sought senior advice and found solutions.)",
+       "a": "다가"
+      }
+     ]
+    }
+   ]
+  },
+  "mt-4": {
+   "id": "mt-4",
+   "title": {
+    "en": "Mini test · Part 4: Time & order",
+    "ko": "4부 미니 테스트 · 시간 · 순서"
+   },
+   "sub": {
+    "en": "Which ending fits the sentence?",
+    "ko": "문장에 맞는 어미는?"
+   },
+   "sections": [
+    {
+     "type": "pchoose",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "알맞은 어미 고르기"
+     },
+     "hint": "Read the English line: it tells you which meaning the sentence needs.",
+     "items": [
+      {
+       "q": "김장을 담그___ 삶은 돼지고기를 맛있게 먹었어요.",
+       "en": "After making kimchi, ate boiled pork deliciously.",
+       "opts": [
+        "-고 나서",
+        "-아/어서",
+        "-(으)면서",
+        "-자마자"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "기기를 구입하___ 설명서를 한 장씩 정독했어요.",
+       "en": "After purchasing device, read manual page by page closely.",
+       "opts": [
+        "-다가",
+        "-고 나서",
+        "-(으)면서",
+        "-자마자"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "가족들이 식탁에 둘러앉아 저녁을 먹으___ 하루 일과를 나눴어요.",
+       "en": "Sitting around the dinner table, family shared their daily routines.",
+       "opts": [
+        "-다가",
+        "-고 나서",
+        "-(으)면서",
+        "-자마자"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "출근길 지하철에 서 있으___ 영어 단어장을 꼼꼼히 외웠어요.",
+       "en": "Standing in the commute subway, I memorized English vocabulary.",
+       "opts": [
+        "-다가",
+        "-고 나서",
+        "-아/어서",
+        "-(으)면서"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "가수가 등장하___ 관객들의 뜨거운 함성이 터져 나왔어요.",
+       "en": "Audience's cheers erupted as soon as the singer appeared.",
+       "opts": [
+        "-자마자",
+        "-고 나서",
+        "-아/어서",
+        "-(으)면서"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "컴퓨터 전원을 켜___ 밀린 업무 메일들을 꼼꼼하게 확인했어요.",
+       "en": "I checked overdue emails as soon as I turned on the computer.",
+       "opts": [
+        "-다가",
+        "-자마자",
+        "-아/어서",
+        "-(으)면서"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "낯선 골목길을 걷___ 길을 잃었지만 친절한 주민의 안내를 받았습니다.",
+       "en": "Walking unfamiliar alleys, I got lost but received kind local guidance.",
+       "opts": [
+        "-자마자",
+        "-고 나서",
+        "-다가",
+        "-(으)면서"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "도자기를 빚___ 사소한 실수로 형태가 찌그러져 처음부터 다시 시작했어요.",
+       "en": "Shaping pottery, the form distorted from a minor error so I restarted.",
+       "opts": [
+        "-자마자",
+        "-고 나서",
+        "-아/어서",
+        "-다가"
+       ],
+       "answer": 4
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Score it",
+      "ko": "점수 매기기"
+     },
+     "text": "Score: ____ / 8\n점수: ____ / 8"
+    }
+   ]
+  },
+  "rv-4": {
+   "id": "rv-4",
+   "title": {
+    "en": "Review test 4",
+    "ko": "종합 연습 4"
+   },
+   "sub": {
+    "en": "Mixed practice: the endings of “Purpose & background”.",
+    "ko": "방금 배운 어미 섞어서 풀기"
+   },
+   "sections": [
+    {
+     "type": "practice",
+     "title": {
+      "en": "Fill in the ending · -(으)러 가다/오다 · -(으)려고 · -(으)ㄴ/는데 (배경)",
+      "ko": "어미 채우기"
+     },
+     "items": [
+      {
+       "q": "주말에 야구장으로 응원단과 함께 경기 보___ 가요.  (On weekend, I go to baseball park with cheering squad to see game.)",
+       "a": "러"
+      },
+      {
+       "q": "건강을 위해 저녁마다 운동하___ 가요.  (For my health, I go to exercise every evening.)",
+       "a": "러"
+      },
+      {
+       "q": "새집으로 이사하___ 인터넷 부동산 사이트에서 시세를 꼼꼼히 확인했어요.  (I thoroughly checked market prices on real estate sites to move.)",
+       "a": "려고"
+      },
+      {
+       "q": "전공 과제를 해결하___ 도서관에서 자료를 찾았어요.  (I looked for references in library to solve major assignment.)",
+       "a": "려고"
+      },
+      {
+       "q": "회의 시간이 다가오___ 발표 자료 검토를 끝마쳤어요.  (Meeting time is approaching, I finished reviewing presentation.)",
+       "a": "는데"
+      },
+      {
+       "q": "근처 미술관에서 특별전이 열리___ 주말에 관람하러 가요.  (Special exhibition is held at nearby museum, let's visit on weekend.)",
+       "a": "는데"
+      }
+     ]
+    }
+   ]
+  },
+  "mt-5": {
+   "id": "mt-5",
+   "title": {
+    "en": "Mini test · Part 5: Purpose & background",
+    "ko": "5부 미니 테스트 · 목적 · 배경"
+   },
+   "sub": {
+    "en": "Which ending fits the sentence?",
+    "ko": "문장에 맞는 어미는?"
+   },
+   "sections": [
+    {
+     "type": "pchoose",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "알맞은 어미 고르기"
+     },
+     "hint": "Read the English line: it tells you which meaning the sentence needs.",
+     "items": [
+      {
+       "q": "새집을 꾸미기 위해 가구 단지에 구경하___ 가요.",
+       "en": "To decorate new home, I go to furniture complex to browse.",
+       "opts": [
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)려고",
+        "-(으)러 가다/오다"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "오랜만에 부모님 댁을 방문해 효도하___ 가요.",
+       "en": "Visiting parents' house after a while, I go to show devotion.",
+       "opts": [
+        "-(으)러 가다/오다",
+        "-(으)려고",
+        "-(으)ㄴ/는데 (배경)"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "퇴근길에 마트에 들러 신선한 식재료를 장보___ 가요.",
+       "en": "On commute home, I stop by mart to shop fresh ingredients.",
+       "opts": [
+        "-(으)려고",
+        "-(으)러 가다/오다",
+        "-(으)ㄴ/는데 (배경)"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "건강을 지키___ 매 끼니 채소를 챙겨 먹어요.",
+       "en": "I eat vegetables every meal to maintain good health.",
+       "opts": [
+        "-(으)러 가다/오다",
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)려고"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "면접관에게 좋은 인상을 주___ 단정한 정장을 입었어요.",
+       "en": "I wore neat suit to give good impression to interviewers.",
+       "opts": [
+        "-(으)려고",
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)러 가다/오다"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "발표를 완벽하게 마치___ 어젯밤 대본을 반복해서 읽었어요.",
+       "en": "I read script repeatedly last night to finish presentation well.",
+       "opts": [
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)려고",
+        "-(으)러 가다/오다"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "시험공부를 열심히 했___ 문제가 생각보다 꽤 어려웠어요.",
+       "en": "I studied hard, but questions were quite hard.",
+       "opts": [
+        "-(으)려고",
+        "-(으)러 가다/오다",
+        "-(으)ㄴ/는데 (배경)"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "저녁 요리를 준비하고 있___ 마트에서 양파를 사다 줄래요?",
+       "en": "I am cooking dinner, could you buy onions from mart?",
+       "opts": [
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)러 가다/오다",
+        "-(으)려고"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "컴퓨터가 갑자기 고장 났___ 원인을 잘 모르겠어요.",
+       "en": "The computer suddenly broke down, I do not know why.",
+       "opts": [
+        "-(으)러 가다/오다",
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)려고"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Score it",
+      "ko": "점수 매기기"
+     },
+     "text": "Score: ____ / 9\n점수: ____ / 9"
+    }
+   ]
+  },
+  "cc-aseo-nikka": {
+   "id": "cc-aseo-nikka",
+   "title": {
+    "en": "-아/어서 vs -(으)니까",
+    "ko": "-아/어서 vs -(으)니까"
+   },
+   "sub": {
+    "en": "Both give a reason. If a command or suggestion follows, only -(으)니까 works.",
+    "ko": "둘 다 이유를 말해요. 뒤에 명령 · 권유가 오면 「-(으)니까」만 써요."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "The difference",
+      "ko": "차이"
+     },
+     "text": "Both give a reason. If a command or suggestion follows, only -(으)니까 works.\n둘 다 이유를 말해요. 뒤에 명령 · 권유가 오면 「-(으)니까」만 써요."
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Side by side",
+      "ko": "나란히 보기"
+     },
+     "cols": [
+      "Point · 요점",
+      "설명"
+     ],
+     "rows": [
+      [
+       "-아/어서 cannot be followed by -(으)세요, -(으)ㅂ시다 or -(으)ㄹ까요?.",
+       "「-아/어서」 뒤에는 「-(으)세요 · -(으)ㅂ시다 · -(으)ㄹ까요?」가 올 수 없어요."
+      ],
+      [
+       "No past -았/었- before -아/어서: 늦어서, not 늦었어서.",
+       "「-아/어서」 앞에는 과거 「-았/었-」을 쓰지 않아요. 「늦었어서」가 아니라 「늦어서」예요."
+      ],
+      [
+       "Set greetings like 만나서 반가워요 use -아/어서.",
+       "「반갑다 · 고맙다 · 죄송하다」 같은 인사는 「-아/어서」를 써요."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예"
+     ],
+     "rows": [
+      [
+       "-아/어서 (이유)",
+       "길이 막혀서 늦었어요."
+      ],
+      [
+       "-(으)니까",
+       "비가 오니까 우산을 가져가세요."
+      ]
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "어미 고르기"
+     },
+     "items": [
+      {
+       "q": "비가 ___ 우산을 가져가세요. (오다)",
+       "a": "오니까 — 뒤가 「가져가세요」(명령)라서 「-(으)니까」를 써요."
+      },
+      {
+       "q": "___ 반가워요. (만나다)",
+       "a": "만나서 — 「만나서 반가워요」는 굳어진 인사예요. 「만나니까 반가워요」라고 하지 않아요."
+      },
+      {
+       "q": "시간이 ___ 택시를 탑시다. (없다)",
+       "a": "없으니까 — 뒤가 「탑시다」(권유)라서 「-(으)니까」만 돼요."
+      },
+      {
+       "q": "늦___ 죄송합니다.",
+       "a": "어서 — 사과 · 감사 인사는 「-아/어서」로 이유를 말해요."
+      },
+      {
+       "q": "날씨가 ___ 같이 산책할까요? (좋다)",
+       "a": "좋으니까 — 뒤가 「-(으)ㄹ까요?」(권유)라서 「-(으)니까」를 써요."
+      }
+     ]
+    }
+   ]
+  },
+  "cc-neunde-jiman": {
+   "id": "cc-neunde-jiman",
+   "title": {
+    "en": "-(으)ㄴ/는데 vs -지만",
+    "ko": "-(으)ㄴ/는데 vs -지만"
+   },
+   "sub": {
+    "en": "-지만 sharply contrasts two facts, whereas -(으)ㄴ/는데 introduces background information for an upcoming clause.",
+    "ko": "「-지만」은 앞뒤 사실을 뚜렷하게 대조하고, 「-(으)ㄴ/는데」는 뒤에 올 질문이나 제안의 배경 상황을 풀어요."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "The difference",
+      "ko": "차이"
+     },
+     "text": "-지만 sharply contrasts two facts, whereas -(으)ㄴ/는데 introduces background information for an upcoming clause.\n「-지만」은 앞뒤 사실을 뚜렷하게 대조하고, 「-(으)ㄴ/는데」는 뒤에 올 질문이나 제안의 배경 상황을 풀어요."
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Side by side",
+      "ko": "나란히 보기"
+     },
+     "cols": [
+      "Point · 요점",
+      "설명"
+     ],
+     "rows": [
+      [
+       "-지만 directly states an opposition between two facts.",
+       "「-지만」은 두 내용이 반대임을 단정적으로 말해요."
+      ],
+      [
+       "-(으)ㄴ/는데 gently provides context before asking a question, making a request, or offering an invitation.",
+       "「-(으)ㄴ/는데」는 질문, 권유, 부탁을 하기 전에 상황을 부드럽게 먼저 알려 줘요."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예"
+     ],
+     "rows": [
+      [
+       "-(으)ㄴ/는데",
+       "지금 밖에 비가 오는데 우산이 있어요?"
+      ],
+      [
+       "-지만",
+       "한국어는 어렵지만 재미있어요."
+      ]
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "어미 고르기"
+     },
+     "items": [
+      {
+       "q": "지금 바쁜 일 ___ 조금만 도와주실래요? (없다)",
+       "a": "없는데 — 뒤의 부탁(도와주실래요?)에 앞서 상황을 제시하므로 「-(으)ㄴ데」를 써요."
+      },
+      {
+       "q": "형은 키가 ___ 동생은 아주 커요. (작다)",
+       "a": "작지만 — 형과 동생의 키 차이를 직접 맞세워 대조하므로 「-지만」이 어울려요."
+      },
+      {
+       "q": "배가 많이 ___ 같이 밥 먹으러 갈까요? (고프다)",
+       "a": "고픈데 — 뒤의 제안(갈까요?)에 대한 배경을 말하므로 「-(으)ㄴ데」가 맞아요."
+      },
+      {
+       "q": "가격은 ___ 물건 품질이 참 훌륭해요. (비싸다)",
+       "a": "비싸지만 — 비싼 값과 좋은 품질을 뚜렷하게 대조하므로 「-지만」을 써요."
+      }
+     ]
+    }
+   ]
+  },
+  "cc-gonaseo-eunhue": {
+   "id": "cc-gonaseo-eunhue",
+   "title": {
+    "en": "-고 나서 vs -(으)ㄴ 후에",
+    "ko": "-고 나서 vs -(으)ㄴ 후에"
+   },
+   "sub": {
+    "en": "Both indicate chronological sequence, but -고 나서 strongly emphasizes that the first action is fully completed before moving on.",
+    "ko": "둘 다 시간 순서이지만, 「-고 나서」는 앞 일이 끝난 직후 다음 일을 이어 함을 더 강조해요."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "The difference",
+      "ko": "차이"
+     },
+     "text": "Both indicate chronological sequence, but -고 나서 strongly emphasizes that the first action is fully completed before moving on.\n둘 다 시간 순서이지만, 「-고 나서」는 앞 일이 끝난 직후 다음 일을 이어 함을 더 강조해요."
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Side by side",
+      "ko": "나란히 보기"
+     },
+     "cols": [
+      "Point · 요점",
+      "설명"
+     ],
+     "rows": [
+      [
+       "-고 나서 highlights the full completion of the preceding action before the next begins.",
+       "「-고 나서」는 앞선 동작의 온전한 완료 뒤에 다른 동작이 이어짐을 생생히 나타내요."
+      ],
+      [
+       "-(으)ㄴ 후에 can follow nouns as well and covers broad or general time intervals.",
+       "「-(으)ㄴ 후에」는 명사 뒤(식사 후에)에도 쓰이며 더 일반적이고 넓은 시간 간격을 다뤄요."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예"
+     ],
+     "rows": [
+      [
+       "-고 나서",
+       "숙제를 다 끝내고 나서 게임을 했어요."
+      ],
+      [
+       "N 후에, V-(으)ㄴ 후에",
+       "졸업한 후에 회사에 취직할 생각이에요."
+      ]
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "어미 고르기"
+     },
+     "items": [
+      {
+       "q": "회의가 끝난 ___ 바로 점심을 먹읍시다.",
+       "a": "후에 — 동사 어간에 「-(으)ㄴ」 꼴을 받아 「끝난 후에」로 결합하는 자리예요."
+      },
+      {
+       "q": "손을 깨끗이 ___ 밥을 먹어야 해요. (씻다)",
+       "a": "씻고 나서 — 손 씻기를 끝마친 직후 밥을 먹는 연계 동작을 강조하므로 「-고 나서」가 어울려요."
+      },
+      {
+       "q": "10년 ___ 다시 만난 친구는 몰라보게 변했다.",
+       "a": "후에 — 명사나 시간 단위 뒤에는 「후에」만 쓰여요."
+      },
+      {
+       "q": "책을 다 ___ 독후감을 썼습니다. (읽다)",
+       "a": "읽고 나서 — 책 읽기를 완전히 마친 뒤 독후감을 쓴 순서의 완료를 보이므로 「-고 나서」가 자연스러워요."
+      }
+     ]
+    }
+   ]
+  },
+  "cc-euryeogo-eureo": {
+   "id": "cc-euryeogo-eureo",
+   "title": {
+    "en": "-(으)려고 vs -(으)러",
+    "ko": "-(으)려고 vs -(으)러"
+   },
+   "sub": {
+    "en": "Both indicate purpose, but -(으)러 must be followed by motion verbs (가다, 오다), while -(으)려고 can be followed by any verb.",
+    "ko": "둘 다 목적이지만 「-(으)러」는 뒤에 가다·오다 같은 이동 동사만 오고, 「-(으)려고」는 모든 동사가 와요."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "The difference",
+      "ko": "차이"
+     },
+     "text": "Both indicate purpose, but -(으)러 must be followed by motion verbs (가다, 오다), while -(으)려고 can be followed by any verb.\n둘 다 목적이지만 「-(으)러」는 뒤에 가다·오다 같은 이동 동사만 오고, 「-(으)려고」는 모든 동사가 와요."
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Side by side",
+      "ko": "나란히 보기"
+     },
+     "cols": [
+      "Point · 요점",
+      "설명"
+     ],
+     "rows": [
+      [
+       "-(으)러 is strictly restricted to verbs of motion such as 가다, 오다, and 다니다.",
+       "「-(으)러」는 오직 '가다, 오다, 다니다' 등 이동 동사하고만 어울려요."
+      ],
+      [
+       "-(으)려고 can be followed by general actions and is not restricted to motion verbs.",
+       "「-(으)려고」는 뒤에 일반적인 행동(공부하다, 사다, 만들다 등)이 자유롭게 올 수 있어요."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예"
+     ],
+     "rows": [
+      [
+       "-(으)려고",
+       "살을 빼려고 매일 아침 운동을 해요."
+      ],
+      [
+       "-(으)러 가다/오다",
+       "친구를 만나러 카페에 갔어요."
+      ]
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "어미 고르기"
+     },
+     "items": [
+      {
+       "q": "시험에 합격___ 밤늦게까지 공부했습니다.",
+       "a": "하려고 — 뒤에 이동 동사가 아닌 일반 행위(공부했습니다)가 오므로 「-(으)려고」를 써요."
+      },
+      {
+       "q": "점심을 ___ 식당에 갑니다. (먹다)",
+       "a": "먹으러 — 뒤에 이동 동사 「갑니다」가 오므로 목적을 나타내는 「-(으)러」가 가장 자연스러워요."
+      },
+      {
+       "q": "친구에게 줄 선물을 ___ 백화점에 들렀어요. (사다)",
+       "a": "사려고 — 선물을 사려는 의도와 목적을 나타내어 일반 동사와 이어지므로 「-(으)려고」를 써요."
+      },
+      {
+       "q": "책을 빌리___ 도서관에 왔어요.",
+       "a": "러 — 뒤에 이동 동사 「왔어요」가 있으므로 이동 목적을 뜻하는 「-(으)러」를 써요."
+      }
+     ]
+    }
+   ]
+  },
+  "cc-gidoemune-aseo": {
+   "id": "cc-gidoemune-aseo",
+   "title": {
+    "en": "-기 때문에 vs -아/어서",
+    "ko": "-기 때문에 vs -아/어서"
+   },
+   "sub": {
+    "en": "-기 때문에 highlights a clear, objective cause (often in formal contexts), while -아/어서 expresses natural causality in daily speech.",
+    "ko": "「-기 때문에」는 명확하고 객관적인 원인을 강조하며, 「-아/어서」는 자연스러운 인과나 일상 대화에 널리 쓰여요."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "The difference",
+      "ko": "차이"
+     },
+     "text": "-기 때문에 highlights a clear, objective cause (often in formal contexts), while -아/어서 expresses natural causality in daily speech.\n「-기 때문에」는 명확하고 객관적인 원인을 강조하며, 「-아/어서」는 자연스러운 인과나 일상 대화에 널리 쓰여요."
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Side by side",
+      "ko": "나란히 보기"
+     },
+     "cols": [
+      "Point · 요점",
+      "설명"
+     ],
+     "rows": [
+      [
+       "-기 때문에 clearly specifies an objective cause and sounds more formal or emphatic.",
+       "「-기 때문에」는 원인과 결과의 논리적 필연성을 무겁게 나타낼 때 잘 어울려요."
+      ],
+      [
+       "-아/어서 is standard for common emotional expressions, greetings, and soft connections.",
+       "「-아/어서」는 인사말이나 일상적인 감정의 계기에 부드럽게 연결돼요."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예"
+     ],
+     "rows": [
+      [
+       "N 때문에, A/V-기 때문에",
+       "태풍이 오고 있기 때문에 비행기가 결항되었습니다."
+      ],
+      [
+       "-아/어서 (이유)",
+       "배가 아파서 병원에 다녀왔어요."
+      ]
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "어미 고르기"
+     },
+     "items": [
+      {
+       "q": "폭설이 내렸___ 모든 열차 운행이 중단되었습니다.",
+       "a": "기 때문에 — 공식적인 안내나 뉴스처럼 객관적 인과를 엄격히 밝히는 문장이므로 「-기 때문에」가 어울려요."
+      },
+      {
+       "q": "선물을 받___ 기분이 참 좋아요.",
+       "a": "아서 — 일상적인 감정의 자연스러운 원인을 표현하므로 「-아/어서」가 맞아요."
+      },
+      {
+       "q": "도로 공사를 진행하고 있___ 우회해 주시기 바랍니다.",
+       "a": "기 때문에 — 공식적 이유와 원인을 명시하는 격식체 문맥이므로 「-기 때문에」를 써요."
+      },
+      {
+       "q": "늦___ 정말 죄송합니다.",
+       "a": "어서 — 사과나 인사의 말에는 「-아/어서」를 쓰는 것이 표준적인 어법이에요."
+      }
+     ]
+    }
+   ]
+  },
+  "cc-jamaja-gogoseo": {
+   "id": "cc-jamaja-gogoseo",
+   "title": {
+    "en": "-자마자 vs -고 나서",
+    "ko": "-자마자 vs -고 나서"
+   },
+   "sub": {
+    "en": "-자마자 indicates an immediate succession with zero delay ('as soon as'), while -고 나서 focuses on stepping forward after completing an action.",
+    "ko": "「-자마자」는 앞 일이 일어난 바로 그 순간 뒤 일이 즉시 이어짐을 뜻하고, 「-고 나서」는 앞선 행동을 완전히 마친 단계를 뜻해요."
+   },
+   "sections": [
+    {
+     "type": "text",
+     "title": {
+      "en": "The difference",
+      "ko": "차이"
+     },
+     "text": "-자마자 indicates an immediate succession with zero delay ('as soon as'), while -고 나서 focuses on stepping forward after completing an action.\n「-자마자」는 앞 일이 일어난 바로 그 순간 뒤 일이 즉시 이어짐을 뜻하고, 「-고 나서」는 앞선 행동을 완전히 마친 단계를 뜻해요."
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Side by side",
+      "ko": "나란히 보기"
+     },
+     "cols": [
+      "Point · 요점",
+      "설명"
+     ],
+     "rows": [
+      [
+       "-자마자 stresses instantaneous continuity with virtually no time gap.",
+       "「-자마자」는 틈이나 여유 시간 없이 즉각적으로 반응하거나 벌어질 때 써요."
+      ],
+      [
+       "-고 나서 signals that a procedural step is concluded before beginning another.",
+       "「-고 나서」는 한 작업 단계를 차분히 끝마치고 다음 단계로 넘어갈 때 써요."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": {
+      "en": "Examples",
+      "ko": "예문"
+     },
+     "cols": [
+      "Ending · 어미",
+      "Example · 예"
+     ],
+     "rows": [
+      [
+       "-자마자",
+       "수업 종이 울리자마자 학생들이 뛰어나갔다."
+      ],
+      [
+       "-고 나서",
+       "회의 자료를 꼼꼼히 검토하고 나서 결재를 올렸다."
+      ]
+     ]
+    },
+    {
+     "type": "practice",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "어미 고르기"
+     },
+     "items": [
+      {
+       "q": "눈을 ___ 스마트폰부터 확인하는 습관이 있다. (뜨다)",
+       "a": "뜨자마자 — 눈을 뜨는 즉시 지체 없이 벌어지는 행동이므로 「-자마자」가 적합해요."
+      },
+      {
+       "q": "계약 조건을 충분히 논의___ 서명하도록 합시다.",
+       "a": "하고 나서 — 충분한 협의 완료 단계를 거친 뒤 서명하자는 절차이므로 「-고 나서」를 써요."
+      },
+      {
+       "q": "전화를 ___ 반가운 목소리가 들려왔다. (받다)",
+       "a": "받자마자 — 수화기를 든 찰나에 바로 들려온 상황이므로 「-자마자」가 맞아요."
+      },
+      {
+       "q": "음식을 완전히 다 ___ 포장 용기에 담으세요. (식히다)",
+       "a": "식히고 나서 — 충분히 식히는 과정이 완전히 끝난 후 담아야 하므로 「-고 나서」가 어울려요."
+      }
+     ]
+    }
+   ]
+  },
+  "fin-1": {
+   "id": "fin-1",
+   "title": {
+    "en": "Final test · all 17 endings",
+    "ko": "최종 연습 · 어미 17개 시험"
+   },
+   "sub": {
+    "en": "Questions that mix every ending in the book.",
+    "ko": "책의 모든 어미를 섞은 문항"
+   },
+   "sections": [
+    {
+     "type": "pchoose",
+     "title": {
+      "en": "Choose the ending",
+      "ko": "알맞은 어미 고르기"
+     },
+     "items": [
+      {
+       "q": "방 청소를 끝내___ 맛있는 간식을 만들어 먹었어요.",
+       "en": "I finished cleaning the room and made delicious snacks.",
+       "opts": [
+        "-지만",
+        "-(으)ㄴ/는데",
+        "-거나",
+        "-고"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "답답할 때는 탁 트인 바다를 보___ 산에 올라요.",
+       "en": "When feeling stuffy, I view the open sea or climb mountains.",
+       "opts": [
+        "-거나",
+        "-(으)ㄴ/는데",
+        "-고",
+        "-지만"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "어려운 형편이___ 이웃을 돕는 일에 늘 앞장서고 있어요.",
+       "en": "Though in difficult circumstances, always leading in helping neighbors.",
+       "opts": [
+        "-(으)ㄴ/는데",
+        "-지만",
+        "-고",
+        "-거나"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "중요한 시험이___ 문제를 꼼꼼하게 다시 읽어보세요.",
+       "en": "As it is important test, please reread questions carefully.",
+       "opts": [
+        "-(으)니까",
+        "-아/어서",
+        "-(으)면",
+        "-(으)려면"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "규칙적인 생활을 실천하___ 면역력을 높일 수 있어요.",
+       "en": "Practicing regular life, you can boost immunity.",
+       "opts": [
+        "-아/어도",
+        "-(으)면",
+        "-(으)니까",
+        "-(으)려면"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "해외 근무 기회를 얻으___ 외국어 실력을 키우세요.",
+       "en": "To get overseas job opportunities, cultivate languages.",
+       "opts": [
+        "-아/어도",
+        "-아/어서",
+        "-(으)려면",
+        "-(으)면"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "몸이 조금 ___ (고단하다) 이웃을 돕는 일에 앞장서요.",
+       "en": "Even if tired, I take lead in helping neighbors.",
+       "opts": [
+        "-(으)려면",
+        "-아/어서",
+        "-(으)니까",
+        "-아/어도"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "공연을 성공적으로 마치___ 안도의 한숨을 내쉬었어요.",
+       "en": "After successfully finishing the performance, breathed a sigh of relief.",
+       "opts": [
+        "-다가",
+        "-고 나서",
+        "-(으)면서",
+        "-자마자"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "지수는 질문에 대답하___ 손가락으로 칠판의 글씨를 가리켰어요.",
+       "en": "While answering questions, Jisu pointed at words on the board.",
+       "opts": [
+        "-다가",
+        "-고 나서",
+        "-(으)면서",
+        "-자마자"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "공항 입국장에 들어서___ 오랜만에 만난 가족과 뜨겁게 포옹했어요.",
+       "en": "I hugged my family warmly as soon as I entered arrivals.",
+       "opts": [
+        "-다가",
+        "-고 나서",
+        "-아/어서",
+        "-자마자"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "빗길에 고속도로를 주행하___ 앞차가 급제동하는 바람에 간발의 차이로 추돌 사고를 피했습니다.",
+       "en": "Driving on rainy highways, I avoided collision by a hairbreadth as the front car braked.",
+       "opts": [
+        "-다가",
+        "-고 나서",
+        "-아/어서",
+        "-(으)면서"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "여름휴가를 맞아 친구들과 제주도로 피서하___ 가요.",
+       "en": "For summer vacation, I go on retreat to Jeju with friends.",
+       "opts": [
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)러 가다/오다",
+        "-(으)려고"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "해외여행을 준비하___ 여권을 새로 갱신해 두었어요.",
+       "en": "I renewed passport in advance to prepare for overseas travel.",
+       "opts": [
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)러 가다/오다",
+        "-(으)려고"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "제주도로 여행을 가___ 유명한 명소를 추천해 주세요.",
+       "en": "I am traveling to Jeju, please recommend famous attractions.",
+       "opts": [
+        "-(으)ㄴ/는데 (배경)",
+        "-(으)러 가다/오다",
+        "-(으)려고"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "title": {
+      "en": "Score it",
+      "ko": "점수 매기기"
+     },
+     "text": "Score: ____ / 14\n점수: ____ / 14"
+    }
+   ]
+  }
+ },
+ "selfStudy": true,
+ "lookalike": {
+  "cn-32-1": {
+   "to": "cc-aseo-nikka",
+   "en": "Mixing it up with -(으)니까? Compare them side by side.",
+   "ko": "-아/어서 · -(으)니까, 헷갈리나요? 나란히 견줘 보세요."
+  },
+  "cn-32-2": {
+   "to": "cc-aseo-nikka",
+   "en": "Mixing it up with -아/어서? Compare them side by side.",
+   "ko": "-아/어서 · -(으)니까, 헷갈리나요? 나란히 견줘 보세요."
+  },
+  "cn-27-4": {
+   "to": "cc-neunde-jiman",
+   "en": "Mixing it up with -지만? Compare them side by side.",
+   "ko": "-(으)ㄴ/는데 · -지만, 헷갈리나요? 나란히 견줘 보세요."
+  },
+  "cn-27-3": {
+   "to": "cc-neunde-jiman",
+   "en": "Mixing it up with -(으)ㄴ/는데? Compare them side by side.",
+   "ko": "-(으)ㄴ/는데 · -지만, 헷갈리나요? 나란히 견줘 보세요."
+  },
+  "cn-28-3": {
+   "to": "cc-gonaseo-eunhue",
+   "en": "Mixing it up with -(으)ㄴ 후에? Compare them side by side.",
+   "ko": "-고 나서 · -(으)ㄴ 후에, 헷갈리나요? 나란히 견줘 보세요."
+  },
+  "cn-38-2": {
+   "to": "cc-euryeogo-eureo",
+   "en": "Mixing it up with -(으)러? Compare them side by side.",
+   "ko": "-(으)려고 · -(으)러, 헷갈리나요? 나란히 견줘 보세요."
+  },
+  "cn-38-1": {
+   "to": "cc-euryeogo-eureo",
+   "en": "Mixing it up with -(으)려고? Compare them side by side.",
+   "ko": "-(으)려고 · -(으)러, 헷갈리나요? 나란히 견줘 보세요."
+  },
+  "cn-28-8": {
+   "to": "cc-jamaja-gogoseo",
+   "en": "Mixing it up with -고 나서? Compare them side by side.",
+   "ko": "-자마자 · -고 나서, 헷갈리나요? 나란히 견줘 보세요."
+  }
+ },
+ "coverAccent": "연결 어미",
+ "coverLevel": {
+  "code": "A1–A2",
+  "name": "초급",
+  "bg": "#9E2E8B",
+  "bg2": "#6E1F61",
+  "mascot": [
+   "potato",
+   2
+  ],
+  "title": [
+   "한국어",
+   "연결 어미",
+   "워크북"
+  ],
+  "sub": "-고 · -거나 · -지만 … 문장을 잇는 어미 17개"
+ }
+}

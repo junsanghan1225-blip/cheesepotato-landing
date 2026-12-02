@@ -38,7 +38,7 @@ for (const w of sheets) {
   if (ids.has(w.id)) bad.push(`${at}: id 가 겹친다`); ids.add(w.id);
   for (const k of ['title', 'sub']) if (!w[k]?.en || !w[k]?.ko) bad.push(`${at}: ${k}.en · ${k}.ko`);
   if (!w.desc?.en || w.desc.en.length > 300) bad.push(`${at}: desc.en(300자 이내)`);
-  if (!['A1', 'A2', 'B1', 'B2', 'all'].includes(w.level)) bad.push(`${at}: level 은 A1 A2 B1 B2 all`);
+  if (!['A1', 'A2', 'B1', 'B2', 'C1', 'all'].includes(w.level)) bad.push(`${at}: level 은 A1 A2 B1 B2 C1 all`);   // C1 은 2026-11-29 운영자 「C1 레벨로 난이도 높게」
   if (!Array.isArray(w.sections) || !w.sections.length) bad.push(`${at}: sections`);
   let practice = 0;
   for (const [i, s] of (w.sections || []).entries()) {
@@ -167,7 +167,7 @@ const WL_CSS = `<style>
 `;
 function hubPage() {
   const all = [...hand.map(([u, en, ko, lv]) => ({ u, en, ko, lv })), ...sheets.map((w) => ({ u: `/${w.id}-worksheet/`, en: w.title.en, ko: w.title.ko, lv: w.level }))];
-  const groups = [['A1', 'A1 입문', '한글 · 생활 낱말 · 기본 문법'], ['A2', 'A2 초급', '연결 · 높임 · 불규칙 · 간접 인용'], ['B1', 'B1 중급', ''], ['B2', 'B2 중상급', ''], ['all', '여러 급', '']];
+  const groups = [['A1', 'A1 입문', '한글 · 생활 낱말 · 기본 문법'], ['A2', 'A2 초급', '연결 · 높임 · 불규칙 · 간접 인용'], ['B1', 'B1 중급', ''], ['B2', 'B2 중상급', ''], ['C1', 'C1 고급', '뉘앙스 · 글말'], ['all', '여러 급', '']];
   const sec = groups.map(([k, name, note]) => {
     const rows = all.filter((x) => x.lv === k); if (!rows.length) return '';
     return `<h2 id="${k.toLowerCase()}">${name} <small>${rows.length}편${note ? ` · ${note}` : ''}</small></h2>\n<div class="wl-grid">\n` + rows.map((x) => `<a class="wl-row" href="${x.u}"><b>${esc(x.ko)}</b><em>${esc(x.en)}</em></a>`).join('\n') + '\n</div>';

@@ -1,0 +1,413 @@
+{
+  "id": "confusing-adverbs",
+  "title": {
+    "en": "Advanced Korean adverbs: nuance and required patterns (C1)",
+    "ko": "고급 부사 비교 — 뉘앙스와 함께 쓰는 꼴 (C1)"
+  },
+  "sub": {
+    "en": "꽤 · 제법 · 상당히, 드디어 · 마침내 · 결국 · 비로소, 굳이 · 일부러 · 괜히, 도저히 · 좀처럼, 하필 · 설마 · 어차피, 게다가 · 더구나 · 심지어 · 하물며, 비록 · 설령",
+    "ko": "뜻이 비슷한 고급 부사의 느낌 차이와, 반드시 함께 오는 어미 · 부정을 한 장에서"
+  },
+  "desc": {
+    "en": "Free printable C1 Korean worksheet on advanced adverbs: 꽤, 제법, 상당히, 몹시, 훨씬, 오히려, 도리어, 드디어, 마침내, 결국, 비로소, 진작, 굳이, 일부러, 괜히, 도저히, 좀처럼, 하필, 설마, 어차피, 차라리, 게다가, 더구나, 심지어, 하물며, 비록, 설령, with required endings, practice and an answer key."
+  },
+  "level": "C1",
+  "sections": [
+    {
+      "type": "table",
+      "title": {
+        "en": "Degree: how much more, and with what feeling",
+        "ko": "정도 — 얼마나, 어떤 느낌으로"
+      },
+      "cols": [
+        "Adverb",
+        "Nuance",
+        "Example"
+      ],
+      "rows": [
+        [
+          "꽤",
+          "fairly, more than you would think; neutral, spoken",
+          "시험이 꽤 어려웠어요."
+        ],
+        [
+          "제법",
+          "surprisingly well/much for the situation; often praise",
+          "처음인데 한국어를 제법 잘하네요."
+        ],
+        [
+          "상당히",
+          "considerably; formal, common in writing and news",
+          "물가가 상당히 올랐다."
+        ],
+        [
+          "몹시",
+          "extremely; mostly feelings or bad states (몹시 피곤하다 · 몹시 슬프다)",
+          "그 소식을 듣고 몹시 놀랐다."
+        ],
+        [
+          "훨씬",
+          "far more; only in comparisons (-보다 훨씬)",
+          "지하철이 버스보다 훨씬 빠르다."
+        ],
+        [
+          "오히려",
+          "on the contrary: the opposite of what was expected happened",
+          "약을 먹었는데 오히려 더 아파요."
+        ],
+        [
+          "도리어",
+          "on the contrary; often with blame or an unfair result",
+          "도와줬는데 도리어 나한테 화를 냈다."
+        ]
+      ],
+      "note": "훨씬 needs a comparison: 이 방이 훨씬 넓어요 is fine only when the other room is clear from context. 제법 sounds like a teacher or elder praising: avoid it about your boss."
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Time and sequence: finally, in the end, only then",
+        "ko": "시간 · 순서 — 마침내 · 결국 · 비로소"
+      },
+      "cols": [
+        "Adverb",
+        "Nuance",
+        "Pattern / example"
+      ],
+      "rows": [
+        [
+          "드디어",
+          "finally: a long-awaited, usually happy moment",
+          "드디어 방학이다!"
+        ],
+        [
+          "마침내",
+          "finally, after a long process; more formal, written",
+          "오랜 연구 끝에 마침내 성공했다."
+        ],
+        [
+          "결국",
+          "in the end: the final result, good or bad",
+          "열심히 했지만 결국 떨어졌다."
+        ],
+        [
+          "비로소",
+          "only then (not before); with -고 나서야 / -어서야",
+          "부모가 되고 나서야 비로소 부모님 마음을 알았다."
+        ],
+        [
+          "진작",
+          "much earlier (regret: should have); with -(으)ㄹ걸 / -지 그랬어",
+          "진작 말하지 그랬어. / 진작 올걸."
+        ],
+        [
+          "마침",
+          "just then, by chance, conveniently",
+          "마침 버스가 와서 바로 탔다."
+        ]
+      ],
+      "note": "Use 결국 when the result is bad; 드디어 there sounds sarcastic. 비로소 without -고 나서야 / -어서야 often sounds unfinished."
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Attitude: on purpose, for nothing, of all things",
+        "ko": "태도 — 일부러 · 괜히 · 하필"
+      },
+      "cols": [
+        "Adverb",
+        "Nuance",
+        "Example"
+      ],
+      "rows": [
+        [
+          "일부러",
+          "on purpose, deliberately",
+          "일부러 그런 게 아니에요."
+        ],
+        [
+          "굳이",
+          "going out of one’s way when it is not needed; often in questions or negatives",
+          "굳이 안 오셔도 돼요."
+        ],
+        [
+          "괜히",
+          "for no reason, or in vain (I regret it)",
+          "괜히 말했어요. / 괜히 기분이 좋다."
+        ],
+        [
+          "하필",
+          "of all times/things (complaint about bad luck)",
+          "하필 오늘 비가 오네."
+        ],
+        [
+          "어차피",
+          "anyway, it will be the same regardless",
+          "어차피 늦었으니까 천천히 가자."
+        ],
+        [
+          "차라리",
+          "rather (choosing the lesser of two bad options)",
+          "이렇게 기다릴 바에는 차라리 걸어가겠다."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Adverbs that need a fixed partner",
+        "ko": "반드시 함께 오는 꼴"
+      },
+      "cols": [
+        "Adverb",
+        "Must go with",
+        "Example"
+      ],
+      "rows": [
+        [
+          "도저히",
+          "negative / impossibility (-(으)ㄹ 수 없다 · 못하다)",
+          "너무 매워서 도저히 못 먹겠어요."
+        ],
+        [
+          "좀처럼",
+          "negative: rarely, hardly ever",
+          "그는 좀처럼 화를 내지 않는다."
+        ],
+        [
+          "설마",
+          "disbelief: -겠어요? / -(으)ㄹ 리가 없다",
+          "설마 그 사람이 거짓말을 했겠어요?"
+        ],
+        [
+          "하물며",
+          "-는데 / -도 …, 하물며 … -겠어요? (let alone)",
+          "어른도 힘든데 하물며 아이가 하겠어요?"
+        ],
+        [
+          "비록",
+          "-지만 / -더라도 / -(으)ㄹ지라도",
+          "비록 작지만 깨끗한 방이다."
+        ],
+        [
+          "설령",
+          "-더라도 / -(으)ㄴ다고 해도 (even if, hypothetical)",
+          "설령 실패하더라도 후회하지 않겠다."
+        ],
+        [
+          "아무리",
+          "-아/어도 (however much)",
+          "아무리 바빠도 밥은 먹어야지."
+        ]
+      ],
+      "note": "비록 is for a fact you admit (작지만 — it IS small). 설령 is for a supposition that may not happen (실패하더라도 — maybe I will fail)."
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Adding in writing: also, moreover, even",
+        "ko": "글에서 덧붙이기"
+      },
+      "cols": [
+        "Adverb",
+        "Nuance",
+        "Example"
+      ],
+      "rows": [
+        [
+          "게다가",
+          "on top of that (spoken and written)",
+          "비가 온다. 게다가 바람까지 분다."
+        ],
+        [
+          "더구나",
+          "moreover; adds a stronger, often negative reason",
+          "늦었다. 더구나 휴대폰도 놓고 왔다."
+        ],
+        [
+          "심지어",
+          "even (the most extreme example); with -까지 / -도",
+          "심지어 이름까지 틀렸다."
+        ],
+        [
+          "따라서 / 그러므로",
+          "therefore (formal writing; TOPIK 54)",
+          "따라서 정부의 지원이 필요하다."
+        ]
+      ],
+      "note": "In TOPIK writing (Q53–54) prefer 따라서 · 그러므로 · 게다가 · 반면(에) over spoken 그래서 · 그리고."
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice A: Choose the best adverb",
+        "ko": "가장 알맞은 부사"
+      },
+      "items": [
+        {
+          "q": "3년 동안 준비한 끝에 (마침내 / 마침) 합격했다.",
+          "a": "마침내"
+        },
+        {
+          "q": "열심히 공부했지만 (결국 / 드디어) 시험에 떨어졌다.",
+          "a": "결국"
+        },
+        {
+          "q": "외국인인데 김치를 (제법 / 몹시) 잘 담그시네요.",
+          "a": "제법"
+        },
+        {
+          "q": "약을 먹었는데 (오히려 / 훨씬) 열이 더 났다.",
+          "a": "오히려"
+        },
+        {
+          "q": "(하필 / 일부러) 중요한 발표 날에 감기에 걸렸다.",
+          "a": "하필"
+        },
+        {
+          "q": "괜찮으니까 (굳이 / 괜히) 선물을 사 오지 마세요.",
+          "a": "굳이"
+        },
+        {
+          "q": "그 사람 말을 믿고 (괜히 / 굳이) 기다렸어요.",
+          "a": "괜히"
+        },
+        {
+          "q": "(어차피 / 차라리) 오늘 못 끝낼 일이니까 내일 하자.",
+          "a": "어차피"
+        },
+        {
+          "q": "이렇게 막힐 바에는 (차라리 / 어차피) 지하철을 탈 걸 그랬다.",
+          "a": "차라리"
+        },
+        {
+          "q": "이 문제는 너무 어려워서 (도저히 / 좀처럼) 풀 수가 없다.",
+          "a": "도저히"
+        },
+        {
+          "q": "그는 말이 없어서 (좀처럼 / 도저히) 자기 이야기를 하지 않는다.",
+          "a": "좀처럼"
+        },
+        {
+          "q": "마감이 늦었다. (더구나 / 따라서) 자료까지 잃어버렸다.",
+          "a": "더구나"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice B: Fix the ending or the partner",
+        "ko": "어울리는 꼴로 고치기"
+      },
+      "items": [
+        {
+          "q": "도저히 이해할 수 있어요.",
+          "a": "도저히 이해할 수 없어요."
+        },
+        {
+          "q": "좀처럼 연락이 와요.",
+          "a": "좀처럼 연락이 오지 않아요."
+        },
+        {
+          "q": "설마 그 사람이 범인이에요.",
+          "a": "설마 그 사람이 범인이겠어요? / 범인일 리가 없어요."
+        },
+        {
+          "q": "비록 비가 와서 소풍을 갔다.",
+          "a": "비록 비가 왔지만 소풍을 갔다."
+        },
+        {
+          "q": "아무리 바쁘면 전화는 해야지.",
+          "a": "아무리 바빠도 전화는 해야지."
+        },
+        {
+          "q": "부모가 되어서 비로소 몰랐다.",
+          "a": "부모가 되어서야 비로소 알았다."
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice C: Rewrite with the adverb",
+        "ko": "부사를 넣어 다시 쓰기"
+      },
+      "items": [
+        {
+          "q": "실패할 수도 있다. 그래도 포기하지 않겠다. (설령)",
+          "a": "설령 실패하더라도 포기하지 않겠다."
+        },
+        {
+          "q": "어른도 이 일이 힘들다. 아이는 더 힘들 것이다. (하물며)",
+          "a": "어른도 이 일이 힘든데 하물며 아이가 할 수 있겠어요?"
+        },
+        {
+          "q": "더 일찍 말했으면 좋았을 텐데. (진작)",
+          "a": "진작 말할걸. / 진작 말하지 그랬어."
+        },
+        {
+          "q": "방이 좁다. 하지만 햇빛이 잘 든다. (비록)",
+          "a": "비록 방은 좁지만 햇빛이 잘 든다."
+        },
+        {
+          "q": "그는 거짓말을 했다. 친구에게도 했다. (심지어)",
+          "a": "그는 거짓말을 했다. 심지어 친구에게까지 했다."
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice D: Writing style (TOPIK 53–54)",
+        "ko": "글말로 바꾸기"
+      },
+      "items": [
+        {
+          "q": "그래서 정부가 나서야 한다.",
+          "a": "따라서 / 그러므로 정부가 나서야 한다."
+        },
+        {
+          "q": "그리고 비용도 많이 든다.",
+          "a": "게다가 / 더구나 비용도 많이 든다."
+        },
+        {
+          "q": "근데 단점도 있다.",
+          "a": "그러나 / 하지만 단점도 있다."
+        },
+        {
+          "q": "그래도 장점이 더 크다고 본다.",
+          "a": "그럼에도 불구하고 장점이 더 크다고 본다."
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice E: Explain the difference",
+        "ko": "차이를 설명하기"
+      },
+      "hint": "Free answers: check meaning and the pattern.",
+      "items": [
+        {
+          "q": "드디어 · 결국 — when would each sound wrong?",
+          "a": "(예) 나쁜 결과에 드디어를 쓰면 비꼬는 말처럼 들린다. 결국은 좋은 결과 · 나쁜 결과 모두 쓸 수 있다."
+        },
+        {
+          "q": "비록 · 설령 — what is the difference?",
+          "a": "(예) 비록은 사실인 일(작지만), 설령은 일어날지 모르는 가정(실패하더라도)에 쓴다."
+        },
+        {
+          "q": "일부러 · 굳이 — write one sentence each.",
+          "a": "(예) 일부러 늦게 왔다. / 굳이 택시를 탈 필요는 없다."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read one table at a time and make your own sentence for each row before looking at the practice.",
+    "Practice B is the core: say each corrected sentence aloud with its required ending.",
+    "For TOPIK writing, copy the Practice D adverbs into your Q53–54 template."
+  ],
+  "koSummary": "C1 고급 부사 — 꽤 · 제법 · 상당히 · 몹시 · 훨씬 · 오히려 · 도리어, 드디어 · 마침내 · 결국 · 비로소 · 진작 · 마침, 일부러 · 굳이 · 괜히 · 하필 · 어차피 · 차라리, 도저히 · 좀처럼 · 설마 · 하물며 · 비록 · 설령 · 아무리(함께 오는 꼴), 게다가 · 더구나 · 심지어 · 따라서의 뉘앙스 비교와 연습."
+}
