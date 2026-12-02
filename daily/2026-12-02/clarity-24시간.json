@@ -1,0 +1,345 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 36,
+     "sessionsWithMetricPercentage": 11.11,
+     "sessionsWithoutMetricPercentage": 88.89,
+     "pagesViews": 7,
+     "subTotal": 11
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 36,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 36,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 36,
+     "sessionsWithMetricPercentage": 5.56,
+     "sessionsWithoutMetricPercentage": 94.44,
+     "pagesViews": 5,
+     "subTotal": 5
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 36,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 36,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 54.25
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 36,
+     "totalBotSessionCount": 64,
+     "distinctUserCount": 33,
+     "pagesPerSessionPercentage": 2
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 324,
+     "activeTime": 178
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "Edge",
+     "sessionsCount": 16
+    },
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 7
+    },
+    {
+     "name": "Chrome",
+     "sessionsCount": 6
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 4
+    },
+    {
+     "name": "MiuiBrowser",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Other",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "PC",
+     "sessionsCount": 22
+    },
+    {
+     "name": "Mobile",
+     "sessionsCount": 12
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 2
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "Windows",
+     "sessionsCount": 18
+    },
+    {
+     "name": "IOS",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 4
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 4
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "China",
+     "sessionsCount": 9
+    },
+    {
+     "name": "Portugal",
+     "sessionsCount": 7
+    },
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 5
+    },
+    {
+     "name": "India",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Mongolia",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Singapore",
+     "sessionsCount": 2
+    },
+    {
+     "name": "United States",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Germany",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Sweden",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Viet Nam",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 13
+    },
+    {
+     "name": "토픽 쓰기 연습 문제 200개, 모범답안 무료 — TOPIK II 51~54번 | CheesePotato",
+     "sessionsCount": 5
+    },
+    {
+     "name": "TOPIK 2 Work Vocabulary — 959 Korean Words with English | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "부산 영어로 · 뜻 — \"Busan (city)\" (busan) meaning in Korean",
+     "sessionsCount": 2
+    },
+    {
+     "name": "영수증 영어로 · 뜻 — \"receipt\" (yeongsujeung) meaning in Korean",
+     "sessionsCount": 2
+    },
+    {
+     "name": "참기름 영어로 · 뜻 — \"sesame oil\" (chamgireum) meaning in Korean",
+     "sessionsCount": 2
+    },
+    {
+     "name": "\"building\" in Korean — 건물 (geonmul) and 1 more way to say it | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"floor\" in Korean — 층 (cheung) and 1 more way to say it | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"outside\" in Korean — 밖 (bak) and 3 more ways to say it | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Free Korean Grammar Worksheets (Printable PDF) — Beginner to Advanced | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 13
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 4
+    },
+    {
+     "name": "duckduckgo.com",
+     "sessionsCount": 3
+    },
+    {
+     "name": "m.search.naver.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "ca.search.yahoo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "cn.bing.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.ecosia.org",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 13
+    },
+    {
+     "url": "https://everykoreans.com/topik-writing/",
+     "visitsCount": 5
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%B6%80%EC%82%B0.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%98%81%EC%88%98%EC%A6%9D.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%B0%B8%EA%B8%B0%EB%A6%84.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/topik2-words/work.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/blog/topik-levels-explained-english.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%A7%88%EC%9D%8C%EA%BB%8F.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%83%81%EC%98%81.html",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
