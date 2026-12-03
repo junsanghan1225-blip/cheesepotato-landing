@@ -1,0 +1,357 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 65,
+     "sessionsWithMetricPercentage": 4.62,
+     "sessionsWithoutMetricPercentage": 95.38,
+     "pagesViews": 3,
+     "subTotal": 16
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 65,
+     "sessionsWithMetricPercentage": 3.08,
+     "sessionsWithoutMetricPercentage": 96.92,
+     "pagesViews": 2,
+     "subTotal": 2
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 65,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 65,
+     "sessionsWithMetricPercentage": 3.08,
+     "sessionsWithoutMetricPercentage": 96.92,
+     "pagesViews": 4,
+     "subTotal": 4
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 65,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 65,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 57.73
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 65,
+     "totalBotSessionCount": 78,
+     "distinctUserCount": 62,
+     "pagesPerSessionPercentage": 1.2461538461538462
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 294,
+     "activeTime": 158
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "Chrome",
+     "sessionsCount": 44
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 7
+    },
+    {
+     "name": "MiuiBrowser",
+     "sessionsCount": 4
+    },
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 3
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Other",
+     "sessionsCount": 2
+    },
+    {
+     "name": "YandexBrowser",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Firefox",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "PC",
+     "sessionsCount": 53
+    },
+    {
+     "name": "Mobile",
+     "sessionsCount": 11
+    },
+    {
+     "name": "Email",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "Windows",
+     "sessionsCount": 50
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 8
+    },
+    {
+     "name": "IOS",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Linux",
+     "sessionsCount": 2
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 2
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "Taiwan, Province of China",
+     "sessionsCount": 38
+    },
+    {
+     "name": "United States",
+     "sessionsCount": 7
+    },
+    {
+     "name": "China",
+     "sessionsCount": 6
+    },
+    {
+     "name": "India",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Sri Lanka",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Lithuania",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Australia",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Mexico",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Poland",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 20
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 18
+    },
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 15
+    },
+    {
+     "name": "TOPIK Grammar List — 290 Korean Grammar Patterns, Free CSV & Anki | CheesePotato",
+     "sessionsCount": 4
+    },
+    {
+     "name": "토픽 쓰기 연습 문제 200개, 모범답안 무료 — TOPIK II 51~54번 | CheesePotato",
+     "sessionsCount": 3
+    },
+    {
+     "name": "TOPIK 2 Vocabulary List — 8,258 Essential Korean Words by Topic | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "\"apple\" in Korean — 사과 (sagwa) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"baby\" in Korean — 아기 (agi) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"sincerely\" in Korean — 올림 (ollim) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"thirty\" in Korean — 삼십 (samsip) and 1 more way to say it | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 37
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 4
+    },
+    {
+     "name": "cn.bing.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "bing.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "m.search.naver.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "search.yahoo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "yandex.ru",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 20
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 18
+    },
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 15
+    },
+    {
+     "url": "https://everykoreans.com/topik-grammar-list/",
+     "visitsCount": 4
+    },
+    {
+     "url": "https://everykoreans.com/topik-writing/",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/topik2-words/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/blog/go-vs-aseo-english.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%B0%B8%EA%B8%B0%EB%A6%84.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/apple.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/baby.html",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
