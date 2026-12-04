@@ -6,7 +6,7 @@
 
 | 방문자 | 새 방문자 | 방문(세션) | 본 쪽 수 | 평균 머문 시간 | 참여율 |
 |---|---|---|---|---|---|
-| 42 | 34 | 52 | 216 | 311초 | 90.4% |
+| 42 | 34 | 52 | 216 | 380초 | 90.4% |
 
 ## 많이 본 쪽 TOP 10
 
@@ -29,7 +29,6 @@
 |---|---|---|
 | Direct | (direct) / (none) | 24 |
 | AI Assistant | chatgpt.com / ai-assistant | 13 |
-| Unassigned | (not set) | 6 |
 | Organic Search | bing / organic | 3 |
 | Organic Search | cn.bing.com / referral | 3 |
 | Unassigned | app / course_side | 2 |
@@ -37,6 +36,7 @@
 | Organic Search | google / organic | 1 |
 | Organic Search | m.search.naver.com / referral | 1 |
 | Organic Search | yandex.ru / referral | 1 |
+| Unassigned | (not set) | 1 |
 
 ## 나라별
 
@@ -47,7 +47,7 @@
 | South Korea | 4 | 9 |
 | Russia | 2 | 2 |
 | Sri Lanka | 2 | 2 |
-|  | 1 | 1 |
+| (not set) | 1 | 1 |
 | Australia | 1 | 1 |
 | Germany | 1 | 1 |
 | India | 1 | 2 |
@@ -58,20 +58,20 @@
 | 나라 | 기기 | 유입 | 방문 | 평균 머문 시간 | 참여율 |
 |---|---|---|---|---|---|
 | China | desktop | Direct | 12 | 1초 | 91.7% |
-| South Korea | mobile | AI Assistant | 5 | 574초 | 100.0% |
+| South Korea | mobile | AI Assistant | 5 | 1,397초 | 100.0% |
 | United States | desktop | Direct | 4 | 4초 | 50.0% |
 | China | desktop | Organic Search | 3 | 4초 | 66.7% |
 | China | mobile | Direct | 3 | 5초 | 100.0% |
-| South Korea | mobile | Unassigned | 3 | 778초 | 0.0% |
-| India | mobile | Unassigned | 2 | 2,441초 | 100.0% |
+| India | mobile | Unassigned | 2 | 2,740초 | 100.0% |
 | Japan | mobile | AI Assistant | 2 | 5초 | 100.0% |
 | Sri Lanka | mobile | AI Assistant | 2 | 107초 | 100.0% |
-| United States | mobile | Unassigned | 2 | 7초 | 0.0% |
-|  | desktop | Direct | 1 | 13초 | 100.0% |
+| United States | mobile | AI Assistant | 2 | 111초 | 100.0% |
+| (not set) | desktop | Direct | 1 | 13초 | 100.0% |
 | Australia | desktop | Direct | 1 | 14초 | 100.0% |
 | China | mobile | Unassigned | 1 | 2,550초 | 100.0% |
 | Germany | mobile | Organic Search | 1 | 2초 | 100.0% |
 | Mexico | desktop | Organic Search | 1 | 647초 | 100.0% |
+| Portugal | desktop | Organic Search | 1 | 1,248초 | 100.0% |
 
 ## 중국에서 처음 열린 쪽
 
@@ -79,7 +79,7 @@
 |---|---|---|---|
 | /topik-vocabulary-list | 2 | 5초 | 100.0% |
 | /topik2-words | 2 | 5초 | 100.0% |
-|  | 1 | 0초 | 0.0% |
+| (not set) | 1 | 0초 | 0.0% |
 | / | 1 | 2,550초 | 100.0% |
 | /dictionary/장가.html | 1 | 5초 | 100.0% |
 | /topik-reading/t2-1017.html | 1 | 1초 | 100.0% |
@@ -158,14 +158,14 @@
 
 | book_id | 횟수 |
 |---|---|
-| (비어 있음) | 2 |
+| (not set) | 2 |
 | topik1-vocab | 1 |
 
 ## dead_click 를 cp_el 로 나눠 보면
 
 | cp_el | 횟수 |
 |---|---|
-| (비어 있음) | 24 |
+| (not set) | 24 |
 | main.wide/← 문법 학습지 목록 · All worksh | 3 |
 | body/치즈감자 TOPIK Words Books W | 2 |
 | article.dx/치즈감자 › TOPIK II 낱말 TOPIK | 1 |
@@ -181,7 +181,7 @@
 
 | cp_page | 횟수 |
 |---|---|
-| (비어 있음) | 24 |
+| (not set) | 24 |
 | /worksheet/27-1.html | 7 |
 | /blog/go-vs-aseo-english.html | 2 |
 | /topik-grammar-list/ | 2 |
@@ -242,51 +242,50 @@
 ## Clarity (최근 24시간 — 날짜 기준이 아니라 호출한 시각 기준)
 
 - **DeadClickCount**
-  - sessionsCount 65 · sessionsWithMetricPercentage 4.62 · sessionsWithoutMetricPercentage 95.38 · pagesViews 3 · subTotal 16
+  - sessionsCount 71 · sessionsWithMetricPercentage 5.63 · sessionsWithoutMetricPercentage 94.37 · pagesViews 4 · subTotal 24
 - **ExcessiveScroll**
-  - sessionsCount 65 · sessionsWithMetricPercentage 3.08 · sessionsWithoutMetricPercentage 96.92 · pagesViews 2 · subTotal 2
+  - sessionsCount 71 · sessionsWithMetricPercentage 1.41 · sessionsWithoutMetricPercentage 98.59 · pagesViews 1 · subTotal 1
 - **RageClickCount**
-  - sessionsCount 65 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 71 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **QuickbackClick**
-  - sessionsCount 65 · sessionsWithMetricPercentage 3.08 · sessionsWithoutMetricPercentage 96.92 · pagesViews 4 · subTotal 4
+  - sessionsCount 71 · sessionsWithMetricPercentage 7.04 · sessionsWithoutMetricPercentage 92.96 · pagesViews 9 · subTotal 9
 - **ScriptErrorCount**
-  - sessionsCount 65 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 71 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **ErrorClickCount**
-  - sessionsCount 65 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 71 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **ScrollDepth**
-  - averageScrollDepth 57.73
+  - averageScrollDepth 60.51
 - **Traffic**
-  - totalSessionCount 65 · totalBotSessionCount 78 · distinctUserCount 62 · pagesPerSessionPercentage 1.25
+  - totalSessionCount 71 · totalBotSessionCount 77 · distinctUserCount 65 · pagesPerSessionPercentage 1.42
 - **EngagementTime**
-  - totalTime 294 · activeTime 158
+  - totalTime 325 · activeTime 153
 - **Browser**
-  - name Chrome · sessionsCount 44
-  - name Edge · sessionsCount 7
+  - name Chrome · sessionsCount 49
+  - name Edge · sessionsCount 11
   - name MiuiBrowser · sessionsCount 4
 - **Device**
-  - name PC · sessionsCount 53
+  - name PC · sessionsCount 60
   - name Mobile · sessionsCount 11
-  - name Email · sessionsCount 1
 - **OS**
-  - name Windows · sessionsCount 50
-  - name Android · sessionsCount 8
-  - name IOS · sessionsCount 3
+  - name Windows · sessionsCount 59
+  - name Android · sessionsCount 9
+  - name IOS · sessionsCount 2
 - **Country**
-  - name Taiwan, Province of China · sessionsCount 38
-  - name United States · sessionsCount 7
-  - name China · sessionsCount 6
+  - name Taiwan, Province of China · sessionsCount 44
+  - name Korea, Republic of · sessionsCount 9
+  - name Viet Nam · sessionsCount 4
 - **PageTitle**
-  - name TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato · sessionsCount 20
-  - name Download — CheesePotato · sessionsCount 18
-  - name 치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free · sessionsCount 15
+  - name TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato · sessionsCount 26
+  - name Download — CheesePotato · sessionsCount 19
+  - name 치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free · sessionsCount 18
 - **ReferrerUrl**
-  - name everykoreans.com · sessionsCount 37
-  - name accounts.google.com · sessionsCount 4
-  - name cn.bing.com · sessionsCount 2
+  - name everykoreans.com · sessionsCount 42
+  - name accounts.google.com · sessionsCount 7
+  - name www.bing.com · sessionsCount 4
 - **PopularPages**
-  - url https://everykoreans.com/topik-vocabulary-list/ · visitsCount 20
-  - url https://everykoreans.com/download/ · visitsCount 18
-  - url https://everykoreans.com/ · visitsCount 15
+  - url https://everykoreans.com/topik-vocabulary-list/ · visitsCount 26
+  - url https://everykoreans.com/download/ · visitsCount 19
+  - url https://everykoreans.com/ · visitsCount 18
 
 > 참고: 이 숫자는 Clarity 화면의 요약과 같은 기준이며, 녹화 · 히트맵은 Clarity 화면에서 직접 보세요.
 
