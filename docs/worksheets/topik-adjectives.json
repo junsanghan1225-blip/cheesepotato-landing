@@ -1,0 +1,427 @@
+{
+  "id": "topik-adjectives",
+  "title": {
+    "en": "40 TOPIK adjectives you will meet most",
+    "ko": "TOPIK 자주 나오는 형용사 40"
+  },
+  "sub": {
+    "en": "The most frequent adjectives in TOPIK-level Korean, with meaning, opposite and an example — like a vocabulary list.",
+    "ko": "뜻 · 반대말 · 예문을 단어장처럼 한 장에"
+  },
+  "desc": {
+    "en": "Free printable list of the 40 most frequent Korean adjectives for TOPIK: 좋다, 바쁘다, 따뜻하다, 편하다, 깨끗하다, 중요하다 and more, each with meaning, opposite and example sentence, plus practice and answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "table",
+      "title": {
+        "en": "Most frequent 1–10",
+        "ko": "많이 나오는 1~10"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Meaning · 뜻 (↔ 반대말)",
+        "Example · 예문"
+      ],
+      "rows": [
+        [
+          "좋다",
+          "good / nice (↔ 나쁘다)",
+          "맑고 따뜻해서 산책하기에 날씨가 참 좋아요."
+        ],
+        [
+          "없다",
+          "not exist / have not (↔ 있다)",
+          "냉장고 안에 마실 시원한 우유가 하나도 없어요."
+        ],
+        [
+          "같다",
+          "same / like (↔ 다르다)",
+          "친구와 저는 입고 있는 옷 색깔이 같아요."
+        ],
+        [
+          "맛있다",
+          "delicious (↔ 맛없다)",
+          "어머니가 만들어 주신 불고기가 정말 맛있어요."
+        ],
+        [
+          "따뜻하다",
+          "warm (↔ 차갑다)",
+          "봄바람이 불어와서 날씨가 아주 따뜻해요."
+        ],
+        [
+          "바쁘다",
+          "busy (↔ 한가하다)",
+          "요즘 시험공부 때문에 하루 종일 바빠요."
+        ],
+        [
+          "크다",
+          "big / tall (↔ 작다)",
+          "나무가 무럭무럭 커요."
+        ],
+        [
+          "많다",
+          "many / much (↔ 적다)",
+          "도서관에 읽고 싶은 책이 정말 많아요."
+        ],
+        [
+          "작다",
+          "small (↔ 크다)",
+          "이 신발은 제 발 크기보다 치수가 조금 작아요."
+        ],
+        [
+          "재미있다",
+          "fun / interesting (↔ 재미없다)",
+          "어제 친구와 함께 본 한국 영화가 정말 재미있어요."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "11–20",
+        "ko": "11~20"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Meaning · 뜻 (↔ 반대말)",
+        "Example · 예문"
+      ],
+      "rows": [
+        [
+          "맵다",
+          "spicy / hot",
+          "이 떡볶이는 고추장이 많이 들어가서 꽤 매워요."
+        ],
+        [
+          "예쁘다",
+          "pretty / cute (↔ 못생기다)",
+          "봄이 오자 화단에 핀 꽃들이 참 예뻐요."
+        ],
+        [
+          "춥다",
+          "cold (weather) (↔ 덥다)",
+          "겨울바람이 강하게 불어와서 밖이 참 추워요."
+        ],
+        [
+          "편하다",
+          "comfortable / convenient (↔ 불편하다)",
+          "이 운동화는 발이 아주 편해요."
+        ],
+        [
+          "아프다",
+          "sick / hurt (↔ 낫다)",
+          "어제 무리하게 운동해서 다리가 조금 아파요."
+        ],
+        [
+          "어렵다",
+          "difficult / hard (↔ 쉽다)",
+          "처음 배우는 한자 단어는 생각보다 조금 어려워요."
+        ],
+        [
+          "깨끗하다",
+          "clean / clear (↔ 더럽다)",
+          "방을 청소해서 아주 깨끗해요."
+        ],
+        [
+          "덥다",
+          "hot (weather) (↔ 춥다)",
+          "여름 햇볕이 뜨거워서 날씨가 아주 더워요."
+        ],
+        [
+          "힘들다",
+          "hard / tough",
+          "과제가 많아서 조금 힘들지만 끝까지 최선을 다해요."
+        ],
+        [
+          "비싸다",
+          "expensive (↔ 싸다)",
+          "백화점에 있는 옷들은 생각보다 많이 비싸요."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "21–30",
+        "ko": "21~30"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Meaning · 뜻 (↔ 반대말)",
+        "Example · 예문"
+      ],
+      "rows": [
+        [
+          "필요하다",
+          "necessary / need (↔ 불필요하다)",
+          "한국어 작문 과제를 하기 위해 사전이 필요해요."
+        ],
+        [
+          "빠르다",
+          "fast / quick (↔ 느리다)",
+          "지하철은 버스보다 속도가 훨씬 빨라요."
+        ],
+        [
+          "어리다",
+          "young (↔ 늙다)",
+          "강아지 치즈는 아직 나이가 어려서 잠을 많이 자요."
+        ],
+        [
+          "싸다",
+          "cheap / to pack (↔ 비싸다)",
+          "시장에서 과일값이 아주 싸요."
+        ],
+        [
+          "괜찮다",
+          "okay / all right",
+          "감기에 걸렸지만 이제 몸이 괜찮아요."
+        ],
+        [
+          "반갑다",
+          "glad / nice to meet",
+          "수업 시간에 새로운 친구를 만나서 정말 반가워요."
+        ],
+        [
+          "친절하다",
+          "kind / friendly",
+          "길을 알려주는 동네 주민분이 아주 친절해요."
+        ],
+        [
+          "중요하다",
+          "important",
+          "건강은 아주 중요해요."
+        ],
+        [
+          "짧다",
+          "short (↔ 길다)",
+          "겨울에는 해가 일찍 져서 낮의 길이가 참 짧아요."
+        ],
+        [
+          "다르다",
+          "different (↔ 같다)",
+          "이 두 옷은 디자인과 색깔이 완전히 달라요."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "31–40",
+        "ko": "31~40"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Meaning · 뜻 (↔ 반대말)",
+        "Example · 예문"
+      ],
+      "rows": [
+        [
+          "귀엽다",
+          "cute / lovely",
+          "공원에서 뛰노는 아기 강아지가 정말 귀여워요."
+        ],
+        [
+          "즐겁다",
+          "joyful / fun (↔ 괴롭다)",
+          "친구와 노는 시간이 즐거워요."
+        ],
+        [
+          "건강하다",
+          "healthy",
+          "우리 할아버지는 연세가 많으셔도 아주 건강하세요."
+        ],
+        [
+          "고맙다",
+          "thankful / grateful",
+          "생일 선물을 챙겨 줘서 정말 고마워요."
+        ],
+        [
+          "슬프다",
+          "sad (↔ 기쁘다)",
+          "슬픈 영화를 보고 울었어요."
+        ],
+        [
+          "가볍다",
+          "light (weight) (↔ 무겁다)",
+          "이 노트북은 아주 가벼워요."
+        ],
+        [
+          "밝다",
+          "bright / cheerful (↔ 어둡다)",
+          "방 안으로 햇빛이 잘 들어와서 아주 밝아요."
+        ],
+        [
+          "넓다",
+          "wide / spacious (↔ 좁다)",
+          "새로 이사한 집의 거실이 아주 넓어요."
+        ],
+        [
+          "길다",
+          "long (↔ 짧다)",
+          "수미의 머리카락이 허리까지 길어요."
+        ],
+        [
+          "죄송하다",
+          "sorry",
+          "약속 시간에 조금 늦어서 선생님께 정말 죄송해요."
+        ]
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice A — Korean for the meaning",
+        "ko": "뜻을 보고 형용사 쓰기"
+      },
+      "items": [
+        {
+          "q": "not exist / have not →",
+          "a": "없다"
+        },
+        {
+          "q": "busy →",
+          "a": "바쁘다"
+        },
+        {
+          "q": "fun / interesting →",
+          "a": "재미있다"
+        },
+        {
+          "q": "comfortable / convenient →",
+          "a": "편하다"
+        },
+        {
+          "q": "hot (weather) →",
+          "a": "덥다"
+        },
+        {
+          "q": "fast / quick →",
+          "a": "빠르다"
+        },
+        {
+          "q": "glad / nice to meet →",
+          "a": "반갑다"
+        },
+        {
+          "q": "different →",
+          "a": "다르다"
+        },
+        {
+          "q": "thankful / grateful →",
+          "a": "고맙다"
+        },
+        {
+          "q": "wide / spacious →",
+          "a": "넓다"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice B — Write the opposite",
+        "ko": "반대말 쓰기"
+      },
+      "items": [
+        {
+          "q": "좋다 ↔",
+          "a": "나쁘다"
+        },
+        {
+          "q": "없다 ↔",
+          "a": "있다"
+        },
+        {
+          "q": "같다 ↔",
+          "a": "다르다"
+        },
+        {
+          "q": "맛있다 ↔",
+          "a": "맛없다"
+        },
+        {
+          "q": "따뜻하다 ↔",
+          "a": "차갑다"
+        },
+        {
+          "q": "바쁘다 ↔",
+          "a": "한가하다"
+        },
+        {
+          "q": "크다 ↔",
+          "a": "작다"
+        },
+        {
+          "q": "많다 ↔",
+          "a": "적다"
+        },
+        {
+          "q": "재미있다 ↔",
+          "a": "재미없다"
+        },
+        {
+          "q": "예쁘다 ↔",
+          "a": "못생기다"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice C — Fill in the adjective",
+        "ko": "알맞은 꼴로 채우기"
+      },
+      "hint": "Change the adjective in brackets to fit the sentence.",
+      "items": [
+        {
+          "q": "냉장고 안에 마실 시원한 우유가 하나도 ___. (없다)",
+          "a": "없어요"
+        },
+        {
+          "q": "어머니가 만들어 주신 불고기가 정말 ___. (맛있다)",
+          "a": "맛있어요"
+        },
+        {
+          "q": "요즘 시험공부 때문에 하루 종일 ___. (바쁘다)",
+          "a": "바빠요"
+        },
+        {
+          "q": "이 신발은 제 발 크기보다 치수가 조금 ___. (작다)",
+          "a": "작아요"
+        },
+        {
+          "q": "봄이 오자 화단에 핀 꽃들이 참 ___. (예쁘다)",
+          "a": "예뻐요"
+        },
+        {
+          "q": "어제 무리하게 운동해서 다리가 조금 ___. (아프다)",
+          "a": "아파요"
+        },
+        {
+          "q": "방을 청소해서 아주 ___. (깨끗하다)",
+          "a": "깨끗해요"
+        },
+        {
+          "q": "백화점에 있는 옷들은 생각보다 많이 ___. (비싸다)",
+          "a": "비싸요"
+        },
+        {
+          "q": "강아지 치즈는 아직 나이가 ___ 잠을 많이 자요. (어리다)",
+          "a": "어려서"
+        },
+        {
+          "q": "감기에 걸렸지만 이제 몸이 ___. (괜찮다)",
+          "a": "괜찮아요"
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Cover the Meaning column and say each adjective in English, then cover the Korean.",
+    "Learn each adjective with its opposite: 크다 ↔ 작다.",
+    "Read the example aloud — TOPIK uses these adjectives inside sentences, not alone."
+  ],
+  "koSummary": "TOPIK에 자주 나오는 형용사 40개(좋다 · 바쁘다 · 따뜻하다 · 편하다 · 깨끗하다 · 중요하다 …)를 뜻 · 반대말 · 예문과 함께 단어장처럼 정리하고, 뜻 쓰기 · 반대말 · 꼴 바꿔 채우기 연습을 넣었습니다."
+}
