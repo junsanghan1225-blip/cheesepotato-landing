@@ -1,0 +1,327 @@
+{
+  "id": "good-at-bad-at",
+  "title": {
+    "en": "Good at, bad at",
+    "ko": "잘하다 · 못하다 — 잘하는 것, 못하는 것 말하기"
+  },
+  "sub": {
+    "en": "Say what you are good and bad at, soften it with 잘 못하다, and tell 못 (can’t) from 안 (don’t).",
+    "ko": "잘해요 · 잘 못해요 · 못해요, 그리고 「못」과 「안」의 차이"
+  },
+  "desc": {
+    "en": "Free printable Korean worksheet on 잘하다 and 못하다: N을/를 잘하다, 잘 못하다, 전혀 못하다, 잘 + verb, 못 vs 안, polite answers to compliments, with practice and an answer key."
+  },
+  "level": "A1",
+  "sections": [
+    {
+      "type": "table",
+      "title": {
+        "en": "Four steps from good to bad",
+        "ko": "잘하다 → 못하다, 네 단계"
+      },
+      "cols": [
+        "Korean",
+        "English",
+        "Example · 예"
+      ],
+      "rows": [
+        [
+          "N을/를 잘해요",
+          "I am good at N",
+          "저는 요리를 잘해요."
+        ],
+        [
+          "N을/를 조금 해요",
+          "I can do N a little",
+          "저는 한국어를 조금 해요."
+        ],
+        [
+          "N을/를 잘 못해요",
+          "I am not very good at N (soft, common)",
+          "저는 노래를 잘 못해요."
+        ],
+        [
+          "N을/를 전혀 못해요",
+          "I can’t do N at all",
+          "저는 수영을 전혀 못해요."
+        ]
+      ],
+      "note": "잘 못해요 is softer than 못해요. Koreans use it a lot when talking about themselves."
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "With other verbs: 잘 · 못 + verb",
+        "ko": "다른 동사와 함께: 잘 · 못 + 동사"
+      },
+      "cols": [
+        "Pattern",
+        "Meaning",
+        "Example · 예"
+      ],
+      "rows": [
+        [
+          "잘 + V",
+          "do V well",
+          "민수 씨는 그림을 잘 그려요."
+        ],
+        [
+          "잘 못 + V",
+          "can’t V well",
+          "저는 매운 음식을 잘 못 먹어요."
+        ],
+        [
+          "못 + V",
+          "can’t V",
+          "다리가 아파서 오늘은 못 걸어요."
+        ],
+        [
+          "V-(으)ㄹ 줄 알다 / 모르다",
+          "know / don’t know how to V",
+          "저는 운전할 줄 몰라요."
+        ]
+      ],
+      "note": "Spacing: 잘하다 and 못하다 are one word (be good / bad at). With other verbs, leave a space: 잘 먹어요, 못 가요."
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "못 or 안?",
+        "ko": "「못」일까, 「안」일까?"
+      },
+      "cols": [
+        "",
+        "Meaning",
+        "Example · 예"
+      ],
+      "rows": [
+        [
+          "안 + V",
+          "I don’t (my choice)",
+          "오늘은 피곤해서 운동을 안 해요."
+        ],
+        [
+          "못 + V",
+          "I can’t (no ability or no chance)",
+          "일이 많아서 운동을 못 해요."
+        ],
+        [
+          "안 + A (adjective)",
+          "not (state)",
+          "이 커피는 안 달아요."
+        ],
+        [
+          "못 + A",
+          "✗ — 못 does not go with adjectives",
+          "이 커피는 못 달아요. (✗)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Answering a compliment",
+        "ko": "칭찬에 대답하기"
+      },
+      "cols": [
+        "They say",
+        "You say",
+        "Feeling"
+      ],
+      "rows": [
+        [
+          "한국어를 정말 잘하시네요!",
+          "아니에요, 아직 잘 못해요.",
+          "humble, very common"
+        ],
+        [
+          "요리를 잘하시네요!",
+          "감사합니다. 조금 해요.",
+          "polite and honest"
+        ],
+        [
+          "노래 잘하세요?",
+          "아니요, 잘 못해요. 듣는 건 좋아해요.",
+          "say no + what you like"
+        ]
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice A: 잘해요 or 못해요?",
+        "ko": "잘해요 / 못해요 고르기"
+      },
+      "items": [
+        {
+          "q": "수지 씨는 매일 수영장에 가요. 수영을 (잘해요 / 못해요).",
+          "a": "잘해요"
+        },
+        {
+          "q": "저는 춤을 배운 적이 없어요. 춤을 (잘해요 / 못해요).",
+          "a": "못해요"
+        },
+        {
+          "q": "동생은 영어 시험에서 늘 100점을 받아요. 영어를 (잘해요 / 못해요).",
+          "a": "잘해요"
+        },
+        {
+          "q": "아버지는 요리를 해 본 적이 없어서 라면만 끓여요. 요리를 (잘해요 / 못해요).",
+          "a": "못해요"
+        },
+        {
+          "q": "지호 씨가 노래하면 모두 박수를 쳐요. 노래를 (잘해요 / 못해요).",
+          "a": "잘해요"
+        },
+        {
+          "q": "저는 운전면허가 없어요. 운전을 (잘해요 / 못해요).",
+          "a": "못해요"
+        },
+        {
+          "q": "할머니는 스마트폰 사용이 어려우세요. 스마트폰을 잘 (쓰세요 / 못 쓰세요).",
+          "a": "못 쓰세요"
+        },
+        {
+          "q": "우리 반 선생님은 피아노를 아주 (잘 치세요 / 못 치세요). 학생들이 좋아해요.",
+          "a": "잘 치세요"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice B: 안 or 못?",
+        "ko": "「안」과 「못」 고르기"
+      },
+      "items": [
+        {
+          "q": "배가 불러서 디저트를 (안 / 못) 먹어요. 먹기 싫어요.",
+          "a": "안"
+        },
+        {
+          "q": "돈이 없어서 그 가방을 (안 / 못) 사요.",
+          "a": "못"
+        },
+        {
+          "q": "저는 고기를 좋아하지 않아서 (안 / 못) 먹어요.",
+          "a": "안"
+        },
+        {
+          "q": "비행기 표가 없어서 고향에 (안 / 못) 가요.",
+          "a": "못"
+        },
+        {
+          "q": "오늘은 쉬는 날이라서 회사에 (안 / 못) 가요.",
+          "a": "안"
+        },
+        {
+          "q": "목이 아파서 노래를 (안 / 못) 불러요.",
+          "a": "못"
+        },
+        {
+          "q": "이 방은 (안 / 못) 넓어요.",
+          "a": "안"
+        },
+        {
+          "q": "너무 시끄러워서 잠을 (안 / 못) 자요.",
+          "a": "못"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice C: Make it softer",
+        "ko": "부드럽게 바꾸기"
+      },
+      "hint": "Use 잘 못, 조금, -(으)ㄹ 줄 모르다, or a humble answer.",
+      "items": [
+        {
+          "q": "저는 수영을 못해요. (soft)",
+          "a": "저는 수영을 잘 못해요."
+        },
+        {
+          "q": "저는 한국어를 못해요. (a little)",
+          "a": "저는 한국어를 조금 해요."
+        },
+        {
+          "q": "저는 매운 음식을 못 먹어요. (soft)",
+          "a": "저는 매운 음식을 잘 못 먹어요."
+        },
+        {
+          "q": "저는 운전을 못해요. (know how)",
+          "a": "저는 운전할 줄 몰라요."
+        },
+        {
+          "q": "한국어를 정말 잘하시네요! — (humble answer)",
+          "a": "아니에요, 아직 잘 못해요."
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice D: Say it in Korean",
+        "ko": "한국어로 말하기"
+      },
+      "items": [
+        {
+          "q": "I am good at cooking.",
+          "a": "저는 요리를 잘해요."
+        },
+        {
+          "q": "I am not very good at singing.",
+          "a": "저는 노래를 잘 못해요."
+        },
+        {
+          "q": "I can’t swim at all.",
+          "a": "저는 수영을 전혀 못해요."
+        },
+        {
+          "q": "My sister draws well.",
+          "a": "언니(누나)는 그림을 잘 그려요."
+        },
+        {
+          "q": "I don’t drink coffee. (my choice)",
+          "a": "저는 커피를 안 마셔요."
+        },
+        {
+          "q": "I can’t sleep because it is noisy.",
+          "a": "시끄러워서 잠을 못 자요."
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice E: About me",
+        "ko": "나에 대해 쓰기"
+      },
+      "hint": "Write a true sentence for each, using 잘해요 · 조금 해요 · 잘 못해요 · 전혀 못해요.",
+      "items": [
+        {
+          "q": "요리 →",
+          "a": "(예) 저는 요리를 조금 해요."
+        },
+        {
+          "q": "운전 →",
+          "a": "(예) 저는 운전을 잘 못해요."
+        },
+        {
+          "q": "외국어 →",
+          "a": "(예) 저는 영어를 잘해요."
+        },
+        {
+          "q": "운동 →",
+          "a": "(예) 저는 축구를 잘해요. 수영은 전혀 못해요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the four-step table aloud from 잘해요 to 전혀 못해요.",
+    "In Practice B, ask yourself: is it my choice (안) or am I unable (못)?",
+    "Finish with Practice E and say your sentences to a friend or teacher."
+  ],
+  "koSummary": "잘하다 · 못하다 학습지 — 잘해요 · 조금 해요 · 잘 못해요 · 전혀 못해요 네 단계, 잘 · 못 + 동사, 「안」과 「못」의 차이, 칭찬에 겸손하게 대답하기와 연습 5묶음."
+}

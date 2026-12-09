@@ -161,7 +161,7 @@
   </url>
   <url>
     <loc>https://everykoreans.com/worksheets/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -222,6 +222,12 @@
   <url>
     <loc>https://everykoreans.com/food-ordering-taste-worksheet/</loc>
     <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/good-at-bad-at-worksheet/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
