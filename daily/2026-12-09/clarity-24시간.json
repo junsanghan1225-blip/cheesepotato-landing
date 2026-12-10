@@ -1,0 +1,361 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 46,
+     "sessionsWithMetricPercentage": 8.7,
+     "sessionsWithoutMetricPercentage": 91.3,
+     "pagesViews": 5,
+     "subTotal": 6
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 46,
+     "sessionsWithMetricPercentage": 2.17,
+     "sessionsWithoutMetricPercentage": 97.83,
+     "pagesViews": 1,
+     "subTotal": 1
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 46,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 46,
+     "sessionsWithMetricPercentage": 10.87,
+     "sessionsWithoutMetricPercentage": 89.13,
+     "pagesViews": 15,
+     "subTotal": 15
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 46,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 46,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 54.2
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 46,
+     "totalBotSessionCount": 69,
+     "distinctUserCount": 41,
+     "pagesPerSessionPercentage": 1.7826086956521738
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 249,
+     "activeTime": 155
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "Chrome",
+     "sessionsCount": 22
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 7
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 6
+    },
+    {
+     "name": "YandexBrowser",
+     "sessionsCount": 4
+    },
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Safari",
+     "sessionsCount": 2
+    },
+    {
+     "name": "SamsungInternet",
+     "sessionsCount": 1
+    },
+    {
+     "name": "EdgeMobile",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "PC",
+     "sessionsCount": 31
+    },
+    {
+     "name": "Mobile",
+     "sessionsCount": 12
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 3
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "Windows",
+     "sessionsCount": 26
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 10
+    },
+    {
+     "name": "IOS",
+     "sessionsCount": 5
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Linux",
+     "sessionsCount": 2
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "United States",
+     "sessionsCount": 16
+    },
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Viet Nam",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Russian Federation",
+     "sessionsCount": 4
+    },
+    {
+     "name": "China",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Indonesia",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Italy",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Austria",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Australia",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Philippines",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 24
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 14
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 8
+    },
+    {
+     "name": "Free Korean Grammar Worksheets (Printable PDF) — Beginner to Advanced | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "비속어 영어로 · 뜻 — \"vulgarism\" (bisogeo) meaning in Korean",
+     "sessionsCount": 2
+    },
+    {
+     "name": "\"crowded\" in Korean — 복잡하다 (bokjapada) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"diary\" in Korean — 일기 (ilgi) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"happen\" in Korean — 나다 (nada) and 1 more way to say it | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"next\" in Korean — 다음 (daeum) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Học tiếng Hàn miễn phí: luyện thi TOPIK I · II | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 13
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 5
+    },
+    {
+     "name": "www.google.com",
+     "sessionsCount": 5
+    },
+    {
+     "name": "yandex.ru",
+     "sessionsCount": 3
+    },
+    {
+     "name": "search.yahoo.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "chatgpt.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "cn.bing.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "ph.search.yahoo.com",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 24
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 14
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 8
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%B9%84%EC%86%8D%EC%96%B4.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/worksheet/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%B6%93%EB%8B%A4.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/en/topik-listening/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/crowded.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/diary.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/happen.html",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
