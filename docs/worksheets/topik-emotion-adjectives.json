@@ -1,0 +1,460 @@
+{
+  "id": "topik-emotion-adjectives",
+  "title": {
+    "en": "40 Korean feeling adjectives for TOPIK",
+    "ko": "TOPIK 감정 형용사 40"
+  },
+  "sub": {
+    "en": "Adjectives for feelings — joy, sadness, worry, shyness — with meaning and example, like a vocabulary list.",
+    "ko": "기쁨 · 슬픔 · 걱정 · 부끄러움 — 마음을 말하는 형용사를 단어장처럼"
+  },
+  "desc": {
+    "en": "Free printable list of 40 Korean emotion adjectives for TOPIK: 기쁘다, 속상하다, 서운하다, 답답하다, 부럽다, 쑥스럽다 and more, with meaning, example sentences, the -아/어하다 rule for other people, practice and answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "table",
+      "title": {
+        "en": "Joy & satisfaction",
+        "ko": "기쁨 · 만족"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Meaning · 뜻",
+        "Example · 예문"
+      ],
+      "rows": [
+        [
+          "기쁘다",
+          "happy / glad",
+          "친구의 편지를 받아 마음이 기뻐요."
+        ],
+        [
+          "즐겁다",
+          "joyful / fun",
+          "친구와 노는 시간이 즐거워요."
+        ],
+        [
+          "행복하다",
+          "happy",
+          "가족과 함께 있어서 행복해요."
+        ],
+        [
+          "반갑다",
+          "glad / nice to meet",
+          "수업 시간에 새로운 친구를 만나서 정말 반가워요."
+        ],
+        [
+          "고맙다",
+          "thankful / grateful",
+          "생일 선물을 챙겨 줘서 정말 고마워요."
+        ],
+        [
+          "만족스럽다",
+          "satisfactory",
+          "열심히 준비한 시험에서 만족스러운 결과를 얻어서 기뻐요."
+        ],
+        [
+          "다행스럽다",
+          "fortunate",
+          "큰 사고였는데 아무도 다치지 않아 참 다행스러워요."
+        ],
+        [
+          "뿌듯하다",
+          "proud",
+          "하루 종일 봉사활동을 마치고 돌아오니 마음이 정말 뿌듯해요."
+        ],
+        [
+          "자랑스럽다",
+          "proud",
+          "한국어능력시험에서 높은 등급을 받아 부모님이 무척 자랑스러워해요."
+        ],
+        [
+          "홀가분하다",
+          "relieved / carefree",
+          "중요한 시험을 모두 마치고 나니 마음이 홀가분해요."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Sadness & regret",
+        "ko": "슬픔 · 아쉬움"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Meaning · 뜻",
+        "Example · 예문"
+      ],
+      "rows": [
+        [
+          "슬프다",
+          "sad",
+          "슬픈 영화를 보고 울었어요."
+        ],
+        [
+          "외롭다",
+          "lonely",
+          "혼자 있어서 외로워요."
+        ],
+        [
+          "쓸쓸하다",
+          "lonely",
+          "낙엽 지는 늦가을 거리가 어쩐지 쓸쓸해요."
+        ],
+        [
+          "그립다",
+          "to miss / long for",
+          "외국에 있으니 고향 음식이 그립습니다."
+        ],
+        [
+          "섭섭하다",
+          "sorry / disappointed",
+          "친구가 떠나니 마음이 섭섭해요."
+        ],
+        [
+          "서운하다",
+          "hurt",
+          "친구가 연락 없이 떠나서 마음이 서운해요."
+        ],
+        [
+          "속상하다",
+          "upset",
+          "열심히 준비한 공모전에서 떨어져서 너무 속상하고 아쉬워요."
+        ],
+        [
+          "억울하다",
+          "unfair / mistreated",
+          "하지도 않은 일로 오해를 받아 억울하고 속상해요."
+        ],
+        [
+          "아쉽다",
+          "regrettable",
+          "휴가가 벌써 끝나서 너무 아쉬워요."
+        ],
+        [
+          "안타깝다",
+          "regrettable",
+          "시험에 떨어져서 정말 안타까워요."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Worry, fear & frustration",
+        "ko": "걱정 · 두려움 · 답답함"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Meaning · 뜻",
+        "Example · 예문"
+      ],
+      "rows": [
+        [
+          "무섭다",
+          "scary / afraid",
+          "어두운 밤길이 조금 무서워요."
+        ],
+        [
+          "두렵다",
+          "afraid",
+          "낯선 환경에 혼자 남겨지니 덜컥 두려운 마음이 들었어요."
+        ],
+        [
+          "걱정스럽다",
+          "worrisome",
+          "태풍이 북상한다는 소식에 시골 부모님의 농작물 피해가 무척 걱정스러워요."
+        ],
+        [
+          "답답하다",
+          "stuffy / frustrated",
+          "방 안의 공기가 탁해서 답답해요."
+        ],
+        [
+          "놀랍다",
+          "surprising",
+          "단기간에 이뤄낸 그의 기술 발전 속도가 참 놀라워요."
+        ],
+        [
+          "막막하다",
+          "be at a loss",
+          "직장을 그만두고 나니 앞날이 막막했어요."
+        ],
+        [
+          "괴롭다",
+          "painful",
+          "속상한 일이 겹쳐 마음이 답답하고 괴로울 때는 조용한 공원을 걸어요."
+        ],
+        [
+          "짜증스럽다",
+          "annoying",
+          "무더운 날씨에 차까지 막히니 사람들의 말투가 짜증스럽게 변했어요."
+        ],
+        [
+          "실망스럽다",
+          "disappointing",
+          "최선을 다했으나 실망스러운 결과를 얻고 말았다."
+        ],
+        [
+          "허전하다",
+          "empty",
+          "친구가 떠나니 마음이 허전해요."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Shy, sorry, bored & curious",
+        "ko": "부끄러움 · 미안함 · 지루함 · 궁금함"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Meaning · 뜻",
+        "Example · 예문"
+      ],
+      "rows": [
+        [
+          "부끄럽다",
+          "shy / ashamed",
+          "사람들 앞에서 발표하니 부끄러워요."
+        ],
+        [
+          "쑥스럽다",
+          "shy",
+          "많은 사람들 앞에서 칭찬을 받으니 무척 쑥스러웠어요."
+        ],
+        [
+          "어색하다",
+          "awkward",
+          "처음 만난 사람들과 한자리에 앉아 있으니 분위기가 무척 어색했어요."
+        ],
+        [
+          "미안하다",
+          "sorry",
+          "약속에 늦어서 정말 미안해요."
+        ],
+        [
+          "부럽다",
+          "envious / jealous",
+          "시험을 일찍 끝낸 친구가 부러워요."
+        ],
+        [
+          "귀찮다",
+          "tiresome / bothersome",
+          "비 오는 날 밖에 나가기 귀찮아요."
+        ],
+        [
+          "지루하다",
+          "boring, tedious",
+          "수업이 조금 지루해요."
+        ],
+        [
+          "심심하다",
+          "bored",
+          "주말에 심심해서 영화를 봤어요."
+        ],
+        [
+          "궁금하다",
+          "curious / wondering",
+          "친구의 시험 결과가 아주 궁금해요."
+        ],
+        [
+          "신기하다",
+          "marvelous",
+          "마술사가 모자 속에서 비둘기를 꺼내는 모습이 정말 신기해요."
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": {
+        "en": "Me or someone else? -아/어하다",
+        "ko": "나는 「슬퍼요」, 친구는 「슬퍼해요」"
+      },
+      "cols": [
+        "Adjective · 형용사",
+        "Me · 나 (A)",
+        "Someone else · 다른 사람 (A-아/어하다)"
+      ],
+      "rows": [
+        [
+          "슬프다",
+          "저는 슬퍼요.",
+          "동생이 슬퍼해요."
+        ],
+        [
+          "무섭다",
+          "저는 무서워요.",
+          "동생이 무서워해요."
+        ],
+        [
+          "부럽다",
+          "저는 부러워요.",
+          "동생이 부러워해요."
+        ],
+        [
+          "귀찮다",
+          "저는 귀찮아요.",
+          "동생이 귀찮아해요."
+        ],
+        [
+          "행복하다",
+          "저는 행복해요.",
+          "동생이 행복해해요."
+        ]
+      ],
+      "note": "Feeling adjectives describe your own feelings. For another person’s feelings, add -아/어하다: 슬프다 → 슬퍼하다. Also with -고 싶다 → -고 싶어하다."
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice A — Korean for the feeling",
+        "ko": "뜻을 보고 형용사 쓰기"
+      },
+      "items": [
+        {
+          "q": "happy; content →",
+          "a": "행복하다"
+        },
+        {
+          "q": "fortunate; lucky →",
+          "a": "다행스럽다"
+        },
+        {
+          "q": "sad; to be sorrowful →",
+          "a": "슬프다"
+        },
+        {
+          "q": "sorry; disappointed →",
+          "a": "섭섭하다"
+        },
+        {
+          "q": "disappointing; regrettable →",
+          "a": "아쉽다"
+        },
+        {
+          "q": "worrisome; anxious →",
+          "a": "걱정스럽다"
+        },
+        {
+          "q": "painful; distressed →",
+          "a": "괴롭다"
+        },
+        {
+          "q": "shy; to be ashamed →",
+          "a": "부끄럽다"
+        },
+        {
+          "q": "envious; to envy →",
+          "a": "부럽다"
+        },
+        {
+          "q": "curious →",
+          "a": "궁금하다"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice B — Someone else’s feeling",
+        "ko": "다른 사람의 마음으로 바꾸기"
+      },
+      "hint": "Use -아/어해요.",
+      "items": [
+        {
+          "q": "친구가 (슬프다) → 친구가 ___.",
+          "a": "슬퍼해요"
+        },
+        {
+          "q": "친구가 (기쁘다) → 친구가 ___.",
+          "a": "기뻐해요"
+        },
+        {
+          "q": "친구가 (무섭다) → 친구가 ___.",
+          "a": "무서워해요"
+        },
+        {
+          "q": "친구가 (부럽다) → 친구가 ___.",
+          "a": "부러워해요"
+        },
+        {
+          "q": "친구가 (외롭다) → 친구가 ___.",
+          "a": "외로워해요"
+        },
+        {
+          "q": "친구가 (귀찮다) → 친구가 ___.",
+          "a": "귀찮아해요"
+        },
+        {
+          "q": "친구가 (부끄럽다) → 친구가 ___.",
+          "a": "부끄러워해요"
+        },
+        {
+          "q": "친구가 (궁금하다) → 친구가 ___.",
+          "a": "궁금해해요"
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice C — Fill in the feeling",
+        "ko": "알맞은 꼴로 채우기"
+      },
+      "hint": "Change the adjective in brackets to fit the sentence.",
+      "items": [
+        {
+          "q": "친구의 편지를 받아 마음이 ___. (기쁘다)",
+          "a": "기뻐요"
+        },
+        {
+          "q": "수업 시간에 새로운 친구를 만나서 정말 ___. (반갑다)",
+          "a": "반가워요"
+        },
+        {
+          "q": "큰 사고였는데 아무도 다치지 않아 참 ___. (다행스럽다)",
+          "a": "다행스러워요"
+        },
+        {
+          "q": "중요한 시험을 모두 마치고 나니 마음이 ___. (홀가분하다)",
+          "a": "홀가분해요"
+        },
+        {
+          "q": "낙엽 지는 늦가을 거리가 어쩐지 ___. (쓸쓸하다)",
+          "a": "쓸쓸해요"
+        },
+        {
+          "q": "친구가 연락 없이 떠나서 마음이 ___. (서운하다)",
+          "a": "서운해요"
+        },
+        {
+          "q": "휴가가 벌써 끝나서 너무 ___. (아쉽다)",
+          "a": "아쉬워요"
+        },
+        {
+          "q": "낯선 환경에 혼자 남겨지니 덜컥 ___ 마음이 들었어요. (두렵다)",
+          "a": "두려운"
+        },
+        {
+          "q": "단기간에 이뤄낸 그의 기술 발전 속도가 참 ___. (놀랍다)",
+          "a": "놀라워요"
+        },
+        {
+          "q": "무더운 날씨에 차까지 막히니 사람들의 말투가 ___ 변했어요. (짜증스럽다)",
+          "a": "짜증스럽게"
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Learn one group a day and say each example aloud with feeling.",
+    "Cover the Meaning column and test yourself, then cover the Korean.",
+    "Remember: 저는 슬퍼요, but 친구가 슬퍼해요."
+  ],
+  "koSummary": "TOPIK에 나오는 감정 형용사 40개를 기쁨 · 슬픔 · 걱정 · 부끄러움 네 묶음으로 뜻 · 예문과 함께 단어장처럼 정리하고, 다른 사람의 마음을 말하는 -아/어하다와 연습 3묶음을 넣었습니다."
+}
