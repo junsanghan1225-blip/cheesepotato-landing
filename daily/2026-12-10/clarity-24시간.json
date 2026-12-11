@@ -1,0 +1,333 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 45,
+     "sessionsWithMetricPercentage": 8.89,
+     "sessionsWithoutMetricPercentage": 91.11,
+     "pagesViews": 9,
+     "subTotal": 16
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 45,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 45,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 45,
+     "sessionsWithMetricPercentage": 11.11,
+     "sessionsWithoutMetricPercentage": 88.89,
+     "pagesViews": 46,
+     "subTotal": 46
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 45,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 45,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 35.54
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 45,
+     "totalBotSessionCount": 61,
+     "distinctUserCount": 42,
+     "pagesPerSessionPercentage": 4.088888888888889
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 288,
+     "activeTime": 127
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 15
+    },
+    {
+     "name": "Chrome",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 10
+    },
+    {
+     "name": "SamsungInternet",
+     "sessionsCount": 5
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 5
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "Mobile",
+     "sessionsCount": 25
+    },
+    {
+     "name": "PC",
+     "sessionsCount": 20
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "Windows",
+     "sessionsCount": 18
+    },
+    {
+     "name": "IOS",
+     "sessionsCount": 15
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Linux",
+     "sessionsCount": 1
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 11
+    },
+    {
+     "name": "United States",
+     "sessionsCount": 8
+    },
+    {
+     "name": "Thailand",
+     "sessionsCount": 5
+    },
+    {
+     "name": "Viet Nam",
+     "sessionsCount": 5
+    },
+    {
+     "name": "India",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Netherlands",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Singapore",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Taiwan, Province of China",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Mexico",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Slovakia",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 27
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 4
+    },
+    {
+     "name": "토픽 쓰기 연습 문제 200개, 모범답안 무료 — TOPIK II 51~54번 | CheesePotato",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Free Korean Worksheets (Printable PDF) | CheesePotato",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Intermediate Vocabulary Workbook 1 (for TOPIK II) — Everykoreans | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Reported speech: -다고 · -냐고 · -자고 · -(으)라고 (Free PDF) | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Shopping, Prices & Clothing (Free PDF) | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "걸다 영어로 · 뜻 — \"to call\" (geolda) meaning in Korean",
+     "sessionsCount": 2
+    },
+    {
+     "name": "\"airport\" in Korean — 공항 (gonghang) with examples | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 12
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 6
+    },
+    {
+     "name": "chatgpt.com",
+     "sessionsCount": 4
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 3
+    },
+    {
+     "name": "www.ecosia.org",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.google.com",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 27
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 4
+    },
+    {
+     "url": "https://everykoreans.com/topik-writing/",
+     "visitsCount": 4
+    },
+    {
+     "url": "https://everykoreans.com/worksheets/",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EA%B1%B8%EB%8B%A4.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/reported-speech-worksheet/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/shop/topik2-vocab-1000/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/shopping-prices-clothes-worksheet/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/about.html",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
