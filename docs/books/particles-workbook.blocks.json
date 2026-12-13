@@ -4501,7 +4501,7 @@
     "why": "Requesting an approximate quantity takes 쯤."
    },
    {
-    "q": "네 시___ 오 명___ 모여요.",
+    "q": "네 시___ 다섯 명___ 모여요.",
     "en": "Around four o'clock, about five people gather.",
     "opts": [
      "쯤 · 쯤",
@@ -6576,19 +6576,119 @@
   "compare": [
    {
     "title": {
-     "ko": "택시 ○ 가요 vs 트럭 ○ 옮겨요",
+     "ko": "오른쪽 ○ 도세요 vs 오른쪽 ○ 있어요",
+     "en": ""
+    },
+    "sides": [
+     {
+      "label": "으로",
+      "ko": "오른쪽으로 도세요.",
+      "en": "Turn to the right (the way you move → (으)로).",
+      "chip": "움직이는 방향",
+      "mean": "그쪽을 향해 움직여요.",
+      "blocks": [
+       {
+        "t": "오른쪽",
+        "role": "장소"
+       },
+       {
+        "p": "으로",
+        "role": "방향 조사"
+       },
+       {
+        "t": "도세요",
+        "role": "서술어"
+       }
+      ]
+     },
+     {
+      "label": "에",
+      "ko": "오른쪽에 있어요.",
+      "en": "It is on the right (where it is → 에).",
+      "chip": "있는 곳",
+      "mean": "그 자리에 있어요.",
+      "blocks": [
+       {
+        "t": "오른쪽",
+        "role": "장소"
+       },
+       {
+        "p": "에",
+        "role": "장소 조사"
+       },
+       {
+        "t": "있어요",
+        "role": "서술어"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": {
+     "ko": "부산 ○ 출발해요 vs 부산 ○ 도착해요",
+     "en": ""
+    },
+    "sides": [
+     {
+      "label": "으로",
+      "ko": "부산으로 출발해요.",
+      "en": "I set off for Busan (heading toward it → (으)로).",
+      "chip": "향하는 곳",
+      "mean": "부산 쪽으로 떠나요. 아직 가는 중이에요.",
+      "blocks": [
+       {
+        "t": "부산",
+        "role": "장소"
+       },
+       {
+        "p": "으로",
+        "role": "방향 조사"
+       },
+       {
+        "t": "출발해요",
+        "role": "서술어"
+       }
+      ]
+     },
+     {
+      "label": "에",
+      "ko": "부산에 도착해요.",
+      "en": "I arrive in Busan (the end point → 에).",
+      "chip": "도착하는 곳",
+      "mean": "부산이 끝 자리예요. 도착할 때는 에.",
+      "blocks": [
+       {
+        "t": "부산",
+        "role": "장소"
+       },
+       {
+        "p": "에",
+        "role": "장소 조사"
+       },
+       {
+        "t": "도착해요",
+        "role": "서술어"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": {
+     "ko": "버스 ○ 가요 vs 버스 ○ 타요",
      "en": ""
     },
     "sides": [
      {
       "label": "로",
-      "ko": "택시로 가요.",
-      "en": "I go by taxi (ends in a vowel → 로).",
-      "chip": "모음 뒤 교통수단",
-      "mean": "받침 없는 말 뒤에 로를 써요.",
+      "ko": "버스로 가요.",
+      "en": "I go by bus (the means → (으)로).",
+      "chip": "타고 가는 수단",
+      "mean": "버스를 써서 가요.",
       "blocks": [
        {
-        "t": "택시",
+        "t": "버스",
         "role": "도구"
        },
        {
@@ -6602,122 +6702,22 @@
       ]
      },
      {
-      "label": "으로",
-      "ko": "트럭으로 옮겨요.",
-      "en": "I move it by truck (ends in a consonant other than ㄹ → 으로).",
-      "chip": "받침 뒤 수단",
-      "mean": "ㄱ 받침 뒤에 으로를 써요.",
+      "label": "에",
+      "ko": "버스에 타요.",
+      "en": "I get on the bus (the place you get into → 에).",
+      "chip": "올라타는 곳",
+      "mean": "버스 안으로 들어가는 자리예요.",
       "blocks": [
        {
-        "t": "트럭",
-        "role": "도구"
-       },
-       {
-        "p": "으로",
-        "role": "도구 조사"
-       },
-       {
-        "t": "옮겨요",
-        "role": "서술어"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "title": {
-     "ko": "칼 ○ 잘라요 vs 손 ○ 잡아요",
-     "en": ""
-    },
-    "sides": [
-     {
-      "label": "로",
-      "ko": "칼로 잘라요.",
-      "en": "I cut with a knife (ends in ㄹ → 로).",
-      "chip": "ㄹ 받침 뒤 도구",
-      "mean": "ㄹ 받침 뒤에는 로를 써요.",
-      "blocks": [
-       {
-        "t": "칼",
-        "role": "도구"
-       },
-       {
-        "p": "로",
-        "role": "도구 조사"
-       },
-       {
-        "t": "잘라요",
-        "role": "서술어"
-       }
-      ]
-     },
-     {
-      "label": "으로",
-      "ko": "손으로 잡아요.",
-      "en": "I hold it with my hand (ends in consonant ㄴ → 으로).",
-      "chip": "일반 받침 뒤 도구",
-      "mean": "ㄴ 받침 뒤에는 으로를 써요.",
-      "blocks": [
-       {
-        "t": "손",
-        "role": "도구"
-       },
-       {
-        "p": "으로",
-        "role": "도구 조사"
-       },
-       {
-        "t": "잡아요",
-        "role": "서술어"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "title": {
-     "ko": "서울 ○ 출발해요 vs 오른쪽 ○ 향해요",
-     "en": ""
-    },
-    "sides": [
-     {
-      "label": "로",
-      "ko": "서울로 출발해요.",
-      "en": "I depart toward Seoul (ends in ㄹ → 로).",
-      "chip": "ㄹ 받침 방향",
-      "mean": "서울은 ㄹ 받침이라 로를 써요.",
-      "blocks": [
-       {
-        "t": "서울",
+        "t": "버스",
         "role": "장소"
        },
        {
-        "p": "로",
-        "role": "방향 조사"
+        "p": "에",
+        "role": "장소 조사"
        },
        {
-        "t": "출발해요",
-        "role": "서술어"
-       }
-      ]
-     },
-     {
-      "label": "으로",
-      "ko": "오른쪽으로 향해요.",
-      "en": "Head toward the right (ends in consonant ㄱ → 으로).",
-      "chip": "일반 받침 방향",
-      "mean": "쪽은 ㄱ 받침이라 으로를 써요.",
-      "blocks": [
-       {
-        "t": "오른쪽",
-        "role": "장소"
-       },
-       {
-        "p": "으로",
-        "role": "방향 조사"
-       },
-       {
-        "t": "향해요",
+        "t": "타요",
         "role": "서술어"
        }
       ]
@@ -6726,8 +6726,8 @@
    }
   ],
   "rule": {
-   "ko": "(으)로는 도구 · 수단 · 방향에 써요. 모음이나 ㄹ 받침 뒤에는 로, 그 밖의 받침 뒤에는 으로.",
-   "en": "(으)로 expresses tool, transport, or direction. Use 로 after vowels or ㄹ, and 으로 after all other consonants."
+   "ko": "(으)로는 도구 · 수단 · 향하는 방향, 에는 도착하는 곳 · 있는 곳에 써요. 모음이나 ㄹ 받침 뒤에는 로, 그 밖의 받침 뒤에는 으로.",
+   "en": "(으)로 is for a tool, a means or the way you head. 에 is for where you arrive or where something is. Use 로 after vowels or ㄹ, and 으로 after other consonants."
   },
   "situations": [
    {
@@ -8384,10 +8384,10 @@
     "q": "사과는 싸요. 하지만 딸기___ 비싸요.",
     "en": "Apples are cheap. But strawberries are expensive.",
     "opts": [
-     "는",
-     "를"
+     "를",
+     "는"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "Contrast between two subjects requires 은/는. 딸기 ends in a vowel, taking 는."
    },
    {
@@ -8404,10 +8404,10 @@
     "q": "오늘___ 날씨가 정말 따뜻해요.",
     "en": "As for today, the weather is really warm.",
     "opts": [
-     "은",
-     "이"
+     "이",
+     "은"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "오늘 sets the general topic of the sentence, taking 은."
    }
   ],
@@ -8638,10 +8638,10 @@
     "q": "수업은 오전 9시___ 시작해요.",
     "en": "The class begins from 9 a.m.",
     "opts": [
-     "부터",
-     "에서"
+     "에서",
+     "부터"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "Starting point in time requires 부터 (common mistake: using 에서 for time)."
    },
    {
@@ -8658,10 +8658,10 @@
     "q": "주말에 부모님 댁___ 가요.",
     "en": "I go to my parents' home on weekends.",
     "opts": [
-     "에",
-     "에서"
+     "에서",
+     "에"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "Destination of a movement verb like 가다 takes 에."
    },
    {
@@ -8678,10 +8678,10 @@
     "q": "서울역___ 걸어서 십 분 걸려요.",
     "en": "It takes ten minutes on foot to Seoul Station.",
     "opts": [
-     "까지",
-     "부터"
+     "부터",
+     "까지"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "까지 indicates the arrival limit or destination (up to / until)."
    }
   ],
@@ -8922,10 +8922,10 @@
     "q": "서랍에 볼펜 하나___ 없어요.",
     "en": "I have nothing but one ballpoint pen in the drawer.",
     "opts": [
-     "밖에",
-     "만"
+     "만",
+     "밖에"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "밖에 requires a negative ending like 없어요 (common mistake: using 만 with negative when meaning 'nothing but')."
    },
    {
@@ -8942,10 +8942,10 @@
     "q": "식탁 위에 빵___ 우유가 있어요.",
     "en": "There are bread and milk on the table.",
     "opts": [
-     "과",
-     "와"
+     "와",
+     "과"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "빵 ends with a consonant (ㅇ 받침), so 과 is used."
    },
    {
@@ -8962,10 +8962,10 @@
     "q": "어제 언니___ 영화를 봤어요.",
     "en": "Yesterday I watched a movie with my older sister.",
     "opts": [
-     "랑",
-     "이랑"
+     "이랑",
+     "랑"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "언니 ends in a vowel, so 랑 is attached directly."
    },
    {
@@ -9238,10 +9238,10 @@
     "q": "한국어가 영어___ 더 어려워요.",
     "en": "Korean is more difficult than English.",
     "opts": [
-     "보다",
-     "처럼"
+     "처럼",
+     "보다"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "보다 is attached to the baseline noun in a comparison (more than English)."
    },
    {
@@ -9258,10 +9258,10 @@
     "q": "역에서 친구를 세 시___ 만나요.",
     "en": "I meet my friend around three o'clock at the station.",
     "opts": [
-     "쯤",
-     "마다"
+     "마다",
+     "쯤"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "쯤 indicates approximation of time or amount (around 3 o'clock)."
    },
    {
@@ -9278,10 +9278,10 @@
     "q": "숟가락___ 국을 떠먹어요.",
     "en": "I eat soup with a spoon.",
     "opts": [
-     "으로",
-     "로"
+     "로",
+     "으로"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "숟가락 ends in a consonant (ㄱ 받침), taking 으로 for the tool."
    }
   ],
@@ -9526,10 +9526,10 @@
     "q": "도서관___ 책을 반납해요.",
     "en": "I return the book to the library.",
     "opts": [
-     "에",
-     "에게"
+     "에게",
+     "에"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "도서관 is a place or institution, taking 에 rather than 에게 (people/animals)."
    },
    {
@@ -9546,10 +9546,10 @@
     "q": "동생은 지금 방___ 자고 있어요.",
     "en": "My younger sibling is sleeping in the room right now.",
     "opts": [
-     "에서",
-     "에"
+     "에",
+     "에서"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "Sleeping is an activity occurring at a location, requiring 에서."
    },
    {
@@ -9566,10 +9566,10 @@
     "q": "냉장고에 우유 하나___ 안 남았어요.",
     "en": "There is nothing left in the fridge except one bottle of milk.",
     "opts": [
-     "밖에",
-     "만"
+     "만",
+     "밖에"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "When paired with a negative verb (안 남았어요), 밖에 expresses 'nothing but'."
    },
    {
@@ -9854,10 +9854,10 @@
     "q": "여름이 겨울___ 낮이 더 길어요.",
     "en": "In summer, the days are longer than in winter.",
     "opts": [
-     "보다",
-     "처럼"
+     "처럼",
+     "보다"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "겨울 takes 보다 for the comparison standard (longer than winter)."
    },
    {
@@ -9874,10 +9874,10 @@
     "q": "우리는 비행기___ 제주도에 갔어요.",
     "en": "We went to Jeju Island by plane.",
     "opts": [
-     "로",
-     "으로"
+     "으로",
+     "로"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "비행기 ends in a vowel, so 로 is used for the means of transport."
    },
    {
@@ -9894,10 +9894,10 @@
     "q": "식사 후에 따뜻한 차___ 마셔요.",
     "en": "After the meal, I drink warm tea.",
     "opts": [
-     "를",
-     "을"
+     "을",
+     "를"
     ],
-    "answer": 1,
+    "answer": 2,
     "why": "차 ends in a vowel, so it takes the object particle 를."
    }
   ],

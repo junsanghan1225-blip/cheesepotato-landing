@@ -355,22 +355,22 @@
             [
               "1주 · Week 1",
               "기본 조사: 이/가 · 은/는 · 을/를 · 의 · 에 · Core markers",
-              "1~5단원"
+              "2~6단원"
             ],
             [
               "2주 · Week 2",
               "장소 · 방향 · 함께: 에 · 에서 · 에게/한테 · 와/과 · Place, direction, with",
-              "6~10단원"
+              "9~13단원"
             ],
             [
               "3주 · Week 3",
               "도 · 만 · 밖에 · (이)나 · Also, only, choosing",
-              "11~15단원"
+              "16~20단원"
             ],
             [
               "4주 · Week 4",
               "수단 · 어림 · 견주기, 헷갈리는 조사, 최종 연습 · Ways, amounts, look-alikes, final test",
-              "16~20단원 + 최종"
+              "23~27단원 + 30~42단원"
             ]
           ]
         }
@@ -2982,7 +2982,7 @@
       },
       "sub": {
         "en": "Attached to numbers to express surprise that an amount is more than expected.",
-        "ko": "생각보다"
+        "ko": "생각보다 많다고 놀라는 느낌을 담습니다."
       },
       "sections": [
         {
@@ -4412,7 +4412,7 @@
             "en": "The difference",
             "ko": "차이"
           },
-          "text": "(으)로 shows a tool, a means of transport, a language or a direction. Use 로 after a vowel or ㄹ, and 으로 after any other consonant.\n(으)로는 도구 · 교통수단 · 언어 · 방향에 씁니다. 모음이나 ㄹ 받침 뒤에는 로, 그 밖의 받침 뒤에는 으로."
+          "text": "(으)로 shows a tool, a means of transport, a language or the way you head. 에 marks the point you arrive at or the place where something is. Use 로 after a vowel or ㄹ, and 으로 after any other consonant.\n(으)로는 도구 · 교통수단 · 언어 · 향하는 방향에, 에는 도착하는 곳 · 있는 곳에 씁니다. 모음이나 ㄹ 받침 뒤에는 로, 그 밖의 받침 뒤에는 으로."
         },
         {
           "type": "table",
@@ -4454,7 +4454,7 @@
             "en": "Watch out",
             "ko": "조심할 것"
           },
-          "text": "Words ending in ㄹ take 로: 지하철로, 서울로. All other consonants take 으로: 손으로, 오른쪽으로.\nㄹ 받침은 로(지하철로 · 연필로), 그 밖의 받침은 으로(손으로 · 오른쪽으로)."
+          "text": "Heading somewhere takes (으)로, arriving or being there takes 에: 부산으로 출발해요 · 부산에 도착해요. Words ending in ㄹ take 로: 지하철로, 서울로.\n향해 움직이면 (으)로, 도착하거나 있는 곳이면 에(부산으로 출발해요 · 부산에 도착해요). ㄹ 받침은 로(지하철로 · 서울로)."
         },
         {
           "type": "practice",
@@ -4468,8 +4468,8 @@
               "a": "로"
             },
             {
-              "q": "칼___ 잘라요. (tool)",
-              "a": "로"
+              "q": "회사___ 도착했어요. (arrival)",
+              "a": "에"
             },
             {
               "q": "손___ 먹어요. (tool)",
@@ -4480,11 +4480,11 @@
               "a": "으로"
             },
             {
-              "q": "한국어___ 말해요. (language)",
-              "a": "로"
+              "q": "가방 안___ 지갑이 있어요. (location)",
+              "a": "에"
             },
             {
-              "q": "연필___ 써요. (tool)",
+              "q": "칼___ 잘라요. (tool)",
               "a": "로"
             }
           ]
