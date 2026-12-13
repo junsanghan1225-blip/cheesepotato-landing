@@ -3939,7 +3939,10 @@ a.gp-use-src:hover { color:var(--orange); }
 /* 머리 — 제목과 검색창만(운영자 요청: 덜어내기) */
 .wd-hero { padding:4px 0 0; }
 .wd-hero-row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-.wd-h { font-size:28px; font-weight:900; letter-spacing:-.02em; margin:0 0 14px; }
+/* 화면 틀 A(운영자 2026-12-13): 쪽 제목 PC 44 · 태블릿 36 · 폰 30, 굵기 800 — 첫 화면과 같은 단계 */
+.wd-h { font-size:44px; line-height:1.2; font-weight:800; color:var(--ink); letter-spacing:-.02em; margin:0 0 14px; }
+@media (max-width:900px) { .wd-h { font-size:36px; } }
+@media (max-width:600px) { .wd-h { font-size:30px; } }
 .wd-hero-sub { margin:4px 0 14px; font-size:14px; color:var(--ink-2); }
 .wd-pills { display:flex; gap:6px; flex-shrink:0; }
 .wd-pill { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border-radius:8px; font-size:13px; background:var(--surface); border:1px solid var(--line); white-space:nowrap; }
@@ -7982,8 +7985,8 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
 .wd-lay .wd-day-w b { font-size:46px; } .wd-lay .wd-day-w span { color:var(--ink-3); font-style:italic; }
 .wd-lay .wd-day-m { color:var(--ink); font-size:17px; font-weight:600; margin:0 0 6px; }
 .wd-day-x { margin:0 0 16px; font-size:15px; } .wd-day-x small { color:var(--ink-3); font-size:13px; }
-.wd-lay .wd-day-go { flex:none; height:42px; padding:0 18px; border-radius:8px; background:var(--ink); color:var(--bg); font-weight:700; }
-.wd-lay .wd-day-say { height:42px !important; }
+.wd-lay .wd-day-go { flex:none; height:44px; padding:0 18px; border-radius:8px; background:var(--ink); color:var(--bg); font-weight:700; }
+.wd-lay .wd-day-say { height:44px !important; }   /* 단추 높이 44(화면 틀 A) */
 .wd-lay .wd-day-rest { gap:4px 16px; margin-top:16px; }
 .wd-lay .wd-day-rest button { min-height:0; padding:4px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; color:var(--ink); font-weight:700; font-size:14.5px; }
 .wd-lay .wd-day-rest button.on { border-bottom:2px solid var(--ink); } .wd-lay .wd-day-rest button.ok { color:var(--ink-3); }
