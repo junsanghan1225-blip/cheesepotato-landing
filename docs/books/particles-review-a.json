@@ -1,0 +1,437 @@
+{
+ "book": "particles-workbook",
+ "range": "1~138쪽",
+ "pdf": "build-book --yes24 --krw 13,900 (278쪽, 2026-12-13, 커밋 6e956f512)",
+ "how": "쪽마다 그림 · 글자로 보기, 정답 하나씩 맞춰 보기(정답쪽과 대조), QR 주소 확인, check-book-pdf(FAIL 0 · WARN 1). decision 칸에 고침 / 그대로 를 적는다.",
+ "count": {
+  "높음": 4,
+  "중간": 15,
+  "낮음": 34
+ },
+ "rows": [
+  {
+   "page": "2",
+   "where": "판권",
+   "problem": "「Reviewed by · 검수」 칸 이름이 두 줄로 갈라짐(검수 가 다음 줄)",
+   "fix": "칸 폭 넓히거나 「Reviewed by · 검수」 한 줄로",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "3",
+   "where": "머리말 영어",
+   "problem": "\"...은/는 vs 이/가, 에 vs 에서, and more: and the review tests mix everything.\" 쌍점(:) 자리가 어색",
+   "fix": "\"...and more, and the review tests mix everything.\"",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "6",
+   "where": "쓰는 법 2번",
+   "problem": "\"then swap, cover the Korean.\" 문장이 이어지지 않음",
+   "fix": "\"then swap and cover the Korean.\"",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "10~11",
+   "where": "목차",
+   "problem": "단원 이름이 영어·한국어 자리에 같은 글로 두 번 찍힘(예: 「N이/가 N이/가」 · 「N도 N도」) — 조사 단원 20개 모두",
+   "fix": "조사 단원은 한 번만 찍거나 영어 칸에 뜻(Subject marker 등)",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "10~11",
+   "where": "목차 · 부 이름",
+   "problem": "5부 이름이 목차·부 표지 「수단 · 어림 · 견주기」인데 29단원 미니 테스트는 「방법 · 양 · 비교」, 2부는 「기본 조사」인데 8단원은 「핵심 조사」",
+   "fix": "미니 테스트 이름을 부 이름과 같게(「5부 미니 테스트 · 수단 · 어림 · 견주기」 · 「2부 미니 테스트 · 기본 조사」)",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "14",
+   "where": "공부 계획표",
+   "problem": "1~4주 칸의 단원 번호가 「1~5단원 · 6~10 · 11~15 · 16~20단원」인데 실제 단원 번호는 02~06 · 09~13 · 16~20 · 23~27",
+   "fix": "「2~6단원 · 9~13단원 · 16~20단원 · 23~27단원 + 30~42」",
+   "level": "높음",
+   "decision": "고침"
+  },
+  {
+   "page": "16 외 조사 단원 첫 쪽",
+   "where": "단원 제목",
+   "problem": "큰 제목 「N이/가」 아래 작은 제목도 「N이/가」 — 같은 글 두 번(조사 단원 20개)",
+   "fix": "작은 제목을 뜻(Subject marker)으로 바꾸거나 빼기",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "20 외",
+   "where": "안내 문구 중복",
+   "problem": "「Model answers are in the Answer Key. Answers are in the small upside-down box below.」 — 같은 안내 두 번(한국어로 말하기 칸마다)",
+   "fix": "한 문장만: 「Answers are in the small upside-down box below and in the Answer Key.」",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "20",
+   "where": "2-9 3번 정답",
+   "problem": "「씻어줘요」",
+   "fix": "「씻어 줘요」(보조 용언 띄어 쓰기 — 책 안 다른 곳과 맞춤)",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "20",
+   "where": "2-9 2번",
+   "problem": "영어 「yellow forsythias bloom」(지금) · 정답 「피었어요」(지난)",
+   "fix": "정답을 「피어요」로 또는 영어를 「have bloomed」로",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "27",
+   "where": "3-7 6 · 7번",
+   "problem": "「어머니는 아침마다 따뜻한 녹차를 드세요」 · 「아버지는 매일 아침 따뜻한 차를 드세요」 거의 같은 문장",
+   "fix": "7번을 다른 문장으로(예: 「아버지는 주말마다 등산을 하세요」)",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "28",
+   "where": "3-8 틀린 곳 고치기",
+   "problem": "문항이 2개뿐이라 쪽 3/4 이 빔",
+   "fix": "문항을 5개로 늘리거나(2-8 처럼) 다음 칸을 이 쪽으로",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "29",
+   "where": "3-9 5번",
+   "problem": "영어 「fried rice is salty」 · 정답 「조금 짜요」",
+   "fix": "영어 「a little salty」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "35",
+   "where": "4-7 12번 영어",
+   "problem": "「I cleanly finished overdue room cleaning」 어색한 영어",
+   "fix": "「On Sunday afternoon I finally finished cleaning my messy room.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "39",
+   "where": "4-13 생각해 보기",
+   "problem": "문항이 2개(다른 단원은 3개)",
+   "fix": "3번 하나 더(예: 「밥 먹었어요? / 밥을 먹었어요?」 — 말할 때 을/를 빼기)",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "42",
+   "where": "5-5 블록 1 · 3 영어",
+   "problem": "「Here is my friend's house.」 · 「I read teacher's letter.」",
+   "fix": "「This is my friend's house.」 · 「I read the teacher's letter.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "43",
+   "where": "5-7 2번",
+   "problem": "정답 「나의 소중한 꿈」 — 5-6 「조심할 것」은 나의 → 내 가 더 자연스럽다고 가르침",
+   "fix": "문항을 「친구 ___ 소중한 꿈이에요」처럼 사람 이름으로 바꾸기",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "43",
+   "where": "5-7 7번",
+   "problem": "「이 책은 세계의 여러 역사를 담았어요」 — 한국어가 어색함",
+   "fix": "「이 책은 세계 여러 나라 ___ 역사를 담았어요」(정답 의)",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "43",
+   "where": "5-7 9번",
+   "problem": "「해줘요」",
+   "fix": "「해 줘요」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "43 · 50",
+   "where": "5-7 · 6-7 조사 채우기",
+   "problem": "12문항 정답이 모두 같은 조사(의 / 에) — 고를 것이 없어 연습이 너무 쉬움",
+   "fix": "문항 3~4개에 다른 조사(이/가 · 은/는 · 을/를)를 섞어 「무엇이 들어갈까」를 생각하게",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "44",
+   "where": "5-8 2번",
+   "problem": "정답 「우리의 약속을 지켜요」 — 보통 「우리 약속」이라 말함(5-6 과 어긋남)",
+   "fix": "다른 문장으로(예: 「This is my teacher's phone number.」 → 「선생님의 전화번호예요.」)",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "44",
+   "where": "5-10 1번 영어",
+   "problem": "「These are mother's clothes.」",
+   "fix": "「These are my mother's clothes.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "52 · 68",
+   "where": "6-11 1·4번 · 9-10 1번 보기",
+   "problem": "「① 에서」 「① 에 · 에서」 — 번호 뒤 띄어쓰기가 다른 보기(①에)와 다름",
+   "fix": "「①에서」 「①에·에서」로 맞춤",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "53",
+   "where": "6-12 3번",
+   "problem": "「어머니가 집에 계셔요」 — 맞는 말이지만 책 다른 곳은 「계세요」",
+   "fix": "「계세요」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "54",
+   "where": "6-13 2번 A",
+   "problem": "「오늘 만나요」 마침표 없음(B 는 있음)",
+   "fix": "「오늘 만나요.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "57",
+   "where": "7-2 1번",
+   "problem": "「누가 지민이에요? — 수진 씨가 지민이에요.」 사람 이름이 둘이라 뜻이 이상함(수진이 지민?)",
+   "fix": "「누가 지민 씨예요? — 저 사람이 지민 씨예요.」",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "58",
+   "where": "7-3 틀린 조사 블록 찾기",
+   "problem": "틀린 블록에 빨간 테두리가 미리 그려져 있어 정답이 보임(4문항 모두)",
+   "fix": "빨간 테두리 빼기(문제 쪽에서는 모든 조사 블록을 같은 모양으로)",
+   "level": "높음",
+   "decision": "고침"
+  },
+  {
+   "page": "58",
+   "where": "7-3 1번",
+   "problem": "「머리는 아파요」는 틀린 말이 아님(대조로 쓸 수 있음) · 블록 밑에 「주어 조사」라고 써 있어 답이 보임",
+   "fix": "「머리를 아파요」 → 고친 조사 「가」, 이름표는 「조사」로",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "60",
+   "where": "7-5 함정 라운드(종합 연습 1)",
+   "problem": "2부(이/가 · 은/는 · 을/를 · 의 · 에) 복습인데 아직 안 배운 (으)로 · 한테 · 에서 · 도가 나옴(1 · 2 · 4 · 5번)",
+   "fix": "2부 조사로 바꾸거나 이 함정 묶음을 뒤쪽 종합 연습으로 옮기기",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "65",
+   "where": "9-4 ④ 기간당 횟수",
+   "problem": "예문 「하루에 물을 자주 마셔요」 — 횟수가 없음",
+   "fix": "「하루에 물을 여덟 잔 마셔요」 / 「일주일에 두 번 운동해요」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "68",
+   "where": "9-10 1번 영어",
+   "problem": "「I drop by the market.」",
+   "fix": "「I'm going to the market.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "77",
+   "where": "10-12 1번 A",
+   "problem": "「카페에서 친구를 만나요」 마침표 없음",
+   "fix": "「…만나요.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "80 · 83",
+   "where": "11-5 · 11-11 블록 이름표",
+   "problem": "「까지」 블록 밑에 「방향 조사」 — 까지는 방향이 아니라 끝(도착) 표시",
+   "fix": "「끝 조사」 또는 「조사」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "82",
+   "where": "11-10 2번",
+   "problem": "「어디 ___ 어디까지 가요?」 정답 에서 — 「어디부터 어디까지」도 아주 흔히 쓰는 말이라 보기 ①부터도 맞음",
+   "fix": "보기를 「①에서 ②에」로 바꾸거나 문장을 「서울 ___ 부산까지 가요」로",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "87",
+   "where": "12-5 블록 2 · 4",
+   "problem": "「강아지」 블록 이름표가 「사람」 · 영어 「to older brother」",
+   "fix": "이름표 「대상」 · 「to my older brother」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "90",
+   "where": "12-11 3번 영어",
+   "problem": "「to older sister」",
+   "fix": "「to my older sister」(책 전체의 「older brother · mother」 앞 my 빠진 곳 함께)",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "97",
+   "where": "13-11 2번 이름표",
+   "problem": "「빵 ___ 우유예요」 빵 밑이 「목적어 말」 — 목적어가 아님",
+   "fix": "「말」 또는 「이을 말」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "98",
+   "where": "13-12 2번",
+   "problem": "「A 책과 연필 / B 책와 연필.」 마침표가 B 에만",
+   "fix": "둘 다 마침표 없이",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "100",
+   "where": "14-1 7번",
+   "problem": "「엄마 ___ 선물을 드렸어요 ▸ polite: to Mom」 정답 께 — 「엄마께」는 어울리지 않음(높임은 「어머니께」)",
+   "fix": "문장을 「어머니 ___ 선물을 드렸어요」로",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "102",
+   "where": "14-3 틀린 조사 블록 찾기",
+   "problem": "58쪽과 같음 — 틀린 블록 4개에 빨간 테두리가 미리 있어 정답이 보임",
+   "fix": "빨간 테두리 빼기(같은 칸이 있는 모든 종합 연습)",
+   "level": "높음",
+   "decision": "고침"
+  },
+  {
+   "page": "102",
+   "where": "14-3 2번",
+   "problem": "「집부터 도서관까지」를 틀린 것으로 둠 — 말할 때는 「집부터」도 흔히 씀",
+   "fix": "다른 문장으로(예: 「친구까지 편지를 보내요」) 또는 해설에 「글에서는 에서」 한 줄",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "104",
+   "where": "14-5 함정 라운드(종합 연습 2)",
+   "problem": "3번 밖에(18단원) · 5번 (으)로(23단원)는 아직 안 배운 조사",
+   "fix": "3부까지 배운 조사로 바꾸기",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "106",
+   "where": "3부 미니 테스트 틀린 것 3번",
+   "problem": "「월요일에서 금요일까지」를 틀린 것으로 — 실제로는 쓰는 말(「부터」가 더 자연스러울 뿐)",
+   "fix": "틀린 것이 분명한 문장으로(예: 「② 월요일에게」)",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "111",
+   "where": "16-8 3번",
+   "problem": "영어 「The weather is warm today too.」(오늘도) · 정답 「오늘은 날씨도 따뜻해요」(날씨도) — 도가 붙는 자리가 다름",
+   "fix": "정답을 「오늘도 날씨가 따뜻해요.」로",
+   "level": "중간",
+   "decision": "고침"
+  },
+  {
+   "page": "112",
+   "where": "16-10 4번 영어",
+   "problem": "「Sujin comes, and Minsu came too.」 때가 섞임",
+   "fix": "「Sujin came, and Minsu came too.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "114",
+   "where": "16-12 3번",
+   "problem": "「에도 or 만?」 — 짝이 맞지 않음(부산 ___ 가요)",
+   "fix": "「에도 or 에만?」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "117",
+   "where": "17-5 블록 4 이름표",
+   "problem": "「동생」 밑이 「주어 말」인데 뒤 조사는 「주제 조사」",
+   "fix": "「주제 말」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "122",
+   "where": "18단원 뜻",
+   "problem": "「Nothing but that: and it feels like too little.」 쌍점이 어색",
+   "fix": "「Nothing but that, and it feels like too little.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "123",
+   "where": "18-4 ④",
+   "problem": "제목 「오직 너 하나 · nobody but you」인데 예문은 「친구밖에 없어」",
+   "fix": "제목을 「오직 그 사람뿐」으로 또는 예문을 「나한테는 너밖에 없어」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "124",
+   "where": "18-5 블록 1 영어",
+   "problem": "「There is only ten minutes left.」",
+   "fix": "「There are only ten minutes left.」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "136",
+   "where": "19-13 1번 영어",
+   "problem": "「Deciding between coffee or juice」",
+   "fix": "「Deciding between coffee and juice」",
+   "level": "낮음",
+   "decision": ""
+  },
+  {
+   "page": "137",
+   "where": "20단원 첫 쪽 한국어 설명",
+   "problem": "한국어 한 줄이 「생각보다」에서 끊김(책 틀 2985줄 ko 값이 「생각보다」뿐)",
+   "fix": "「생각보다 많다고 놀라는 느낌을 담습니다.」",
+   "level": "높음",
+   "decision": "고침"
+  },
+  {
+   "page": "88",
+   "where": "12-7 5 · 7번",
+   "problem": "「고향에 계신 부모님___ 안부를 전해요」 · 「고향에 계신 부모님___ 소식을 전했어요」 거의 같은 문장",
+   "fix": "7번을 다른 문장으로(예: 「할아버지___ 전화를 드렸어요」)",
+   "level": "낮음",
+   "decision": ""
+  }
+ ]
+}

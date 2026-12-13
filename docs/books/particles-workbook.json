@@ -355,22 +355,22 @@
             [
               "1주 · Week 1",
               "기본 조사: 이/가 · 은/는 · 을/를 · 의 · 에 · Core markers",
-              "1~5단원"
+              "2~6단원"
             ],
             [
               "2주 · Week 2",
               "장소 · 방향 · 함께: 에 · 에서 · 에게/한테 · 와/과 · Place, direction, with",
-              "6~10단원"
+              "9~13단원"
             ],
             [
               "3주 · Week 3",
               "도 · 만 · 밖에 · (이)나 · Also, only, choosing",
-              "11~15단원"
+              "16~20단원"
             ],
             [
               "4주 · Week 4",
               "수단 · 어림 · 견주기, 헷갈리는 조사, 최종 연습 · Ways, amounts, look-alikes, final test",
-              "16~20단원 + 최종"
+              "23~27단원 + 30~42단원"
             ]
           ]
         }
@@ -695,7 +695,7 @@
               "a": "는"
             },
             {
-              "q": "아버지___ 매일 아침 따뜻한 차를 드세요.  (My father drinks warm tea every morning. ▸ topic)",
+              "q": "아버지___ 저녁에 신문을 읽으세요.  (My father reads the newspaper in the evening. ▸ topic)",
               "a": "는"
             },
             {
@@ -1075,7 +1075,7 @@
               "a": "의"
             },
             {
-              "q": "나___ 소중한 꿈이에요.  (It is my precious dream.)",
+              "q": "친구___ 소중한 꿈이에요.  (It is my friend's precious dream.)",
               "a": "의"
             },
             {
@@ -1095,7 +1095,7 @@
               "a": "의"
             },
             {
-              "q": "이 책은 세계___ 여러 역사를 담았어요.  (This book contains various histories of the world.)",
+              "q": "이 책은 세계 여러 나라___ 역사를 담았어요.  (This book contains the histories of many countries of the world.)",
               "a": "의"
             },
             {
@@ -1133,8 +1133,8 @@
               "a": "한국의 봄은 따뜻해요."
             },
             {
-              "q": "Let's keep our promise.",
-              "a": "우리의 약속을 지켜요."
+              "q": "It is my teacher's phone number.",
+              "a": "선생님의 전화번호예요."
             },
             {
               "q": "That person's voice is nice.",
@@ -2386,7 +2386,7 @@
             },
             {
               "q": "The weather is warm today too.",
-              "a": "오늘은 날씨도 따뜻해요."
+              "a": "오늘도 날씨가 따뜻해요."
             }
           ]
         },
@@ -2982,7 +2982,7 @@
       },
       "sub": {
         "en": "Attached to numbers to express surprise that an amount is more than expected.",
-        "ko": "생각보다"
+        "ko": "생각보다 많다고 놀라는 느낌을 담습니다."
       },
       "sections": [
         {
@@ -3807,8 +3807,8 @@
             ],
             [
               "보다",
-              "집에서 쉬는 것이 밖보다 편해요.",
-              "Resting at home is more comfortable than outside."
+              "집에서 쉬는 것이 밖에 나가는 것보다 편해요.",
+              "Resting at home is more comfortable than going out."
             ],
             [
               "보다",
@@ -3857,7 +3857,7 @@
               "a": "보다"
             },
             {
-              "q": "지하철이 시내버스___ 훨씬 정체 없이 빨라요.  (The subway is much faster than a city bus without traffic.)",
+              "q": "지하철이 시내버스___ 훨씬 빨라요.  (The subway is much faster than a city bus.)",
               "a": "보다"
             },
             {
@@ -4412,7 +4412,7 @@
             "en": "The difference",
             "ko": "차이"
           },
-          "text": "(으)로 shows a tool, a means of transport, a language or a direction. Use 로 after a vowel or ㄹ, and 으로 after any other consonant.\n(으)로는 도구 · 교통수단 · 언어 · 방향에 씁니다. 모음이나 ㄹ 받침 뒤에는 로, 그 밖의 받침 뒤에는 으로."
+          "text": "(으)로 shows a tool, a means of transport, a language or the way you head. 에 marks the point you arrive at or the place where something is. Use 로 after a vowel or ㄹ, and 으로 after any other consonant.\n(으)로는 도구 · 교통수단 · 언어 · 향하는 방향에, 에는 도착하는 곳 · 있는 곳에 씁니다. 모음이나 ㄹ 받침 뒤에는 로, 그 밖의 받침 뒤에는 으로."
         },
         {
           "type": "table",
@@ -4454,7 +4454,7 @@
             "en": "Watch out",
             "ko": "조심할 것"
           },
-          "text": "Words ending in ㄹ take 로: 지하철로, 서울로. All other consonants take 으로: 손으로, 오른쪽으로.\nㄹ 받침은 로(지하철로 · 연필로), 그 밖의 받침은 으로(손으로 · 오른쪽으로)."
+          "text": "Heading somewhere takes (으)로, arriving or being there takes 에: 부산으로 출발해요 · 부산에 도착해요. Words ending in ㄹ take 로: 지하철로, 서울로.\n향해 움직이면 (으)로, 도착하거나 있는 곳이면 에(부산으로 출발해요 · 부산에 도착해요). ㄹ 받침은 로(지하철로 · 서울로)."
         },
         {
           "type": "practice",
@@ -4468,8 +4468,8 @@
               "a": "로"
             },
             {
-              "q": "칼___ 잘라요. (tool)",
-              "a": "로"
+              "q": "회사___ 도착했어요. (arrival)",
+              "a": "에"
             },
             {
               "q": "손___ 먹어요. (tool)",
@@ -4480,11 +4480,11 @@
               "a": "으로"
             },
             {
-              "q": "한국어___ 말해요. (language)",
-              "a": "로"
+              "q": "가방 안___ 지갑이 있어요. (location)",
+              "a": "에"
             },
             {
-              "q": "연필___ 써요. (tool)",
+              "q": "칼___ 잘라요. (tool)",
               "a": "로"
             }
           ]
@@ -4942,7 +4942,7 @@
               "a": "랑"
             },
             {
-              "q": "엄마___ 선물을 드렸어요. (polite: to Mom)",
+              "q": "어머니___ 선물을 드렸어요. (polite: to Mother)",
               "a": "께"
             },
             {
@@ -5080,7 +5080,7 @@
           },
           "items": [
             {
-              "q": "이건 동생___ 우산이에요. (possessive)",
+              "q": "저건 언니___ 자전거예요. (possessive)",
               "a": "의"
             },
             {
@@ -5092,11 +5092,11 @@
               "a": "부터"
             },
             {
-              "q": "물___ 마셨어요. (only water)",
+              "q": "아침에 빵___ 먹었어요. (only bread)",
               "a": "만"
             },
             {
-              "q": "천 원___ 없어요. (only, with a negative)",
+              "q": "시간이 십 분___ 안 남았어요. (only, with a negative)",
               "a": "밖에"
             },
             {
@@ -5142,7 +5142,7 @@
               "a": "를 / 를"
             },
             {
-              "q": "연필___ 써요. (tool)",
+              "q": "가위___ 종이를 잘라요. (tool)",
               "a": "로"
             },
             {
@@ -5150,15 +5150,15 @@
               "a": "으로"
             },
             {
-              "q": "강아지___ 밥을 줘요. (animal)",
+              "q": "토끼___ 당근을 줘요. (animal)",
               "a": "한테 / 에게"
             },
             {
-              "q": "책___ 영화를 볼까요? (a book or a movie)",
+              "q": "주말에 산___ 바다에 갈까요? (the mountains or the sea)",
               "a": "이나"
             },
             {
-              "q": "저___ 학생이에요. (me too)",
+              "q": "제 동생___ 키가 커요. (my sibling too)",
               "a": "도"
             },
             {
@@ -5359,7 +5359,7 @@
       "id": "mt-2",
       "title": {
         "en": "Mini test · Part 2: Core markers",
-        "ko": "2부 미니 테스트 · 핵심 조사"
+        "ko": "2부 미니 테스트 · 기본 조사"
       },
       "sub": {
         "en": "Which core particle fits the context?",
@@ -5652,7 +5652,7 @@
             {
               "segs": [
                 "매주",
-                "월요일에서",
+                "월요일에게",
                 "금요일까지",
                 "일해요"
               ],
@@ -5660,8 +5660,8 @@
               "fix": "월요일부터",
               "en": "I work from Monday to Friday every week.",
               "why": {
-                "en": "A starting time takes 부터. 에서 marks a starting place.",
-                "ko": "시간이 시작할 때는 부터를 써요. 에서는 장소가 시작할 때 써요."
+                "en": "에게 is only for people. A starting time takes 부터.",
+                "ko": "에게는 사람에게만 써요. 시간이 시작할 때는 부터를 써요."
               }
             },
             {
@@ -5863,7 +5863,7 @@
       "id": "mt-5",
       "title": {
         "en": "Mini test · Part 5: Ways, amounts & comparing",
-        "ko": "5부 미니 테스트 · 방법 · 양 · 비교"
+        "ko": "5부 미니 테스트 · 수단 · 어림 · 견주기"
       },
       "sub": {
         "en": "로, 쯤, 처럼, 보다, 마다.",
@@ -6829,5 +6829,144 @@
       "ko": "조사 20개 · 맥락으로 익히기"
     }
   },
-  "airy": true
+  "airy": true,
+  "indexExtra": [
+    {
+      "w": "와",
+      "gloss": "and, with",
+      "units": [
+        13,
+        35
+      ]
+    },
+    {
+      "w": "과",
+      "units": [
+        35
+      ]
+    },
+    {
+      "w": "랑",
+      "gloss": "and, with (casual)",
+      "units": [
+        13,
+        35
+      ]
+    },
+    {
+      "w": "이랑",
+      "units": [
+        35
+      ]
+    },
+    {
+      "w": "하고",
+      "units": [
+        35
+      ]
+    },
+    {
+      "w": "까지",
+      "gloss": "to, until",
+      "units": [
+        11,
+        38
+      ]
+    },
+    {
+      "w": "부터",
+      "units": [
+        38
+      ]
+    },
+    {
+      "w": "께",
+      "gloss": "to (honorific)",
+      "units": [
+        12,
+        33
+      ]
+    },
+    {
+      "w": "이/가",
+      "units": [
+        30
+      ]
+    },
+    {
+      "w": "은/는",
+      "units": [
+        30
+      ]
+    },
+    {
+      "w": "에",
+      "units": [
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "w": "에서",
+      "units": [
+        32,
+        38
+      ]
+    },
+    {
+      "w": "에게",
+      "units": [
+        33
+      ]
+    },
+    {
+      "w": "한테",
+      "units": [
+        33
+      ]
+    },
+    {
+      "w": "로",
+      "units": [
+        34
+      ]
+    },
+    {
+      "w": "으로",
+      "units": [
+        34
+      ]
+    },
+    {
+      "w": "도",
+      "units": [
+        36
+      ]
+    },
+    {
+      "w": "만",
+      "units": [
+        36
+      ]
+    },
+    {
+      "w": "밖에",
+      "units": [
+        36
+      ]
+    },
+    {
+      "w": "나",
+      "units": [
+        37
+      ]
+    },
+    {
+      "w": "이나",
+      "units": [
+        37
+      ]
+    }
+  ]
 }
