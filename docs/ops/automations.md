@@ -24,3 +24,4 @@
 | 데드클릭 알림(매시간) | `tools/deadclick-alert.mjs` · `.github/workflows/deadclick-alert.yml` | analytics-daily 와 같은 `GOOGLE_SA_KEY` · `GA_PROPERTY_ID` | 기본 켜짐(끄기: 변수 `DEADCLICK_ALERT=off`, 기준: `DEAD_MIN`=5) | 오늘 GA4 dead_click 이 같은 요소 5번 넘으면 이슈 「[데드클릭 알림]」 열기 · 갱신, 없으면 닫기 |
 | 검색 유입 진단(필요할 때 한 번) | `tools/seo-diagnose.mjs` · analytics-daily 를 「diag」 체크하고 수동 실행 → 결과는 그 실행 요약 · 로그 | analytics-daily 와 같은 키 | 수동 |
 | TOPIK 쓰기 깔때기(필요할 때) | `tools/writing-funnel.mjs` · analytics-daily 를 「writing」 체크하고 수동 실행 | analytics-daily 와 같은 키 | 수동 |
+- PixelLab 픽셀 그림: tools/pixellab-icons.mjs (키 = 환경 비밀 값 api.pixellab.ai, NODE_USE_ENV_PROXY=1) → assets/pixel/
