@@ -718,24 +718,24 @@
       "hint": "Look out for irregular 받침 rules and hidden particle restrictions.",
       "items": [
         {
-          "q": "지하철___ 갈아타요.  (Consonant ㄹ trap: Choose the right form of (으)로)   (a) 지하철으로   (b) 지하철로",
-          "a": "(b) 지하철로. Even though ㄹ is a consonant, words ending in ㄹ take 로, never 으로."
+          "q": "가방___ 무거워요.  (받침 trap: 가방 ends in ㅇ)   (a) 가방가   (b) 가방이",
+          "a": "(b) 가방이. 가방 ends in a consonant (ㅇ), so the subject marker is 이, not 가."
         },
         {
-          "q": "꽃___ 물을 줘요.  (Giving water to flowers: Which particle fits?)   (a) 꽃한테   (b) 꽃에",
-          "a": "(b) 꽃에. Flowers are plants, not people or animals. Only animate beings take 에게 or 한테."
+          "q": "저는 지금 학교___ 있어요.  (Being somewhere: Which particle fits?)   (a) 학교에   (b) 학교를",
+          "a": "(a) 학교에. 있다/없다 takes 에 for the place where someone or something is."
         },
         {
           "q": "___ 왔어요?  (Who came?: Choose the natural form of who)   (a) 누구는   (b) 누가",
           "a": "(b) 누가. Who is unknown new information, which always takes 이/가 (contracted as 누가), never 는."
         },
         {
-          "q": "도서관___ 공부해요.  (Studying at the library: Choose 에 or 에서)   (a) 도서관에   (b) 도서관에서",
-          "a": "(b) 도서관에서. Studying is an active action taking place at the location, which demands 에서."
+          "q": "이건 선생님___ 가방이에요.  (It is the teacher's bag: Which particle shows whose?)   (a) 선생님의   (b) 선생님을",
+          "a": "(a) 선생님의. 의 shows who owns something: 선생님의 가방."
         },
         {
-          "q": "물___ 마실래요.  (I will drink water too: Choose the natural phrasing)   (a) 물도   (b) 물을도",
-          "a": "(a) 물도. 도 completely replaces the object marker 을/를. You cannot combine them as 물을도."
+          "q": "저는 커피___ 안 마셔요. 차는 마셔요.  (Contrast: no coffee, but tea)   (a) 커피를   (b) 커피는",
+          "a": "(b) 커피는. 은/는 sets up a contrast between two things (coffee vs tea)."
         }
       ]
     }
@@ -758,16 +758,16 @@
           "a": "(b) 두 시부터. Time points pair with 부터. 에서 is reserved for spatial starting points."
         },
         {
-          "q": "지갑에 오천 원밖에 있어요.  Why is this sentence ungrammatical in Korean?",
-          "a": "밖에 requires a negative predicate like 없어요. It can never pair with an affirmative verb like 있어요."
+          "q": "학교에서 집___ 걸어서 가요.  (From school to home: Which particle marks the end point?)   (a) 집까지   (b) 집부터",
+          "a": "(a) 집까지. 까지 marks where the trip ends. 부터 marks where something starts."
         },
         {
           "q": "아침에 밥___ 국을 먹었어요.  (Which spoken particle fits after consonant 밥?)   (a) 밥랑   (b) 밥이랑",
           "a": "(b) 밥이랑. 밥 ends in a consonant (ㅂ), so it requires 이랑. Vowel-ending nouns take 랑."
         },
         {
-          "q": "오른쪽___ 돌아가세요.  (Turn toward the right: Which indicates direction?)   (a) 오른쪽에   (b) 오른쪽으로",
-          "a": "(b) 오른쪽으로. Turning is moving along a trajectory, so directional (으)로 is required."
+          "q": "친구___ 선물을 줬어요.  (Giving to a friend: Which particle fits?)   (a) 친구에   (b) 친구에게",
+          "a": "(b) 친구에게. People and animals take 에게/한테. 에 is for places and things."
         }
       ]
     }
@@ -794,12 +794,12 @@
           "a": "(a) 책과. 책 ends in a consonant (ㄱ), so the formal connecting particle is 과, not 와."
         },
         {
-          "q": "형이 동생___ 키가 커요.  (The older brother is taller than the younger brother: Where does 보다 attach?)",
-          "a": "동생보다: 형이 동생보다 키가 커요. 보다 attaches to the standard being compared against (the younger brother)."
+          "q": "점심에 라면___ 먹을까요?  (Ramen or something: a light choice)   (a) 라면이나   (b) 라면나",
+          "a": "(a) 라면이나. 라면 ends in a consonant (ㄴ), so the choice particle is 이나. 나 comes only after a vowel."
         },
         {
-          "q": "아침___ 조깅을 해요.  (Running every single morning without fail: Which particle fits?)   (a) 아침마다   (b) 아침보다",
-          "a": "(a) 아침마다. 마다 means every or each, marking repetitive regular routines."
+          "q": "동생이 숙제를 했어요. 저___ 했어요.  (I did it too)   (a) 저도   (b) 저만",
+          "a": "(a) 저도. 도 adds one more person who did the same thing. 만 would mean only I did it."
         }
       ]
     }

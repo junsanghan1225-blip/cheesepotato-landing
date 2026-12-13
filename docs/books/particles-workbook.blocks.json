@@ -2020,7 +2020,7 @@
     "q": "어디___ 어디까지 가요? 서울에서 대전까지 가요.",
     "en": "From where to where are you going? From Seoul to Daejeon.",
     "opts": [
-     "부터",
+     "에",
      "에서"
     ],
     "answer": 2,
@@ -6042,19 +6042,19 @@
    },
    {
     "title": {
-     "ko": "집 ○ 살아요 vs 집 ○ 나왔어요",
+     "ko": "서울 ○ 살아요 vs 서울 ○ 왔어요",
      "en": ""
     },
     "sides": [
      {
       "label": "에",
-      "ko": "집에 살아요.",
-      "en": "I live at home (state of residing).",
+      "ko": "서울에 살아요.",
+      "en": "I live in Seoul (where I stay).",
       "chip": "머무는 기준 장소",
-      "mean": "집에 머물러 살고 있어요.",
+      "mean": "서울에 머물러 살고 있어요.",
       "blocks": [
        {
-        "t": "집",
+        "t": "서울",
         "role": "장소"
        },
        {
@@ -6069,13 +6069,13 @@
      },
      {
       "label": "에서",
-      "ko": "집에서 나왔어요.",
-      "en": "I came out from home (starting point).",
+      "ko": "서울에서 왔어요.",
+      "en": "I came from Seoul (starting point).",
       "chip": "출발한 곳",
-      "mean": "집에서 바깥으로 출발했어요.",
+      "mean": "서울에서 출발해서 여기로 왔어요.",
       "blocks": [
        {
-        "t": "집",
+        "t": "서울",
         "role": "장소"
        },
        {
@@ -6083,7 +6083,7 @@
         "role": "장소 조사"
        },
        {
-        "t": "나왔어요",
+        "t": "왔어요",
         "role": "서술어"
        }
       ]
@@ -8350,8 +8350,8 @@
  "rv-1": {
   "choose": [
    {
-    "q": "A: 누가 지민이에요? B: 수진 씨___ 지민이에요.",
-    "en": "A: Who is Jimin? B: Sujin is Jimin.",
+    "q": "A: 누가 지민 씨예요? B: 저 사람___ 지민 씨예요.",
+    "en": "A: Who is Jimin? B: That person is Jimin.",
     "opts": [
      "는",
      "가"
@@ -8421,8 +8421,8 @@
       "role": "주어 말"
      },
      {
-      "p": "는",
-      "role": "주어 조사",
+      "p": "를",
+      "role": "조사",
       "wrong": true,
       "right": "가"
      },
@@ -9057,8 +9057,8 @@
       "role": "사람"
      },
      {
-      "p": "만",
-      "role": "함께 조사",
+      "p": "를",
+      "role": "조사",
       "wrong": true,
       "right": "하고"
      },
@@ -9351,7 +9351,7 @@
     ]
    },
    {
-    "ko": "수진이는 일요일마다 교회를 가요.",
+    "ko": "수진이는 일요일마다 교회에 가요.",
     "en": "Sujin goes to church every Sunday.",
     "blocks": [
      {
@@ -9377,8 +9377,8 @@
       "role": "장소"
      },
      {
-      "p": "를",
-      "role": "목적 조사"
+      "p": "에",
+      "role": "장소 조사"
      },
      {
       "t": "가요",
@@ -9403,8 +9403,8 @@
       "role": "말"
      },
      {
-      "p": "보다",
-      "role": "비교 조사",
+      "p": "를",
+      "role": "조사",
       "wrong": true,
       "right": "처럼"
      },
@@ -9693,7 +9693,7 @@
       "role": "말"
      },
      {
-      "p": "와",
+      "p": "이",
       "role": "조사",
       "wrong": true,
       "right": "나"
@@ -9975,7 +9975,7 @@
       "role": "사람"
      },
      {
-      "p": "는",
+      "p": "를",
       "role": "조사",
       "wrong": true,
       "right": "의"
@@ -10015,8 +10015,8 @@
       "role": "사람"
      },
      {
-      "p": "만",
-      "role": "함께 조사",
+      "p": "를",
+      "role": "조사",
       "wrong": true,
       "right": "하고"
      },
