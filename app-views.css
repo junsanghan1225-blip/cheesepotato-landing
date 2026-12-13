@@ -7667,7 +7667,7 @@ html[data-theme="dark"] .bkw-card{background:#2a211b;color:#f4ece2}html[data-the
 .lt-mail-t { font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.45; word-break:keep-all; }
 .lt-mail-r { display:flex; gap:8px; margin-top:8px; }
 .lt-mail-r input { flex:1; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font:inherit; font-size:15px; color:var(--ink); }   /* 어두운 모드에서 흰 칸 + 연한 글자(대비 1.2)였던 것 */
-.lt-mail-r button { flex:none; padding:10px 16px; border:1px solid var(--orange); border-radius:8px; background:var(--orange); color:#1B1512; font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+.lt-mail-r button { flex:none; padding:10px 16px; border:1px solid var(--ink); border-radius:8px; background:var(--ink); color:var(--bg); font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
 .lt-mail-r button:disabled { opacity:.5; cursor:default; }
 .lt-mail-c { display:flex; gap:8px; align-items:flex-start; margin-top:8px; font-size:12.5px; line-height:1.45; color:var(--ink-3); }
 .lt-mail-c input { margin-top:2px; }
