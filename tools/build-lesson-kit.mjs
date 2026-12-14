@@ -98,67 +98,103 @@ for (const t of tests) {
 }
 if (bad.length) { console.error('레슨 키트 자료에 문제가 있다:\n  - ' + bad.join('\n  - ')); process.exit(1); }
 
-/* ── 종이(A4) 모양 — 화면에서는 폭에 맞게, 인쇄 · PDF 에서는 A4 한 장씩 ── */
+/* ── 종이(A4) 모양 — 우리 책 쪽과 같은 규칙(운영자 2026-12-14 「조금 더 우리 스타일에 가깝고 깔끔하게」)
+   · 머리글은 작은 대문자 회색 한 줄(책의 UNIT 머리글처럼), 굵은 검정 줄 없음 · 줄은 머리카락 줄(#d9d2c6)
+   · 글자는 잉크(#1d1a17), 보조 글은 #6d655c · #9a9288 두 가지만
+   · 주황은 제목 밑 짧은 막대 한 곳만 · 모서리 5px(<보기> · 짝 상자)
+   · 영어는 제목 옆 작은 한 마디로만 — 한 줄씩 따라붙지 않게 ── */
+const INK = '#1d1a17', MUTE = '#6d655c', FAINT = '#9a9288', RULE = '#d9d2c6', ORANGE = '#E8642C';
 const PAPER_CSS = `
-.lk-pg{background:#fff;color:#111;border:1px solid #d6d1c6;border-radius:5px;max-width:210mm;margin:0 auto 18px;padding:13mm 15mm 16mm;box-sizing:border-box;font:10.5pt/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;position:relative;text-align:left;word-break:keep-all}
-.lk-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:9pt;color:#333;border-bottom:1.5px solid #111;padding-bottom:5px}
-.lk-top b{color:#111}
-.lk-h1{font-size:19pt;font-weight:800;margin:9px 0 2px;line-height:1.25}
-.lk-h1 small{font-size:10pt;font-weight:500;color:#555;margin-left:8px}
-.lk-sec{margin-top:10px;break-inside:avoid}
-.lk-sec h3{font-size:11pt;margin:0 0 5px;font-weight:800;border-bottom:1px solid #bbb;padding-bottom:2px}
-.lk-sec h3 small,.lk-en{font-weight:400;color:#555;font-size:8.8pt}
-.lk-sec p{margin:0 0 3px}
-table.lk-t{border-collapse:collapse;margin:4px 0 2px;min-width:60%}
-.lk-t th,.lk-t td{border:1px solid #999;padding:3px 10px;text-align:left;font-weight:500}
-.lk-t th{background:#f2f0ec;font-weight:700}
-.lk-ex{list-style:none;padding:0;margin:0}.lk-ex li{margin:0 0 4px}
-.lk-ex .k{font-size:11.5pt;font-weight:600}
-.lk-bad{text-decoration:line-through;color:#666}
-.lk-box{border:1px solid #111;border-radius:5px;padding:9px 11px 6px;margin:9px 0 8px;position:relative}
-.lk-box>.t{position:absolute;top:-8px;left:10px;background:#fff;padding:0 5px;font-size:8.8pt;font-weight:700}
+.lk-pg{background:#fff;color:${INK};border:1px solid ${RULE};border-radius:5px;max-width:210mm;margin:0 auto 18px;padding:14mm 17mm 18mm;box-sizing:border-box;font:400 10.4pt/1.6 Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;position:relative;text-align:left;word-break:keep-all}
+.lk-pg *{box-sizing:border-box}
+.lk-run{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:7.2pt;font-weight:600;letter-spacing:.12em;color:${FAINT};padding-bottom:3mm;border-bottom:.6px solid ${RULE}}
+.lk-run b{color:${INK};font-weight:700;letter-spacing:.04em}
+.lk-name{letter-spacing:.02em;font-weight:500}
+.lk-head{margin:6mm 0 0}
+.lk-eye{font-size:8pt;font-weight:700;letter-spacing:.08em;color:${MUTE}}
+.lk-h1{font-size:22pt;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:1.5mm 0 0}
+.lk-bar{display:block;width:12mm;height:1.2mm;background:${ORANGE};margin:2.6mm 0 2.6mm}
+.lk-lead{font-size:11pt;color:${INK};margin:0}
+.lk-lead small{display:block;font-size:8.6pt;color:${MUTE};margin-top:.5mm}
+.lk-sec{margin-top:5.6mm;break-inside:avoid}
+.lk-sec>h3{display:flex;align-items:baseline;gap:2.6mm;font-size:11.2pt;font-weight:800;margin:0 0 2.4mm}
+.lk-sec>h3 .no{font-size:8pt;font-weight:700;color:${FAINT};letter-spacing:.06em;min-width:5mm}
+.lk-sec>h3 small{font-size:8pt;font-weight:500;color:${FAINT};letter-spacing:.02em}
+.lk-sec p{margin:0 0 1.4mm}
+.lk-mute{color:${MUTE}}
+.lk-pg table{min-width:0;border-collapse:collapse}
+.lk-form{width:auto;margin-top:2mm}
+.lk-form td{padding:1.1mm 6mm 1.1mm 0;border:0;border-bottom:.6px solid ${RULE};font-size:10.4pt}
+.lk-form td.v{color:${INK};font-weight:600;padding-right:0}
+.lk-form td.a{color:${FAINT};padding-right:3mm}
+.lk-form tr:first-child td{border-top:.6px solid ${RULE}}
+.lk-ex{list-style:none;padding:0;margin:0}
+.lk-ex li{display:grid;grid-template-columns:6mm 1fr;margin:0 0 1.8mm}
+.lk-ex .n{color:${FAINT};font-weight:700;font-size:9pt;padding-top:.6mm}
+.lk-ex .k{font-size:11.4pt;font-weight:600}
+.lk-ex .e{display:block;font-size:8.6pt;color:${MUTE}}
+.lk-care{list-style:none;padding:0;margin:0}
+.lk-care li{margin:0 0 2.4mm}
+.lk-care .r{display:grid;grid-template-columns:auto 1fr;gap:.6mm 3mm;margin-top:1mm;padding-left:3mm;border-left:.8mm solid ${RULE};font-size:10pt}
+.lk-care .r i{font-style:normal;font-size:7.6pt;font-weight:700;color:${FAINT};letter-spacing:.06em;padding-top:.5mm}
+.lk-care .bad{text-decoration:line-through;text-decoration-color:${FAINT};color:${MUTE}}
+.lk-pair{border:.6px solid ${RULE};border-radius:5px;padding:3.4mm 4mm;background:#faf8f3}
+.lk-pair p{margin:0 0 1.6mm}
+.lk-pair .r{display:grid;grid-template-columns:auto 1fr;gap:1mm 3mm;font-size:10pt}
+.lk-pair .r i{font-style:normal;color:${FAINT};font-weight:700;font-size:8pt;padding-top:.4mm}
 ol.lk-q{list-style:none;padding:0;margin:0}
-ol.lk-q>li{margin:0 0 6px;break-inside:avoid;display:grid;grid-template-columns:22px 1fr}
+ol.lk-q>li{display:grid;grid-template-columns:7mm 1fr;margin:0 0 2.6mm;break-inside:avoid}
 ol.lk-q>li>.n{font-weight:700}
-.lk-opts{display:flex;flex-wrap:wrap;gap:1px 18px;margin-top:2px}
-.lk-ln{display:inline-block;border-bottom:1px solid #111;min-width:42mm;height:1.1em;vertical-align:baseline}
-.lk-ln.w{min-width:0;width:calc(100% - 1.6em);height:1.5em}
-.lk-par{font-weight:500;margin-left:6px}
-.lk-foot{display:flex;justify-content:space-between;font-size:8pt;color:#777;margin-top:14px;border-top:1px solid #ddd;padding-top:4px}
-.lk-ans ol.lk-q>li{margin-bottom:3px}
-.lk-ans .lk-sec h3{font-size:10pt}
-/* 말하기 카드 — 잘라 쓰는 칸(점선) */
-.lk-cards{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:9px}
-.lk-card{border:1px dashed #888;padding:10px 12px;min-height:40mm;box-sizing:border-box;display:flex;flex-direction:column;gap:4px}
-.lk-card .n{font-size:8.5pt;color:#666;font-weight:700}
-.lk-card .q{font-size:13pt;font-weight:600;line-height:1.45}
-.lk-role{border:1px dashed #888;margin-top:10px;display:grid;grid-template-columns:1fr 1fr}
-.lk-role>div{padding:10px 12px;min-height:52mm;box-sizing:border-box}
-.lk-role>div+div{border-left:1px dashed #888}
-.lk-role h4{margin:0 0 6px;font-size:11.5pt}
-.lk-role .who{font-size:8.5pt;font-weight:700;color:#555;display:block;margin-bottom:3px}
-.lk-role p{font-size:11pt;margin:0;line-height:1.55}
-.lk-pg table{min-width:0}.lk-wt{border-collapse:collapse;width:100%}.lk-wt td{border-bottom:1px solid #bbb;padding:7px 4px 3px;vertical-align:bottom}
-.lk-wt td.k{width:30%;font-weight:600;font-size:11.5pt}.lk-wt td.no{width:7%;color:#555}
-.lk-chips{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
-@media (max-width:600px){.lk-pg{padding:16px 14px 18px;font-size:14px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:1px dashed #888}table.lk-t{min-width:0;width:100%}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}}
+.lk-opts{display:flex;flex-wrap:wrap;gap:.6mm 7mm;margin-top:1mm;color:${INK}}
+.lk-opts span{white-space:nowrap}
+.lk-ln{display:inline-block;border-bottom:.8px solid ${INK};min-width:38mm;height:1.1em;vertical-align:baseline}
+.lk-wl{display:flex;align-items:flex-end;margin-top:1mm}.lk-wl .lk-ln{flex:1;min-width:0;height:1.5em}
+.lk-ox{display:inline-block;width:9mm;height:5.2mm;border:.8px solid ${INK};border-radius:5px;vertical-align:-1.4mm;margin-left:2mm}
+.lk-arrow{color:${FAINT};margin-right:1.4mm}
+.lk-oxr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1mm 5mm}.lk-fix{display:inline-flex;align-items:flex-end;flex:1;min-width:48mm}.lk-fix .lk-ln{flex:1;min-width:0}
+.lk-box{border:.8px solid ${INK};border-radius:5px;padding:3.4mm 4mm 2.4mm;margin:3mm 0 4mm;position:relative}
+.lk-box>.t{position:absolute;top:-2.2mm;left:3.4mm;background:#fff;padding:0 1.6mm;font-size:8pt;font-weight:700;line-height:1.2}
+.lk-foot{display:flex;justify-content:space-between;font-size:7.4pt;letter-spacing:.06em;color:${FAINT};margin-top:8mm}
+.lk-foot b{color:${INK};font-weight:700}
+.lk-ans ol.lk-q>li{margin-bottom:1.6mm}
+.lk-ans .lk-sec{margin-top:5mm}
+/* 말하기 카드 — 잘라 쓰는 칸(옅은 점선) */
+.lk-cards{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm;border-top:.8px dashed #bdb5a8;border-left:.8px dashed #bdb5a8}
+.lk-card{border-right:.8px dashed #bdb5a8;border-bottom:.8px dashed #bdb5a8;padding:5mm 5mm 4mm;min-height:40mm;display:flex;flex-direction:column;gap:2.4mm}
+.lk-card .n{font-size:7.4pt;color:${FAINT};font-weight:700;letter-spacing:.1em}
+.lk-card .q{font-size:13pt;font-weight:600;line-height:1.5}
+.lk-role{border:.8px dashed #bdb5a8;margin-top:6mm;display:grid;grid-template-columns:1fr 1fr}
+.lk-role>div{padding:5mm;min-height:56mm}
+.lk-role>div+div{border-left:.8px dashed #bdb5a8}
+.lk-role .who{font-size:7.4pt;font-weight:700;color:${FAINT};letter-spacing:.1em;display:block;margin-bottom:2mm}
+.lk-role h4{margin:0 0 2.4mm;font-size:12pt;font-weight:800}
+.lk-role p{font-size:10.6pt;margin:0;line-height:1.65}
+.lk-wt{width:100%}
+.lk-wt td{border:0;border-bottom:.6px solid ${RULE};padding:3mm 1mm 1mm;vertical-align:bottom;font-size:10.4pt}
+.lk-wt td.k{width:27%;font-weight:600;font-size:11.2pt}
+.lk-wt td.no{width:6%;color:${FAINT};font-weight:700;font-size:8.6pt}
+.lk-chips{display:flex;flex-wrap:wrap;gap:1mm 7mm;font-weight:600}
+.lk-score{display:inline-block;margin-left:auto;font-size:9pt;color:${MUTE}}
+@media (max-width:600px){.lk-pg{padding:18px 16px 20px;font-size:14px}.lk-h1{font-size:26px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
-  .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.5pt;padding:13mm 15mm 16mm}
+  .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.4pt;padding:14mm 17mm 18mm}
   .lk-pg:last-child{page-break-after:auto;break-after:auto}
-  .lk-foot{position:absolute;left:15mm;right:15mm;bottom:8mm;margin:0}
-  .lk-cards{grid-template-columns:1fr 1fr}.lk-role{grid-template-columns:1fr 1fr}.lk-role>div+div{border-left:1px dashed #888;border-top:0}
+  .lk-foot{position:absolute;left:17mm;right:17mm;bottom:9mm;margin:0}
+  .lk-cards{grid-template-columns:1fr 1fr}.lk-role{grid-template-columns:1fr 1fr}.lk-role>div+div{border-left:.8px dashed #bdb5a8;border-top:0}
 }`;
 
-/* 머리 줄 — 운영자 판은 「WEEK N · 숙제」 + 학생 이름, 공개판은 이름 · 날짜 칸 */
-const topLine = (kind, o, right = '') => o.student
-  ? `<div class="lk-top"><span><b>${o.week ? `WEEK ${esc(o.week)} · ` : ''}${esc(kind)}</b>${right ? ` · ${esc(right)}` : ''}</span><span>이름 Name: <b>${esc(o.student)}</b></span></div>`
-  : `<div class="lk-top"><span><b>${esc(kind)}</b>${right ? ` · ${esc(right)}` : ''}</span><span>이름 Name ________________ &nbsp; 날짜 Date __________</span></div>`;
-const foot = (left, n, all) => `<div class="lk-foot"><span>${esc(left)}</span><span>${n} / ${all}</span></div>`;
+/* 머리 줄 — 책 머리글처럼 작은 대문자. 운영자 판은 「WEEK N · 숙제 / 이름」, 공개판은 이름 · 날짜 칸 */
+const runHead = (left, o) => `<div class="lk-run"><span>${left}</span>${o.student
+  ? `<span class="lk-name"><b>${o.week ? `WEEK ${esc(o.week)}` : ''}</b>${o.week ? ' &nbsp;·&nbsp; ' : ''}<b>${esc(o.student)}</b></span>`
+  : '<span class="lk-name">이름 ______________ &nbsp; 날짜 __________</span>'}</div>`;
+const foot = (n) => `<div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>${n}</b></span></div>`;
 const ln = (w = '') => `<span class="lk-ln${w}"></span>`;
 const blankQ = (q) => esc(q).replace(/_{3,}/g, ln());
 const levelOf = (id) => LV[POINT.get(id).lv] || ['', ''];
+const H3 = (no, ko, en = '') => `<h3><span class="no">${String(no).padStart(2, '0')}</span>${ko}${en ? ` <small>${en}</small>` : ''}</h3>`;
+const opts = (q) => `<div class="lk-opts">${q.opts.map((x, j) => `<span>${CIRC[j]} ${esc(x)}</span>`).join('')}</div>`;
 
 function meaningOf(k) {
   const p = POINT.get(k.id);
@@ -167,54 +203,56 @@ function meaningOf(k) {
 
 /* ① 숙제지 3쪽 */
 function homework(k, o = {}) {
-  const p = POINT.get(k.id), [lk, le] = levelOf(k.id), m = meaningOf(k);
-  const tag = `${lk} ${le} · ${p.cat.ko} · ${k.id}`;
-  const brand = 'everykoreans.com · 치즈감자 레슨 키트 · 창작 문항(기출 아님)';
+  const p = POINT.get(k.id), [lk] = levelOf(k.id), m = meaningOf(k);
+  const run = `LESSON KIT · ${esc(k.id)}`;
   const page1 = `<section class="lk-pg">
-${topLine('숙제 Homework', o, tag)}
-<h1 class="lk-h1">${esc(k.title.ko)}<small>${esc(k.title.en)}</small></h1>
-<div class="lk-sec"><h3>1 · 뜻 <small>Meaning</small></h3><p>${esc(m.ko)}</p><p class="lk-en">${esc(m.en)}</p></div>
-<div class="lk-sec"><h3>2 · 만들기 <small>Form</small></h3><p>${esc(k.form.rule.ko)}</p><p class="lk-en">${esc(k.form.rule.en)}</p>
-<table class="lk-t">${k.form.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>→ ${esc(b)}</td></tr>`).join('')}</table></div>
-<div class="lk-sec"><h3>3 · 예문 <small>Examples</small></h3><ol class="lk-ex">${k.examples.map((e, i) => `<li><span class="k">${CIRC[i]} ${esc(e.ko)}</span><br><span class="lk-en">${esc(e.en)}</span></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>4 · 조심 <small>Watch out</small></h3><ol class="lk-ex">${k.care.map((c) => `<li>· ${esc(c.ko)} <span class="lk-en">${esc(c.en)}</span><br>${c.bad ? `&nbsp;&nbsp;✗ <span class="lk-bad">${esc(c.bad)}</span> &nbsp;→&nbsp; ` : '&nbsp;&nbsp;'}○ ${esc(c.good)}</li>`).join('')}</ol></div>
-${k.pair ? `<div class="lk-sec"><h3>5 · 헷갈리는 짝 <small>Compare with ${esc(POINT.get(k.pair.id).name)}</small></h3><p>${esc(k.pair.ko)}</p><p class="lk-en">${esc(k.pair.en || '')}</p><ol class="lk-ex"><li>· ${esc(k.pair.a)}</li><li>· ${esc(k.pair.b)}</li></ol></div>` : ''}
-${foot(brand, 1, 2)}
+${runHead(`${run} · 정리`, o)}
+<div class="lk-head"><div class="lk-eye">${esc(lk)} · ${esc(p.cat.ko)}</div><h1 class="lk-h1">${esc(k.title.ko)}</h1><span class="lk-bar"></span>
+<p class="lk-lead">${esc(m.ko)}<small>${esc(m.en)}</small></p></div>
+<div class="lk-sec">${H3(1, '만들기', 'Form')}<p>${esc(k.form.rule.ko)}</p>
+<table class="lk-form">${k.form.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="a">→</td><td class="v">${esc(b)}</td></tr>`).join('')}</table></div>
+<div class="lk-sec">${H3(2, '예문', 'Examples')}<ol class="lk-ex">${k.examples.map((e, i) => `<li><span class="n">${i + 1}</span><span><span class="k">${esc(e.ko)}</span><span class="e">${esc(e.en)}</span></span></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(3, '조심', 'Watch out')}<ol class="lk-care">${k.care.map((c) => `<li>${esc(c.ko)}<div class="r">${c.bad ? `<i>틀림</i><span class="bad">${esc(c.bad)}</span>` : ''}<i>맞음</i><span>${esc(c.good)}</span></div></li>`).join('')}</ol></div>
+${k.pair ? `<div class="lk-sec">${H3(4, `헷갈리는 짝 · ${esc(POINT.get(k.pair.id).name)}`)}<div class="lk-pair"><p>${esc(k.pair.ko)}</p><div class="r"><i>${esc(POINT.get(k.pair.id).name)}</i><span>${esc(k.pair.a)}</span><i>${esc(k.title.ko)}</i><span>${esc(k.pair.b)}</span></div></div></div>` : ''}
+${foot(1)}
 </section>`;
   const page2 = `<section class="lk-pg">
-${topLine('숙제 Homework', o, `연습 Practice · ${k.title.ko}`)}
-<div class="lk-sec"><h3>1 · 알맞은 것을 고르세요. <small>Choose the right one.</small></h3>
-<ol class="lk-q">${k.choose.map((q, i) => `<li><span class="n">${i + 1}.</span><div>${blankQ(q.q)}<div class="lk-opts">${q.opts.map((x, j) => `<span>${CIRC[j]} ${esc(x)}</span>`).join('')}</div></div></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>2 · 맞으면 O, 틀리면 X 하고 바르게 고치세요. <small>Mark O or X. Correct the wrong ones.</small></h3>
-<ol class="lk-q">${k.ox.map((x, i) => `<li><span class="n">${i + 1}.</span><div>${esc(x.s)} <span class="lk-par">(&nbsp;&nbsp;&nbsp;&nbsp;)</span><br>→ ${ln()}</div></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>3 · 문장 연결 <small>${esc(k.connect.hint.en)}</small></h3><p>${esc(k.connect.hint.ko)}</p>
-<div class="lk-box"><span class="t">&lt;보기&gt;</span>${esc(k.connect.example.a)} + ${esc(k.connect.example.b)}<br>→ ${esc(k.connect.example.ans)}</div>
-<ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}.</span><div>${esc(x.a)} + ${esc(x.b)}<br>→ ${ln(' w')}</div></li>`).join('')}</ol></div>
-${foot('everykoreans.com · 치즈감자 레슨 키트', 2, 2)}
+${runHead(`${run} · 연습`, o)}
+<div class="lk-sec" style="margin-top:6mm">${H3(1, '알맞은 것을 고르세요.', 'Choose')}
+<ol class="lk-q">${k.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${blankQ(q.q)}${opts(q)}</div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(2, '맞으면 O, 틀리면 X 하고 바르게 고치세요.', 'O or X')}
+<ol class="lk-q">${k.ox.map((x, i) => `<li><span class="n">${i + 1}</span><div class="lk-oxr"><span>${esc(x.s)}<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span>${ln()}</span></div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(3, esc(k.connect.hint.ko), 'Join')}
+<div class="lk-box"><span class="t">&lt;보기&gt;</span>${esc(k.connect.example.a)} &nbsp;+&nbsp; ${esc(k.connect.example.b)}<br><span class="lk-arrow">→</span>${esc(k.connect.example.ans)}</div>
+<ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span><div>${esc(x.a)} &nbsp;+&nbsp; ${esc(x.b)}<div class="lk-wl"><span class="lk-arrow">→</span>${ln()}</div></div></li>`).join('')}</ol></div>
+${foot(2)}
 </section>`;
   const page3 = `<section class="lk-pg lk-ans">
-${topLine('정답 Answer key', o, k.title.ko)}
-<div class="lk-sec"><h3>1 · 고르기</h3><ol class="lk-q">${k.choose.map((q, i) => `<li><span class="n">${i + 1}.</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>2 · O/X 고치기</h3><ol class="lk-q">${k.ox.map((x, i) => `<li><span class="n">${i + 1}.</span><div>${x.ok ? 'O' : `X → ${esc(x.fix)}`} <span class="lk-en">${esc(x.why)}</span></div></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>3 · 문장 연결</h3><ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}.</span><div>${esc(x.ans)}</div></li>`).join('')}</ol></div>
-${foot('everykoreans.com · 치즈감자 레슨 키트', '정답', 1)}
+${runHead(`${run} · 정답`, o)}
+<div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
+<div class="lk-sec">${H3(1, '고르기')}<ol class="lk-q">${k.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(2, 'O / X 고치기')}<ol class="lk-q">${k.ox.map((x, i) => `<li><span class="n">${i + 1}</span><div><b>${x.ok ? 'O' : 'X'}</b>${x.ok ? '' : ` &nbsp;${esc(x.fix)}`} <span class="lk-mute">— ${esc(x.why)}</span></div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(3, '문장 연결')}<ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span><div>${esc(x.ans)}</div></li>`).join('')}</ol></div>
+${foot(3)}
 </section>`;
   return { work: page1 + page2, ans: page3 };
 }
 
 /* ③ 말하기 카드 2쪽 */
 function cards(k, o = {}) {
-  const tag = `${k.title.ko} · ${k.id}`;
+  const run = `LESSON KIT · ${esc(k.id)}`;
   return `<section class="lk-pg">
-${topLine('말하기 카드 Speaking cards', o, tag)}
-<p class="lk-en" style="margin-top:6px">대답할 때 「${esc(k.title.ko)}」를 꼭 한 번 쓰세요. Use ${esc(k.title.ko)} in every answer. 점선을 따라 잘라 쓰세요.</p>
+${runHead(`${run} · 말하기 카드`, o)}
+<div class="lk-head"><div class="lk-eye">말하기 카드 · Speaking cards</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1>
+<p class="lk-mute" style="margin-top:2mm">대답할 때 「${esc(k.title.ko)}」를 한 번 넣어서 말해요. 점선을 따라 잘라 써요.</p></div>
 <div class="lk-cards">${k.speak.map((q, i) => `<div class="lk-card"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="q">${esc(q)}</span></div>`).join('')}</div>
-${foot('everykoreans.com · 치즈감자 레슨 키트', 1, 2)}
+${foot(1)}
 </section>
 <section class="lk-pg">
-${topLine('역할극 Role-play', o, tag)}
-${k.roles.map((r, i) => `<div class="lk-role"><div><span class="who">역할극 ${i + 1} · A</span><h4>${esc(r.title.ko)} <span class="lk-en">${esc(r.title.en)}</span></h4><p>${esc(r.a)}</p></div><div><span class="who">역할극 ${i + 1} · B</span><h4>${esc(r.title.ko)}</h4><p>${esc(r.b)}</p></div></div>`).join('')}
-${foot('everykoreans.com · 치즈감자 레슨 키트', 2, 2)}
+${runHead(`${run} · 역할극`, o)}
+<div class="lk-head"><div class="lk-eye">역할극 · Role-play</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
+${k.roles.map((r, i) => `<div class="lk-role"><div><span class="who">역할극 ${i + 1} · A</span><h4>${esc(r.title.ko)}</h4><p>${esc(r.a)}</p></div><div><span class="who">역할극 ${i + 1} · B</span><h4>${esc(r.title.ko)}</h4><p>${esc(r.b)}</p></div></div>`).join('')}
+${foot(2)}
 </section>`;
 }
 
@@ -222,100 +260,111 @@ ${foot('everykoreans.com · 치즈감자 레슨 키트', 2, 2)}
 function wordTest(k, o = {}) {
   const blanks = k.words.filter((w) => w.ex);
   const half = Math.ceil(k.words.length / 2);
-  const row = (w, i) => `<td class="no">${i + 1}.</td><td class="k">${esc(w.ko)}</td><td></td>`;
+  const run = `LESSON KIT · ${esc(k.id)}`;
+  const row = (w, i) => `<td class="no">${i + 1}</td><td class="k">${esc(w.ko)}</td><td></td>`;
   const rows = Array.from({ length: half }, (_, i) => `<tr>${row(k.words[i], i)}${k.words[i + half] ? row(k.words[i + half], i + half) : '<td></td><td></td><td></td>'}</tr>`).join('');
   return { work: `<section class="lk-pg">
-${topLine('단어 테스트 Word test', o, `${k.title.ko} · ${k.id}`)}
-<div class="lk-sec"><h3>1 · 뜻을 쓰세요. <small>Write the meaning.</small></h3><table class="lk-wt">${rows}</table></div>
-<div class="lk-sec"><h3>2 · &lt;보기&gt;에서 골라 알맞게 바꿔 쓰세요. <small>Fill in the blank with a word from the box.</small></h3>
+${runHead(`${run} · 단어 테스트`, o)}
+<div class="lk-head"><div class="lk-eye">단어 테스트 · Word test</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
+<div class="lk-sec">${H3(1, '뜻을 쓰세요.', 'Meaning')}<table class="lk-wt">${rows}</table></div>
+<div class="lk-sec">${H3(2, '&lt;보기&gt;에서 골라 알맞게 바꿔 쓰세요.', 'Fill in')}
 <div class="lk-box"><span class="t">&lt;보기&gt;</span><div class="lk-chips">${blanks.map((w) => `<span>${esc(w.ko)}</span>`).join('')}</div></div>
-<ol class="lk-q">${blanks.map((w, i) => `<li><span class="n">${i + 1}.</span><div>${blankQ(w.ex)}</div></li>`).join('')}</ol></div>
-${foot('everykoreans.com · 치즈감자 레슨 키트', 1, 1)}
+<ol class="lk-q">${blanks.map((w, i) => `<li><span class="n">${i + 1}</span><div>${blankQ(w.ex)}</div></li>`).join('')}</ol></div>
+${foot(1)}
 </section>`, ans: `<section class="lk-pg lk-ans">
-${topLine('단어 테스트 정답 Answer key', o, k.title.ko)}
-<div class="lk-sec"><h3>1 · 뜻</h3><ol class="lk-q">${k.words.map((w, i) => `<li><span class="n">${i + 1}.</span><div>${esc(w.ko)} — ${esc(w.en)}</div></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>2 · 빈칸</h3><ol class="lk-q">${blanks.map((w, i) => `<li><span class="n">${i + 1}.</span><div>${esc(w.ans)} <span class="lk-en">(${esc(w.ko)})</span></div></li>`).join('')}</ol></div>
-${foot('everykoreans.com · 치즈감자 레슨 키트', '정답', 1)}
+${runHead(`${run} · 단어 정답`, o)}
+<div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
+<div class="lk-sec">${H3(1, '뜻')}<ol class="lk-q">${k.words.map((w, i) => `<li><span class="n">${i + 1}</span><div>${esc(w.ko)} <span class="lk-mute">— ${esc(w.en)}</span></div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(2, '빈칸')}<ol class="lk-q">${blanks.map((w, i) => `<li><span class="n">${i + 1}</span><div>${esc(w.ans)} <span class="lk-mute">(${esc(w.ko)})</span></div></li>`).join('')}</ol></div>
+${foot(2)}
 </section>` };
 }
 
 /* ⑤ 시험지 — 2쪽 문항 + 1쪽 정답 */
 function testSheet(t, o = {}) {
   const c = CAT.get(t.cat), names = t.points.map((id) => POINT.get(id).name).join(' · ');
-  const brand = 'everykoreans.com · 치즈감자 레슨 키트 · 창작 문항(기출 아님)';
-  const chooseLi = (q, i) => `<li><span class="n">${i + 1}.</span><div>${blankQ(q.q)}<div class="lk-opts">${q.opts.map((x, j) => `<span>${CIRC[j]} ${esc(x)}</span>`).join('')}</div></div></li>`;
+  const run = `UNIT TEST · ${esc(c.ko)}`;
   return { work: `<section class="lk-pg">
-${topLine('시험 Test', o, `${c.ko} · ${c.en}`)}
-<h1 class="lk-h1">${esc(t.title.ko)}</h1>
-<p>${esc(names)}</p>
-<p class="lk-en">20문항 · 고르기 10 · O/X 고치기 5 · 문장 쓰기 5 &nbsp;&nbsp; 점수 Score ______ / 20</p>
-<div class="lk-sec"><h3>1 · 알맞은 것을 고르세요. <small>Choose the right one. (1~10)</small></h3>
-<ol class="lk-q">${t.choose.map(chooseLi).join('')}</ol></div>
-${foot(brand, 1, 2)}
+${runHead(run, o)}
+<div class="lk-head"><div class="lk-eye">${esc(levelOf(t.points[0])[0])} · 갈래 시험 · 20문항</div><h1 class="lk-h1">${esc(c.ko)}</h1><span class="lk-bar"></span>
+<p class="lk-lead">${esc(names)}<small>고르기 10 · O/X 고치기 5 · 문장 쓰기 5 &nbsp;&nbsp;|&nbsp;&nbsp; 점수 ______ / 20</small></p></div>
+<div class="lk-sec">${H3(1, '알맞은 것을 고르세요.', '1–10')}
+<ol class="lk-q">${t.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${blankQ(q.q)}${opts(q)}</div></li>`).join('')}</ol></div>
+${foot(1)}
 </section>
 <section class="lk-pg">
-${topLine('시험 Test', o, t.title.ko)}
-<div class="lk-sec"><h3>2 · 맞으면 O, 틀리면 X 하고 바르게 고치세요. <small>(11~15)</small></h3>
-<ol class="lk-q">${t.ox.map((x, i) => `<li><span class="n">${i + 11}.</span><div>${esc(x.s)} <span class="lk-par">(&nbsp;&nbsp;&nbsp;&nbsp;)</span><br>→ ${ln()}</div></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>3 · 주어진 문법으로 문장을 쓰세요. <small>Write a sentence with the grammar. (16~20)</small></h3>
-<ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + 16}.</span><div><b>${esc(POINT.get(w.g).name)}</b> &nbsp;—&nbsp; ${esc(w.q)}<br>${ln(' w')}</div></li>`).join('')}</ol></div>
-${foot(brand, 2, 2)}
+${runHead(run, o)}
+<div class="lk-sec" style="margin-top:6mm">${H3(2, '맞으면 O, 틀리면 X 하고 바르게 고치세요.', '11–15')}
+<ol class="lk-q">${t.ox.map((x, i) => `<li><span class="n">${i + 11}</span><div class="lk-oxr"><span>${esc(x.s)}<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span>${ln()}</span></div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(3, '주어진 문법으로 문장을 쓰세요.', '16–20')}
+<ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + 16}</span><div><b>${esc(POINT.get(w.g).name)}</b> <span class="lk-mute">· ${esc(w.q)}</span><div class="lk-wl">${ln()}</div></div></li>`).join('')}</ol></div>
+${foot(2)}
 </section>`, ans: `<section class="lk-pg lk-ans">
-${topLine('정답 Answer key', o, t.title.ko)}
-<div class="lk-sec"><h3>1 · 고르기 (1~10)</h3><ol class="lk-q">${t.choose.map((q, i) => `<li><span class="n">${i + 1}.</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>2 · O/X 고치기 (11~15)</h3><ol class="lk-q">${t.ox.map((x, i) => `<li><span class="n">${i + 11}.</span><div>${x.ok ? 'O' : `X → ${esc(x.fix)}`} <span class="lk-en">${esc(x.why)}</span></div></li>`).join('')}</ol></div>
-<div class="lk-sec"><h3>3 · 문장 쓰기 (16~20) <small>예시 답 — 그 문법을 바르게 쓰면 맞아요.</small></h3><ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + 16}.</span><div>${esc(w.ans)}</div></li>`).join('')}</ol></div>
-${foot('everykoreans.com · 치즈감자 레슨 키트', '정답', 1)}
+${runHead(`${run} · 정답`, o)}
+<div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">${esc(c.ko)}</h1></div>
+<div class="lk-sec">${H3(1, '고르기', '1–10')}<ol class="lk-q">${t.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(2, 'O / X 고치기', '11–15')}<ol class="lk-q">${t.ox.map((x, i) => `<li><span class="n">${i + 11}</span><div><b>${x.ok ? 'O' : 'X'}</b>${x.ok ? '' : ` &nbsp;${esc(x.fix)}`} <span class="lk-mute">— ${esc(x.why)}</span></div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(3, '문장 쓰기', '예시 답 — 그 문법을 바르게 쓰면 맞아요')}<ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + 16}</span><div>${esc(w.ans)}</div></li>`).join('')}</ol></div>
+${foot(3)}
 </section>` };
 }
 
-/* ② 수업 화면 — 16:9 슬라이드. 글자는 슬라이드 폭(cqw)에 맞춰 커진다 → 화면 공유를 폰으로 봐도 읽힌다 */
+/* ② 수업 화면 — 16:9. 종이 쪽과 같은 규칙(작은 대문자 머리글 · 회색 보조 글 · 주황은 첫 장 막대 한 곳).
+   글자는 슬라이드 폭(cqw)에 맞춰 커진다 → 화면 공유를 폰으로 봐도 읽힌다 */
 const SLIDE_CSS = `
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#2b2622;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#111}
+html,body{margin:0;height:100%;background:#2a2622;font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:${INK}}
 .ls{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-.sl{display:none;container-type:size;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:#fbfaf7;padding:5cqw 6cqw 6cqw;position:relative;word-break:keep-all;overflow:hidden}
+.sl{display:none;container-type:size;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:#fbf9f4;padding:4.6cqw 7cqw 6cqw;position:relative;word-break:keep-all;overflow:hidden}
 .sl.on{display:block}
-.sl .tag{font-size:1.7cqw;color:#666;font-weight:600;border-bottom:.15cqw solid #111;padding-bottom:.8cqw;display:flex;justify-content:space-between}
-.sl h1{font-size:7cqw;margin:5cqw 0 1cqw;line-height:1.15}
-.sl h1 u{text-decoration:none;border-bottom:.6cqw solid #FF914D}
-.sl h2{font-size:3.6cqw;margin:2.4cqw 0 2cqw;line-height:1.2}
-.sl .big{font-size:3.3cqw;line-height:1.5;margin:0 0 1cqw}
-.sl .en{font-size:2.2cqw;color:#555;line-height:1.45;margin:0 0 1.4cqw}
-.sl table{border-collapse:collapse;font-size:2.9cqw}
-.sl td{border:.12cqw solid #999;padding:.8cqw 2.4cqw}
+.sl .run{font-size:1.25cqw;font-weight:600;letter-spacing:.14em;color:${FAINT};border-bottom:.08cqw solid ${RULE};padding-bottom:1.1cqw;display:flex;justify-content:space-between}
+.sl .eye{font-size:1.7cqw;font-weight:700;letter-spacing:.08em;color:${MUTE};margin-top:9cqw}
+.sl h1{font-size:7.4cqw;margin:1cqw 0 0;line-height:1.15;letter-spacing:-.01em}
+.sl .bar{display:block;width:5cqw;height:.55cqw;background:${ORANGE};margin:2.4cqw 0}
+.sl h2{display:flex;align-items:baseline;gap:1.6cqw;font-size:3.4cqw;margin:4cqw 0 3cqw;line-height:1.2}
+.sl h2 small{font-size:1.5cqw;font-weight:600;color:${FAINT};letter-spacing:.1em}
+.sl .big{font-size:3.1cqw;line-height:1.5;margin:0 0 1cqw}
+.sl .en{font-size:1.9cqw;color:${MUTE};line-height:1.45;margin:.4cqw 0 0}
+.sl table{border-collapse:collapse;font-size:2.8cqw;margin-top:1cqw}
+.sl td{border-bottom:.08cqw solid ${RULE};padding:1cqw 4cqw 1cqw 0}
+.sl tr:first-child td{border-top:.08cqw solid ${RULE}}
+.sl td.a{color:${FAINT};padding-right:2cqw}.sl td.v{font-weight:700}
 .sl ol{margin:0;padding:0;list-style:none}
-.sl li{font-size:2.9cqw;line-height:1.45;margin:0 0 2cqw}
-.sl li .o{font-size:2.4cqw;color:#333;display:flex;flex-wrap:wrap;gap:.4cqw 3cqw;margin-top:.4cqw}
-.sl .bad{text-decoration:line-through;color:#777}
-.sl .ans{visibility:hidden;color:#AE4710;font-weight:700}
+.sl li{display:grid;grid-template-columns:4cqw 1fr;font-size:2.8cqw;line-height:1.45;margin:0 0 2.6cqw}
+.sl li>.n{color:${FAINT};font-weight:700}
+.sl li .o{font-size:2.3cqw;display:flex;flex-wrap:wrap;gap:.4cqw 3.4cqw;margin-top:.6cqw}
+.sl .r{display:grid;grid-template-columns:auto 1fr;gap:.5cqw 2cqw;margin-top:.8cqw;padding-left:1.6cqw;border-left:.35cqw solid ${RULE};font-size:2.5cqw}
+.sl .r i{font-style:normal;font-size:1.4cqw;font-weight:700;color:${FAINT};letter-spacing:.08em;padding-top:.5cqw}
+.sl .bad{text-decoration:line-through;text-decoration-color:${FAINT};color:${MUTE}}
+.sl .ans{visibility:hidden;font-weight:700}
 .sl .ans.show{visibility:visible}
-.sl .ok-opt.show{outline:.25cqw solid #AE4710;outline-offset:.3cqw;border-radius:.4cqw}
-.sl .pg{position:absolute;right:3cqw;bottom:2.2cqw;font-size:1.6cqw;color:#888}
-.sl .help{position:absolute;left:6cqw;bottom:2.2cqw;font-size:1.5cqw;color:#999}
-.nav{position:fixed;right:10px;bottom:10px;display:flex;gap:6px;z-index:2}
-.nav button,.nav a{font:600 13px Pretendard,sans-serif;background:#fff;border:1px solid #111;border-radius:5px;padding:6px 11px;color:#111;cursor:pointer;text-decoration:none}
+.sl .ok-opt.show{text-decoration:underline;text-decoration-thickness:.25cqw;text-underline-offset:.5cqw;font-weight:700}
+.sl .pg{position:absolute;right:7cqw;bottom:2.6cqw;font-size:1.3cqw;letter-spacing:.1em;color:${FAINT}}
+.sl .help{position:absolute;left:7cqw;bottom:2.6cqw;font-size:1.2cqw;color:#b7afa3}
+.nav{position:fixed;right:10px;bottom:10px;display:flex;gap:6px;z-index:2;opacity:.35;transition:opacity .2s}.nav:hover{opacity:1}
+.nav button,.nav a{font:600 13px Pretendard,sans-serif;background:#fff;border:1px solid ${INK};border-radius:5px;padding:6px 11px;color:${INK};cursor:pointer;text-decoration:none}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:#fff;height:auto}.ls{position:static;display:block}.nav{display:none}
   .sl{display:block;width:1280px;height:720px;page-break-after:always;break-after:page}
   .sl .ans{visibility:visible}.sl .help{display:none}
-  .sl .ok-opt{outline:.25cqw solid #AE4710;outline-offset:.3cqw;border-radius:.4cqw}
+  .sl .ok-opt{text-decoration:underline;text-decoration-thickness:.25cqw;text-underline-offset:.5cqw;font-weight:700}
 }`;
 function slides(k) {
   const p = POINT.get(k.id), [lk] = levelOf(k.id), m = meaningOf(k);
-  const tag = `<div class="tag"><span>${esc(lk)} · ${esc(p.cat.ko)} · ${esc(k.id)}</span><span>치즈감자 레슨 키트</span></div>`;
+  const run = `<div class="run"><span>LESSON KIT · ${esc(k.id)}</span><span>${esc(k.title.ko)}</span></div>`;
+  const h2 = (ko, en) => `<h2>${ko}<small>${en}</small></h2>`;
   const qs = k.choose.slice(0, 3), oxs = k.ox.slice(0, 3);
   const list = [
-    `${tag}<h1><u>${esc(k.title.ko)}</u></h1><p class="big">${esc(m.ko)}</p><p class="en">${esc(m.en)}</p>`,
-    `${tag}<h2>만들기 <span class="en">Form</span></h2><p class="big">${esc(k.form.rule.ko)}</p><table>${k.form.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>→ ${esc(b)}</td></tr>`).join('')}</table>`,
-    `${tag}<h2>예문 <span class="en">Examples</span></h2><ol>${k.examples.map((e, i) => `<li>${CIRC[i]} ${esc(e.ko)}<div class="en">${esc(e.en)}</div></li>`).join('')}</ol>${k.pair ? `<p class="en" style="margin-top:2cqw">${esc(k.pair.ko)}</p><p class="big" style="font-size:2.6cqw">${esc(k.pair.a)}<br>${esc(k.pair.b)}</p>` : ''}`,
-    `${tag}<h2>조심 <span class="en">Watch out</span></h2><ol>${k.care.map((c) => `<li>${esc(c.ko)}<br>${c.bad ? `✗ <span class="bad">${esc(c.bad)}</span> → ` : ''}○ ${esc(c.good)}</li>`).join('')}</ol>`,
-    `${tag}<h2>같이 풀기 <span class="en">Choose — space shows the answer</span></h2><ol>${qs.map((q, i) => `<li>${i + 1}. ${esc(q.q)}<div class="o">${q.opts.map((x, j) => `<span${j === q.a ? ' class="ok-opt"' : ''}>${CIRC[j]} ${esc(x)}</span>`).join('')}</div></li>`).join('')}</ol>`,
-    `${tag}<h2>O일까요, X일까요? <span class="en">Right or wrong?</span></h2><ol>${oxs.map((x, i) => `<li>${i + 1}. ${esc(x.s)}<br><span class="ans">${x.ok ? 'O' : `X → ${esc(x.fix)}`}</span></li>`).join('')}</ol>`,
-    `${tag}<h2>말해 보기 <span class="en">Your turn</span></h2><ol>${k.speak.slice(0, 4).map((q) => `<li>· ${esc(q)}</li>`).join('')}</ol><p class="en">역할극: ${k.roles.map((r) => esc(r.title.ko)).join(' · ')}</p>`,
+    `<div class="run"><span>LESSON KIT · ${esc(k.id)}</span><span>EVERYKOREANS.COM</span></div><div class="eye">${esc(lk)} · ${esc(p.cat.ko)}</div><h1>${esc(k.title.ko)}</h1><span class="bar"></span><p class="big">${esc(m.ko)}</p><p class="en">${esc(m.en)}</p>`,
+    `${run}${h2('만들기', 'FORM')}<p class="big">${esc(k.form.rule.ko)}</p><table>${k.form.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="a">→</td><td class="v">${esc(b)}</td></tr>`).join('')}</table>`,
+    `${run}${h2('예문', 'EXAMPLES')}<ol>${k.examples.map((e, i) => `<li><span class="n">${i + 1}</span><span>${esc(e.ko)}<div class="en">${esc(e.en)}</div></span></li>`).join('')}</ol>${k.pair ? `<p class="en" style="margin-top:2cqw">${esc(k.pair.ko)}</p><div class="r"><i>${esc(POINT.get(k.pair.id).name)}</i><span>${esc(k.pair.a)}</span><i>${esc(k.title.ko)}</i><span>${esc(k.pair.b)}</span></div>` : ''}`,
+    `${run}${h2('조심', 'WATCH OUT')}<ol>${k.care.map((c, i) => `<li><span class="n">${i + 1}</span><span>${esc(c.ko)}<div class="r">${c.bad ? `<i>틀림</i><span class="bad">${esc(c.bad)}</span>` : ''}<i>맞음</i><span>${esc(c.good)}</span></div></span></li>`).join('')}</ol>`,
+    `${run}${h2('같이 풀기', 'CHOOSE · SPACE = ANSWER')}<ol>${qs.map((q, i) => `<li><span class="n">${i + 1}</span><span>${esc(q.q)}<div class="o">${q.opts.map((x, j) => `<span${j === q.a ? ' class="ok-opt"' : ''}>${CIRC[j]} ${esc(x)}</span>`).join('')}</div></span></li>`).join('')}</ol>`,
+    `${run}${h2('O일까요, X일까요?', 'RIGHT OR WRONG')}<ol>${oxs.map((x, i) => `<li><span class="n">${i + 1}</span><span>${esc(x.s)}<br><span class="ans">${x.ok ? 'O' : `X → ${esc(x.fix)}`}</span></span></li>`).join('')}</ol>`,
+    `${run}${h2('말해 보기', 'YOUR TURN')}<ol>${k.speak.slice(0, 4).map((q, i) => `<li><span class="n">${i + 1}</span><span>${esc(q)}</span></li>`).join('')}</ol><p class="en">역할극 · ${k.roles.map((r) => esc(r.title.ko)).join(' · ')}</p>`,
   ];
-  return list.map((h, i) => `<section class="sl${i ? '' : ' on'}">${h}<span class="help">← → 넘기기 · 스페이스 정답 · A 모두 보기 · F 전체 화면</span><span class="pg">${i + 1} / ${list.length}</span></section>`).join('\n');
+  return list.map((h, i) => `<section class="sl${i ? '' : ' on'}">${h}<span class="help">← → 넘기기 · 스페이스 정답 · A 모두 · F 전체 화면</span><span class="pg">${String(i + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}</span></section>`).join('\n');
 }
 
 /* ── 사이트 쪽 ── */

@@ -22,8 +22,7 @@
   ],
   "care": [
     { "ko": "두 일을 하는 사람이 같아야 해요. 사람이 다르면 「-는 동안」을 써요.", "en": "Both actions need the same person. With two different people, use -는 동안.", "bad": "제가 요리하면서 남편이 청소해요.", "good": "제가 요리하는 동안 남편이 청소해요." },
-    { "ko": "「-(으)면서」 앞에는 과거 「-았/었-」을 쓰지 않아요. 과거는 뒤에서 말해요.", "en": "No past -았/었- before -(으)면서. Put the past at the end.", "bad": "밥을 먹었으면서 드라마를 봤어요.", "good": "밥을 먹으면서 드라마를 봤어요." },
-    { "ko": "ㄹ 받침은 「-으면서」가 아니에요.", "en": "Stems ending in ㄹ never take -으면서.", "bad": "케이크를 만들으면서", "good": "케이크를 만들면서" }
+    { "ko": "「-(으)면서」 앞에는 과거 「-았/었-」을 쓰지 않아요. 과거는 뒤에서 말해요.", "en": "No past -았/었- before -(으)면서. Put the past at the end.", "bad": "밥을 먹었으면서 드라마를 봤어요.", "good": "밥을 먹으면서 드라마를 봤어요." }
   ],
   "pair": {
     "id": "27-1", "name": "A/V-고",

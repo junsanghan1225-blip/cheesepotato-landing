@@ -19,7 +19,7 @@
 
 ## 2. 내용은 어디서
 - **자동(우리 자료)**: 뜻 · 모양 · 조심(`sentences.js` · `grammar-en.js`), 예문(`docs/grammar-sentences.json` 30개씩), 헷갈리는 짝(`grammar-pairs.js`), 낱말(`vocab/data`).
-- **새로 쓰는 것(안티 · Claude 모델 → Claude 검토)**: O/X 틀린 문장(학생이 실제로 틀리는 것) · 문장 연결 문제 · 말하기 질문 · 역할극. 지시문 `docs/antigravity/antigravity-lesson-kit-task.md`(키트 틀 확정 뒤 씀), 결과 `docs/lesson-kit/<문법 id>.json`.
+- **새로 쓰는 것(안티 · Claude 모델 → Claude 검토)**: O/X 틀린 문장(학생이 실제로 틀리는 것) · 문장 연결 문제 · 말하기 질문 · 역할극. 지시문 antigravity-lesson-kit-task(`docs/antigravity/` 에, 키트 틀 확정 뒤 씀), 결과 `docs/lesson-kit/<문법 id>.json`.
 - 우리 예문에 어색한 말투(「-기로 하지요 · -는데요」 끝맺음, 「낫으려면」 같은 활용 오류)가 섞여 있다 — 키트에 넣을 때 고치고, 고친 것은 원본(`grammar-sentences.json`)에도 되돌린다.
 
 ## 3. 순서 (한 개 제대로 → 대량 → 깎기)
