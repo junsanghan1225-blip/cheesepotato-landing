@@ -111,6 +111,7 @@ const ASSETS = [
   'exam-room.js', 'vendor/three.module.min.js',
   /* 햄스터 OX 퀴즈(/ox/) */
   'ox.js', 'ox-questions.js', 'leave-nudge.js',  /* 시험장 · OX 에서 손님이 나갈 때 로그인 안내 한 번 */
+  'lesson-kit.js',  /* 레슨 키트 쪽(/lesson-kit/) 인쇄 단추 · 수업 화면 넘기기 — 쪽은 build-lesson-kit 이 내용 해시로 ?v= 를 붙인다 */
 ];
 /* 자국이 박히는 파일. index.html 의 script·link 와, 모듈끼리 부르는 import. */
 /* glossary.js 도 자국을 박는 자리다 — 그 안의 GLOSS_LANGS 가 언어팩 주소를
