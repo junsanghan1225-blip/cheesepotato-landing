@@ -12,8 +12,8 @@
 
    node tools/build-lesson-kit.mjs            사이트 쪽 만들기(/lesson-kit/ 목록 · /lesson-kit/<id>/ · /class/ · list.json)
    node tools/build-lesson-kit.mjs --check    자료 모양 검사 + 쪽이 자료와 같은지(CI — check-lesson-kit)
-   node tools/build-lesson-kit.mjs --pdf [id …] [--student "이름" --week N] [--out 폴더]
-       운영자용 PDF(books-out/lesson-kit/ — 저장소에 안 올림). 이름 · 주차를 주면 머리에 「WEEK N · 숙제 / 이름」이 찍힌다. */
+   node tools/build-lesson-kit.mjs --pdf [id …] [--student "이름" --week N] [--date 2026.12.20] [--out 폴더]
+       운영자용 PDF(books-out/lesson-kit/ — 저장소에 안 올림). 이름 · 주차를 주면 머리에 「WEEK N · 이름 · 날짜」가 찍힌다. 날짜는 오늘(한국 시간)이 자동, --date 로 바꾼다. */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -109,6 +109,7 @@ const PAPER_CSS = `
 .lk-run{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:7.2pt;font-weight:600;letter-spacing:.12em;color:${FAINT};padding-bottom:3mm;border-bottom:.6px solid ${RULE}}
 .lk-run b{color:${INK};font-weight:700;letter-spacing:.04em}
 .lk-name{letter-spacing:.02em;font-weight:500}
+.lk-date{display:inline-block;min-width:22mm;border-bottom:.6px solid ${FAINT};text-align:center;color:${INK};letter-spacing:.04em}.lk-date:not(:empty){border-bottom:0;min-width:0}
 .lk-head{margin:6mm 0 0}
 .lk-eye{font-size:8pt;font-weight:700;letter-spacing:.08em;color:${MUTE}}
 .lk-h1{font-size:22pt;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:1.5mm 0 0}
@@ -185,9 +186,12 @@ ol.lk-q>li>.n{font-weight:700}
 }`;
 
 /* 머리 줄 — 책 머리글처럼 작은 대문자. 운영자 판은 「WEEK N · 숙제 / 이름」, 공개판은 이름 · 날짜 칸 */
+/* 날짜는 자동(운영자 2026-12-14 「날짜는 자동으로 찍히게」): PDF 는 만든 날(한국 시간, --date 로 바꿈),
+   사이트 쪽은 lesson-kit.js 가 보는 사람의 오늘 날짜를 .lk-date 에 넣는다(빈 채로 두면 인쇄해도 빈칸) */
+const dateCell = (o) => `<span class="lk-date">${o.date ? esc(o.date) : ''}</span>`;
 const runHead = (left, o) => `<div class="lk-run"><span>${left}</span>${o.student
-  ? `<span class="lk-name"><b>${o.week ? `WEEK ${esc(o.week)}` : ''}</b>${o.week ? ' &nbsp;·&nbsp; ' : ''}<b>${esc(o.student)}</b></span>`
-  : '<span class="lk-name">이름 ______________ &nbsp; 날짜 __________</span>'}</div>`;
+  ? `<span class="lk-name"><b>${o.week ? `WEEK ${esc(o.week)}` : ''}</b>${o.week ? ' &nbsp;·&nbsp; ' : ''}<b>${esc(o.student)}</b> &nbsp;·&nbsp; ${dateCell(o)}</span>`
+  : `<span class="lk-name">이름 ______________ &nbsp; 날짜 ${dateCell(o)}</span>`}</div>`;
 const foot = (n) => `<div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>${n}</b></span></div>`;
 const ln = (w = '') => `<span class="lk-ln${w}"></span>`;
 const blankQ = (q) => esc(q).replace(/_{3,}/g, ln());
@@ -474,8 +478,9 @@ function hubPage() {
 
 /* ── 운영자용 PDF ── */
 if (PDF) {
-  const ids = argv.filter((a, i) => !a.startsWith('--') && !['--student', '--week', '--out'].includes(argv[i - 1]));
-  const o = { student: opt('--student'), week: opt('--week') };
+  const ids = argv.filter((a, i) => !a.startsWith('--') && !['--student', '--week', '--out', '--date', '--ver'].includes(argv[i - 1]));
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.');   // 한국 시간 오늘
+  const o = { student: opt('--student'), week: opt('--week'), date: opt('--date') || today };
   const out = path.resolve(ROOT, opt('--out') || 'books-out/lesson-kit');
   fs.mkdirSync(out, { recursive: true });
   const VER = opt('--ver') || '0.3';   // 파일 이름 버전 — 모양을 바꿀 때 올린다
