@@ -2222,14 +2222,16 @@ body.hlp-open { overflow:hidden; }
   .hm-today2 .hm-today-l p { font-size:22px; }
 }
 /* ══ 화면 틀 시안 「A」(운영자 2026-12-13, docs/plans/web-frame.md 0장) ══
-   쪽 제목 PC 44 · 폰 30, 단추 한 모양 = 높이 44 · 모서리 8 · 눌린 그림자 없음. 주황 채움은 첫 단추 하나만, 나머지는 검정 · 테두리 1px */
+   쪽 제목 PC 44 · 폰 30, 단추 한 모양 = 높이 44 · 모서리 8 · 눌린 그림자 없음. 주황 채움은 첫 단추 하나만,
+   보조 단추는 「깃허브식」(옅은 잉크 면 + 옅은 테두리, --btn2-* 는 app-views.css — 운영자 2026-12-14 「깃허브식으로 맞추고」) */
 .hd-links { display:flex; gap:2px; margin-left:auto; }
 .hd-links a { padding:8px 12px; border-radius:5px; color:var(--ink-2); font-size:15px; font-weight:600; line-height:1.2; text-decoration:none; }
 .hd-links a:hover { color:var(--ink); background:var(--line); }
 @media (max-width:900px) { .hd-links { display:none; } }
 .hero.hero-steps h1 { font-size:44px; line-height:1.2; letter-spacing:-.02em; }
 .hero.hero-steps .hero-go, .hero.hero-steps .hero-go2, .hm-today2 .hm-today-l a { min-height:44px; border-radius:8px; box-shadow:none; font-weight:700; }
-.hero.hero-steps .hero-go2, .hm-today2 .hm-today-l a { border:1px solid var(--ink); background:transparent; color:var(--ink); }
+.hero.hero-steps .hero-go2, .hm-today2 .hm-today-l a { border:1px solid var(--btn2-bd); background:var(--btn2-bg); color:var(--ink); font-weight:600; }
+.hero.hero-steps .hero-go2:hover, .hm-today2 .hm-today-l a:hover { background:var(--btn2-hv); }
 .hero.hero-steps .hero-go:active, .hero.hero-steps .hero-go2:active { transform:none; }
 @media (max-width:900px) { .hero.hero-steps h1 { font-size:36px; } }
 @media (max-width:600px) { .hero.hero-steps h1 { font-size:30px; } }</style>
