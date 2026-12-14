@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* 레슨 키트 — docs/lesson-kit/<문법 id>.json 하나로 수업 · 숙제 자료 네 가지 + 갈래 시험지(docs/lesson-kit/test-<갈래>.json).
    계획 docs/plans/lesson-kit.md(운영자 2026-12-14 「프레플리 수업 자료 대량으로 · 디테일하게」).
-   ① 숙제지 A4 — 1쪽 문법 정리(뜻 · 만들기 · 예문 2 · 조심 · 헷갈리는 짝) / 2쪽 연습(고르기 · 문장 연결 — O/X 는 운영자 2026-12-14 「빼」) / 3쪽 정답
+   ① 숙제지 A4 2쪽 — 1쪽 문법 정리(뜻 · 만들기 · 예문 2 · 조심 · 헷갈리는 짝) / 2쪽 연습(고르기 · 문장 연결 — O/X 는 운영자 2026-12-14 「빼」) + 아래에 거꾸로 정답
    ② 수업 화면 16:9 슬라이드 6장(/lesson-kit/<id>/class/ — ← → 넘기기, 스페이스로 정답 하나씩)
    ③ 말하기 카드 — 질문 8~12 + 역할극 2(A4, 잘라 쓰는 카드)
    ④ 단어 테스트 — 뜻 쓰기 + 빈칸(<보기>), 정답 쪽 따로
@@ -157,6 +157,15 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-foot{display:flex;justify-content:space-between;font-size:7.4pt;letter-spacing:.06em;color:${FAINT};margin-top:8mm}
 .lk-foot b{color:${INK};font-weight:700}
 .lk-ans ol.lk-q>li{margin-bottom:1.6mm}
+/* 거꾸로 넣는 정답(2쪽 아래) — 옅은 바탕 상자 · 두 칸. 돌리면 위쪽 점선이 자르는 선처럼 보인다 */
+.lk-flip{transform:rotate(180deg);margin-top:9mm;background:#faf8f3;border:.6px solid ${RULE};border-radius:8px;padding:3.4mm 4.6mm 3.6mm;font-size:8.8pt;line-height:1.5;color:${INK}}
+.lk-flip-h{display:flex;align-items:baseline;gap:3mm;padding-bottom:2mm;margin-bottom:2.4mm;border-bottom:.6px dashed #bdb5a8}
+.lk-flip-h b{font-size:10pt;font-weight:800}
+.lk-flip-h span{font-size:7pt;font-weight:600;letter-spacing:.12em;color:${FAINT}}
+.lk-flip-c{display:grid;grid-template-columns:38% 1fr;gap:0 7mm}
+.lk-flip-t{font-size:7.6pt;font-weight:700;color:${MUTE};letter-spacing:.06em;margin-bottom:1mm}
+.lk-flip ol{list-style:none;margin:0;padding:0}.lk-flip li{display:grid;grid-template-columns:4.4mm 1fr;margin:0 0 .5mm}
+.lk-flip li .n{color:${FAINT};font-weight:700}
 .lk-ans .lk-sec{margin-top:5mm}
 /* 말하기 카드 — 잘라 쓰는 칸(옅은 점선) */
 .lk-cards{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm;border-top:.8px dashed #bdb5a8;border-left:.8px dashed #bdb5a8}
@@ -175,13 +184,14 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-wt td.no{width:6%;color:${FAINT};font-weight:700;font-size:8.6pt}
 .lk-chips{display:flex;flex-wrap:wrap;gap:1mm 7mm;font-weight:600}
 .lk-score{display:inline-block;margin-left:auto;font-size:9pt;color:${MUTE}}
-@media (max-width:600px){.lk-pg{padding:18px 16px 20px;font-size:14px}.lk-h1{font-size:26px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
+@media (max-width:600px){.lk-flip-c{grid-template-columns:1fr;gap:3mm}.lk-pg{padding:18px 16px 20px;font-size:14px}.lk-h1{font-size:26px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
   .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.4pt;padding:14mm 17mm 16mm}
   .lk-pg:last-child{page-break-after:auto;break-after:auto}
   .lk-foot{position:absolute;left:17mm;right:17mm;bottom:9mm;margin:0}
+  .lk-flip{position:absolute;left:17mm;right:17mm;bottom:16mm;margin:0}
   .lk-cards{grid-template-columns:1fr 1fr}.lk-role{grid-template-columns:1fr 1fr}.lk-role>div+div{border-left:.8px dashed #bdb5a8;border-top:0}
 }`;
 
@@ -226,16 +236,13 @@ ${runHead(`${run} · 연습`, o)}
 <div class="lk-sec">${H3(2, esc(k.connect.hint.ko), 'Join')}
 <div class="lk-box"><span class="t">&lt;보기&gt;</span>${esc(k.connect.example.a)} &nbsp;+&nbsp; ${esc(k.connect.example.b)}<br><span class="lk-arrow">→</span>${esc(k.connect.example.ans)}</div>
 <ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span><div>${esc(x.a)} &nbsp;+&nbsp; ${esc(x.b)}<div class="lk-wl"><span class="lk-arrow">→</span>${ln()}</div></div></li>`).join('')}</ol></div>
+<div class="lk-flip" aria-label="정답(거꾸로)"><div class="lk-flip-h"><b>정답</b><span>ANSWER KEY · ${esc(k.title.ko)}</span></div>
+<div class="lk-flip-c"><div><div class="lk-flip-t">1 · 고르기</div><ol>${k.choose.map((q, i) => `<li><span class="n">${i + 1}</span>${CIRC[q.a]} ${esc(q.opts[q.a])}</li>`).join('')}</ol></div>
+<div><div class="lk-flip-t">2 · 문장 연결</div><ol>${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span>${esc(x.ans)}</li>`).join('')}</ol></div></div></div>
 ${foot(2)}
 </section>`;
-  const page3 = `<section class="lk-pg lk-ans">
-${runHead(`${run} · 정답`, o)}
-<div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
-<div class="lk-sec">${H3(1, '고르기')}<ol class="lk-q">${k.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(2, '문장 연결')}<ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span><div>${esc(x.ans)}</div></li>`).join('')}</ol></div>
-${foot(3)}
-</section>`;
-  return { work: page1 + page2, ans: page3 };
+  /* 정답은 따로 쪽을 두지 않고 2쪽 아래에 거꾸로(운영자 2026-12-14 「정답은 2페이지로 뒤집어서 · 예쁘게」) — 종이를 돌려야 보인다 */
+  return { work: page1 + page2, ans: '' };
 }
 
 /* ③ 말하기 카드 2쪽 */
@@ -411,7 +418,6 @@ function kitPage(k) {
 <div class="lk-btns">
   <a class="dark" href="/lesson-kit/${k.id}/class/">수업 화면 열기 · Class slides</a>
   <button type="button" data-print="hw">숙제지 인쇄 · Homework</button>
-  <button type="button" data-print="hw-ans">숙제 정답 · Answers</button>
   <button type="button" data-print="cards">말하기 카드 · Speaking cards</button>
   <button type="button" data-print="words">단어 테스트 · Word test</button>
   <button type="button" data-print="words-ans">단어 정답</button>
@@ -419,8 +425,6 @@ function kitPage(k) {
 <div class="lk-docs">
 <h2>① 숙제지 Homework</h2>
 <div class="lk-doc" data-doc="hw">${hw.work}</div>
-<h2>정답 Answer key</h2>
-<div class="lk-doc" data-doc="hw-ans">${hw.ans}</div>
 <h2>③ 말하기 카드 Speaking cards</h2>
 <div class="lk-doc" data-doc="cards">${cards(k)}</div>
 <h2>④ 단어 테스트 Word test</h2>
@@ -509,7 +513,7 @@ if (PDF) {
   }
   for (const k of kits.filter((k) => !ids.length || ids.includes(k.id))) {
     const t = slug(k.title.ko), hw = homework(k, o), wt = wordTest(k, o);
-    await toPdf(hw.work + hw.ans, name(k.id, t, '숙제지'));
+    await toPdf(hw.work, name(k.id, t, '숙제지'));
     await toPdf(cards(k, o), name(k.id, t, '말하기카드'));
     await toPdf(wt.work + wt.ans, name(k.id, t, '단어테스트'));
     await toPdf(`<div class="ls">${slides(k)}</div>`, name(k.id, t, '수업화면'), SLIDE_CSS);

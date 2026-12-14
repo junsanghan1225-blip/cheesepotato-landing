@@ -76,6 +76,15 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-foot{display:flex;justify-content:space-between;font-size:7.4pt;letter-spacing:.06em;color:#9a9288;margin-top:8mm}
 .lk-foot b{color:#1d1a17;font-weight:700}
 .lk-ans ol.lk-q>li{margin-bottom:1.6mm}
+/* 거꾸로 넣는 정답(2쪽 아래) — 옅은 바탕 상자 · 두 칸. 돌리면 위쪽 점선이 자르는 선처럼 보인다 */
+.lk-flip{transform:rotate(180deg);margin-top:9mm;background:#faf8f3;border:.6px solid #d9d2c6;border-radius:8px;padding:3.4mm 4.6mm 3.6mm;font-size:8.8pt;line-height:1.5;color:#1d1a17}
+.lk-flip-h{display:flex;align-items:baseline;gap:3mm;padding-bottom:2mm;margin-bottom:2.4mm;border-bottom:.6px dashed #bdb5a8}
+.lk-flip-h b{font-size:10pt;font-weight:800}
+.lk-flip-h span{font-size:7pt;font-weight:600;letter-spacing:.12em;color:#9a9288}
+.lk-flip-c{display:grid;grid-template-columns:38% 1fr;gap:0 7mm}
+.lk-flip-t{font-size:7.6pt;font-weight:700;color:#6d655c;letter-spacing:.06em;margin-bottom:1mm}
+.lk-flip ol{list-style:none;margin:0;padding:0}.lk-flip li{display:grid;grid-template-columns:4.4mm 1fr;margin:0 0 .5mm}
+.lk-flip li .n{color:#9a9288;font-weight:700}
 .lk-ans .lk-sec{margin-top:5mm}
 /* 말하기 카드 — 잘라 쓰는 칸(옅은 점선) */
 .lk-cards{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm;border-top:.8px dashed #bdb5a8;border-left:.8px dashed #bdb5a8}
@@ -94,13 +103,14 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-wt td.no{width:6%;color:#9a9288;font-weight:700;font-size:8.6pt}
 .lk-chips{display:flex;flex-wrap:wrap;gap:1mm 7mm;font-weight:600}
 .lk-score{display:inline-block;margin-left:auto;font-size:9pt;color:#6d655c}
-@media (max-width:600px){.lk-pg{padding:18px 16px 20px;font-size:14px}.lk-h1{font-size:26px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
+@media (max-width:600px){.lk-flip-c{grid-template-columns:1fr;gap:3mm}.lk-pg{padding:18px 16px 20px;font-size:14px}.lk-h1{font-size:26px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
   .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.4pt;padding:14mm 17mm 16mm}
   .lk-pg:last-child{page-break-after:auto;break-after:auto}
   .lk-foot{position:absolute;left:17mm;right:17mm;bottom:9mm;margin:0}
+  .lk-flip{position:absolute;left:17mm;right:17mm;bottom:16mm;margin:0}
   .lk-cards{grid-template-columns:1fr 1fr}.lk-role{grid-template-columns:1fr 1fr}.lk-role>div+div{border-left:.8px dashed #bdb5a8;border-top:0}
 }
 @media print{body>*:not(main),main>*:not(.lk-docs),.lk-docs>h2,.lk-doc:not(.on){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}}
@@ -117,7 +127,6 @@ ol.lk-q>li>.n{font-weight:700}
 <div class="lk-btns">
   <a class="dark" href="/lesson-kit/28-6/class/">수업 화면 열기 · Class slides</a>
   <button type="button" data-print="hw">숙제지 인쇄 · Homework</button>
-  <button type="button" data-print="hw-ans">숙제 정답 · Answers</button>
   <button type="button" data-print="cards">말하기 카드 · Speaking cards</button>
   <button type="button" data-print="words">단어 테스트 · Word test</button>
   <button type="button" data-print="words-ans">단어 정답</button>
@@ -141,15 +150,10 @@ ol.lk-q>li>.n{font-weight:700}
 <div class="lk-sec"><h3><span class="no">2</span>앞 문장에 「-(으)면서」를 붙여 한 문장으로 쓰세요. <small>Join</small></h3>
 <div class="lk-box"><span class="t">&lt;보기&gt;</span>라디오를 들어요. &nbsp;+&nbsp; 청소해요.<br><span class="lk-arrow">→</span>라디오를 들으면서 청소해요.</div>
 <ol class="lk-q"><li><span class="n">1</span><div>커피를 마셔요. &nbsp;+&nbsp; 신문을 읽어요.<div class="lk-wl"><span class="lk-arrow">→</span><span class="lk-ln"></span></div></div></li><li><span class="n">2</span><div>노래를 불러요. &nbsp;+&nbsp; 샤워를 해요.<div class="lk-wl"><span class="lk-arrow">→</span><span class="lk-ln"></span></div></div></li><li><span class="n">3</span><div>음악을 들었어요. &nbsp;+&nbsp; 집까지 걸었어요.<div class="lk-wl"><span class="lk-arrow">→</span><span class="lk-ln"></span></div></div></li><li><span class="n">4</span><div>친구와 이야기해요. &nbsp;+&nbsp; 공원을 산책해요.<div class="lk-wl"><span class="lk-arrow">→</span><span class="lk-ln"></span></div></div></li></ol></div>
+<div class="lk-flip" aria-label="정답(거꾸로)"><div class="lk-flip-h"><b>정답</b><span>ANSWER KEY · V-(으)면서</span></div>
+<div class="lk-flip-c"><div><div class="lk-flip-t">1 · 고르기</div><ol><li><span class="n">1</span>② 들으면서</li><li><span class="n">2</span>① 울면서</li><li><span class="n">3</span>③ 마시면서</li><li><span class="n">4</span>④ 만들면서</li><li><span class="n">5</span>② 저는 TV를 보면서 숙제를 해요.</li></ol></div>
+<div><div class="lk-flip-t">2 · 문장 연결</div><ol><li><span class="n">1</span>커피를 마시면서 신문을 읽어요.</li><li><span class="n">2</span>노래를 부르면서 샤워를 해요.</li><li><span class="n">3</span>음악을 들으면서 집까지 걸었어요.</li><li><span class="n">4</span>친구와 이야기하면서 공원을 산책해요.</li></ol></div></div></div>
 <div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>2</b></span></div>
-</section></div>
-<h2>정답 Answer key</h2>
-<div class="lk-doc" data-doc="hw-ans"><section class="lk-pg lk-ans">
-<div class="lk-run"><span>LESSON KIT · 28-6 · 정답</span><span class="lk-name">이름 ______________ &nbsp; 날짜 <span class="lk-date"></span></span></div>
-<div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">V-(으)면서</h1></div>
-<div class="lk-sec"><h3><span class="no">1</span>고르기</h3><ol class="lk-q"><li><span class="n">1</span><div>② 들으면서</div></li><li><span class="n">2</span><div>① 울면서</div></li><li><span class="n">3</span><div>③ 마시면서</div></li><li><span class="n">4</span><div>④ 만들면서</div></li><li><span class="n">5</span><div>② 저는 TV를 보면서 숙제를 해요.</div></li></ol></div>
-<div class="lk-sec"><h3><span class="no">2</span>문장 연결</h3><ol class="lk-q"><li><span class="n">1</span><div>커피를 마시면서 신문을 읽어요.</div></li><li><span class="n">2</span><div>노래를 부르면서 샤워를 해요.</div></li><li><span class="n">3</span><div>음악을 들으면서 집까지 걸었어요.</div></li><li><span class="n">4</span><div>친구와 이야기하면서 공원을 산책해요.</div></li></ol></div>
-<div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>3</b></span></div>
 </section></div>
 <h2>③ 말하기 카드 Speaking cards</h2>
 <div class="lk-doc" data-doc="cards"><section class="lk-pg">

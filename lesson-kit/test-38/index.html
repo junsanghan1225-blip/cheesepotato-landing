@@ -76,6 +76,15 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-foot{display:flex;justify-content:space-between;font-size:7.4pt;letter-spacing:.06em;color:#9a9288;margin-top:8mm}
 .lk-foot b{color:#1d1a17;font-weight:700}
 .lk-ans ol.lk-q>li{margin-bottom:1.6mm}
+/* 거꾸로 넣는 정답(2쪽 아래) — 옅은 바탕 상자 · 두 칸. 돌리면 위쪽 점선이 자르는 선처럼 보인다 */
+.lk-flip{transform:rotate(180deg);margin-top:9mm;background:#faf8f3;border:.6px solid #d9d2c6;border-radius:8px;padding:3.4mm 4.6mm 3.6mm;font-size:8.8pt;line-height:1.5;color:#1d1a17}
+.lk-flip-h{display:flex;align-items:baseline;gap:3mm;padding-bottom:2mm;margin-bottom:2.4mm;border-bottom:.6px dashed #bdb5a8}
+.lk-flip-h b{font-size:10pt;font-weight:800}
+.lk-flip-h span{font-size:7pt;font-weight:600;letter-spacing:.12em;color:#9a9288}
+.lk-flip-c{display:grid;grid-template-columns:38% 1fr;gap:0 7mm}
+.lk-flip-t{font-size:7.6pt;font-weight:700;color:#6d655c;letter-spacing:.06em;margin-bottom:1mm}
+.lk-flip ol{list-style:none;margin:0;padding:0}.lk-flip li{display:grid;grid-template-columns:4.4mm 1fr;margin:0 0 .5mm}
+.lk-flip li .n{color:#9a9288;font-weight:700}
 .lk-ans .lk-sec{margin-top:5mm}
 /* 말하기 카드 — 잘라 쓰는 칸(옅은 점선) */
 .lk-cards{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm;border-top:.8px dashed #bdb5a8;border-left:.8px dashed #bdb5a8}
@@ -94,13 +103,14 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-wt td.no{width:6%;color:#9a9288;font-weight:700;font-size:8.6pt}
 .lk-chips{display:flex;flex-wrap:wrap;gap:1mm 7mm;font-weight:600}
 .lk-score{display:inline-block;margin-left:auto;font-size:9pt;color:#6d655c}
-@media (max-width:600px){.lk-pg{padding:18px 16px 20px;font-size:14px}.lk-h1{font-size:26px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
+@media (max-width:600px){.lk-flip-c{grid-template-columns:1fr;gap:3mm}.lk-pg{padding:18px 16px 20px;font-size:14px}.lk-h1{font-size:26px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
   .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.4pt;padding:14mm 17mm 16mm}
   .lk-pg:last-child{page-break-after:auto;break-after:auto}
   .lk-foot{position:absolute;left:17mm;right:17mm;bottom:9mm;margin:0}
+  .lk-flip{position:absolute;left:17mm;right:17mm;bottom:16mm;margin:0}
   .lk-cards{grid-template-columns:1fr 1fr}.lk-role{grid-template-columns:1fr 1fr}.lk-role>div+div{border-left:.8px dashed #bdb5a8;border-top:0}
 }
 @media print{body>*:not(main),main>*:not(.lk-docs),.lk-docs>h2,.lk-doc:not(.on){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}}
