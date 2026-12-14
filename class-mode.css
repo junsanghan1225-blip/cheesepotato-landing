@@ -1,0 +1,95 @@
+/* 수업 모드(class-mode.js) — 화면 공유용 16:9 한 장. 「선생님의 워크북」: 종이 바탕 · 검정 잉크 · 주황은 지금 짚는 곳 한 군데 · 얇은 줄 · 작은 모서리.
+   글자 크기는 화면 상자 너비를 따라 커지고 작아진다(cqw) — 1280×720 에서 본문 30px. 학생이 폰으로 공유 화면을 봐도 읽히게. */
+body.cm-on { overflow: hidden; }
+/* 정적 쪽(page.css)은 h2 · p · li · th · td 에 크기 · 줄 · 바탕을 바로 준다 — 수업 화면 안에서는 지운다.
+   한 클래스 무게(.cm + :where)라 아래 이 파일의 규칙이 다시 덮고, 쪽의 맨 요소 규칙은 이긴다. 그래서 이 줄은 맨 위에 둔다. */
+.cm :where(h1, h2, h3, p, ol, ul, li, table, thead, tbody, tr, th, td, small) {
+  margin: 0; padding: 0; border: 0; background: none; font-size: inherit; font-weight: inherit; line-height: inherit;
+  letter-spacing: normal; color: inherit; min-width: 0; max-width: none; white-space: normal; text-align: inherit;
+}
+.cm {
+  --cm-paper: #FBF8F1; --cm-ink: #1B1512; --cm-ink2: #4E3E31; --cm-ink3: #8C7A66; --cm-line: rgba(27,21,18,.16);
+  --cm-or: #D9682B; --cm-ok: #2F7A4A; --cm-no: #C43D34; --cm-mk: rgba(245,196,60,.6);
+  position: fixed; inset: 0; z-index: 2147483000; background: #2A2420;
+  display: grid; place-items: center; color: var(--cm-ink);
+}
+.cm-stage {
+  container-type: size; position: relative;
+  width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16));
+  background: var(--cm-paper); display: flex; flex-direction: column; overflow: hidden;
+}
+/* 세로 화면(폰)에서는 16:9 상자가 너무 작아진다 — 화면 전체를 쓴다 */
+@media (orientation: portrait) { .cm-stage { width: 100vw; height: 100vh; } }
+.cm-stage > * { font-size: 2.35cqw; }
+@media (orientation: portrait) { .cm-stage > * { font-size: 4.6cqw; } }
+
+.cm-top { display: flex; justify-content: space-between; gap: 1em; padding: .7em 1.6em .3em; font-size: 1.25cqw; color: var(--cm-ink3); border-bottom: 1px solid var(--cm-line); }
+@media (orientation: portrait) { .cm-top { font-size: 3cqw; } }
+.cm-body { flex: 1; min-height: 0; overflow: auto; padding: .9em 1.6em .6em; }
+.cm-bar { display: flex; align-items: center; gap: .5em; padding: .45em 1.2em; border-top: 1px solid var(--cm-line); font-size: 1.1cqw; }
+@media (orientation: portrait) { .cm-bar { font-size: 3cqw; flex-wrap: wrap; } }
+.cm-gap { flex: 1; }
+.cm-count { color: var(--cm-ink3); font-variant-numeric: tabular-nums; min-width: 4em; text-align: center; }
+.cm-btn { font: inherit; color: var(--cm-ink2); background: transparent; border: 1px solid var(--cm-line); border-radius: 5px; padding: .25em .7em; cursor: pointer; }
+.cm-btn:hover:not([disabled]) { border-color: var(--cm-ink); color: var(--cm-ink); }
+.cm-btn[disabled] { opacity: .35; cursor: default; }
+
+.cm-tag { display: inline-block; align-self: flex-start; font-size: .55em; letter-spacing: .04em; color: var(--cm-ink3); border: 1px solid var(--cm-line); border-radius: 5px; padding: .1em .55em; }
+.cm-h1 { font-size: 2.6em; line-height: 1.15; margin: .35em 0 .3em; font-weight: 800; border-left: .12em solid var(--cm-or); padding-left: .35em; }
+.cm-h2 { font-size: 1.05em; margin: 0 0 .6em; font-weight: 800; color: var(--cm-ink2); }
+.cm-lead { font-size: 1.2em; line-height: 1.5; margin: .2em 0; }
+.cm-en { font-size: .62em; color: var(--cm-ink3); line-height: 1.45; margin: .15em 0 0; }
+.cm-sub { font-size: .62em; color: var(--cm-ink3); margin: -.3em 0 .6em; }
+.cm-ko { line-height: 1.5; }
+.cm-k-cover { display: flex; flex-direction: column; justify-content: center; }
+
+.cm-form { font-size: 1.1em; font-weight: 700; margin: 0 0 .2em; }
+.cm-cols { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); gap: .8em; margin-top: .7em; }
+.cm-tbl { width: 100%; border-collapse: collapse; }
+.cm-tbl th { text-align: left; font-weight: 800; font-size: .7em; color: var(--cm-ink2); border-bottom: 2px solid var(--cm-ink); padding: .3em .4em; }
+.cm-tbl td { border-bottom: 1px solid var(--cm-line); padding: .35em .4em; vertical-align: top; }
+.cm-tbl td:first-child { color: var(--cm-ink3); }
+.cm-tbl td[colspan] { color: var(--cm-ink); }
+
+.cm-list, .cm-quiz { list-style: none; margin: 0; padding: 0; }
+.cm-list li, .cm-quiz li { display: flex; align-items: flex-start; gap: .6em; padding: .4em 0; border-bottom: 1px solid var(--cm-line); }
+.cm-li { flex: 1; min-width: 0; }
+.cm-no { flex: none; width: 1.5em; font-weight: 800; color: var(--cm-ink3); text-align: right; }
+.cm-dlg .cm-no { color: var(--cm-ink); }
+.cm-say { flex: none; font: inherit; font-size: .55em; color: var(--cm-ink2); background: transparent; border: 1px solid var(--cm-line); border-radius: 5px; padding: .2em .6em; margin-top: .45em; cursor: pointer; }
+.cm-say:hover { border-color: var(--cm-ink); }
+
+.cm-note { border-left: 3px solid var(--cm-ink); padding: .1em 0 .1em .7em; margin: 0 0 .9em; }
+.cm-note-h { font-size: .62em; font-weight: 800; color: var(--cm-ink3); margin-bottom: .1em; }
+.cm-note p { margin: 0; }
+
+.cm-qno { flex: none; font: inherit; font-weight: 800; width: 1.5em; height: 1.5em; line-height: 1.4em; text-align: center; color: var(--cm-ink); background: transparent; border: 1px solid var(--cm-ink); border-radius: 5px; cursor: pointer; padding: 0; }
+.cm-qi.ok .cm-qno { background: var(--cm-ok); border-color: var(--cm-ok); color: #fff; }
+.cm-qi.no .cm-qno { background: var(--cm-no); border-color: var(--cm-no); color: #fff; }
+.cm-qi.shown .cm-qno { background: var(--cm-ink); color: var(--cm-paper); }
+.cm-in { font: inherit; color: var(--cm-ink); background: transparent; border: 0; border-bottom: 2px solid var(--cm-ink); border-radius: 0; padding: 0 .1em; text-align: center; outline: none; min-width: 3em; max-width: 100%; }
+.cm-in:focus { border-bottom-color: var(--cm-or); background: rgba(217,104,43,.07); }
+.cm-in.ok { color: var(--cm-ok); border-bottom-color: var(--cm-ok); }
+.cm-in.no { color: var(--cm-no); border-bottom-color: var(--cm-no); text-decoration: line-through; }
+.cm-qi.shown .cm-in { color: var(--cm-ok); }
+.cm-blank { letter-spacing: .1em; color: var(--cm-ink3); }
+.cm-ans { font-size: .8em; color: var(--cm-ok); margin-top: .1em; }
+.cm-why { font-size: .6em; color: var(--cm-ink2); margin-top: .2em; }
+.cm-ch { display: flex; gap: .5em; margin-top: .3em; flex-wrap: wrap; }
+.cm-chb { font: inherit; font-size: .85em; color: var(--cm-ink); background: transparent; border: 1px solid var(--cm-ink); border-radius: 5px; padding: .15em .7em; cursor: pointer; }
+.cm-chb.ok { background: var(--cm-ok); border-color: var(--cm-ok); color: #fff; }
+.cm-chb.no { background: var(--cm-no); border-color: var(--cm-no); color: #fff; }
+
+.cm-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.cm-side { border-top: 2px solid var(--cm-ink); padding-top: .4em; }
+.cm-side-n { font-size: 1.2em; font-weight: 800; margin: .2em 0; }
+.cm-diff { margin: .8em 0 0; padding-left: 1.1em; font-size: .8em; line-height: 1.5; }
+
+/* 문법 자리 색칠(문법 화면과 같은 형광펜) · 선생님 표시(밑줄 · 동그라미) */
+.cm mark, .cm .gp-mk { background: linear-gradient(transparent 55%, var(--cm-mk) 55%); color: inherit; padding: 0 1px; border-radius: 2px; }
+.cm-w { cursor: pointer; border-radius: 10px; }
+.cm-w.u1 { text-decoration: underline; text-decoration-color: var(--cm-or); text-decoration-thickness: .09em; text-underline-offset: .18em; }
+.cm-w.u2 { outline: .07em solid var(--cm-or); outline-offset: .06em; border-radius: 50%; }
+/* 학습지 「순서대로 써요」의 섞인 낱말 */
+.cm-chips { color: var(--cm-ink2); }
+.cm small { font-size: .6em; color: var(--cm-ink3); }

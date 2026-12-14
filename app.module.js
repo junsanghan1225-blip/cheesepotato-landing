@@ -10159,6 +10159,8 @@ async function openLearnSub(sub) {
   learnLv.sentence = sentenceTier(p);
   drawSentenceHead();
   sbShow(p.id);
+  /* …/38-5/class 또는 주소 끝 ?class — 수업 모드로 바로(선생님이 수업 전에 즐겨찾기로 열게) */
+  if (rest[1] === 'class' || /(^|[?&])class(=|&|$)/.test(location.search)) sbClassOpen(p.id);
 }
 
 function backToCourses() {
@@ -10411,7 +10413,8 @@ function sbDrawDetail() {
 
   $('sbDetail').innerHTML =
     `<div class="sb-topbar"><button class="wb-out" id="sbBack" type="button">← ${t('표현 목록', 'All grammar points')}</button>` +
-    `<button class="wb-out" id="sbWsBtn" type="button">${t('학습지 PDF', 'Worksheet PDF')}</button></div>` +
+    `<button class="wb-out" id="sbWsBtn" type="button">${t('학습지 PDF', 'Worksheet PDF')}</button>` +
+    `<button class="wb-out" id="sbClassBtn" type="button" title="${esc(t('화면 공유용 — 한 장씩 크게, 정답은 숨김', 'For screen sharing: one big slide at a time, answers hidden'))}">${t('수업 모드', 'Class mode')}</button></div>` +
     '<div class="sb-head" style="margin-top:16px;">' +
       (p.cat.emoji ? `<div class="sb-head-emoji" aria-hidden="true">${p.cat.emoji}</div>` : '') +
       `<div class="sb-head-cat">${esc(isEn() ? window.cpTr(p.cat.en) : p.cat.ko)}</div>` +
@@ -10959,6 +10962,117 @@ function sbPracticeHtml(p) {
   '</div>';
 }
 
+/* ══ 수업 모드(운영자 2026-12-14 「프레플리 수업 중 화면 공유 · 문법 화면을 자주 쓴다」, 레슨 키트 계획 5장 「수업 모드」) ══
+   문법 화면이 쓰는 자료(SB_MORE · GRAMMAR_DRILL · 연습 문장 · GRAMMAR_PAIRS)를 그대로 한 장씩 넘기는 덱으로 묶는다.
+   그리기 · 넘기기 · 정답 · 표시는 class-mode.js(그 단추를 처음 누를 때만 받는다)가 맡는다 — 다른 화면도 덱만 만들면 쓴다. */
+let cmModP = null;
+const cmNeed = () => (cmModP ??= import('./class-mode.js?v=dbb9d609').then((m) => { m.cmStyle('./class-mode.css?v=dbb9d609'); return m; }));
+function sbClassDeck(p) {
+  const more = SB_MORE[p.id] || ['', '', '', ''], en = GRAMMAR_EN[p.id] || {}, re = sbMarkRe(p);
+  const chunk = (a, n) => { const out = []; for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); return out; };
+  /* 「한국어 설명. English」로 붙어 있는 칸 — 한국어 쪽만(영어는 GRAMMAR_EN 에서 따로) */
+  const koOnly = (s) => { const m = /^(.*?[.!?」])\s+[A-Z][\s\S]*$/.exec(String(s || '')); return m ? m[1] : String(s || ''); };
+  const slides = [];
+  /* ① 뜻 — 영어 화면이면 영어 설명이 본문, 한국어 화면이면 영어는 작게 아래(프레플리 학생은 대개 영어로 듣는다) */
+  slides.push({ kind: 'cover', title: t('① 뜻', '① Meaning'), name: p.name, tag: (isEn() ? window.cpTr(p.cat.en) : p.cat.ko) || '',
+    lines: [esc(gTx(p.id, 'desc', p.desc))], en: isEn() ? '' : en.desc || '' });
+
+  /* ② 만들기 — 바꿔 쓰기 문항(기본형 → 꼴)을 받침(또는 모음)으로 나눈다. 받침 있는 예가 없으면 예문 속 「-으…」 낱말로 채운다. */
+  const d = GRAMMAR_DRILL[p.id];
+  const stemLast = (base) => { const s = String(base).replace(/다$/, ''); return s.charCodeAt(s.length - 1) - 0xAC00; };
+  const alt = /\(으\)|\(이\)/.test(p.name) ? 'bat' : /아\/어|았\/었/.test(p.name) ? 'vow' : '';
+  const groups = alt === 'bat' ? [[t('받침 없음', 'No final consonant'), []], [t('ㄹ 받침', 'Ends in ㄹ'), []], [t('받침 있음', 'Final consonant'), []]]
+    : alt === 'vow' ? [[t('ㅏ · ㅗ', 'ㅏ · ㅗ'), []], [t('그 밖의 모음', 'Other vowels'), []], [t('하다', '하다'), []]]
+    : [[t('기본형 → 바꾼 꼴', 'Base form → new form'), []]];
+  for (const [base, ans] of d?.x || []) {
+    const c = stemLast(base);
+    let g = 0;
+    if (alt === 'bat') g = c % 28 === 0 ? 0 : c % 28 === 8 ? 1 : 2;
+    else if (alt === 'vow') g = /하다$/.test(base) ? 2 : [0, 2, 8].includes(Math.floor((c % 588) / 28)) ? 0 : 1;
+    groups[g][1].push([esc(base), sbMark(p, ans)]);
+  }
+  const fills = re ? sbExamples(p, 'fill').filter((e) => { re.lastIndex = 0; return [...e.ko.matchAll(re)].some((m) => m[0]); }) : [];
+  if (alt === 'bat' && groups[2][1].length < 2 && re) {
+    const seen = new Set();
+    for (const s of [p.ex, more[3], ...fills.map((e) => e.ko)]) {
+      re.lastIndex = 0;
+      for (const m of String(s || '').matchAll(re)) {
+        if (!m[0]) continue;
+        const a = s.lastIndexOf(' ', m.index) + 1, b = (s.indexOf(' ', m.index) + 1 || s.length + 1) - 1;
+        const word = s.slice(a, b).replace(/[.,!?]+$/, '');
+        if (s[m.index - 1] === '으' && !seen.has(word) && groups[2][1].length < 3) { seen.add(word); groups[2][1].push([sbMark(p, word)]); }
+      }
+    }
+  }
+  const cols = groups.filter((g) => g[1].length).map(([h, rows]) => ({ h, rows: rows.slice(0, 4) }));
+  if (more[0] || cols.length) slides.push({ kind: 'form', title: t('② 만들기', '② How to form it'), form: gTx(p.id, 'form', more[0]), formEn: isEn() ? '' : en.form || '', cols });
+
+  /* ③ 예문 — 화면의 예문 두 개 + 연습 문장(영어 뜻이 있으면 같이)으로 다섯까지. 대화가 있으면 한 장 더. */
+  const exs = [];
+  for (const x of [{ ko: p.ex, en: '' }, { ko: more[3], en: '' }, ...fills]) {
+    const ko = String(x.ko || '').trim();
+    if (ko && !exs.some((e) => e.ko === ko) && exs.length < 5) exs.push({ ko, en: x.en || '' });
+  }
+  if (exs.length) slides.push({ kind: 'list', title: t('③ 예문', '③ Examples'), items: exs.map((e) => ({ html: sbMark(p, e.ko), en: e.en, say: e.ko })) });
+  if (p.dlg?.length) {
+    slides.push({ kind: 'list', title: t('③ 대화로 보기', '③ In conversation'), items: p.dlg.map((line) => {
+      const m = /^([AB]):\s*(.+)$/.exec(line), txt = m ? m[2] : line;
+      return { who: m ? m[1] : 'A', html: sbMark(p, txt), say: txt };
+    }) });
+  }
+
+  /* ④ 조심할 것 */
+  const notes = [];
+  if (more[2]) notes.push({ h: t('조심할 것', 'Watch out'), html: esc(isEn() && en.care ? en.care : koOnly(more[2])), en: isEn() ? '' : en.care || '' });
+  if (more[1]) notes.push({ h: t('자주 함께 쓰는 말', 'Often paired with'), html: esc(more[1]) });
+  if (notes.length) slides.push({ kind: 'note', title: t('④ 조심할 것', '④ Watch out'), items: notes });
+
+  /* ⑤ 연습 — 화면에 있는 바꿔 쓰기 · 빈칸 · 고르기를 한 장에 3~5문항씩 */
+  const used = new Set(exs.map((e) => e.ko));
+  let pool = fills.filter((e) => !used.has(e.ko));
+  if (pool.length < 3) pool = fills;
+  const fillItems = pool.slice(0, 8).map((e) => {
+    re.lastIndex = 0;
+    const m = [...e.ko.matchAll(re)].find((x) => x[0]);
+    /* 「-(으)…」의 「으」까지 비운다 — 「웃으___」로 두면 받침 판단을 대신해 준 꼴이 된다 */
+    const at = m.index - (alt === 'bat' && e.ko[m.index - 1] === '으' ? 1 : 0);
+    return { q: esc(e.ko.slice(0, at)) + '{_}' + esc(e.ko.slice(m.index + m[0].length)), ans: e.ko.slice(at, m.index + m[0].length), en: e.en };
+  });
+  const drillItems = (d?.x || []).map(([base, ans]) => ({ q: `<b>${esc(base)}</b> + ${esc(d.t)} → {_}`, ans }));
+  const pairs = GRAMMAR_PAIRS.filter((x) => x.a === p.id || x.b === p.id);
+  const L = (o) => (isEn() && o?.en ? o.en : o?.ko || '');
+  const sub = t('번호를 누르면(또는 숫자 키) 정답. 빈칸에 쓰고 Enter 로 채점.', 'Click a number (or press it) for the answer. Type in a blank and press Enter.');
+  chunk(drillItems, 5).forEach((its) => slides.push({ kind: 'quiz', title: t('⑤ 연습 — 바꿔 쓰기', '⑤ Practice: change the form'), sub, items: its }));
+  chunk(fillItems, 4).forEach((its) => slides.push({ kind: 'quiz', title: t('⑤ 연습 — 빈칸 채우기', '⑤ Practice: fill in the blank'), sub, items: its }));
+  for (const x of pairs) {
+    const A = sbFind(x.a), B = sbFind(x.b);
+    const its = x.quiz.map((q) => ({ q: esc(q.q).replace('___', '<span class="cm-blank">＿＿＿</span>'), ans: q.ans, why: q.why,
+      choices: [{ k: 'a', label: `A · ${A?.name || ''}` }, { k: 'b', label: `B · ${B?.name || ''}` }] }));
+    chunk(its, 4).forEach((c) => slides.push({ kind: 'quiz', title: t('⑤ 연습 — 고르기', '⑤ Practice: choose'), sub: t('A · B 중에서 고르세요. 번호를 누르면 정답.', 'Pick A or B. Click the number for the answer.'), items: c }));
+  }
+  /* ⑥ 헷갈리는 짝 */
+  for (const x of pairs) {
+    const A = sbFind(x.a), B = sbFind(x.b);
+    const side = (pt, ex) => ({ name: pt?.name || '', desc: pt ? gTx(pt.id, 'desc', pt.desc) : '', ex: pt ? sbMark(pt, ex) : esc(ex) });
+    slides.push({ kind: 'compare', title: t('⑥ 헷갈리는 짝', '⑥ Look-alikes') + ' — ' + L(x.title), a: side(A, x.ex.a), b: side(B, x.ex.b), diff: x.diff.map((dd) => esc(L(dd))) });
+  }
+  return { title: p.name, t, say, slides };
+}
+async function sbClassOpen(id) {
+  await sbNeed();
+  await grammarNeed().catch(() => {});
+  const p = sbFind(id);
+  if (!p) return;
+  const m = await cmNeed();
+  const deck = sbClassDeck(p);
+  const plain = `#learn/sentence/${p.id}`;
+  /* 주소에 /class 를 붙여 둔다 — 새로 고침하거나 그 주소를 즐겨찾기해도 수업 모드로 열린다. 나가면 뗀다. */
+  if (location.hash !== plain + '/class') history.replaceState(history.state, '', location.pathname + location.search + plain + '/class');
+  deck.onClose = () => { if (location.hash.endsWith('/class')) history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])class(=[^&]*)?(&|$)/, '$1').replace(/[?&]$/, '') + plain); };
+  track('수업모드');
+  m.cmOpen(deck);
+}
+
 function sbShow(id) {
   // 표현을 갈아탈 때는 초안을 버린다. 남겨 두면 「-길래」에 쓰다 만 문장이
   // 「-더라도」 칸에 그대로 떠 있다.
@@ -11013,6 +11127,7 @@ $('sbCats').addEventListener('click', (ev) => {
    바깥 상자 하나에서 받는다. */
 $('sbDetail').addEventListener('click', (ev) => {
   if (ev.target.closest('#sbWsBtn')) { sbWsPrint(); return; }
+  if (ev.target.closest('#sbClassBtn')) { if (sbPoint) sbClassOpen(sbPoint); return; }
   /* 헷갈리는 문법 비교 */
   if (ev.target.closest('#sbCmpBack, #sbCmpBack2')) { sbCmpShow(sbCmp && sbCmp !== 'list' ? 'list' : null); return; }
   const cp = ev.target.closest('[data-cmp]');

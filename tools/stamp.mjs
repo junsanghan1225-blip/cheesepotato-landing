@@ -45,6 +45,8 @@ const ASSETS = [
   'class-hw.js',
   /* 메모장 블록 편집기(그리기 · 고치기) — app.module.js 에서 떼어 냄(웹 리팩터링 4단계). 메모장 블록을 처음 그릴 때 받는다. */
   'note-editor.js',
+  /* 수업 모드(화면 공유용 한 장씩 — 문법 화면 「수업 모드」 단추 · 주소 끝 /class) — 그 단추를 처음 누를 때만 받는다. CSS 는 class-mode.js 가 붙인다. */
+  'class-mode.js', 'class-mode.css', 'class-mode-page.js',   /* 정적 쪽(문법 학습지) 수업 모드 단추 — 주소 자국은 build-worksheets 가 내용으로 찍는다 */
   /* 게임 「초성 퀴즈」(#chosung) · 「오늘의 감자들」(#potdle) — 그 게임을 열 때만 받는다. */
   'chosung.js', 'potdle.js',
   /* 「단어」 표현 탭(사자성어 · 속담 · 관용 표현, tools/build-expressions.mjs) — 그 탭을 열 때만 받는다. */
@@ -109,6 +111,7 @@ const ASSETS = [
   'exam-room.js', 'vendor/three.module.min.js',
   /* 햄스터 OX 퀴즈(/ox/) */
   'ox.js', 'ox-questions.js', 'leave-nudge.js',  /* 시험장 · OX 에서 손님이 나갈 때 로그인 안내 한 번 */
+  'lesson-kit.js',  /* 레슨 키트 쪽(/lesson-kit/) 인쇄 단추 · 수업 화면 넘기기 — 쪽은 build-lesson-kit 이 내용 해시로 ?v= 를 붙인다 */
 ];
 /* 자국이 박히는 파일. index.html 의 script·link 와, 모듈끼리 부르는 import. */
 /* glossary.js 도 자국을 박는 자리다 — 그 안의 GLOSS_LANGS 가 언어팩 주소를
