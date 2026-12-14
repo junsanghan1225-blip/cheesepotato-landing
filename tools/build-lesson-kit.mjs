@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* 레슨 키트 — docs/lesson-kit/<문법 id>.json 하나로 수업 · 숙제 자료 네 가지 + 갈래 시험지(docs/lesson-kit/test-<갈래>.json).
    계획 docs/plans/lesson-kit.md(운영자 2026-12-14 「프레플리 수업 자료 대량으로 · 디테일하게」).
-   ① 숙제지 A4 — 1쪽 문법 정리(뜻 · 만들기 · 예문 2 · 조심 · 헷갈리는 짝) / 2쪽 연습(고르기 · O/X 고치기 · 문장 연결) / 3쪽 정답
-   ② 수업 화면 16:9 슬라이드 7장(/lesson-kit/<id>/class/ — ← → 넘기기, 스페이스로 정답 하나씩)
+   ① 숙제지 A4 — 1쪽 문법 정리(뜻 · 만들기 · 예문 2 · 조심 · 헷갈리는 짝) / 2쪽 연습(고르기 · 문장 연결 — O/X 는 운영자 2026-12-14 「빼」) / 3쪽 정답
+   ② 수업 화면 16:9 슬라이드 6장(/lesson-kit/<id>/class/ — ← → 넘기기, 스페이스로 정답 하나씩)
    ③ 말하기 카드 — 질문 8~12 + 역할극 2(A4, 잘라 쓰는 카드)
    ④ 단어 테스트 — 뜻 쓰기 + 빈칸(<보기>), 정답 쪽 따로
    ⑤ 시험지 — 갈래 문법을 섞은 20문항(고르기 10 · O/X 고치기 5 · 문장 쓰기 5) + 정답
@@ -80,7 +80,6 @@ for (const k of kits) {
   if (!between(k.care, 1, 3) || k.care.some((c) => !c.ko || !c.en || !c.good)) bad.push(`${at}: care 1~3개(ko · en · good)`);
   if (k.pair && (!POINT.get(k.pair.id) || !k.pair.ko || !k.pair.a || !k.pair.b)) bad.push(`${at}: pair.id · ko · a · b`);
   checkChoose(at, k.choose, 4, 6);
-  checkOx(at, k.ox, 4, 6);
   if (!k.connect?.hint?.ko || !k.connect?.example?.ans || !between(k.connect?.items, 3, 5) || k.connect.items.some((x) => !x.a || !x.b || !x.ans)) bad.push(`${at}: connect.hint · example · items 3~5개`);
   if (!between(k.speak, 8, 12)) bad.push(`${at}: speak 8~12개`);
   if (!between(k.roles, 2, 2) || k.roles.some((r) => !r.title?.ko || !r.a || !r.b)) bad.push(`${at}: roles 2개(title · a · b)`);
@@ -220,9 +219,7 @@ ${foot(1)}
 ${runHead(`${run} · 연습`, o)}
 <div class="lk-sec" style="margin-top:6mm">${H3(1, '알맞은 것을 고르세요.', 'Choose')}
 <ol class="lk-q">${k.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${blankQ(q.q)}${opts(q)}</div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(2, '맞으면 O, 틀리면 X 하고 바르게 고치세요.', 'O or X')}
-<ol class="lk-q">${k.ox.map((x, i) => `<li><span class="n">${i + 1}</span><div class="lk-oxr"><span>${esc(x.s)}<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span>${ln()}</span></div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(3, esc(k.connect.hint.ko), 'Join')}
+<div class="lk-sec">${H3(2, esc(k.connect.hint.ko), 'Join')}
 <div class="lk-box"><span class="t">&lt;보기&gt;</span>${esc(k.connect.example.a)} &nbsp;+&nbsp; ${esc(k.connect.example.b)}<br><span class="lk-arrow">→</span>${esc(k.connect.example.ans)}</div>
 <ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span><div>${esc(x.a)} &nbsp;+&nbsp; ${esc(x.b)}<div class="lk-wl"><span class="lk-arrow">→</span>${ln()}</div></div></li>`).join('')}</ol></div>
 ${foot(2)}
@@ -231,8 +228,7 @@ ${foot(2)}
 ${runHead(`${run} · 정답`, o)}
 <div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
 <div class="lk-sec">${H3(1, '고르기')}<ol class="lk-q">${k.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(2, 'O / X 고치기')}<ol class="lk-q">${k.ox.map((x, i) => `<li><span class="n">${i + 1}</span><div><b>${x.ok ? 'O' : 'X'}</b>${x.ok ? '' : ` &nbsp;${esc(x.fix)}`} <span class="lk-mute">— ${esc(x.why)}</span></div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(3, '문장 연결')}<ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span><div>${esc(x.ans)}</div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(2, '문장 연결')}<ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span><div>${esc(x.ans)}</div></li>`).join('')}</ol></div>
 ${foot(3)}
 </section>`;
   return { work: page1 + page2, ans: page3 };
@@ -354,14 +350,13 @@ function slides(k) {
   const p = POINT.get(k.id), [lk] = levelOf(k.id), m = meaningOf(k);
   const run = `<div class="run"><span>LESSON KIT · ${esc(k.id)}</span><span>${esc(k.title.ko)}</span></div>`;
   const h2 = (ko, en) => `<h2>${ko}<small>${en}</small></h2>`;
-  const qs = k.choose.slice(0, 3), oxs = k.ox.slice(0, 3);
+  const qs = k.choose.slice(0, 3);
   const list = [
     `<div class="run"><span>LESSON KIT · ${esc(k.id)}</span><span>EVERYKOREANS.COM</span></div><div class="eye">${esc(lk)} · ${esc(p.cat.ko)}</div><h1>${esc(k.title.ko)}</h1><span class="bar"></span><p class="big">${esc(m.ko)}</p><p class="en">${esc(m.en)}</p>`,
     `${run}${h2('만들기', 'FORM')}<p class="big">${esc(k.form.rule.ko)}</p><table>${k.form.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="a">→</td><td class="v">${esc(b)}</td></tr>`).join('')}</table>`,
     `${run}${h2('예문', 'EXAMPLES')}<ol>${k.examples.map((e, i) => `<li><span class="n">${i + 1}</span><span>${esc(e.ko)}<div class="en">${esc(e.en)}</div></span></li>`).join('')}</ol>${k.pair ? `<p class="en" style="margin-top:2cqw">${esc(k.pair.ko)}</p><div class="r"><i>${esc(POINT.get(k.pair.id).name)}</i><span>${esc(k.pair.a)}</span><i>${esc(k.title.ko)}</i><span>${esc(k.pair.b)}</span></div>` : ''}`,
     `${run}${h2('조심', 'WATCH OUT')}<ol>${k.care.map((c, i) => `<li><span class="n">${i + 1}</span><span>${esc(c.ko)}<div class="r">${c.bad ? `<i>틀림</i><span class="bad">${esc(c.bad)}</span>` : ''}<i>맞음</i><span>${esc(c.good)}</span></div></span></li>`).join('')}</ol>`,
     `${run}${h2('같이 풀기', 'CHOOSE · SPACE = ANSWER')}<ol>${qs.map((q, i) => `<li><span class="n">${i + 1}</span><span>${esc(q.q)}<div class="o">${q.opts.map((x, j) => `<span${j === q.a ? ' class="ok-opt"' : ''}>${CIRC[j]} ${esc(x)}</span>`).join('')}</div></span></li>`).join('')}</ol>`,
-    `${run}${h2('O일까요, X일까요?', 'RIGHT OR WRONG')}<ol>${oxs.map((x, i) => `<li><span class="n">${i + 1}</span><span>${esc(x.s)}<br><span class="ans">${x.ok ? 'O' : `X → ${esc(x.fix)}`}</span></span></li>`).join('')}</ol>`,
     `${run}${h2('말해 보기', 'YOUR TURN')}<ol>${k.speak.slice(0, 4).map((q, i) => `<li><span class="n">${i + 1}</span><span>${esc(q)}</span></li>`).join('')}</ol><p class="en">역할극 · ${k.roles.map((r) => esc(r.title.ko)).join(' · ')}</p>`,
   ];
   return list.map((h, i) => `<section class="sl${i ? '' : ' on'}">${h}<span class="help">← → 넘기기 · 스페이스 정답 · A 모두 · F 전체 화면</span><span class="pg">${String(i + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}</span></section>`).join('\n');
@@ -483,20 +478,24 @@ if (PDF) {
   const o = { student: opt('--student'), week: opt('--week') };
   const out = path.resolve(ROOT, opt('--out') || 'books-out/lesson-kit');
   fs.mkdirSync(out, { recursive: true });
-  const VER = opt('--ver') || '0.2';   // 파일 이름 버전 — 모양을 바꿀 때 올린다
+  const VER = opt('--ver') || '0.3';   // 파일 이름 버전 — 모양을 바꿀 때 올린다
   const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
   const slug = (s) => s.replace(/^[AVN/]+-/, '').replace(/[^0-9A-Za-z가-힣]/g, '');
   const { chromium } = await import(process.env.PLAYWRIGHT_PATH || 'playwright').catch(() => import('/opt/node22/lib/node_modules/playwright/index.mjs'));
   const http = await import('node:http');
-  const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': f.endsWith('.css') ? 'text/css' : f.endsWith('.woff2') ? 'font/woff2' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
+  let cur = '';   // 지금 찍을 쪽 — setContent 대신 진짜 주소(/__lk.html)로 열어야 Pretendard 가 확실히 들어간다(전에는 대체 글꼴 WenQuanYi 로 찍혔다)
+  const srv = http.createServer((q, r) => { if (q.url.startsWith('/__lk.html')) { r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return r.end(cur); } const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': f.endsWith('.css') ? 'text/css' : f.endsWith('.woff2') ? 'font/woff2' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
   const base = `http://localhost:${srv.address().port}/`;
   const browser = await chromium.launch();
-  const doc = (body, css) => `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><base href="${base}"><link rel="stylesheet" href="vendor/pretendard.css"><style>${css}</style></head><body>${body}</body></html>`;
+  /* vendor/pretendard.css 는 font-display:optional 이라 PDF 를 찍는 순간 글꼴이 덜 왔으면 대체 글꼴(WenQuanYi)로 찍힌다.
+     PDF 에서는 같은 파일을 font-display:block 으로 다시 선언해 — 다 받을 때까지 기다렸다 그린다. */
+  const FACE = fs.readFileSync(path.join(ROOT, 'vendor/pretendard.css'), 'utf8').replace(/font-display:\s*optional/g, 'font-display: block').replace(/url\(\.\/pretendard\//g, 'url(/vendor/pretendard/');
+  const doc = (body, css) => `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><style>${FACE}</style><style>${css}</style></head><body>${body}</body></html>`;
   const name = (no, title, kind, ext = 'pdf') => `에브리코리안즈_레슨키트_${no}_${title}_${kind}${o.student ? `_${o.student.replace(/\s+/g, '')}` : ''}_v${VER}_${day}.${ext}`;
   const made = [];
   async function toPdf(html, file, css = PAPER_CSS) {
     const pg = await browser.newPage();
-    await pg.setContent(doc(html, css), { waitUntil: 'networkidle' });
+    cur = doc(html, css); await pg.goto(base + '__lk.html', { waitUntil: 'networkidle' }); await pg.evaluate(() => document.fonts.ready);
     await pg.emulateMedia({ media: 'print' });
     const over = await pg.$$eval('.lk-pg', (els) => els.map((e, i) => e.scrollHeight > e.clientHeight + 1 ? i + 1 : 0).filter(Boolean));
     if (over.length) console.warn(`  ⚠ ${file}: ${over.join(', ')}쪽 내용이 A4 를 넘는다 — 문항을 줄이거나 글을 줄일 것`);
@@ -511,7 +510,7 @@ if (PDF) {
     await toPdf(`<div class="ls">${slides(k)}</div>`, name(k.id, t, '수업화면'), SLIDE_CSS);
     /* 수업 화면 캡처 — 첫 장 · 같이 풀기(정답 보이기 전) */
     const pg = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    await pg.setContent(doc(`<div class="ls">${slides(k)}</div>`, SLIDE_CSS), { waitUntil: 'networkidle' });
+    cur = doc(`<div class="ls">${slides(k)}</div>`, SLIDE_CSS); await pg.goto(base + '__lk.html', { waitUntil: 'networkidle' }); await pg.evaluate(() => document.fonts.ready);
     for (const n of [1, 5]) {
       await pg.$$eval('.sl', (els, n) => els.forEach((e, i) => e.classList.toggle('on', i === n - 1)), n);
       const f = name(k.id, t, `수업화면${n}`, 'png'); await pg.screenshot({ path: path.join(out, f) }); made.push(f);
