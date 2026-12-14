@@ -40,10 +40,10 @@
 ">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- 구글 태그 관리자. 구글이 주는 인라인 코드조각은 CSP 가 막아서 gtm.js 로 뺐다. -->
-<script src="gtm.js?v=dbb9d609" async></script>
+<script src="gtm.js?v=339c0a2e" async></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="early.js?v=dbb9d609"></script>
+<script src="early.js?v=339c0a2e"></script>
 <!-- 제목과 설명을 두 말로 쓴다. 이 사이트를 찾을 사람은 한국어를 **배우는**
      사람이고, 브라우저가 한국어가 아니면 화면도 영어로 뜬다. 그런데
      검색과 공유 미리보기만 한국어로 나가서, 정작 대상이 검색으로는 못 닿고
@@ -129,13 +129,13 @@
      Pretendard 는 통짜(2.0MB) 대신 조각난 쪽을 쓴다 — 브라우저가
      unicode-range 를 보고 화면에 실제로 나온 글자가 든 조각만 받는다.
      그래서 저장소는 무거워졌지만 학습자가 받는 양은 오히려 줄었다. -->
-<link rel="stylesheet" href="vendor/pretendard.css?v=dbb9d609">
-<link rel="stylesheet" href="vendor/pressstart2p.css?v=dbb9d609">
+<link rel="stylesheet" href="vendor/pretendard.css?v=339c0a2e">
+<link rel="stylesheet" href="vendor/pressstart2p.css?v=339c0a2e">
 <!-- 화면 상자 안에서만 쓰는 CSS 는 여기서 갈라 받는다. media="print" 라
      첫 페인트를 안 막고, 다 받아지면 app.js 가 media 를 all 로 바꾼다.
      자바스크립트가 없으면 <noscript> 쪽이 그냥 평범하게 걸린다. -->
-<link id="viewsCss" rel="stylesheet" href="app-views.css?v=dbb9d609" media="print">
-<noscript><link rel="stylesheet" href="app-views.css?v=dbb9d609"></noscript>
+<link id="viewsCss" rel="stylesheet" href="app-views.css?v=339c0a2e" media="print">
+<noscript><link rel="stylesheet" href="app-views.css?v=339c0a2e"></noscript>
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -1870,6 +1870,7 @@ body.nt-full-open { overflow:hidden; }
   box-shadow:0 10px 26px rgba(var(--ink-rgb),.3); transition:transform .16s;
 }
 .hlp-fab:hover { transform:translateY(-2px); }
+.hlp-fab .hlp-fab-ico { width:24px; height:24px; }
 .hlp-fab.away { transform:translateY(90px); opacity:0; pointer-events:none; }   /* 아래로 읽는 동안은 비켜 준다(2026-10-27) */
 .hlp-fab.hidden { display:none; }
 
@@ -2220,7 +2221,21 @@ body.hlp-open { overflow:hidden; }
   .hero.hero-steps h1 { font-size:36px; } .hero.hero-steps .hero-sub { font-size:17px; margin-bottom:24px; }
   .hero.hero-steps .hero-acts { max-width:none; }
   .hm-today2 .hm-today-l p { font-size:22px; }
-}</style>
+}
+/* ══ 화면 틀 시안 「A」(운영자 2026-12-13, docs/plans/web-frame.md 0장) ══
+   쪽 제목 PC 44 · 폰 30, 단추 한 모양 = 높이 44 · 모서리 8 · 눌린 그림자 없음. 주황 채움은 첫 단추 하나만,
+   보조 단추는 「깃허브식」(옅은 잉크 면 + 옅은 테두리, --btn2-* 는 app-views.css — 운영자 2026-12-14 「깃허브식으로 맞추고」) */
+.hd-links { display:flex; gap:2px; margin-left:auto; }
+.hd-links a { padding:8px 12px; border-radius:5px; color:var(--ink-2); font-size:15px; font-weight:600; line-height:1.2; text-decoration:none; }
+.hd-links a:hover { color:var(--ink); background:var(--line); }
+@media (max-width:900px) { .hd-links { display:none; } }
+.hero.hero-steps h1 { font-size:44px; line-height:1.2; letter-spacing:-.02em; }
+.hero.hero-steps .hero-go, .hero.hero-steps .hero-go2, .hm-today2 .hm-today-l a { min-height:44px; border-radius:8px; box-shadow:none; font-weight:700; }
+.hero.hero-steps .hero-go2, .hm-today2 .hm-today-l a { border:1px solid var(--btn2-bd); background:var(--btn2-bg); color:var(--ink); font-weight:600; }
+.hero.hero-steps .hero-go2:hover, .hm-today2 .hm-today-l a:hover { background:var(--btn2-hv); }
+.hero.hero-steps .hero-go:active, .hero.hero-steps .hero-go2:active { transform:none; }
+@media (max-width:900px) { .hero.hero-steps h1 { font-size:36px; } }
+@media (max-width:600px) { .hero.hero-steps h1 { font-size:30px; } }</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4Z87SVS"
@@ -2230,6 +2245,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button class="brand" id="brandBtn" type="button" aria-label="홈으로">
     <img src="logo-256.png" alt="" width="28" height="28"><span>치즈감자</span>
   </button>
+  <!-- 머리글 하나(운영자 2026-12-13 시안 「A」): 만든 쪽 메뉴줄(tools/lib/site-header.mjs)과 같은 네 곳. PC 에서만 — 폰은 ☰ 안에 있다 -->
+  <nav class="hd-links" aria-label="메뉴" data-en-aria="Menu"><a href="#learn/topik">TOPIK</a><a href="#words" data-en="Words">단어</a><a href="/shop/" data-en="Books">책</a><a href="/worksheets/" data-en="Worksheets">학습지</a></nav>
   <nav class="site-nav">
     <!-- 배우기가 이 사이트의 본체다. 헤더에서 가장 먼저 온다. -->
     <button class="nav-link" id="learnBtn" type="button" aria-label="배우기 열기">
@@ -4563,14 +4580,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      안에 두면 그 갈래를 나갈 때 open() 이 hidden 을 걸어 사라진다.
      docs/plans/ai-sidebar-plan.md 1단계: 0층 조회만, 로그인 필요 없음.
      속은 app.module.js 가 채운다. -->
-<button id="hlpFab" class="hlp-fab" type="button" aria-label="한국어 도우미 열기">🧀</button>
+<!-- 🧀 이모지 → 선 그림(말풍선, 운영자 2026-12-14 「선 아이콘으로」 — 이모지를 아이콘으로 쓰지 않는다) -->
+<button id="hlpFab" class="hlp-fab" type="button" aria-label="한국어 도우미 열기"><svg class="nav-svg hlp-fab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></button>
 <div id="hlpScrim" class="hlp-scrim"></div>
 <aside id="hlpPanel" class="hlp-panel" aria-label="한국어 도우미" aria-hidden="true"></aside>
 
-<script src="app.js?v=dbb9d609"></script>
-<script type="module" src="app.module.js?v=dbb9d609"></script>
+<script src="app.js?v=339c0a2e"></script>
+<script type="module" src="app.module.js?v=339c0a2e"></script>
 
-<script src="analytics.js?v=dbb9d609" defer></script>
-<script src="sale.js?v=dbb9d609" defer></script>
+<script src="analytics.js?v=339c0a2e" defer></script>
+<script src="sale.js?v=339c0a2e" defer></script>
 </body>
 </html>

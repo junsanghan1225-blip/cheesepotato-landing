@@ -1913,7 +1913,8 @@ const DX_CSS = [
   '.dx{min-width:0;max-width:780px}',
   '.dx-head{padding:2px 0 20px;border-bottom:2px solid var(--ink)}',
   '.dx-meta{margin:0;font-size:13px;color:var(--dim)}.dx-meta b{color:var(--orange-deep,#AE4710);font-weight:700}',
-  '.dx-head h1{font-size:48px;line-height:1.1;margin:8px 0 8px;letter-spacing:-.03em}',
+  // 화면 틀 A(운영자 2026-12-13): 쪽 제목 PC 44 · 태블릿 36 · 폰 30
+  '.dx-head h1{font-size:44px;line-height:1.15;margin:8px 0 8px;letter-spacing:-.02em}@media(max-width:900px){.dx-head h1{font-size:36px}}',
   '.dx-find{display:flex;gap:0;margin:0 0 18px;max-width:520px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}',
   '.dx-find input{flex:1;min-width:0;border:0;padding:11px 14px;font:inherit;font-size:15.5px;background:transparent;color:var(--ink);outline:0}',
   '.dx-find button{border:0;padding:0 18px;font:inherit;font-weight:700;font-size:14.5px;background:var(--ink);color:var(--bg);cursor:pointer}',
@@ -1923,8 +1924,9 @@ const DX_CSS = [
   '.dx-why{margin:8px 0 0;font-size:13.5px;color:var(--dim)}.dx-why summary{cursor:pointer}.dx-why ul{margin:6px 0 0;padding-left:18px}.dx-why b{color:var(--ink)}',
   '.dx-srcl{margin:10px 0 0;font-size:12px;color:var(--dim)}',
   '.dx-act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}',
-  '.dx-act a{padding:10px 15px;border-radius:8px;font-weight:700;font-size:14.5px;text-decoration:none}',
-  '.dx-p{background:var(--ink);color:var(--bg)}.dx-s{border:1px solid var(--ink);color:var(--ink)}',
+  // 단추 한 모양: 높이 44 · 모서리 8. 보조 단추는 「깃허브식」(옅은 잉크 면 + 옅은 테두리 — app-views.css --btn2-* 와 같은 값, 운영자 2026-12-14)
+  '.dx-act a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;font-weight:700;font-size:14.5px;text-decoration:none}',
+  '.dx-p{background:var(--ink);color:var(--bg)}.dx-s{border:1px solid rgba(var(--ink-rgb),.14);background:rgba(var(--ink-rgb),.06);color:var(--ink);font-weight:600}.dx-s:hover{background:rgba(var(--ink-rgb),.1)}',
   '.dx-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 22px;padding:18px 0;border-bottom:1px solid var(--line)}',
   '.dx-lab{font-size:13px;font-weight:700;color:var(--dim);padding-top:3px}.dx-lab small{display:block;font-weight:500;font-size:12px}',
   '.dx-val{min-width:0}',
@@ -1965,7 +1967,7 @@ const DX_CSS = [
   '.dx-bk b{display:block;font-size:14.5px}.dx-bk span{display:block;font-size:13px;color:var(--dim);margin:2px 0 8px}',
   'a.dx-bk-go{font-weight:700;color:var(--orange-deep,#AE4710)}',
   '@media(max-width:900px){.dx-lay{grid-template-columns:minmax(0,1fr);gap:28px}.dx-side{position:static;border-top:2px solid var(--ink);padding-top:20px}}',
-  '@media(max-width:600px){.dx-tabs{top:56px;gap:16px}.dx-map{grid-template-columns:auto 1fr}.dx-mc{grid-column:1;grid-row:1/3;font-size:17px;padding:8px 12px}.dx-ml{grid-column:2;grid-row:1}.dx-mr{grid-column:2;grid-row:2}.dx-ml,.dx-mr{align-items:stretch;padding:0 0 0 14px}.dx-ml .dx-mg{justify-content:flex-start;border-right:0;border-left:1px solid var(--ink)}.dx-ml .dx-mg b{text-align:left}.dx-ml .dx-mg::after{display:none}.dx-ml .dx-mg::before{content:\'\';position:absolute;top:50%;left:-15px;width:14px;border-top:1px solid var(--ink)}.dx-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:15px 0}.dx-head h1{font-size:40px}.dx-en{font-size:19px}}',
+  '@media(max-width:600px){.dx-tabs{top:56px;gap:16px}.dx-map{grid-template-columns:auto 1fr}.dx-mc{grid-column:1;grid-row:1/3;font-size:17px;padding:8px 12px}.dx-ml{grid-column:2;grid-row:1}.dx-mr{grid-column:2;grid-row:2}.dx-ml,.dx-mr{align-items:stretch;padding:0 0 0 14px}.dx-ml .dx-mg{justify-content:flex-start;border-right:0;border-left:1px solid var(--ink)}.dx-ml .dx-mg b{text-align:left}.dx-ml .dx-mg::after{display:none}.dx-ml .dx-mg::before{content:\'\';position:absolute;top:50%;left:-15px;width:14px;border-top:1px solid var(--ink)}.dx-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:15px 0}.dx-head h1{font-size:30px}.dx-en{font-size:19px}}',
 ].join('');
 
 const THIN_DICT = new Set();   // 얇은 사전 쪽(noindex · 사이트맵 뺌) — wordPage 가 채운다
