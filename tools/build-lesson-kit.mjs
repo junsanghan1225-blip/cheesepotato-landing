@@ -5,7 +5,7 @@
    ② 수업 화면 16:9 슬라이드 6장(/lesson-kit/<id>/class/ — ← → 넘기기, 스페이스로 정답 하나씩)
    ③ 말하기 카드 — 질문 8~12 + 역할극 2(A4, 잘라 쓰는 카드)
    ④ 단어 테스트 — 뜻 쓰기 + 빈칸(<보기>), 정답 쪽 따로
-   ⑤ 시험지 — 갈래 문법을 섞은 20문항(고르기 10 · O/X 고치기 5 · 문장 쓰기 5) + 정답
+   ⑤ 시험지 — 갈래 문법을 섞은 20문항(고르기 15 · 문장 쓰기 5) + 정답
    숙제지 모양은 2026-12-13 Arkah WEEK 2 숙제처럼 흰 바탕 · 검정 글자 · 얇은 줄 · 왼쪽 정렬 제목 · 번호 문항 · <보기> 상자.
    뜻 · 이름 · 급은 sentences.js(+ grammar-en.js)에서 자동, 키트 JSON 의 meaning 이 있으면 그것을 쓴다.
    예문의 from 은 docs/grammar-sentences.json 의 번호 — 고쳐 쓴 것은 was 에 원래 문장을 남긴다(검사가 원본과 맞춰 본다).
@@ -91,8 +91,7 @@ for (const t of tests) {
   const at = `${t.id}.json`;
   if (!CAT.get(t.cat)) bad.push(`${at}: cat 이 SB_CATS 갈래 번호가 아니다`);
   if (!Array.isArray(t.points) || t.points.some((id) => !POINT.get(id) || POINT.get(id).cat.id !== t.cat)) bad.push(`${at}: points 는 그 갈래의 문법 id`);
-  checkChoose(at, t.choose, 10, 10);
-  checkOx(at, t.ox, 5, 5);
+  checkChoose(at, t.choose, 15, 15);   // 고르기 15 + 문장 쓰기 5 = 20(O/X 는 2026-12-14 운영자 「빼」)
   if (!between(t.write, 5, 5) || t.write.some((w) => !t.points.includes(w.g) || !w.q || !w.ans)) bad.push(`${at}: write 5개(g · q · ans)`);
 }
 if (bad.length) { console.error('레슨 키트 자료에 문제가 있다:\n  - ' + bad.join('\n  - ')); process.exit(1); }
@@ -166,6 +165,8 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-flip-t{font-size:7.6pt;font-weight:700;color:${MUTE};letter-spacing:.06em;margin-bottom:1mm}
 .lk-flip ol{list-style:none;margin:0;padding:0}.lk-flip li{display:grid;grid-template-columns:4.4mm 1fr;margin:0 0 .5mm}
 .lk-flip li .n{color:${FAINT};font-weight:700}
+.lk-flip ol.two{columns:2;column-gap:5mm}.lk-flip ol.two li{break-inside:avoid}
+ol.lk-cols{columns:2;column-gap:10mm}ol.lk-cols>li{break-inside:avoid}
 .lk-ans .lk-sec{margin-top:5mm}
 /* 말하기 카드 — 잘라 쓰는 칸(옅은 점선) */
 .lk-cards{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm;border-top:.8px dashed #bdb5a8;border-left:.8px dashed #bdb5a8}
@@ -236,9 +237,7 @@ ${runHead(`${run} · 연습`, o)}
 <div class="lk-sec">${H3(2, esc(k.connect.hint.ko), 'Join')}
 <div class="lk-box"><span class="t">&lt;보기&gt;</span>${esc(k.connect.example.a)} &nbsp;+&nbsp; ${esc(k.connect.example.b)}<br><span class="lk-arrow">→</span>${esc(k.connect.example.ans)}</div>
 <ol class="lk-q">${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span><div>${esc(x.a)} &nbsp;+&nbsp; ${esc(x.b)}<div class="lk-wl"><span class="lk-arrow">→</span>${ln()}</div></div></li>`).join('')}</ol></div>
-<div class="lk-flip" aria-label="정답(거꾸로)"><div class="lk-flip-h"><b>정답</b><span>ANSWER KEY · ${esc(k.title.ko)}</span></div>
-<div class="lk-flip-c"><div><div class="lk-flip-t">1 · 고르기</div><ol>${k.choose.map((q, i) => `<li><span class="n">${i + 1}</span>${CIRC[q.a]} ${esc(q.opts[q.a])}</li>`).join('')}</ol></div>
-<div><div class="lk-flip-t">2 · 문장 연결</div><ol>${k.connect.items.map((x, i) => `<li><span class="n">${i + 1}</span>${esc(x.ans)}</li>`).join('')}</ol></div></div></div>
+${flipBox(k.title.ko, [['1 · 고르기', k.choose.map((q) => `${CIRC[q.a]} ${esc(q.opts[q.a])}`)], ['2 · 문장 연결', k.connect.items.map((x) => esc(x.ans))]])}
 ${foot(2)}
 </section>`;
   /* 정답은 따로 쪽을 두지 않고 2쪽 아래에 거꾸로(운영자 2026-12-14 「정답은 2페이지로 뒤집어서 · 예쁘게」) — 종이를 돌려야 보인다 */
@@ -263,7 +262,11 @@ ${foot(2)}
 </section>`;
 }
 
-/* ④ 단어 테스트 — 1쪽 시험 + 1쪽 정답 */
+/* 거꾸로 넣는 정답 상자 — 숙제지 · 단어 테스트가 같이 쓴다(운영자 2026-12-14 「정답은 뒤집어서 · 예쁘게」). cols = [[제목, [줄 html…]], …] */
+const flipBox = (title, cols, grid = '38% 1fr') => `<div class="lk-flip" aria-label="정답(거꾸로)"><div class="lk-flip-h"><b>정답</b><span>ANSWER KEY · ${esc(title)}</span></div>
+<div class="lk-flip-c" style="grid-template-columns:${grid}">${cols.map(([t, rows, cls = '']) => `<div><div class="lk-flip-t">${t}</div><ol${cls ? ` class="${cls}"` : ''}>${rows.map((r, i) => `<li><span class="n">${i + 1}</span><span>${r}</span></li>`).join('')}</ol></div>`).join('')}</div></div>`;
+
+/* ④ 단어 테스트 — 1쪽, 정답은 아래에 거꾸로 */
 function wordTest(k, o = {}) {
   const blanks = k.words.filter((w) => w.ex);
   const half = Math.ceil(k.words.length / 2);
@@ -277,41 +280,37 @@ ${runHead(`${run} · 단어 테스트`, o)}
 <div class="lk-sec">${H3(2, '&lt;보기&gt;에서 골라 알맞게 바꿔 쓰세요.', 'Fill in')}
 <div class="lk-box"><span class="t">&lt;보기&gt;</span><div class="lk-chips">${blanks.map((w) => `<span>${esc(w.ko)}</span>`).join('')}</div></div>
 <ol class="lk-q">${blanks.map((w, i) => `<li><span class="n">${i + 1}</span><div>${blankQ(w.ex)}</div></li>`).join('')}</ol></div>
+${flipBox(k.title.ko, [['1 · 뜻', k.words.map((w) => `${esc(w.ko)} <span class="lk-mute">${esc(w.en)}</span>`), 'two'], ['2 · 빈칸', blanks.map((w) => `${esc(w.ans)} <span class="lk-mute">(${esc(w.ko)})</span>`)]], '64% 1fr')}
 ${foot(1)}
-</section>`, ans: `<section class="lk-pg lk-ans">
-${runHead(`${run} · 단어 정답`, o)}
-<div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
-<div class="lk-sec">${H3(1, '뜻')}<ol class="lk-q">${k.words.map((w, i) => `<li><span class="n">${i + 1}</span><div>${esc(w.ko)} <span class="lk-mute">— ${esc(w.en)}</span></div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(2, '빈칸')}<ol class="lk-q">${blanks.map((w, i) => `<li><span class="n">${i + 1}</span><div>${esc(w.ans)} <span class="lk-mute">(${esc(w.ko)})</span></div></li>`).join('')}</ol></div>
-${foot(2)}
-</section>` };
+</section>`, ans: '' };
 }
 
-/* ⑤ 시험지 — 2쪽 문항 + 1쪽 정답 */
+/* ⑤ 시험지 — 2쪽 문항(고르기 15 · 문장 쓰기 5 — O/X 는 운영자 2026-12-14 「빼」) + 1쪽 정답 */
 function testSheet(t, o = {}) {
   const c = CAT.get(t.cat), names = t.points.map((id) => POINT.get(id).name).join(' · ');
   const run = `UNIT TEST · ${esc(c.ko)}`;
+  const nW = t.choose.length, first = t.choose.slice(0, 10), rest = t.choose.slice(10);
+  const li = (q, n) => `<li><span class="n">${n}</span><div>${blankQ(q.q)}${opts(q)}</div></li>`;
   return { work: `<section class="lk-pg">
 ${runHead(run, o)}
 <div class="lk-head"><div class="lk-eye">${esc(levelOf(t.points[0])[0])} · 갈래 시험 · 20문항</div><h1 class="lk-h1">${esc(c.ko)}</h1><span class="lk-bar"></span>
-<p class="lk-lead">${esc(names)}<small>고르기 10 · O/X 고치기 5 · 문장 쓰기 5 &nbsp;&nbsp;|&nbsp;&nbsp; 점수 ______ / 20</small></p></div>
-<div class="lk-sec">${H3(1, '알맞은 것을 고르세요.', '1–10')}
-<ol class="lk-q">${t.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${blankQ(q.q)}${opts(q)}</div></li>`).join('')}</ol></div>
+<p class="lk-lead">${esc(names)}<small>고르기 ${nW} · 문장 쓰기 ${t.write.length} &nbsp;&nbsp;|&nbsp;&nbsp; 점수 ______ / 20</small></p></div>
+<div class="lk-sec">${H3(1, '알맞은 것을 고르세요.', `1–${nW}`)}
+<ol class="lk-q">${first.map((q, i) => li(q, i + 1)).join('')}</ol></div>
 ${foot(1)}
 </section>
 <section class="lk-pg">
 ${runHead(run, o)}
-<div class="lk-sec" style="margin-top:6mm">${H3(2, '맞으면 O, 틀리면 X 하고 바르게 고치세요.', '11–15')}
-<ol class="lk-q">${t.ox.map((x, i) => `<li><span class="n">${i + 11}</span><div class="lk-oxr"><span>${esc(x.s)}<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span>${ln()}</span></div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(3, '주어진 문법으로 문장을 쓰세요.', '16–20')}
-<ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + 16}</span><div><b>${esc(POINT.get(w.g).name)}</b> <span class="lk-mute">· ${esc(w.q)}</span><div class="lk-wl">${ln()}</div></div></li>`).join('')}</ol></div>
+${rest.length ? `<div class="lk-sec" style="margin-top:6mm">${H3(1, '알맞은 것을 고르세요.', `${first.length + 1}–${nW}`)}
+<ol class="lk-q">${rest.map((q, i) => li(q, i + 11)).join('')}</ol></div>` : ''}
+<div class="lk-sec">${H3(2, '주어진 문법으로 문장을 쓰세요.', `${nW + 1}–${nW + t.write.length}`)}
+<ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + nW + 1}</span><div><b>${esc(POINT.get(w.g).name)}</b> <span class="lk-mute">· ${esc(w.q)}</span><div class="lk-wl">${ln()}</div></div></li>`).join('')}</ol></div>
 ${foot(2)}
 </section>`, ans: `<section class="lk-pg lk-ans">
 ${runHead(`${run} · 정답`, o)}
 <div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">${esc(c.ko)}</h1></div>
-<div class="lk-sec">${H3(1, '고르기', '1–10')}<ol class="lk-q">${t.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(2, 'O / X 고치기', '11–15')}<ol class="lk-q">${t.ox.map((x, i) => `<li><span class="n">${i + 11}</span><div><b>${x.ok ? 'O' : 'X'}</b>${x.ok ? '' : ` &nbsp;${esc(x.fix)}`} <span class="lk-mute">— ${esc(x.why)}</span></div></li>`).join('')}</ol></div>
-<div class="lk-sec">${H3(3, '문장 쓰기', '예시 답 — 그 문법을 바르게 쓰면 맞아요')}<ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + 16}</span><div>${esc(w.ans)}</div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(1, '고르기', `1–${nW}`)}<ol class="lk-q lk-cols">${t.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
+<div class="lk-sec">${H3(2, '문장 쓰기', '예시 답 — 그 문법을 바르게 쓰면 맞아요')}<ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + nW + 1}</span><div>${esc(w.ans)}</div></li>`).join('')}</ol></div>
 ${foot(3)}
 </section>` };
 }
@@ -420,7 +419,6 @@ function kitPage(k) {
   <button type="button" data-print="hw">숙제지 인쇄 · Homework</button>
   <button type="button" data-print="cards">말하기 카드 · Speaking cards</button>
   <button type="button" data-print="words">단어 테스트 · Word test</button>
-  <button type="button" data-print="words-ans">단어 정답</button>
 </div>
 <div class="lk-docs">
 <h2>① 숙제지 Homework</h2>
@@ -429,7 +427,6 @@ function kitPage(k) {
 <div class="lk-doc" data-doc="cards">${cards(k)}</div>
 <h2>④ 단어 테스트 Word test</h2>
 <div class="lk-doc" data-doc="words">${wt.work}</div>
-<div class="lk-doc" data-doc="words-ans">${wt.ans}</div>
 </div>
 ` + pageEnd;
 }
@@ -450,7 +447,7 @@ function testPage(t) {
   return pageTop(`${t.title.ko} — 20-question test`, `Korean grammar unit test: ${c.en}. 20 questions with answer key. Free printable.`, `/lesson-kit/${t.id}/`) +
 `<p><a href="/lesson-kit/">← 레슨 키트 Lesson kits</a></p>
 <h1>${esc(t.title.ko)}</h1>
-<p>${esc(c.ko)} · ${esc(c.en)} — ${t.points.map((id) => esc(POINT.get(id).name)).join(' · ')}. 20문항(고르기 10 · O/X 고치기 5 · 문장 쓰기 5) + 정답. 창작 문항(기출 아님).</p>
+<p>${esc(c.ko)} · ${esc(c.en)} — ${t.points.map((id) => esc(POINT.get(id).name)).join(' · ')}. 20문항(고르기 15 · 문장 쓰기 5) + 정답. 창작 문항(기출 아님).</p>
 <div class="lk-btns"><button class="dark" type="button" data-print="test">시험지 인쇄 · Print test</button><button type="button" data-print="test-ans">정답 · Answers</button></div>
 <div class="lk-docs">
 <h2>시험지 Test</h2>
@@ -515,7 +512,7 @@ if (PDF) {
     const t = slug(k.title.ko), hw = homework(k, o), wt = wordTest(k, o);
     await toPdf(hw.work, name(k.id, t, '숙제지'));
     await toPdf(cards(k, o), name(k.id, t, '말하기카드'));
-    await toPdf(wt.work + wt.ans, name(k.id, t, '단어테스트'));
+    await toPdf(wt.work, name(k.id, t, '단어테스트'));
     await toPdf(`<div class="ls">${slides(k)}</div>`, name(k.id, t, '수업화면'), SLIDE_CSS);
     /* 수업 화면 캡처 — 첫 장 · 같이 풀기(정답 보이기 전) */
     const pg = await browser.newPage({ viewport: { width: 1280, height: 720 } });

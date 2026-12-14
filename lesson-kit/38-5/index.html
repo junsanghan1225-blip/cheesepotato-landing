@@ -85,6 +85,8 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-flip-t{font-size:7.6pt;font-weight:700;color:#6d655c;letter-spacing:.06em;margin-bottom:1mm}
 .lk-flip ol{list-style:none;margin:0;padding:0}.lk-flip li{display:grid;grid-template-columns:4.4mm 1fr;margin:0 0 .5mm}
 .lk-flip li .n{color:#9a9288;font-weight:700}
+.lk-flip ol.two{columns:2;column-gap:5mm}.lk-flip ol.two li{break-inside:avoid}
+ol.lk-cols{columns:2;column-gap:10mm}ol.lk-cols>li{break-inside:avoid}
 .lk-ans .lk-sec{margin-top:5mm}
 /* 말하기 카드 — 잘라 쓰는 칸(옅은 점선) */
 .lk-cards{display:grid;grid-template-columns:1fr 1fr;margin-top:5mm;border-top:.8px dashed #bdb5a8;border-left:.8px dashed #bdb5a8}
@@ -129,7 +131,6 @@ ol.lk-q>li>.n{font-weight:700}
   <button type="button" data-print="hw">숙제지 인쇄 · Homework</button>
   <button type="button" data-print="cards">말하기 카드 · Speaking cards</button>
   <button type="button" data-print="words">단어 테스트 · Word test</button>
-  <button type="button" data-print="words-ans">단어 정답</button>
 </div>
 <div class="lk-docs">
 <h2>① 숙제지 Homework</h2>
@@ -151,8 +152,7 @@ ol.lk-q>li>.n{font-weight:700}
 <div class="lk-box"><span class="t">&lt;보기&gt;</span>친구와 약속했어요. &nbsp;+&nbsp; 토요일에 영화를 봐요.<br><span class="lk-arrow">→</span>친구와 토요일에 영화를 보기로 했어요.</div>
 <ol class="lk-q"><li><span class="n">1</span><div>저는 정했어요. &nbsp;+&nbsp; 오늘부터 고기를 안 먹어요.<div class="lk-wl"><span class="lk-arrow">→</span><span class="lk-ln"></span></div></div></li><li><span class="n">2</span><div>우리 가족은 정했어요. &nbsp;+&nbsp; 이번 여름에 제주도에 가요.<div class="lk-wl"><span class="lk-arrow">→</span><span class="lk-ln"></span></div></div></li><li><span class="n">3</span><div>동생과 약속했어요. &nbsp;+&nbsp; 매일 같이 운동해요.<div class="lk-wl"><span class="lk-arrow">→</span><span class="lk-ln"></span></div></div></li><li><span class="n">4</span><div>회사에서 정했어요. &nbsp;+&nbsp; 다음 달에 사무실을 옮겨요.<div class="lk-wl"><span class="lk-arrow">→</span><span class="lk-ln"></span></div></div></li></ol></div>
 <div class="lk-flip" aria-label="정답(거꾸로)"><div class="lk-flip-h"><b>정답</b><span>ANSWER KEY · V-기로 하다</span></div>
-<div class="lk-flip-c"><div><div class="lk-flip-t">1 · 고르기</div><ol><li><span class="n">1</span>② 먹기로 했어요</li><li><span class="n">2</span>③ 마시지 않기로</li><li><span class="n">3</span>① 만나기로 해요</li><li><span class="n">4</span>④ 하기로 했어요</li><li><span class="n">5</span>② 쓰기로 했어요</li></ol></div>
-<div><div class="lk-flip-t">2 · 문장 연결</div><ol><li><span class="n">1</span>저는 오늘부터 고기를 안 먹기로 했어요.</li><li><span class="n">2</span>우리 가족은 이번 여름에 제주도에 가기로 했어요.</li><li><span class="n">3</span>동생과 매일 같이 운동하기로 했어요.</li><li><span class="n">4</span>회사에서 다음 달에 사무실을 옮기기로 했어요.</li></ol></div></div></div>
+<div class="lk-flip-c" style="grid-template-columns:38% 1fr"><div><div class="lk-flip-t">1 · 고르기</div><ol><li><span class="n">1</span><span>② 먹기로 했어요</span></li><li><span class="n">2</span><span>③ 마시지 않기로</span></li><li><span class="n">3</span><span>① 만나기로 해요</span></li><li><span class="n">4</span><span>④ 하기로 했어요</span></li><li><span class="n">5</span><span>② 쓰기로 했어요</span></li></ol></div><div><div class="lk-flip-t">2 · 문장 연결</div><ol><li><span class="n">1</span><span>저는 오늘부터 고기를 안 먹기로 했어요.</span></li><li><span class="n">2</span><span>우리 가족은 이번 여름에 제주도에 가기로 했어요.</span></li><li><span class="n">3</span><span>동생과 매일 같이 운동하기로 했어요.</span></li><li><span class="n">4</span><span>회사에서 다음 달에 사무실을 옮기기로 했어요.</span></li></ol></div></div></div>
 <div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>2</b></span></div>
 </section></div>
 <h2>③ 말하기 카드 Speaking cards</h2>
@@ -177,14 +177,9 @@ ol.lk-q>li>.n{font-weight:700}
 <div class="lk-sec"><h3><span class="no">2</span>&lt;보기&gt;에서 골라 알맞게 바꿔 쓰세요. <small>Fill in</small></h3>
 <div class="lk-box"><span class="t">&lt;보기&gt;</span><div class="lk-chips"><span>정하다</span><span>약속하다</span><span>결정하다</span><span>끊다</span><span>저축하다</span></div></div>
 <ol class="lk-q"><li><span class="n">1</span><div>여행 날짜를 아직 못 <span class="lk-ln"></span>.</div></li><li><span class="n">2</span><div>친구와 3시에 만나기로 <span class="lk-ln"></span>.</div></li><li><span class="n">3</span><div>고민하다가 다음 달에 이사하기로 <span class="lk-ln"></span>.</div></li><li><span class="n">4</span><div>올해부터 담배를 <span class="lk-ln"></span>기로 했어요.</div></li><li><span class="n">5</span><div>매달 10만 원씩 <span class="lk-ln"></span>기로 했어요.</div></li></ol></div>
+<div class="lk-flip" aria-label="정답(거꾸로)"><div class="lk-flip-h"><b>정답</b><span>ANSWER KEY · V-기로 하다</span></div>
+<div class="lk-flip-c" style="grid-template-columns:64% 1fr"><div><div class="lk-flip-t">1 · 뜻</div><ol class="two"><li><span class="n">1</span><span>정하다 <span class="lk-mute">to decide, set</span></span></li><li><span class="n">2</span><span>약속하다 <span class="lk-mute">to promise, make plans</span></span></li><li><span class="n">3</span><span>결정하다 <span class="lk-mute">to make a decision</span></span></li><li><span class="n">4</span><span>끊다 <span class="lk-mute">to quit (smoking, drinking)</span></span></li><li><span class="n">5</span><span>저축하다 <span class="lk-mute">to save money</span></span></li><li><span class="n">6</span><span>계획 <span class="lk-mute">plan</span></span></li><li><span class="n">7</span><span>규칙 <span class="lk-mute">rule</span></span></li><li><span class="n">8</span><span>휴가 <span class="lk-mute">vacation, time off</span></span></li><li><span class="n">9</span><span>운전 <span class="lk-mute">driving</span></span></li><li><span class="n">10</span><span>등산 <span class="lk-mute">hiking</span></span></li><li><span class="n">11</span><span>옮기다 <span class="lk-mute">to move (something)</span></span></li><li><span class="n">12</span><span>일기 <span class="lk-mute">diary</span></span></li></ol></div><div><div class="lk-flip-t">2 · 빈칸</div><ol><li><span class="n">1</span><span>정했어요 <span class="lk-mute">(정하다)</span></span></li><li><span class="n">2</span><span>약속했어요 <span class="lk-mute">(약속하다)</span></span></li><li><span class="n">3</span><span>결정했어요 <span class="lk-mute">(결정하다)</span></span></li><li><span class="n">4</span><span>끊 <span class="lk-mute">(끊다)</span></span></li><li><span class="n">5</span><span>저축하 <span class="lk-mute">(저축하다)</span></span></li></ol></div></div></div>
 <div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>1</b></span></div>
-</section></div>
-<div class="lk-doc" data-doc="words-ans"><section class="lk-pg lk-ans">
-<div class="lk-run"><span>LESSON KIT · 38-5 · 단어 정답</span><span class="lk-name">이름 ______________ &nbsp; 날짜 <span class="lk-date"></span></span></div>
-<div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">V-기로 하다</h1></div>
-<div class="lk-sec"><h3><span class="no">1</span>뜻</h3><ol class="lk-q"><li><span class="n">1</span><div>정하다 <span class="lk-mute">— to decide, set</span></div></li><li><span class="n">2</span><div>약속하다 <span class="lk-mute">— to promise, make plans</span></div></li><li><span class="n">3</span><div>결정하다 <span class="lk-mute">— to make a decision</span></div></li><li><span class="n">4</span><div>끊다 <span class="lk-mute">— to quit (smoking, drinking)</span></div></li><li><span class="n">5</span><div>저축하다 <span class="lk-mute">— to save money</span></div></li><li><span class="n">6</span><div>계획 <span class="lk-mute">— plan</span></div></li><li><span class="n">7</span><div>규칙 <span class="lk-mute">— rule</span></div></li><li><span class="n">8</span><div>휴가 <span class="lk-mute">— vacation, time off</span></div></li><li><span class="n">9</span><div>운전 <span class="lk-mute">— driving</span></div></li><li><span class="n">10</span><div>등산 <span class="lk-mute">— hiking</span></div></li><li><span class="n">11</span><div>옮기다 <span class="lk-mute">— to move (something)</span></div></li><li><span class="n">12</span><div>일기 <span class="lk-mute">— diary</span></div></li></ol></div>
-<div class="lk-sec"><h3><span class="no">2</span>빈칸</h3><ol class="lk-q"><li><span class="n">1</span><div>정했어요 <span class="lk-mute">(정하다)</span></div></li><li><span class="n">2</span><div>약속했어요 <span class="lk-mute">(약속하다)</span></div></li><li><span class="n">3</span><div>결정했어요 <span class="lk-mute">(결정하다)</span></div></li><li><span class="n">4</span><div>끊 <span class="lk-mute">(끊다)</span></div></li><li><span class="n">5</span><div>저축하 <span class="lk-mute">(저축하다)</span></div></li></ol></div>
-<div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>2</b></span></div>
 </section></div>
 </div>
 </main>
