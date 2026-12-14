@@ -2334,7 +2334,7 @@ a.gp-use-src:hover { color:var(--orange); }
    지문이 주인공인 화면이다. 안내문과 순서 배열은 줄바꿈이 뜻을 나르므로
    pre-line 으로 둔다 — 한 줄로 이어 붙으면 표가 표가 아니게 된다. */
 .tq-passage {
-  background:var(--surface); border:1px solid var(--line-2); border-left:3px solid var(--orange);
+  background:var(--surface); border:1px solid var(--line-2); border-left:3px solid var(--ink);
   border-radius:0 var(--r) var(--r) 0; padding:18px 20px; margin-bottom:18px;
   /* 줄 간격 1.95 는 낱말을 눌러 표시하려고 넉넉히 잡았던 값인데, 네 문장이
      열세 줄로 벌어져 지문을 한눈에 훑을 수가 없었다. 1.78 이면 16px 글자에서
@@ -2749,7 +2749,7 @@ a.gp-use-src:hover { color:var(--orange); }
 .tq-omr-cell:hover { border-color:rgba(var(--ink-rgb),.22); }
 /* 답을 골라 둔 칸. 색이 아니라 「채워졌다」로 읽혀야 OMR 같다. */
 .tq-omr-cell.done { background:var(--ink-bg); border-color:var(--ink-bg); color:#fff; }
-.tq-omr-cell.now  { outline:2px solid var(--orange); outline-offset:1px; color:var(--ink); }
+.tq-omr-cell.now  { outline:2px solid var(--ink); outline-offset:1px; color:var(--ink); }
 .tq-omr-cell.done.now { color:#fff; }
 
 .tq-omr-submit {
