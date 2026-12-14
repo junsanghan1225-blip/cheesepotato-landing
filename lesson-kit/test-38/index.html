@@ -35,14 +35,14 @@
 .lk-lead{font-size:11pt;color:#1d1a17;margin:0}
 .lk-lead small{display:block;font-size:8.6pt;color:#6d655c;margin-top:.5mm}
 .lk-sec{margin-top:5.6mm;break-inside:avoid}
-.lk-sec>h3{display:flex;align-items:baseline;gap:2.6mm;font-size:11.2pt;font-weight:800;margin:0 0 2.4mm}
-.lk-sec>h3 .no{font-size:8pt;font-weight:700;color:#9a9288;letter-spacing:.06em;min-width:5mm}
-.lk-sec>h3 small{font-size:8pt;font-weight:500;color:#9a9288;letter-spacing:.02em}
+.lk-sec>h3{display:flex;align-items:center;gap:2.6mm;font-size:11.4pt;font-weight:800;margin:0 0 2.8mm;padding-bottom:1.8mm;border-bottom:1px solid #1d1a17}
+.lk-sec>h3 .no{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:5px;background:#1d1a17;color:#fff;font-size:8pt;font-weight:700;letter-spacing:0;flex:none}
+.lk-sec>h3 small{font-size:8pt;font-weight:500;color:#9a9288;letter-spacing:.02em;margin-left:auto}
 .lk-sec p{margin:0 0 1.4mm}
 .lk-mute{color:#6d655c}
 .lk-pg table{min-width:0;border-collapse:collapse}
 .lk-form{width:auto;margin-top:2mm}
-.lk-form td{padding:1.1mm 6mm 1.1mm 0;border:0;border-bottom:.6px solid #d9d2c6;font-size:10.4pt}
+.lk-form td{padding:.8mm 6mm .8mm 0;border:0;border-bottom:.6px solid #d9d2c6;font-size:10.4pt}
 .lk-form td.v{color:#1d1a17;font-weight:600;padding-right:0}
 .lk-form td.a{color:#9a9288;padding-right:3mm}
 .lk-form tr:first-child td{border-top:.6px solid #d9d2c6}
@@ -52,7 +52,7 @@
 .lk-ex .k{font-size:11.4pt;font-weight:600}
 .lk-ex .e{display:block;font-size:8.6pt;color:#6d655c}
 .lk-care{list-style:none;padding:0;margin:0}
-.lk-care li{margin:0 0 2.4mm}
+.lk-care li{margin:0 0 2mm}
 .lk-care .r{display:grid;grid-template-columns:auto 1fr;gap:.6mm 3mm;margin-top:1mm;padding-left:3mm;border-left:.8mm solid #d9d2c6;font-size:10pt}
 .lk-care .r i{font-style:normal;font-size:7.6pt;font-weight:700;color:#9a9288;letter-spacing:.06em;padding-top:.5mm}
 .lk-care .bad{text-decoration:line-through;text-decoration-color:#9a9288;color:#6d655c}
@@ -97,7 +97,7 @@ ol.lk-q>li>.n{font-weight:700}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
-  .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.4pt;padding:14mm 17mm 18mm}
+  .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.4pt;padding:14mm 17mm 16mm}
   .lk-pg:last-child{page-break-after:auto;break-after:auto}
   .lk-foot{position:absolute;left:17mm;right:17mm;bottom:9mm;margin:0}
   .lk-cards{grid-template-columns:1fr 1fr}.lk-role{grid-template-columns:1fr 1fr}.lk-role>div+div{border-left:.8px dashed #bdb5a8;border-top:0}
@@ -119,15 +119,15 @@ ol.lk-q>li>.n{font-weight:700}
 <div class="lk-run"><span>UNIT TEST · 목적을 나타낼 때</span><span class="lk-name">이름 ______________ &nbsp; 날짜 __________</span></div>
 <div class="lk-head"><div class="lk-eye">초급 · 갈래 시험 · 20문항</div><h1 class="lk-h1">목적을 나타낼 때</h1><span class="lk-bar"></span>
 <p class="lk-lead">V-(으)러 가다/오다 · V-(으)려고 · V-(으)려고 하다 · N을/를 위해서, V-기 위해서 · V-기로 하다<small>고르기 10 · O/X 고치기 5 · 문장 쓰기 5 &nbsp;&nbsp;|&nbsp;&nbsp; 점수 ______ / 20</small></p></div>
-<div class="lk-sec"><h3><span class="no">01</span>알맞은 것을 고르세요. <small>1–10</small></h3>
+<div class="lk-sec"><h3><span class="no">1</span>알맞은 것을 고르세요. <small>1–10</small></h3>
 <ol class="lk-q"><li><span class="n">1</span><div>친구를 <span class="lk-ln"></span> 공항에 왔어요.<div class="lk-opts"><span>① 만나으러</span><span>② 만나러</span><span>③ 만났으러</span><span>④ 만나기로</span></div></div></li><li><span class="n">2</span><div>한국 회사에 <span class="lk-ln"></span> 한국어를 배워요.<div class="lk-opts"><span>① 취직하러</span><span>② 취직하기로</span><span>③ 취직하려고</span><span>④ 취직하으려고</span></div></div></li><li><span class="n">3</span><div>내일은 일찍 <span class="lk-ln"></span>. 그래서 오늘 일찍 잘 거예요.<div class="lk-opts"><span>① 일어나려고 해요</span><span>② 일어나러 해요</span><span>③ 일어나으려고 해요</span><span>④ 일어났으려고 해요</span></div></div></li><li><span class="n">4</span><div><span class="lk-ln"></span> 매일 운동해요.<div class="lk-opts"><span>① 건강을 위하러</span><span>② 건강이 위해서</span><span>③ 건강을 위하기로</span><span>④ 건강을 위해서</span></div></div></li><li><span class="n">5</span><div>우리는 다음 주 토요일에 같이 <span class="lk-ln"></span>.<div class="lk-opts"><span>① 등산하러 했어요</span><span>② 등산하기로 했어요</span><span>③ 등산했기로 했어요</span><span>④ 등산하기 했어요</span></div></div></li><li><span class="n">6</span><div>사진을 <span class="lk-ln"></span> 카메라를 샀어요.<div class="lk-opts"><span>① 찍으러</span><span>② 찍기로</span><span>③ 찍었으려고</span><span>④ 찍으려고</span></div></div></li><li><span class="n">7</span><div>이 일을 빨리 <span class="lk-ln"></span> 모두 열심히 일했어요.<div class="lk-opts"><span>① 끝내기 위해서</span><span>② 끝내러</span><span>③ 끝냈기 위해서</span><span>④ 끝내기로</span></div></div></li><li><span class="n">8</span><div>점심을 <span class="lk-ln"></span> 식당에 가요.<div class="lk-opts"><span>① 먹기로</span><span>② 먹었으러</span><span>③ 먹으러</span><span>④ 먹러</span></div></div></li><li><span class="n">9</span><div>맞는 문장을 고르세요.<div class="lk-opts"><span>① 한국어를 배우려고 같이 공부합시다.</span><span>② 한국어를 배우러 매일 공부해요.</span><span>③ 한국어를 배웠으려고 매일 공부해요.</span><span>④ 한국어를 배우려고 매일 공부해요.</span></div></div></li><li><span class="n">10</span><div>맞는 문장을 고르세요.<div class="lk-opts"><span>① 커피를 마시러 돈을 찾았어요.</span><span>② 커피를 마시러 카페에 갔어요.</span><span>③ 커피를 마셨으러 카페에 갔어요.</span><span>④ 커피를 마시기로 카페에 갔어요.</span></div></div></li></ol></div>
 <div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>1</b></span></div>
 </section>
 <section class="lk-pg">
 <div class="lk-run"><span>UNIT TEST · 목적을 나타낼 때</span><span class="lk-name">이름 ______________ &nbsp; 날짜 __________</span></div>
-<div class="lk-sec" style="margin-top:6mm"><h3><span class="no">02</span>맞으면 O, 틀리면 X 하고 바르게 고치세요. <small>11–15</small></h3>
+<div class="lk-sec" style="margin-top:6mm"><h3><span class="no">2</span>맞으면 O, 틀리면 X 하고 바르게 고치세요. <small>11–15</small></h3>
 <ol class="lk-q"><li><span class="n">11</span><div class="lk-oxr"><span>저는 책을 읽으러 도서관에 가요.<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span><span class="lk-ln"></span></span></div></li><li><span class="n">12</span><div class="lk-oxr"><span>돈을 모으러 아르바이트를 해요.<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span><span class="lk-ln"></span></span></div></li><li><span class="n">13</span><div class="lk-oxr"><span>내일 친구와 영화를 봤기로 했어요.<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span><span class="lk-ln"></span></span></div></li><li><span class="n">14</span><div class="lk-oxr"><span>살을 빼려고 저녁을 조금만 먹어요.<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span><span class="lk-ln"></span></span></div></li><li><span class="n">15</span><div class="lk-oxr"><span>시험에 합격하려고 같이 공부합시다.<span class="lk-ox"></span></span><span class="lk-fix"><span class="lk-arrow">→</span><span class="lk-ln"></span></span></div></li></ol></div>
-<div class="lk-sec"><h3><span class="no">03</span>주어진 문법으로 문장을 쓰세요. <small>16–20</small></h3>
+<div class="lk-sec"><h3><span class="no">3</span>주어진 문법으로 문장을 쓰세요. <small>16–20</small></h3>
 <ol class="lk-q"><li><span class="n">16</span><div><b>V-(으)러 가다/오다</b> <span class="lk-mute">· 은행 · 돈을 찾다</span><div class="lk-wl"><span class="lk-ln"></span></div></div></li><li><span class="n">17</span><div><b>V-(으)려고</b> <span class="lk-mute">· 한국 드라마 · 한국어 공부</span><div class="lk-wl"><span class="lk-ln"></span></div></div></li><li><span class="n">18</span><div><b>V-(으)려고 하다</b> <span class="lk-mute">· 이번 주말 계획</span><div class="lk-wl"><span class="lk-ln"></span></div></div></li><li><span class="n">19</span><div><b>N을/를 위해서, V-기 위해서</b> <span class="lk-mute">· 건강 · 아침 운동</span><div class="lk-wl"><span class="lk-ln"></span></div></div></li><li><span class="n">20</span><div><b>V-기로 하다</b> <span class="lk-mute">· 친구와 한 약속</span><div class="lk-wl"><span class="lk-ln"></span></div></div></li></ol></div>
 <div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>2</b></span></div>
 </section></div>
@@ -135,9 +135,9 @@ ol.lk-q>li>.n{font-weight:700}
 <div class="lk-doc" data-doc="test-ans"><section class="lk-pg lk-ans">
 <div class="lk-run"><span>UNIT TEST · 목적을 나타낼 때 · 정답</span><span class="lk-name">이름 ______________ &nbsp; 날짜 __________</span></div>
 <div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">목적을 나타낼 때</h1></div>
-<div class="lk-sec"><h3><span class="no">01</span>고르기 <small>1–10</small></h3><ol class="lk-q"><li><span class="n">1</span><div>② 만나러</div></li><li><span class="n">2</span><div>③ 취직하려고</div></li><li><span class="n">3</span><div>① 일어나려고 해요</div></li><li><span class="n">4</span><div>④ 건강을 위해서</div></li><li><span class="n">5</span><div>② 등산하기로 했어요</div></li><li><span class="n">6</span><div>④ 찍으려고</div></li><li><span class="n">7</span><div>① 끝내기 위해서</div></li><li><span class="n">8</span><div>③ 먹으러</div></li><li><span class="n">9</span><div>④ 한국어를 배우려고 매일 공부해요.</div></li><li><span class="n">10</span><div>② 커피를 마시러 카페에 갔어요.</div></li></ol></div>
-<div class="lk-sec"><h3><span class="no">02</span>O / X 고치기 <small>11–15</small></h3><ol class="lk-q"><li><span class="n">11</span><div><b>O</b> <span class="lk-mute">— 「가다」 앞이라 「-(으)러」가 맞아요.</span></div></li><li><span class="n">12</span><div><b>X</b> &nbsp;모으려고 (모으기 위해서) <span class="lk-mute">— 「-(으)러」 뒤에는 가다 · 오다 같은 움직이는 말만 와요.</span></div></li><li><span class="n">13</span><div><b>X</b> &nbsp;보기로 <span class="lk-mute">— 「-기로」 앞에는 「-았/었-」을 쓰지 않아요.</span></div></li><li><span class="n">14</span><div><b>O</b> <span class="lk-mute">— 뒤가 평범한 문장이라 「-(으)려고」가 맞아요.</span></div></li><li><span class="n">15</span><div><b>X</b> &nbsp;합격하기 위해서 <span class="lk-mute">— 「-(으)려고」 뒤에는 「-(으)ㅂ시다 · -(으)세요」가 오지 않아요.</span></div></li></ol></div>
-<div class="lk-sec"><h3><span class="no">03</span>문장 쓰기 <small>예시 답 — 그 문법을 바르게 쓰면 맞아요</small></h3><ol class="lk-q"><li><span class="n">16</span><div>돈을 찾으러 은행에 가요.</div></li><li><span class="n">17</span><div>한국 드라마를 보려고 한국어를 공부해요.</div></li><li><span class="n">18</span><div>이번 주말에 집에서 쉬려고 해요.</div></li><li><span class="n">19</span><div>건강을 위해서 아침마다 운동해요.</div></li><li><span class="n">20</span><div>친구와 토요일에 같이 영화를 보기로 했어요.</div></li></ol></div>
+<div class="lk-sec"><h3><span class="no">1</span>고르기 <small>1–10</small></h3><ol class="lk-q"><li><span class="n">1</span><div>② 만나러</div></li><li><span class="n">2</span><div>③ 취직하려고</div></li><li><span class="n">3</span><div>① 일어나려고 해요</div></li><li><span class="n">4</span><div>④ 건강을 위해서</div></li><li><span class="n">5</span><div>② 등산하기로 했어요</div></li><li><span class="n">6</span><div>④ 찍으려고</div></li><li><span class="n">7</span><div>① 끝내기 위해서</div></li><li><span class="n">8</span><div>③ 먹으러</div></li><li><span class="n">9</span><div>④ 한국어를 배우려고 매일 공부해요.</div></li><li><span class="n">10</span><div>② 커피를 마시러 카페에 갔어요.</div></li></ol></div>
+<div class="lk-sec"><h3><span class="no">2</span>O / X 고치기 <small>11–15</small></h3><ol class="lk-q"><li><span class="n">11</span><div><b>O</b> <span class="lk-mute">— 「가다」 앞이라 「-(으)러」가 맞아요.</span></div></li><li><span class="n">12</span><div><b>X</b> &nbsp;모으려고 (모으기 위해서) <span class="lk-mute">— 「-(으)러」 뒤에는 가다 · 오다 같은 움직이는 말만 와요.</span></div></li><li><span class="n">13</span><div><b>X</b> &nbsp;보기로 <span class="lk-mute">— 「-기로」 앞에는 「-았/었-」을 쓰지 않아요.</span></div></li><li><span class="n">14</span><div><b>O</b> <span class="lk-mute">— 뒤가 평범한 문장이라 「-(으)려고」가 맞아요.</span></div></li><li><span class="n">15</span><div><b>X</b> &nbsp;합격하기 위해서 <span class="lk-mute">— 「-(으)려고」 뒤에는 「-(으)ㅂ시다 · -(으)세요」가 오지 않아요.</span></div></li></ol></div>
+<div class="lk-sec"><h3><span class="no">3</span>문장 쓰기 <small>예시 답 — 그 문법을 바르게 쓰면 맞아요</small></h3><ol class="lk-q"><li><span class="n">16</span><div>돈을 찾으러 은행에 가요.</div></li><li><span class="n">17</span><div>한국 드라마를 보려고 한국어를 공부해요.</div></li><li><span class="n">18</span><div>이번 주말에 집에서 쉬려고 해요.</div></li><li><span class="n">19</span><div>건강을 위해서 아침마다 운동해요.</div></li><li><span class="n">20</span><div>친구와 토요일에 같이 영화를 보기로 했어요.</div></li></ol></div>
 <div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>3</b></span></div>
 </section></div>
 </div>

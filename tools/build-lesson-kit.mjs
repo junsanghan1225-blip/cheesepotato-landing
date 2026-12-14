@@ -116,14 +116,14 @@ const PAPER_CSS = `
 .lk-lead{font-size:11pt;color:${INK};margin:0}
 .lk-lead small{display:block;font-size:8.6pt;color:${MUTE};margin-top:.5mm}
 .lk-sec{margin-top:5.6mm;break-inside:avoid}
-.lk-sec>h3{display:flex;align-items:baseline;gap:2.6mm;font-size:11.2pt;font-weight:800;margin:0 0 2.4mm}
-.lk-sec>h3 .no{font-size:8pt;font-weight:700;color:${FAINT};letter-spacing:.06em;min-width:5mm}
-.lk-sec>h3 small{font-size:8pt;font-weight:500;color:${FAINT};letter-spacing:.02em}
+.lk-sec>h3{display:flex;align-items:center;gap:2.6mm;font-size:11.4pt;font-weight:800;margin:0 0 2.8mm;padding-bottom:1.8mm;border-bottom:1px solid ${INK}}
+.lk-sec>h3 .no{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:5px;background:${INK};color:#fff;font-size:8pt;font-weight:700;letter-spacing:0;flex:none}
+.lk-sec>h3 small{font-size:8pt;font-weight:500;color:${FAINT};letter-spacing:.02em;margin-left:auto}
 .lk-sec p{margin:0 0 1.4mm}
 .lk-mute{color:${MUTE}}
 .lk-pg table{min-width:0;border-collapse:collapse}
 .lk-form{width:auto;margin-top:2mm}
-.lk-form td{padding:1.1mm 6mm 1.1mm 0;border:0;border-bottom:.6px solid ${RULE};font-size:10.4pt}
+.lk-form td{padding:.8mm 6mm .8mm 0;border:0;border-bottom:.6px solid ${RULE};font-size:10.4pt}
 .lk-form td.v{color:${INK};font-weight:600;padding-right:0}
 .lk-form td.a{color:${FAINT};padding-right:3mm}
 .lk-form tr:first-child td{border-top:.6px solid ${RULE}}
@@ -133,7 +133,7 @@ const PAPER_CSS = `
 .lk-ex .k{font-size:11.4pt;font-weight:600}
 .lk-ex .e{display:block;font-size:8.6pt;color:${MUTE}}
 .lk-care{list-style:none;padding:0;margin:0}
-.lk-care li{margin:0 0 2.4mm}
+.lk-care li{margin:0 0 2mm}
 .lk-care .r{display:grid;grid-template-columns:auto 1fr;gap:.6mm 3mm;margin-top:1mm;padding-left:3mm;border-left:.8mm solid ${RULE};font-size:10pt}
 .lk-care .r i{font-style:normal;font-size:7.6pt;font-weight:700;color:${FAINT};letter-spacing:.06em;padding-top:.5mm}
 .lk-care .bad{text-decoration:line-through;text-decoration-color:${FAINT};color:${MUTE}}
@@ -178,7 +178,7 @@ ol.lk-q>li>.n{font-weight:700}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
-  .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.4pt;padding:14mm 17mm 18mm}
+  .lk-pg{width:210mm;height:297mm;max-width:none;margin:0;border:0;border-radius:0;page-break-after:always;break-after:page;overflow:hidden;font-size:10.4pt;padding:14mm 17mm 16mm}
   .lk-pg:last-child{page-break-after:auto;break-after:auto}
   .lk-foot{position:absolute;left:17mm;right:17mm;bottom:9mm;margin:0}
   .lk-cards{grid-template-columns:1fr 1fr}.lk-role{grid-template-columns:1fr 1fr}.lk-role>div+div{border-left:.8px dashed #bdb5a8;border-top:0}
@@ -192,7 +192,7 @@ const foot = (n) => `<div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자
 const ln = (w = '') => `<span class="lk-ln${w}"></span>`;
 const blankQ = (q) => esc(q).replace(/_{3,}/g, ln());
 const levelOf = (id) => LV[POINT.get(id).lv] || ['', ''];
-const H3 = (no, ko, en = '') => `<h3><span class="no">${String(no).padStart(2, '0')}</span>${ko}${en ? ` <small>${en}</small>` : ''}</h3>`;
+const H3 = (no, ko, en = '') => `<h3><span class="no">${no}</span>${ko}${en ? ` <small>${en}</small>` : ''}</h3>`;
 const opts = (q) => `<div class="lk-opts">${q.opts.map((x, j) => `<span>${CIRC[j]} ${esc(x)}</span>`).join('')}</div>`;
 
 function meaningOf(k) {
@@ -497,7 +497,7 @@ if (PDF) {
     const pg = await browser.newPage();
     cur = doc(html, css); await pg.goto(base + '__lk.html', { waitUntil: 'networkidle' }); await pg.evaluate(() => document.fonts.ready);
     await pg.emulateMedia({ media: 'print' });
-    const over = await pg.$$eval('.lk-pg', (els) => els.map((e, i) => e.scrollHeight > e.clientHeight + 1 ? i + 1 : 0).filter(Boolean));
+    const over = await pg.$$eval('.lk-pg', (els) => els.map((e, i) => e.scrollHeight > e.clientHeight + 1 ? `${i + 1}(+${Math.round((e.scrollHeight - e.clientHeight) / 3.78)}mm)` : 0).filter(Boolean));
     if (over.length) console.warn(`  ⚠ ${file}: ${over.join(', ')}쪽 내용이 A4 를 넘는다 — 문항을 줄이거나 글을 줄일 것`);
     await pg.pdf({ path: path.join(out, file), preferCSSPageSize: true, printBackground: true });
     await pg.close(); made.push(file);
