@@ -483,6 +483,7 @@ if (PDF) {
   const o = { student: opt('--student'), week: opt('--week') };
   const out = path.resolve(ROOT, opt('--out') || 'books-out/lesson-kit');
   fs.mkdirSync(out, { recursive: true });
+  const VER = opt('--ver') || '0.2';   // 파일 이름 버전 — 모양을 바꿀 때 올린다
   const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
   const slug = (s) => s.replace(/^[AVN/]+-/, '').replace(/[^0-9A-Za-z가-힣]/g, '');
   const { chromium } = await import(process.env.PLAYWRIGHT_PATH || 'playwright').catch(() => import('/opt/node22/lib/node_modules/playwright/index.mjs'));
@@ -491,7 +492,7 @@ if (PDF) {
   const base = `http://localhost:${srv.address().port}/`;
   const browser = await chromium.launch();
   const doc = (body, css) => `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><base href="${base}"><link rel="stylesheet" href="vendor/pretendard.css"><style>${css}</style></head><body>${body}</body></html>`;
-  const name = (no, title, kind, ext = 'pdf') => `에브리코리안즈_레슨키트_${no}_${title}_${kind}${o.student ? `_${o.student.replace(/\s+/g, '')}` : ''}_v${'0.1'}_${day}.${ext}`;
+  const name = (no, title, kind, ext = 'pdf') => `에브리코리안즈_레슨키트_${no}_${title}_${kind}${o.student ? `_${o.student.replace(/\s+/g, '')}` : ''}_v${VER}_${day}.${ext}`;
   const made = [];
   async function toPdf(html, file, css = PAPER_CSS) {
     const pg = await browser.newPage();
@@ -519,7 +520,7 @@ if (PDF) {
   }
   for (const s of tests.filter((s) => !ids.length || ids.includes(s.id))) {
     const ts = testSheet(s, o);
-    await toPdf(ts.work + ts.ans, `에브리코리안즈_레슨키트_시험지_${s.cat}갈래_${slug(CAT.get(s.cat).ko)}${o.student ? `_${o.student.replace(/\s+/g, '')}` : ''}_v0.1_${day}.pdf`);
+    await toPdf(ts.work + ts.ans, `에브리코리안즈_레슨키트_시험지_${s.cat}갈래_${slug(CAT.get(s.cat).ko)}${o.student ? `_${o.student.replace(/\s+/g, '')}` : ''}_v${VER}_${day}.pdf`);
   }
   await browser.close(); srv.close();
   console.log(`레슨 키트 PDF ${made.length}개 → ${path.relative(ROOT, out)}/\n  ` + made.join('\n  '));

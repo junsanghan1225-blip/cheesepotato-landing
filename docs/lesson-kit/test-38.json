@@ -1,6 +1,6 @@
 {
   "id": "test-38",
-  "ver": "0.1",
+  "ver": "0.2",
   "cat": 38,
   "points": ["38-1", "38-2", "38-3", "38-4", "38-5"],
   "title": { "ko": "목적을 나타낼 때 — 갈래 시험", "en": "Purpose and intention — unit test" },
