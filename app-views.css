@@ -7712,7 +7712,7 @@ body #learnView.topik-mode .pt-body { max-width:1200px !important; padding-left:
 #learnView.topik-mode #tqSkillBar { align-items:flex-start; }
 #learnView.topik-mode .learn-head { background:none; border:0; border-radius:0; padding:0; box-shadow:none; margin-bottom:6px; text-align:left; }
 #learnView.topik-mode .pt-lv-row { align-items:flex-start; text-align:left; }
-#learnView.topik-mode #lsecTitle { font-size:30px; letter-spacing:-.02em; }
+#learnView.topik-mode #lsecTitle { letter-spacing:-.02em; }   /* 크기는 화면 틀 A 블록(맨 아래) */
 #learnView.topik-mode #tqSkillBar, #learnView.topik-mode .tq-skills { justify-content:flex-start; }
 #tqPick { display:grid; grid-template-columns:minmax(0,1fr) 290px; column-gap:44px; align-items:start; }
 #tqPick > * { grid-column:1; min-width:0; }
@@ -7861,7 +7861,7 @@ body #learnView.topik-mode .pt-body { max-width:1200px !important; padding-left:
    위 첫 화면 큰 제목 · 「← 배우기」 내림, 넓게(1120) · 왼쪽 정렬, 레벨은 큰 밑줄 탭, 코스 줄은 얇은 줄 표, 오른쪽 곁칸(#lcSide) */
 #learnView.course-mode .pt-hero, #learnView.course-mode #lsecBack { display:none; }
 body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left:40px; padding-right:40px; padding-top:28px; }
-#learnView.course-mode #lsecTitle { font-size:30px; letter-spacing:-.02em; }
+#learnView.course-mode #lsecTitle { letter-spacing:-.02em; }   /* 크기는 화면 틀 A 블록(맨 아래) */
 #lcWrap { display:grid; grid-template-columns:minmax(0,1fr) 290px; column-gap:44px; align-items:start; }
 #lcWrap > * { grid-column:1; min-width:0; }
 #lcWrap > #lcSide { grid-column:2; grid-row:1 / span 4; position:sticky; top:84px; }
@@ -8091,3 +8091,16 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
 /* 화면 밀림(CLS) 막기(2026-11-27 Clarity 성능 판 CLS 0.64 — #dictionary 하나가 0.636): 단어 화면은 words.js 를 받은 뒤에 그려서,
    그동안 빈 칸 바로 아래 꼬리말이 먼저 보였다가 내용이 들어오며 한 화면만큼 밀려 내려갔다 → 비어 있는 동안 자리를 잡아 둔다 */
 #wordsRoot:empty, .wd-loading { min-height:100vh; }
+
+/* ══ 화면 틀 A — TOPIK 고르기 · 시험 화면(운영자 2026-12-13 「A」 · 12-14 보조 단추 「깃허브식」, docs/plans/web-frame.md 0장) ══
+   배우기 갈래 제목(#lsecTitle — TOPIK · 문법 목록 등 갈래 전부)은 쪽 제목 단계 44 · 36 · 30.
+   보조 단추 .wb-out(이전 · 다음 · 그만 · ← 배우기 …)과 답안지 「제출」은 깃허브식 — 제출은 빈칸이 있어도 누를 수 있어 일부러 진하게 두지 않는다.
+   난이도 딱지는 초록 · 주황 · 빨강 대신 잉크 한 가지(글에 「쉬움 · 보통 · 어려움」이 이미 있다 — 주황은 한 곳만).
+   「?」 동그라미 · 글자 크기 단추 9px 은 모서리 네 값(5 · 8 · 10 · 12) 안으로 */
+#lsecTitle { font-size:44px; line-height:1.2; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+@media (max-width:900px) { #lsecTitle { font-size:36px; } }
+@media (max-width:600px) { #lsecTitle { font-size:30px; } }
+.wb-out, .tq-omr-submit { background:var(--btn2-bg); border:1px solid var(--btn2-bd); color:var(--ink); }
+.wb-out:hover, .tq-omr-submit:hover { background:var(--btn2-hv); border-color:var(--btn2-bd); color:var(--ink); }
+.tq-lv-chip, .tq-lv-chip[data-g] { background:var(--btn2-bg); color:var(--ink-2); box-shadow:inset 0 0 0 1px var(--btn2-bd); }
+.lsec-help, .txt-btn { border-radius:8px; }
