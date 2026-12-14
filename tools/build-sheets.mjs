@@ -177,12 +177,19 @@ function hubPage() {
   const gram = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'worksheet/list.json'), 'utf8')); } catch (e) { return []; } })();
   const gl = (l) => gram.filter((x) => x.l === l).length;
   const gramBox = gram.length ? `<a class="wl-gram" id="grammar" href="/worksheet/"><span><b>문법 학습지 ${gram.length}장</b> <small>· Grammar worksheets</small><span>초급 ${gl('beginner')} · 중급 ${gl('intermediate')} · 고급 ${gl('advanced')} — 문법 하나에 한 장 · 설명 · 예문은 무료, 연습 · 정답은 Pro</span></span><em>보기 →</em></a>` : '';
-  const jump = groups.filter(([k]) => cnt(k)).map(([k, name]) => `<a href="#${k.toLowerCase()}">${name} ${cnt(k)}</a>`).join('') + (gram.length ? `<a href="#grammar">문법 ${gram.length}</a>` : '');
+  /* 레슨 키트 · 시험지(운영자 2026-12-14 「학습지 탭에도」) — lesson-kit/list.json(build-lesson-kit 가 만든다)에서 */
+  const kit = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'lesson-kit/list.json'), 'utf8')); } catch (e) { return []; } })();
+  const kits = kit.filter((x) => x.t === 'kit'), tests = kit.filter((x) => x.t === 'test');
+  const kitBox = kit.length ? `<a class="wl-gram" id="lesson-kit" href="/lesson-kit/#kits"><span><b>레슨 키트 ${kits.length}개</b> <small>· Lesson kits</small><span>문법 하나에 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트 — ${kits.map((x) => esc(x.ko)).join(' · ')}</span></span><em>보기 →</em></a>` +
+    (tests.length ? `<a class="wl-gram" id="tests" href="/lesson-kit/#tests"><span><b>시험지 ${tests.length}장</b> <small>· Unit tests</small><span>문법 갈래가 끝날 때 20문항(고르기 · O/X 고치기 · 문장 쓰기) + 정답 — ${tests.map((x) => esc(x.ko)).join(' · ')}</span></span><em>보기 →</em></a>` : '') : '';
+  const jump = groups.filter(([k]) => cnt(k)).map(([k, name]) => `<a href="#${k.toLowerCase()}">${name} ${cnt(k)}</a>`).join('') + (gram.length ? `<a href="#grammar">문법 ${gram.length}</a>` : '') +
+    (kits.length ? `<a href="#lesson-kit">레슨 키트 ${kits.length}</a>` : '') + (tests.length ? `<a href="#tests">시험지 ${tests.length}</a>` : '');
   return head('Free Korean Worksheets (Printable PDF)', 'Free printable Korean worksheets: numbers and counters, dates, hangul, grammar and more — each with an answer key. Print or save as PDF.', '/worksheets/', WL_CSS) +
 `<h1>Free Korean worksheets</h1>
 <p>학습지 모음 · ${all.length}편 · 인쇄하거나 PDF · Word 로 저장 · 모든 학습지에 정답지가 있어요</p>
 <nav class="wl-jump" aria-label="급별 바로가기">${jump}</nav>
 ${gramBox}
+${kitBox}
 <div class="wl">
 ${sec}
 </div>
