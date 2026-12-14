@@ -5,7 +5,8 @@
    모든 문제는 창작 자료로 만든 것 — 기출 아님. build-pages.mjs 가 끝에 부른다. 생성물은 손으로 고치지 않는다. */
 import { siteHeaderBlock, activeOf } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
 import { siteFooterBlock } from './lib/site-footer.mjs';   // 공통 꼬리말(기본 틀 6번)
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SB_CATS } from '../sentences.js';
@@ -134,7 +135,48 @@ function sheet(p) {
   <h2>스스로 점검 · Can I do it?</h2><ul class="ws-can"><li>□ ${esc(p.name)} 의 뜻을 내 말로 설명할 수 있어요 · I can explain what it means</li><li>□ 낱말에 바르게 붙여 쓸 수 있어요 · I can attach it to words correctly</li><li>□ 이 문법으로 내 이야기를 두 문장 말할 수 있어요 · I can say two sentences about myself with it</li></ul>
   <p class="ws-foot">모든 문제는 치즈감자가 만든 창작 문항이에요(기출 아님). Original practice written for CheesePotato — not past exam questions.</p>
 </section>`;
-  return { sheet1, sheet2, sheet3, has: { order: scr.length, rows: rows.length, blanks: blanks.length, writes: writes.length, copies: copyList.length } };
+  /* 수업 모드 덱(운영자 2026-12-14 「문법 학습지 쪽에도 수업 모드」) — 이 학습지에 실린 것 그대로를 한 장씩. 그리기는 class-mode.js(문법 화면과 같은 것).
+     ① 뜻 ② 만들기 ③ 예문 · 대화 ④ 조심할 것 ⑤ 연습(바꿔 쓰기 · 빈칸 · 순서 · 한국어로 쓰기) ⑥ 헷갈리는 짝. 잠긴 쪽(공개 Pro)에는 ⑤를 넣지 않는다 — 연습 · 정답은 Pro 쪽에만. */
+  const deck = [];
+  deck.push({ kind: 'cover', title: '① 뜻 · Meaning', name: p.name, tag: `${lvKo} ${lvEn} · ${p.cat.ko}`, lines: [esc(p.desc)], en: en.desc || '' });
+  {
+    const alt = /\(으\)|\(이\)/.test(p.name) ? 'bat' : /아\/어|았\/었/.test(p.name) ? 'vow' : '';
+    const g = alt === 'bat' ? [['받침 없음 · No final consonant', []], ['ㄹ 받침 · Ends in ㄹ', []], ['받침 있음 · Final consonant', []]]
+      : alt === 'vow' ? [['ㅏ · ㅗ', []], ['그 밖의 모음 · Other vowels', []], ['하다', []]] : [['기본형 → 바꾼 꼴 · Base → new form', []]];
+    for (const [b, a] of dr?.x || []) {
+      const st = b.replace(/다$/, ''), c = st.charCodeAt(st.length - 1) - 0xAC00;
+      const k = alt === 'bat' ? (c % 28 === 0 ? 0 : c % 28 === 8 ? 1 : 2) : alt === 'vow' ? (/하다$/.test(b) ? 2 : [0, 2, 8].includes(Math.floor((c % 588) / 28)) ? 0 : 1) : 0;
+      g[k][1].push([esc(b), hi(p, a)]);
+    }
+    /* 받침 있는 예가 바꿔 쓰기에 없으면 예문 속 「-으…」 낱말로 채운다(문법 화면과 같은 방법) */
+    if (alt === 'bat' && g[2][1].length < 2) {
+      for (const s of [p.ex, more[3], ...pr.map((x) => x[0])]) {
+        const sp = s && splitAt(p, s);
+        if (!sp || !sp[0].endsWith('으') || g[2][1].length >= 3) continue;
+        const w = (sp[0].split(/\s+/).pop() || '') + sp[1] + (sp[2].split(/\s+/)[0] || '').replace(/[.,!?]+$/, '');
+        if (!g[2][1].some((r) => r[0].includes(esc(w.slice(0, 2))))) g[2][1].push([hi(p, w)]);
+      }
+    }
+    const cols = g.filter((x) => x[1].length).map(([h, r]) => ({ h, rows: r.slice(0, 4) }));
+    deck.push({ kind: 'form', title: '② 만들기 · Form', form: more[0] || '', formEn: en.form && en.form !== more[0] ? en.form : '', cols });
+  }
+  deck.push({ kind: 'list', title: '③ 예문 · Examples', items: [p.ex, more[3]].filter(Boolean).map((s) => ({ html: hi(p, s), say: s }))
+    .concat(tpk ? [{ html: hi(p, tpk[0]), en: tpk[1] || '', say: tpk[0] }] : []) });
+  if (p.dlg?.length) deck.push({ kind: 'list', title: '③ 대화 · Dialogue', items: p.dlg.map((l) => { const m = /^([AB가나])\s*[:：]\s*(.*)$/.exec(l), s = m ? m[2] : l; return { who: m ? m[1] : 'A', html: hi(p, s), say: s }; }) });
+  deck.push({ kind: 'note', title: '④ 조심할 것 · Watch out', items: [
+    ...(more[2] ? [{ h: '주의할 점 · Watch out', html: esc(koPart(more[2])), en: en.care || '' }] : []),
+    ...(collo ? [{ h: '함께 쓰는 말 · Often used with', html: esc(collo) }] : []),
+    ...(words.length ? [{ h: '같이 알면 좋은 단어 · Useful words', html: words.map(([w, , we]) => `<b>${esc(w)}</b> <small>${esc(we || '')}</small>`).join(' · ') }] : []),
+  ] });
+  const sub = '번호(숫자 키)를 누르면 정답 · 빈칸에 쓰고 Enter · Click a number for the answer, or type and press Enter';
+  const quiz = [];
+  if (rows.length) quiz.push({ kind: 'quiz', title: `⑤ 바꿔 써요 · Change the word — ${dr.t}`, sub, items: (dr.x || []).slice(0, 5).map(([b, a]) => ({ q: `<b>${esc(b)}</b> → {_}`, ans: a })) });
+  if (blanks.length) quiz.push({ kind: 'quiz', title: '⑤ 빈칸 · Fill in the blank', sub, items: blanks.map((b) => ({ q: `${esc(b.sp[0])}{_}${esc(b.sp[2])}`, ans: b.sp[1], en: b.en || '' })) });
+  if (copyList.length) quiz.push({ kind: 'list', title: '⑤ 읽고 따라 쓰기 · Read aloud, then copy', items: copyList.map((c) => ({ html: hi(p, c.ko), en: c.en || '', say: c.ko })) });
+  if (scr.length) quiz.push({ kind: 'quiz', title: '⑤ 순서대로 써요 · Put the words in order', sub, items: scr.map((x) => ({ q: `<span class="cm-chips">${x.mix.map(esc).join(' / ')}</span><br>{_}`, ans: x.ko, en: x.en || '' })) });
+  if (writes.length) quiz.push({ kind: 'quiz', title: `⑤ 한국어로 써요 · Write it in Korean (${p.name})`, sub: '번호를 누르면 예시 답 · Click a number for a model answer', items: writes.map((w) => ({ q: esc(w.en), ans: w.ko })) });
+  const cmp = pair ? [{ kind: 'note', title: '⑥ 헷갈리는 짝 · Often confused', items: [{ h: pair.title.ko, html: esc(pair.gist.ko), en: pair.gist.en || '' }] }] : [];
+  return { sheet1, sheet2, sheet3, deck: { open: [...deck, ...cmp], full: [...deck, ...quiz, ...cmp] }, has: { order: scr.length, rows: rows.length, blanks: blanks.length, writes: writes.length, copies: copyList.length } };
 }
 
 const CSS = `.ws-doc{max-width:820px;margin:0 auto}.ws-p{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;margin:18px 0}
@@ -178,6 +220,10 @@ const CSS = `.ws-doc{max-width:820px;margin:0 auto}.ws-p{background:#fff;border:
 @media(max-width:600px){.ws-p{padding:16px}.ws-t{table-layout:fixed;width:100%;min-width:0}.ws-t td:first-child{width:36%;overflow-wrap:anywhere}.ws-t td:nth-child(2){width:9%}.ws-line{min-width:0}.ws-top{flex-direction:column;gap:4px}.ws-p h1{font-size:24px;overflow-wrap:anywhere}}
 @media print{@page{margin:12mm}.ws-p h2{font-size:13.5px;margin:9px 0 4px;padding-top:6px;break-after:avoid}.ws-q small{font-size:11px}.ws-t td{padding:3px 8px;font-size:14px}.ws-top{padding-bottom:5px}.ws-kicker{margin-top:8px}.ws-dlg{padding:6px 10px}.ws-w td{padding:3px 8px 3px 0}.ws-q li,.ws-t tr,.ws-dlg,.ws-ex li,.ws-w tr{break-inside:avoid}.ws-w{font-size:12.5px}.ws-q li{margin:0 0 6px}body{background:#fff}.hd,.ws-acts,.ws-nav,.ft,.ws-intro,.ws-side{display:none!important}.ws-lay{display:block}main{padding:0!important;max-width:none}.ws-p{border:0;border-radius:0;padding:0;margin:0;break-after:page}.ws-p:last-child{break-after:auto}.ws-p h1{font-size:26px}.ws-p p,.ws-q li{font-size:13.5px}.ws-wl{height:22px}mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
 
+/* 수업 모드(class-mode.js) — 쪽 안의 덱(JSON)을 class-mode-page.js 가 읽어 연다. 주소 끝 자국은 파일 내용으로(바뀌면 주소도 바뀌어 옛 파일이 안 남는다) */
+const vOf = (f) => createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8);
+const CM_TAG = `<script src="/class-mode-page.js?v=${vOf('class-mode-page.js')}" data-cm-js="/class-mode.js?v=${vOf('class-mode.js')}" data-cm-css="/class-mode.css?v=${vOf('class-mode.css')}" defer></script>`;
+const deckTag = (p, slides) => `<script type="application/json" id="cmDeck">${JSON.stringify({ title: p.name, slides: slides.filter((x) => x.kind !== 'note' || x.items.length) }).replace(/</g, '\\u003c')}</script>`;
 /* 받을 때 파일 이름(.docx · PDF 저장)의 앞부분 — Cheesepotato_Grammar_<번호(두 자리)>_<이름>. numbers-worksheet.js 가 읽는다 */
 const wsFile = (p) => `<meta name="ws-file" content="${esc('Cheesepotato_Grammar_' + p.id.split('-').map((x) => x.padStart(2, '0')).join('-') + '_' + String(p.name).replace(/[^0-9A-Za-z가-힣]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 36))}">\n`;
 const head = (title, desc, url, jsonld = '') => `<!DOCTYPE html>
@@ -201,6 +247,7 @@ const head = (title, desc, url, jsonld = '') => `<!DOCTYPE html>
 ${jsonld}<link rel="stylesheet" href="/vendor/pretendard.css">
 <link rel="stylesheet" href="/page.css">
 <script src="/numbers-worksheet.js" defer></script>
+${CM_TAG}
 <style>${CSS}</style>
 </head>
 <body>
@@ -224,7 +271,7 @@ const SIB = (p, pro) => { const g = MADE.filter((x) => x.lv === p.lv && x.cat.id
 const wrap = (p, body, pro) => `<div class="ws-lay"><div class="ws-doc">${NAV(p, pro)}
 ${body}
 </div>
-<aside class="ws-side"><section class="ws-box"><h3>이 학습지 받기<small>Print · PDF · Word</small></h3><div class="ws-bt"><button type="button" class="ws-pri" id="wsPrint">인쇄 · PDF 로 저장</button><button type="button" id="wsDocx">Word (.docx)</button>${pro ? '<button type="button" id="wsAnsDocx">정답지 Word (.docx)</button>' : ''}</div><p class="ws-note">브라우저의 인쇄 → PDF 로 저장 · A4 3쪽(설명 · 연습 · 정답)</p></section>
+<aside class="ws-side"><section class="ws-box"><h3>이 학습지 받기<small>Print · PDF · Word</small></h3><div class="ws-bt"><button type="button" class="ws-pri" id="wsPrint">인쇄 · PDF 로 저장</button><button type="button" id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing">수업 모드 · Class mode</button><button type="button" id="wsDocx">Word (.docx)</button>${pro ? '<button type="button" id="wsAnsDocx">정답지 Word (.docx)</button>' : ''}</div><p class="ws-note">브라우저의 인쇄 → PDF 로 저장 · A4 3쪽(설명 · 연습 · 정답)</p></section>
 <section class="ws-box"><h3>화면에서 연습</h3><ul class="ws-go"><li><a href="/?utm_source=worksheet&amp;utm_medium=${p.id}#learn/sentence/${p.id}">이 문법 무료로 연습<small>→</small></a></li><li><a href="/sentence/${p.id}.html">이 문법 설명 쪽<small>→</small></a></li><li><a href="/worksheet/">문법 학습지 전체 ${MADE.length}개<small>→</small></a></li></ul></section>
 ${SIB(p, pro)}</aside></div>
 <p class="ft">Made by a Korean teacher · <a href="/about.html">About</a> · <a href="/worksheet/">All grammar worksheets</a> · <a href="/privacy.html">Privacy</a></p>`;
@@ -236,11 +283,11 @@ for (const p of POINTS) {
   const desc = `Printable worksheet for the Korean grammar point ${p.name}: meaning, form and examples${free ? ', plus practice and an answer key — free' : '; practice and answer key with Pro'}. For learners and teachers.`;
   const url = `/worksheet/${p.id}.html`;
   // 공개 쪽: 무료는 3쪽 전부, Pro 는 설명 1쪽 + 잠금 안내(연습 · 정답은 이 쪽에 들어 있지 않다)
-  writeFileSync(join(OUT, `${p.id}.html`), head(title, desc, url, wsFile(p)) + wrap(p, free ? `${s.sheet1}\n${s.sheet2}\n${s.sheet3}` : `${s.sheet1}\n${LOCK(p)}`, false) + foot);
+  writeFileSync(join(OUT, `${p.id}.html`), head(title, desc, url, wsFile(p)) + wrap(p, free ? `${s.sheet1}\n${s.sheet2}\n${s.sheet3}` : `${s.sheet1}\n${LOCK(p)}`, false) + deckTag(p, free ? s.deck.full : s.deck.open) + foot);
   if (!free) {
     // 전체 쪽은 Pro 가 앱(자료실)에서 들어오는 길 — 검색에 안 잡히게 noindex + robots 에서 막는다. 쪽 주소를 아는 사람은 열 수 있다(앱의 Pro 확인과 같은 수준의 안내)
     const full = head(`${p.name} — worksheet (Pro) | CheesePotato`, desc, `/worksheet/pro/${p.id}.html`, wsFile(p)).replace('<meta name="referrer"', '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer"')
-      + wrap(p, `${s.sheet1}\n${s.sheet2}\n${s.sheet3}`, true) + foot;
+      + wrap(p, `${s.sheet1}\n${s.sheet2}\n${s.sheet3}`, true) + deckTag(p, s.deck.full) + foot;
     writeFileSync(join(OUT, 'pro', `${p.id}.html`), full);
   } else nFree++;
   n++;

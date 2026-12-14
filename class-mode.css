@@ -1,6 +1,12 @@
 /* 수업 모드(class-mode.js) — 화면 공유용 16:9 한 장. 「선생님의 워크북」: 종이 바탕 · 검정 잉크 · 주황은 지금 짚는 곳 한 군데 · 얇은 줄 · 작은 모서리.
    글자 크기는 화면 상자 너비를 따라 커지고 작아진다(cqw) — 1280×720 에서 본문 30px. 학생이 폰으로 공유 화면을 봐도 읽히게. */
 body.cm-on { overflow: hidden; }
+/* 정적 쪽(page.css)은 h2 · p · li · th · td 에 크기 · 줄 · 바탕을 바로 준다 — 수업 화면 안에서는 지운다.
+   한 클래스 무게(.cm + :where)라 아래 이 파일의 규칙이 다시 덮고, 쪽의 맨 요소 규칙은 이긴다. 그래서 이 줄은 맨 위에 둔다. */
+.cm :where(h1, h2, h3, p, ol, ul, li, table, thead, tbody, tr, th, td, small) {
+  margin: 0; padding: 0; border: 0; background: none; font-size: inherit; font-weight: inherit; line-height: inherit;
+  letter-spacing: normal; color: inherit; min-width: 0; max-width: none; white-space: normal; text-align: inherit;
+}
 .cm {
   --cm-paper: #FBF8F1; --cm-ink: #1B1512; --cm-ink2: #4E3E31; --cm-ink3: #8C7A66; --cm-line: rgba(27,21,18,.16);
   --cm-or: #D9682B; --cm-ok: #2F7A4A; --cm-no: #C43D34; --cm-mk: rgba(245,196,60,.6);
@@ -40,7 +46,7 @@ body.cm-on { overflow: hidden; }
 .cm-form { font-size: 1.1em; font-weight: 700; margin: 0 0 .2em; }
 .cm-cols { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); gap: .8em; margin-top: .7em; }
 .cm-tbl { width: 100%; border-collapse: collapse; }
-.cm-tbl th { text-align: left; font-size: .7em; color: var(--cm-ink2); border-bottom: 2px solid var(--cm-ink); padding: .3em .4em; }
+.cm-tbl th { text-align: left; font-weight: 800; font-size: .7em; color: var(--cm-ink2); border-bottom: 2px solid var(--cm-ink); padding: .3em .4em; }
 .cm-tbl td { border-bottom: 1px solid var(--cm-line); padding: .35em .4em; vertical-align: top; }
 .cm-tbl td:first-child { color: var(--cm-ink3); }
 .cm-tbl td[colspan] { color: var(--cm-ink); }
@@ -84,3 +90,6 @@ body.cm-on { overflow: hidden; }
 .cm-w { cursor: pointer; border-radius: 10px; }
 .cm-w.u1 { text-decoration: underline; text-decoration-color: var(--cm-or); text-decoration-thickness: .09em; text-underline-offset: .18em; }
 .cm-w.u2 { outline: .07em solid var(--cm-or); outline-offset: .06em; border-radius: 50%; }
+/* 학습지 「순서대로 써요」의 섞인 낱말 */
+.cm-chips { color: var(--cm-ink2); }
+.cm small { font-size: .6em; color: var(--cm-ink3); }
