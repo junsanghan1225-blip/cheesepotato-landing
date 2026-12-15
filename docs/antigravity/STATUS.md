@@ -8,6 +8,7 @@
 ## 하는 중
 | 일 | 지시서 | 브랜치 | 모두 | 올라옴 | 넣음 | 다음에 줄 말 |
 |---|---|---|---|---|---|---|
+| 레슨 키트 연습 문항(초급 — 고르기 5 · 문장 연결 4 · 말하기 10 · 역할극 2 · 낱말 12, 문법 10개 = 한 묶음) | `antigravity-lesson-kit-task.md` | `ag/lesson-kit-N` | 3 | 0 | 0 | 2026-12-15 초급 묶음 1~3 이슈 #802 · #803 · #804. 첫 말: 「AGENTS.md 와 docs/antigravity/github-workflow.md 를 읽고, 이슈 #N 을 시작해.」 — 결과 `docs/lesson-kit/ag/batch-N.json`, 검사 `check-lesson-kit` |
 | 사이트 공통 메뉴줄(Claude 와 같은 일 따로 → 운영자가 비교해 고름) | `antigravity-web-header-task.md` | `ag/web-header` | 1 | 0 | 0 | 「AGENTS.md 를 먼저 읽고, 이 지시문대로만 해.」 — Claude 판은 `claude/kind-dirac-rgj5cb` |
 | C1 형용사 · 부사 워크북 단원 쓰기(17단원, 개인용 책) | `antigravity-adj-adv-c1-task.md` | `ag/adj-adv-c1-N` | 4 | 1 | 1 | 2026-11-20 1묶음(형용사의 바탕 4단원)은 운영자 「1묶음까지 하고 만들어줘」로 Claude 가 씀 · 견본까지 5단원. 다음: 「이번은 2묶음이야」 |
 | 조사 워크북 미니 테스트 50문항 검수(채팅 표만, 브랜치 없음) | `antigravity-particles-minitest-task.md` + `particles-minitest-review-text.md` | — | 1 | 1 | 1 | 2026-11-12 표 도착 · 검토해 넣음(정답 ④ 0개 → 단원마다 ④ 배정, 시간말 뒤바뀜 · 복수 정답 · 비문 고침). 안 받은 것: mt-6 고르기 1번 「제가」 그대로 |
