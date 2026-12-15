@@ -38,7 +38,7 @@
     const box = ul.parentNode.querySelector('details.ans-box');
     if (box) box.open = true;
     document.querySelector('.cta.more')?.classList.add('pulse');
-    try { (window.dataLayer = window.dataLayer || []).push({ event: 'static_answer', correct: ok }); } catch (e) {}
+    try { if (window.cpGa) window.cpGa('static_answer', { correct: ok }); else (window.dataLayer = window.dataLayer || []).push({ event: 'static_answer', correct: ok }); } catch (e) {}  // GTM 이 이 이름을 안 받아 버려지던 것 → GA4 로 바로
   }
   document.addEventListener('click', (e) => {
     const s = e.target.closest('[data-say]');
@@ -109,7 +109,7 @@
       clearTimeout(t);
       t = setTimeout(() => {
         try { if (ins.some((x) => x.value.trim())) localStorage.setItem(key, JSON.stringify(ins.map((x) => x.value))); else localStorage.removeItem(key); } catch (e) {}
-        if (!told && n > 0) { told = true; try { (window.dataLayer = window.dataLayer || []).push({ event: 'tw_pad_write', cp_from: location.pathname }); } catch (e) {} }
+        if (!told && n > 0) { told = true; try { if (window.cpGa) window.cpGa('tw_pad_write', { cp_from: location.pathname }); else (window.dataLayer = window.dataLayer || []).push({ event: 'tw_pad_write', cp_from: location.pathname }); } catch (e) {} }
       }, 400);
     };
     ins.forEach((x) => x.addEventListener('input', sync));
