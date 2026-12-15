@@ -74,6 +74,14 @@ function goLevelTest() {
 }
 document.getElementById('heroLevelTestBtn').addEventListener('click', () => goLevelTest());
 
+/* 첫 화면 주요 단추 클릭을 GA4 로 바로(운영자 2026-12-15 — 「명료하게」 시험을 되돌린 뒤 1주일 숫자를 단추별로 다시 재려고).
+   레벨 테스트 열기(level_test_open_home)는 열린 뒤에 세고, 이건 누른 순간을 센다. 레슨 시작 단추는 첫 화면에 따로 없다(lesson_start 는 레슨 안에서 셈) */
+const HOME_GA = { heroLevelTestBtn: 'home_leveltest_click', pathBasic: 'home_path_basic_click', pathMid: 'home_path_mid_click', pathAdv: 'home_path_adv_click', pathTopik: 'home_path_topik_click' };
+document.querySelectorAll('#heroLevelTestBtn, .hs-card[data-go], .hero-try[data-go]').forEach((b) => {
+  const name = b.classList.contains('hero-try') ? 'home_topik_try' : HOME_GA[b.id || b.dataset.go];
+  if (name) b.addEventListener('click', () => { try { window.cpGa && window.cpGa(name, { cp_page: 'home' }); } catch (e) {} });
+});
+
 /* 「무엇을 배우나」 카드(세 묶음). data-go 에 적힌 자리로 보낸다.
    낱말 사전은 배우기 갈래가 아니라 따로 뗀 화면(dictionary)이다 —
    예전엔 자료마당(엑셀 내려받기)으로 보냈는데, 「사전」이라 적어 놓고
@@ -356,7 +364,7 @@ const PT = () => PT_SETS[ptLevel] || PT_SETS.normal;
    번역이 다 들어오기 전에는 메뉴에 안 보인다(빈 사전이면 영어만 나와 헷갈린다). 미리 보기는 주소 끝에 ?i18n=all. */
 const LANGS = [['ko', '한국어', 'KO', 1], ['en', 'English', 'EN', 1], ['vi', 'Tiếng Việt', 'VI', 1], ['ja', '日本語', '日', 1], ['zh', '中文（简体）', '中', 1], ['id', 'Bahasa Indonesia', 'ID', 1], ['ne', 'नेपाली', 'NE', 1], ['my', 'မြန်မာ', 'MY', 1], ['ru', 'Русский', 'RU', 1], ['mn', 'Монгол', 'MN', 1], ['pt', 'Português', 'PT', 1], ['uz', 'Oʻzbekcha', 'UZ', 1]];   // 0 = 번역이 끝나기 전에는 메뉴에 안 보인다(?i18n=all 로만)
 const langShown = () => LANGS.filter((x) => x[3] || /[?&]i18n=all/.test(location.search));
-const I18N_URL = { vi: './i18n-vi.js?v=2df98845', ja: './i18n-ja.js?v=2df98845', zh: './i18n-zh.js?v=2df98845', id: './i18n-id.js?v=2df98845', ne: './i18n-ne.js?v=2df98845', my: './i18n-my.js?v=2df98845', ru: './i18n-ru.js?v=2df98845', mn: './i18n-mn.js?v=2df98845', pt: './i18n-pt.js?v=2df98845', uz: './i18n-uz.js?v=2df98845' };
+const I18N_URL = { vi: './i18n-vi.js?v=55794a9e', ja: './i18n-ja.js?v=55794a9e', zh: './i18n-zh.js?v=55794a9e', id: './i18n-id.js?v=55794a9e', ne: './i18n-ne.js?v=55794a9e', my: './i18n-my.js?v=55794a9e', ru: './i18n-ru.js?v=55794a9e', mn: './i18n-mn.js?v=55794a9e', pt: './i18n-pt.js?v=55794a9e', uz: './i18n-uz.js?v=55794a9e' };
 const trMemo = new Map();
 window.cpTr = (en) => {
   const L = window.cpI18n, s = String(en ?? '');
