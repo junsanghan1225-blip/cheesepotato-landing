@@ -15,7 +15,7 @@
    "problem": "「I walked as many as ten kilometers」",
    "fix": "「as far as ten kilometers」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "140",
@@ -23,7 +23,7 @@
    "problem": "영어에 「as many as · as long as」가 빠져 (이)나 자리인지 알기 어려움(「I drank seven bottles.」)",
    "fix": "다른 문항처럼 「as many as seven bottles」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 2 · 3 · 4 · 7 · 8번에 as many as / as much as"
   },
   {
    "page": "141",
@@ -31,7 +31,7 @@
    "problem": "「drafted fifty sheets of documents at company」",
    "fix": "「wrote as many as fifty pages of documents at the office」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "148",
@@ -63,7 +63,7 @@
    "problem": "「I transfer by subway.」(지하철로 갈아타요 = 지하철로 바꿔 타요)",
    "fix": "「I transfer to the subway.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "164",
@@ -71,7 +71,7 @@
    "problem": "「Placing 한 before the noun」 — 한은 숫자 앞에 붙음",
    "fix": "「Placing 한 before the number (한 시간쯤) makes it sound even more natural.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "167",
@@ -87,7 +87,7 @@
    "problem": "「Brave like a tiger.」 「Smiles brightly like a flower.」 — 주어 없는 조각 문장",
    "fix": "「He is brave like a tiger.」 「She smiles brightly like a flower.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 25-8 세 문장도 주어 넣음"
   },
   {
    "page": "177",
@@ -111,7 +111,7 @@
    "problem": "「나라마다 언어가 달라요」 「아침마다 운동해요」 마침표 없음(B 는 있음)",
    "fix": "A 에도 마침표",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "193",
@@ -151,7 +151,7 @@
    "problem": "「제 친구」 이름표가 「주어 말」인데 조사는 「주제 조사」 · 문항이 2개뿐",
    "fix": "이름표 「주제 말」, 문항 1개 더",
    "level": "낮음",
-   "decision": ""
+   "decision": "이름표 고침 · 문항 추가는 그대로 — 비교 단원 9개가 모두 2문항 틀(검사 도구가 2개로 정함), 한 단원만 늘리면 틀이 달라짐"
   },
   {
    "page": "208",
@@ -159,7 +159,7 @@
    "problem": "1 · 2번 뒤 「내 문장」 문항이 다시 「1.」로 시작 · 1번 A 마침표 없음",
    "fix": "「3.」으로 이어 매기기 · 「하늘이 파래요.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 번호 3으로 이어짐 · 「하늘이 파래요.」"
   },
   {
    "page": "209",
@@ -167,7 +167,7 @@
    "problem": "제목은 「동생 ○ 왔어요?」(질문)인데 A · B 문장은 「왔어요」(물음표 없음), 영어는 질문",
    "fix": "A · B 를 「동생은 왔어요?」 「동생이 왔어요?」로",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 블록 글 뒤에 물음표가 보이게"
   },
   {
    "page": "212",
@@ -183,7 +183,7 @@
    "problem": "「친구한테 소식을 전해요」 마침표 없음",
    "fix": "마침표",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "219~222",
@@ -207,7 +207,7 @@
    "problem": "「책 세 권나.」 마침표가 B 에만",
    "fix": "둘 다 마침표 없이",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "243",
@@ -263,7 +263,7 @@
    "problem": "정답쪽은 「Choose → Block → Fill → Fix → Say …」 차례인데 책 단원 안 차례는 「Fill → Fix → Say → Your turn → Choose → Block → Think」",
    "fix": "정답쪽을 단원 안 차례(연습 번호 순)로",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 이 책만 정답쪽을 단원 안 연습 차례대로"
   },
   {
    "page": "전체",
@@ -271,7 +271,7 @@
    "problem": "오늘 만든 PDF 는 278쪽 — 장부(book-ledger.json) 마지막 판 v35 는 276쪽. v35 뒤에 책 틀이 바뀌어 2쪽 늘어남(맨 뒤 메모 쪽이 2장)",
    "fix": "새 판을 낼 때 장부 쪽수 · 책등 · 예스24 개정판 여부를 같이 확인",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 새 판 v36 280쪽(장부에 적음). 예스24 올린 판과 쪽수가 달라 개정판으로"
   }
  ]
 }

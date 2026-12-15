@@ -64,6 +64,10 @@
         {
           "q": "가방를 샀어요. / 가방을 샀어요.  One is wrong. Which one, and why?  (I bought a bag.)",
           "a": "가방를 is wrong. 가방 ends in a consonant (ㅇ), so it must take 을: 가방을 샀어요."
+        },
+        {
+          "q": "밥 먹었어요? / 밥을 먹었어요?  Both are heard every day. What is the difference?",
+          "a": "두 문장 모두 맞아요. Both are correct. In everyday speech 을/를 is often dropped (밥 먹었어요?). Writing, or stressing what you ate, keeps it (밥을 먹었어요?)."
         }
       ]
     }
@@ -106,7 +110,7 @@
           "a": "(a) 친구가 도서관에 있어요. With 있다 (to exist), static location takes 에, not 에서."
         },
         {
-          "q": "오늘 만나요 / 오늘에 만나요.  One is natural. Which one, and why?  (Let's meet today.)",
+          "q": "오늘 만나요. / 오늘에 만나요.  One is natural. Which one, and why?  (Let's meet today.)",
           "a": "오늘 만나요 is natural. Relative time words like 오늘, 어제, and 내일 do not take the time particle 에."
         },
         {
@@ -150,7 +154,7 @@
       "hint": "Sometimes more than one is possible. Choose, then say why.",
       "items": [
         {
-          "q": "카페에서 친구를 만나요 / 카페에 친구를 만나요.  Which one is correct, and why?  (I meet a friend at the cafe.)",
+          "q": "카페에서 친구를 만나요. / 카페에 친구를 만나요.  Which one is correct, and why?  (I meet a friend at the cafe.)",
           "a": "카페에서 친구를 만나요 is correct. Meeting a friend is an active event taking place at the cafe, requiring 에서."
         },
         {
@@ -218,7 +222,7 @@
           "a": "(b) 사과랑 바나나를 샀어요. (이)랑 and 하고 are natural in casual speech. 와/과 sounds formal and bookish in friendly talk."
         },
         {
-          "q": "책과 연필 / 책와 연필.  Which one is correct, and why?  (Book and pencil)",
+          "q": "책과 연필 / 책와 연필  Which one is correct, and why?  (Book and pencil)",
           "a": "책과 is correct. 책 ends in a consonant (ㄱ), so it pairs with 과. 와 follows a vowel (사과와)."
         },
         {
@@ -246,7 +250,7 @@
           "a": "물을도 is wrong. 도 replaces 을/를 entirely when marking a noun, so you say 물도 마셔요, not 물을도."
         },
         {
-          "q": "서울에 가요. 부산___ 가요.  (Which particle shows you visit Busan as well: 에도 or 만?)",
+          "q": "서울에 가요. 부산___ 가요.  (Which particle shows you visit Busan as well: 에도 or 에만?)",
           "a": "에도: 부산에도 가요. Adding 도 to the destination particle indicates visiting Busan in addition to Seoul."
         }
       ]
@@ -310,7 +314,7 @@
       "hint": "(이)나 means or when choosing between nouns.",
       "items": [
         {
-          "q": "카페에서 주문을 고민할 때:  (Deciding between coffee or juice:)   (a) 커피나 주스를 마실래요.   (b) 커피와 주스를 마실래요.",
+          "q": "카페에서 주문을 고민할 때:  (Deciding between coffee and juice:)   (a) 커피나 주스를 마실래요.   (b) 커피와 주스를 마실래요.",
           "a": "(a) 커피나 주스를 마실래요. (이)나 offers a choice between the two drinks, whereas 와 means having both together."
         },
         {
@@ -458,11 +462,11 @@
           "a": "(a) 아침마다 운동해요. 마다 emphasizes the regular recurrence (every single morning), whereas 아침에 just mentions the time."
         },
         {
-          "q": "나라마다 언어가 달라요 / 나라에 언어가 달라요.  Which sentence naturally expresses diversity across nations?",
+          "q": "나라마다 언어가 달라요. / 나라에 언어가 달라요.  Which sentence naturally expresses diversity across nations?",
           "a": "나라마다 is natural. 마다 highlights that each individual country has its own distinct language."
         },
         {
-          "q": "아침마다 운동해요 / 아침마다에 운동해요.  One is wrong. Which one, and why?  (I exercise every morning.)",
+          "q": "아침마다 운동해요. / 아침마다에 운동해요.  One is wrong. Which one, and why?  (I exercise every morning.)",
           "a": "아침마다에 is wrong. 마다 already means every morning, so it does not take 에. Say 아침마다 or 아침에."
         },
         {
@@ -566,7 +570,7 @@
           "a": "화분에 is natural. A flowerpot is an inanimate object, so it takes 에, never 한테."
         },
         {
-          "q": "친구한테 소식을 전해요 / 회사에 소식을 전해요.  What distinguishes the two targets?",
+          "q": "친구한테 소식을 전해요. / 회사에 소식을 전해요.  What distinguishes the two targets?",
           "a": "친구 is an individual human, so it takes 한테. 회사 is an organization or institution, so it takes 에."
         },
         {
@@ -666,7 +670,7 @@
       "hint": "Between nouns = or. After numbers/time = as many as.",
       "items": [
         {
-          "q": "책 세 권이나 / 책 세 권나.  Which is correct, and why?",
+          "q": "책 세 권이나 / 책 세 권나  Which is correct, and why?",
           "a": "세 권이나 is correct. 권 ends in a consonant (ㄴ), so it requires 이나. 나 is used only after vowels."
         },
         {
@@ -750,7 +754,7 @@
       "hint": "Be careful with honorific counterparts and paired particles.",
       "items": [
         {
-          "q": "할아버지___ 전화를 걸었어요.  (Calling grandfather with respect:)   (a) 할아버지한테   (b) 할아버지께",
+          "q": "할아버지___ 전화를 걸었어요.  (Calling my grandfather with respect:)   (a) 할아버지한테   (b) 할아버지께",
           "a": "(b) 할아버지께. For respected elders like grandfather, the honorific dative 께 is most appropriate."
         },
         {
@@ -818,7 +822,7 @@
           "a": "(b) 부산역에. 도착하다 marks reaching a destination point, which takes the target particle 에."
         },
         {
-          "q": "물만 마셔요 / 물만을 마셔요.  Which is more natural and common in spoken Korean?",
+          "q": "물만 마셔요. / 물만을 마셔요.  Which is more natural and common in spoken Korean?",
           "a": "물만 마셔요 is far more natural. In everyday speech, 만 replaces 을/를 rather than stacking."
         },
         {

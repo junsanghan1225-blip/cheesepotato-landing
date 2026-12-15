@@ -147,7 +147,7 @@ const thinkBlock = (q, k) => {
     else if (/^\(.*\)$/.test(x)) (/[가-힣]/.test(x) && /^\((Which|What|Who|Why|How|Is|Are|Do|Does)\b/.test(x) ? ask : gl).push(x.slice(1, -1));
     else ask.push(x);
   }
-  if (!ko.length) return `<ol class="pr th"><li><span class="q">${esc(q).replace(/_{3,}/g, '<span class="bl"></span>')}</span><span class="tl"></span><span class="tl"></span></li></ol>`;
+  if (!ko.length) return `<ol class="pr th" style="counter-reset:q ${k}"><li><span class="q">${esc(q).replace(/_{3,}/g, '<span class="bl"></span>')}</span><span class="tl"></span><span class="tl"></span></li></ol>`;
   return `<div class="thq"><div class="qs"><b>${k + 1}.</b>${esc(ask.join(' ') || 'Write your answer. · 답을 써 보세요.')}</div><div class="code">${ko.map(([l, y]) => `<div class="cl">${l ? `<i>${l}</i>` : ''}${esc(y).replace(/_{3,}/g, '<span class="bl"></span>')}</div>`).join('')}${gl.map((g) => `<div class="gl">${esc(g)}</div>`).join('')}</div><div class="ans">답 <u></u></div></div>`;
 };
 const bkText = (blocks) => blocks.reduce((o, b) => { const par = b.p != null; const t = par ? (b.blank ? '___' : b.p) : b.t; return o + (par || !o ? '' : ' ') + (par ? `<u class="p" style="color:${pcol(b.p)}">${esc(t)}</u>` : esc(t)); }, '');
@@ -255,7 +255,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 .tp h1{font-size:30pt;line-height:1.2}.tp h2{font-size:14pt;font-weight:600;color:#6d655c}
 .tp .rule{width:18mm;height:.8mm;background:${ACC}}.tp .by{font-size:11pt;font-weight:700}.tp .pub{display:block;margin-top:2mm}.tp .pub svg{display:block;margin:0 auto}
 .cr{font-size:8pt;line-height:1.7;color:#4a443d;display:flex;flex-direction:column;justify-content:flex-end;height:${H - 46}mm}
-.cr h4{font-size:9.5pt;margin-bottom:2mm;color:#1d1a17}.cr p{margin-bottom:2.2mm}.cr dl{display:grid;grid-template-columns:24mm 1fr;gap:.6mm 3mm;margin:3mm 0 4mm}.cr dt{color:#8a8278}.cr .ph{color:#b0a89c}
+.cr h4{font-size:9.5pt;margin-bottom:2mm;color:#1d1a17}.cr p{margin-bottom:2.2mm}.cr dl{display:grid;grid-template-columns:24mm 1fr;gap:.6mm 3mm;margin:3mm 0 4mm}.cr dt{color:#8a8278}.cr dl.w{grid-template-columns:max-content 1fr}.cr dl.w dt{white-space:nowrap}.cr .ph{color:#b0a89c}
 /* 머리말 · 쓰는 법 */
 .pf h2{font-size:20pt;margin-bottom:1mm}.pf .k{font-size:11pt;color:#6d655c;margin-bottom:7mm}
 .pf p{margin-bottom:3.4mm;font-size:10pt;line-height:1.7}.pf p.en{color:#1d1a17}.pf p.ko{color:#4a443d;font-size:9.6pt;margin-bottom:5mm}
@@ -418,7 +418,7 @@ function copyrightPage() {
   return `<div class="blk plain"><div class="cr">
 <h4>${esc(B.title.ko)} · ${esc(B.title.en)}</h4>
 <p>${esc(B.sub.en)}<br>${esc(B.sub.ko)}</p>
-<dl><dt>Author · 지은이</dt><dd>${esc(B.author.ko)} (${esc(B.author.en)})</dd>
+<dl${B.crWide ? ' class="w"' : ''}><dt>Author · 지은이</dt><dd>${esc(B.author.ko)} (${esc(B.author.en)})</dd>
 ${B.reviewer ? `<dt>Reviewed by · 검수</dt><dd>${esc(B.reviewer.ko)} (${esc(B.reviewer.en)})</dd>\n` : ''}<dt>Publisher · 펴낸곳</dt><dd>${esc(B.publisher.ko)} · ${esc(B.publisher.en)}</dd>
 <dt>Publisher reg. no. · 출판사 신고번호</dt><dd>${PUBLISHER_NO}</dd>
 ${DIGITAL ? `<dt>Format · 형태</dt><dd>Digital edition (PDF) · 디지털판(PDF) · print it at home or at a print shop · 집이나 인쇄소에서 인쇄해 쓰세요</dd>
@@ -820,10 +820,10 @@ function unitBlock(u) {
   /* 풀이 순서 쪽(walkthrough)이 있는 안내 단원은 예전 「글의 틀 · 읽는 법」 두 칸을 대신한다 */
   const secs = wtSpec()[u.id] ? u.sections.filter((s, i) => !(i < 2 && (s.type === 'flow' || s.type === 'text'))) : u.sections;
   const open = `<div class="blk uo ${unitCss(u)}" style="page:unitopen"><div class="band"></div><div class="pn">PART ${u.part.no} · ${esc(u.part.title.en.toUpperCase())}</div><div class="no">UNIT ${String(u.no).padStart(2, '0')}</div>
-<div class="ttl"><h2>${esc(u.title.ko)}</h2><h3>${esc(u.title.en)}</h3><p class="sub">${esc(u.sub.en)}<small>${esc(u.sub.ko)}</small></p></div>
+<div class="ttl"><h2>${esc(u.title.ko)}</h2>${u.title.en === u.title.ko ? '' : `<h3>${esc(u.title.en)}</h3>`}<p class="sub">${esc(u.sub.en)}<small>${esc(u.sub.ko)}</small></p></div>
 <div class="in"><b>IN THIS UNIT · 이 단원에서</b><ol>${secs.map((s) => `<li>${esc(s.title.en)}${s.title.ko ? `<small>${esc(s.title.ko)}</small>` : ''}</li>`).join('')}</ol></div></div>`;
   if (CLASSIC) {
-    const head = `<div class="uh"><div class="un">UNIT ${String(u.no).padStart(2, '0')} &nbsp;·&nbsp; PART ${u.part.no} ${esc(u.part.title.en.toUpperCase())}</div><div class="ut"><h2>${esc(u.title.ko)}</h2><h3>${esc(u.title.en)}</h3></div></div><p class="us">${esc(u.sub.en)}<small>${esc(u.sub.ko)}</small></p>`;
+    const head = `<div class="uh"><div class="un">UNIT ${String(u.no).padStart(2, '0')} &nbsp;·&nbsp; PART ${u.part.no} ${esc(u.part.title.en.toUpperCase())}</div><div class="ut"><h2>${esc(u.title.ko)}</h2>${u.title.en === u.title.ko ? '' : `<h3>${esc(u.title.en)}</h3>`}</div></div><p class="us">${esc(u.sub.en)}<small>${esc(u.sub.ko)}</small></p>`;
     /* 실전 문제 단원은 첫 쪽에 이 단원의 문제 목록을 둔다 — 구역을 나누고 빈 쪽을 줄인다(운영자 2026-10-30 「실전문제 · 예시 문제로 정확히 나누자」) */
     const ws = B.front === '5354' ? u.sections.filter((x) => x.type === 'writing') : [];
     u._head = head + (ws.length ? `<div class="pcl"><div class="pct">PRACTICE · 실전 문제 <small>${ws.length}문제</small></div><ol start="${parseInt(ws[0].title.en, 10) || 1}">${ws.map((x) => `<li>${esc(x.title.en.replace(/^\d+\.\s*/, ''))}</li>`).join('')}</ol><p>원고지에 쓰려면 맨 뒤 정답 끝의 「원고지 양식」을 인쇄해 쓰세요. · For the answer grid, print the form at the very end of the book.</p>${(parseInt(ws[0].title.en, 10) || 1) > 1 ? '<p>1번은 앞의 안내 쪽에서 예시 문제로 풀었어요. · Question 1 was solved as the example in the guide pages.</p>' : ''}</div>` : '');
@@ -998,7 +998,7 @@ Object.assign(P, {
       return `<div class="sec">${sr(si)}${secLabel(s)}<div class="shw">${s.items.map((x, k) => `<div class="shc"><div class="shh">// ${k + 1}</div><div class="shs">${scr[x.kind]()}</div><div class="shk"><b>${esc(x.cap.ko)}</b>${esc(x.cap.en)}</div></div>`).join('')}</div></div>`; }
     if (s.type === 'pcards') return `<div class="sec">${sr(si)}${secLabel(s)}<div class="pcs">${s.cards.map((c, k) => `<div class="pcd${s.cards.length % 2 && k === s.cards.length - 1 ? ' wide' : ''}"><div class="k"><b>${'①②③④⑤'[k]} ${esc(c.tag.ko)}</b><i>${esc(c.tag.en)}</i></div><div class="w">${esc(c.when)}</div><div class="s">${esc(c.ko).replace(/\{([^}]*)\}/g, (_, w) => `<u style="color:${pcol(w)};text-decoration-color:${pcol(w)}">${w}</u>`).replace(/\n/g, '<br>')}</div><div class="e">${esc(c.en)}</div></div>`).join('')}</div></div>`;
     if (s.type === 'psplit') return `<div class="sec">${sr(si)}${secLabel(s)}${s.rows.map((r, k) => `<div class="pbk${k === 0 ? ' f1' : ''}"><b class="n">${k + 1}</b><div>${bkRow(r.blocks)}<div class="en">${esc(r.en)}${r.note ? ` · ${esc(r.note)}` : ''}</div></div></div>`).join('')}</div>`;
-    if (s.type === 'pcompare' && B.splitSections) return `<div class="sec">${sr(si)}${secLabel(s)}${s.items.map((c, k) => `<div class="dif"><div class="sh">// ${k + 1}. ${esc(c.title.ko)} · 한 문장, 조사만 바꾸기</div>${c.sides.map((sd, j) => `<div class="row"><b>${'ABC'[j]}</b><div><div class="l1">${bkText(sd.blocks)}<span class="c">// ${esc(sd.chip)}</span></div><div class="l2">${esc(sd.mean)} · ${esc(sd.en)}</div></div></div>`).join('')}</div>`).join('')}${s.rule ? `<div class="rule2"><b>한 줄로 기억해요</b> &nbsp;${esc(s.rule.ko)}<small style="display:block;color:#777;font-size:7.8pt;margin-top:.6mm">${esc(s.rule.en)}</small></div>` : ''}</div>`;
+    if (s.type === 'pcompare' && B.splitSections) return `<div class="sec">${sr(si)}${secLabel(s)}${s.items.map((c, k) => `<div class="dif"><div class="sh">// ${k + 1}. ${esc(c.title.ko)} · 한 문장, 조사만 바꾸기</div>${c.sides.map((sd, j) => `<div class="row"><b>${'ABC'[j]}</b><div><div class="l1">${bkText(sd.blocks)}${B.id === 'particles-workbook' && /\?$/.test(sd.ko) ? '?' : ''}<span class="c">// ${esc(sd.chip)}</span></div><div class="l2">${esc(sd.mean)} · ${esc(sd.en)}</div></div></div>`).join('')}</div>`).join('')}${s.rule ? `<div class="rule2"><b>한 줄로 기억해요</b> &nbsp;${esc(s.rule.ko)}<small style="display:block;color:#777;font-size:7.8pt;margin-top:.6mm">${esc(s.rule.en)}</small></div>` : ''}</div>`;
     if (s.type === 'pcompare') return `<div class="sec">${sr(si)}${secLabel(s)}${s.items.map((c, k) => `<div class="cmp"><div class="h"><span>${k + 1}. ${esc(c.title.ko)}</span><i>한 문장 · 조사만 바꾸기</i></div><div class="two" style="grid-template-columns:repeat(${c.sides.length},1fr)">${c.sides.map((sd, j) => `<div class="side"><div class="tg"><b>${'ABC'[j]}</b>${esc(sd.label)}</div><div class="row">${bkRow(sd.blocks)}</div><div class="mean"><span class="chip">${esc(sd.chip)}</span><br>${esc(sd.mean)}<small>${esc(sd.en)}</small></div></div>`).join('')}</div></div>`).join('')}${s.rule ? `<div class="rule2"><b>한 줄로 기억해요</b> &nbsp;${esc(s.rule.ko)}<small style="display:block;color:#777;font-size:7.8pt;margin-top:.6mm">${esc(s.rule.en)}</small></div>` : ''}</div>`;
     if (s.type === 'pchoose') return `<div class="sec${B.splitSections ? ' ex' : ''}">${sr(si)}${/^(mt|fin)-/.test(u.id) ? `<div class="dir">※ 빈칸에 알맞은 ${WK}${(WK.charCodeAt(WK.length - 1) - 0xac00) % 28 ? '을' : '를'} 고르십시오. · Choose the ${WE} that fits the blank.</div>` : secLabel(s)}${s.items.map((q, k) => `<div class="pq${k === 0 ? ' f1' : ''}">${q.ctx ? `<div class="cx">${esc(q.ctx)}</div>` : ''}<div class="m"><b>${k + 1}.</b>${dlg(esc(q.q).replace(/_{3,}/g, '<span class="bl0"></span>'))}</div>${q.en ? `<div class="e">${esc(q.en)}</div>` : ''}<div class="pcc${q.opts.some((o) => o.length > 13) ? ' lg' : ''}">${q.opts.map((o, j) => `<span><i>${'①②③④'[j]}</i>${esc(o)}</span>`).join('')}</div>${s.why ? '<div class="wy">왜? <span></span></div>' : ''}</div>`).join('')}</div>`;
     if (s.type === 'pfix') return `<div class="sec">${sr(si)}${secLabel(s)}${s.items.map((q, k) => `<div class="pbk${k === 0 ? ' f1' : ''}"><b class="n">${k + 1}</b><div>${bkRow(KDP ? q.blocks : q.blocks.map(({ wrong, ...b }) => b), '<span class="fx">→ 고친 조사 <i></i></span>')}<div class="en">${esc(q.en)}</div></div></div>`).join('')}</div>`;
@@ -1044,13 +1044,14 @@ function answersBlock() {
     for (const s of u.sections.filter((x) => x.type === 'checkup')) {
       h += `<div class="set a"><b>Checkup</b> ${s.match.answer.map((a, i) => `${i + 1}) ${a}`).join(' &nbsp;·&nbsp; ')} &nbsp;|&nbsp; ${s.cloze.items.map((x, i) => `${s.match.words.length + i + 1}) ${esc(x.a)}`).join(' &nbsp;·&nbsp; ')}</div>`;
     }
-    for (const s of u.sections.filter((x) => x.type === 'pchoose')) h += `<div class="set a"><b>Choose the ${WE}</b> ${s.items.map((x, i) => `${i + 1}) ${'①②③④'[x.answer - 1]} ${esc(x.opts[x.answer - 1])}`).join(' &nbsp;·&nbsp; ')}</div>`;
-    for (const s of u.sections.filter((x) => x.type === 'pwrong')) h += `<div class="set a"><b>Which underlined part is wrong?</b> ${s.items.map((x, i) => `${i + 1}) ${'①②③④'[x.answer - 1]} ${esc(x.segs[x.answer - 1])} → ${esc(x.fix)}`).join(' &nbsp;·&nbsp; ')}</div><div class="set a"><b>Why · 왜?</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.why.en)} ${esc(x.why.ko)}`).join(' &nbsp;·&nbsp; ')}</div>`;
-    for (const s of u.sections.filter((x) => x.type === 'pfix')) h += `<div class="set a"><b>Find the wrong particle</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.blocks.find((b) => b.wrong).right)}`).join(' &nbsp;·&nbsp; ')}</div>`;
-    for (const s of u.sections.filter((x) => x.type === 'pfill')) h += `<div class="set a"><b>Fill the particle block</b> ${s.items.map((x, i) => `${i + 1}) ${x.blocks.filter((b) => b.blank).map((b) => esc(b.p)).join(' · ')}`).join(' &nbsp;·&nbsp; ')}</div>`;
-    for (const s of u.sections.filter((x) => x.type === 'practice')) {
-      h += `<div class="set a"><b>${esc(s.title.en.split(/\s[—–-]\s/)[0])}</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.a)}`).join(' &nbsp;·&nbsp; ')}</div>`;
-    }
+    /* 조사 워크북(akInOrder): 정답을 단원 안 연습 차례대로(검수 2026-12-15 — 정답쪽 차례가 단원 차례와 달라 찾기 어려웠다). 다른 책은 예전처럼 종류별 */
+    const AK = {
+      pchoose: (s) => `<div class="set a"><b>Choose the ${WE}</b> ${s.items.map((x, i) => `${i + 1}) ${'①②③④'[x.answer - 1]} ${esc(x.opts[x.answer - 1])}`).join(' &nbsp;·&nbsp; ')}</div>`,
+      pwrong: (s) => `<div class="set a"><b>Which underlined part is wrong?</b> ${s.items.map((x, i) => `${i + 1}) ${'①②③④'[x.answer - 1]} ${esc(x.segs[x.answer - 1])} → ${esc(x.fix)}`).join(' &nbsp;·&nbsp; ')}</div><div class="set a"><b>Why · 왜?</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.why.en)} ${esc(x.why.ko)}`).join(' &nbsp;·&nbsp; ')}</div>`,
+      pfix: (s) => `<div class="set a"><b>Find the wrong particle</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.blocks.find((b) => b.wrong).right)}`).join(' &nbsp;·&nbsp; ')}</div>`,
+      pfill: (s) => `<div class="set a"><b>Fill the particle block</b> ${s.items.map((x, i) => `${i + 1}) ${x.blocks.filter((b) => b.blank).map((b) => esc(b.p)).join(' · ')}`).join(' &nbsp;·&nbsp; ')}</div>`,
+      practice: (s) => `<div class="set a"><b>${esc(s.title.en.split(/\s[—–-]\s/)[0])}</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.a)}`).join(' &nbsp;·&nbsp; ')}</div>` };
+    for (const s of (B.akInOrder ? u.sections : ['pchoose', 'pwrong', 'pfix', 'pfill', 'practice'].flatMap((t) => u.sections.filter((x) => x.type === t)))) if (AK[s.type]) h += AK[s.type](s);
     h += '</div>';
   }
   return h + '</div>' + (B.front === '5354' ? (process.env.BOOK_NO_QVOCAB === '1' ? '' : qVocabHtml()) + gojiForms() : '');   // BOOK_NO_QVOCAB=1: 문제별 단어를 뺀다(쪽수가 같아야 하는 예스24 교체용)

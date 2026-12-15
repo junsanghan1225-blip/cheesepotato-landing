@@ -94,6 +94,7 @@
   - 검수 A: 「조사 워크북 검수 A — 1~138쪽. books-out 으로 PDF 만들고 쪽마다 그림으로 보며 검수표(쪽 · 문제 · 고칠 안)를 docs/books/particles-review-a.json 에. 원본은 고치지 말고 표만」
   - 검수 B: 「조사 워크북 검수 B — 139~276쪽, 표는 docs/books/particles-review-b.json」
   - 고치기: 운영자가 표에 고침/그대로 표시한 뒤 「조사 워크북 고치기 — 검수표 a · b 대로 원본 고치고 새 PDF」
+    - ✅ 높음 11 · 중간 27(PR #794) · 낮음 48(2026-12-15 — 고침 46 · 그대로 2: 번호 뒤 간격은 글자 뽑기 착시, 비교 단원 문항 수는 틀이 2개) → 새 판 v36 280쪽 · 자동 검사 FAIL 0. 다음은 「올리기」.
   - 올리기: 「조사 워크북 판매처 묶음 — 예스24 · KDP · 쿠팡 파일 · 소개 글」
   - 레슨 키트(2026-12-14, 운영자 「프레플리 수업 자료 대량으로 · 디테일하게」): 계획 `docs/plans/lesson-kit.md`. 첫 세션 「레슨 키트 틀 — docs/plans/lesson-kit.md 3장 1번, 견본 38-5 · 28-6」 — **틀 확정 2026-12-14**(운영자 「이대로 좋아」, v0.3): 도구 `tools/build-lesson-kit.mjs` · 견본 38-5 · 28-6 · 시험지 38 갈래 · 사이트 `/lesson-kit/`(PR #799). **안티 지시문 끝 2026-12-15**: 지시서 `docs/antigravity/antigravity-lesson-kit-task.md` · 검사 `tools/check-lesson-kit.mjs`(안티 결과 `docs/lesson-kit/ag/batch-N.json`) · 초급 묶음 1~3(23-1~24-5 · 24-6~26-6 · 26-7~26-16) 이슈 #802 · #803 · #804. **다음: 운영자가 안티에 붙여 넣기 → 올라오면 「레슨 키트 검토 — ag/lesson-kit-N 브랜치」**(Claude 가 뜻 · 만들기 · 예문 · 조심 · 짝을 채워 `docs/lesson-kit/<id>.json` 으로).
   - 문법 섹션 깎기(2026-12-15, 운영자 「문법은 주요 섹션 · 최대한 깎아줘」): 진단 · S/M 고침 PR 까지(문법 한 쪽 머리 칸 숨김 · 이전/다음 문법 · 빈 「TOPIK 에서 만나기」 칸 뺌 · 연습 문장 단계별 파일 · 색칠 규칙(했 · 됐 · 예요 · 「-는 데 … 걸리다」) · 어색한 연습 문장 고침 · 검사 규칙 · 점검표 `tools/grammar-audit.mjs`). 남은 L: 색칠 규칙 없는 89개 문법 · 수업 모드 끝에 「다음 문법」 · 첫 쪽 무게(app.module.js 1.3MB · courses-lite 0.7MB) · 문법 화면 → 시험지(`/tests/`) 링크 자리(시험지 세션 머지 뒤). 안티: `docs/antigravity/antigravity-grammar-polish-task.md` 묶음 1 · 2.
