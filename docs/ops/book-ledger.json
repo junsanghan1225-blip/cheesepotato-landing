@@ -19,16 +19,16 @@
   "particles-workbook": {
    "krw": "13,900",
    "qa": "통과(주의 1)",
-   "pages": 276,
-   "date": "20261113",
-   "ver": 35,
+   "pages": 280,
+   "date": "20261215",
+   "ver": 36,
    "last": {
-    "ver": 35,
-    "date": "20261113",
-    "pages": 276,
-    "sha256": "d3e46423f441ef74231789f514e1072102a7941f2fd7f1b05ec05fa51a814cf0",
-    "commit": "3cf470462b",
-    "file": "에브리코리안즈_예스24_한국어조사워크북_v35_20261113.zip"
+    "ver": 36,
+    "date": "20261215",
+    "pages": 280,
+    "sha256": "6de5811705e8cde1291c415af183a5e77cd232d9993272f3a4ee8321cc5d86b3",
+    "commit": "bfdc6d2bd",
+    "file": "에브리코리안즈_예스24_한국어조사워크북_v36_20261215.zip"
    }
   },
   "topik2-writing-51-52": {

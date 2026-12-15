@@ -44,7 +44,7 @@
   "preface": {
     "en": [
       "Particles are the small words that glue Korean together: they tell you who does what, where, when and with whom. Get them right and your sentences sound natural; get them wrong and even simple ideas are hard to follow.",
-      "Each unit takes one particle: its meaning, its form, six examples, the contexts where it is used, the trap to avoid, practice and a short self-check. The “Choose the right particle” part then puts the look-alikes side by side, 은/는 vs 이/가, 에 vs 에서, and more: and the review tests mix everything."
+      "Each unit takes one particle: its meaning, its form, six examples, the contexts where it is used, the trap to avoid, practice and a short self-check. The “Choose the right particle” part then puts the look-alikes side by side, 은/는 vs 이/가, 에 vs 에서, and more, and the review tests mix everything."
     ],
     "ko": [
       "조사는 한국어를 이어 붙이는 작은 말입니다. 누가 무엇을 어디서 언제 누구와 하는지를 알려 줍니다. 조사를 맞게 쓰면 문장이 자연스럽고, 틀리면 쉬운 말도 알아듣기 어렵습니다.",
@@ -54,7 +54,7 @@
   "howto": {
     "en": [
       "Read the tables aloud. Where the sound differs from the spelling, a “reading tip” shows how it is really pronounced.",
-      "Cover the English column with a card and test yourself, then swap, cover the Korean.",
+      "Cover the English column with a card and test yourself, then swap and cover the Korean.",
       "Write your answers on the lines. Use pencil: you will want to do the page again.",
       "Check the Answer Key at the back. If you missed more than a few, re-read the tables and retry later.",
       "Look up any word in the Index. It tells you which unit it appears in.",
@@ -555,12 +555,12 @@
               "a": "친구가 웃어요."
             },
             {
-              "q": "As spring comes, yellow forsythias bloom along the street.",
+              "q": "Spring has come, and yellow forsythias have bloomed along the street.",
               "a": "봄이 오니까 길가에 노란 개나리가 피었어요."
             },
             {
               "q": "Cool autumn wind blows, washing away the heat completely.",
-              "a": "시원한 가을바람이 불어와서 더위를 말끔히 씻어줘요."
+              "a": "시원한 가을바람이 불어와서 더위를 말끔히 씻어 줘요."
             }
           ]
         },
@@ -691,7 +691,7 @@
               "a": "은"
             },
             {
-              "q": "어머니___ 아침마다 따뜻한 녹차를 드세요.  (Mother drinks warm green tea every morning. ▸ topic)",
+              "q": "어머니___ 아침마다 따뜻한 녹차를 드세요.  (My mother drinks warm green tea every morning. ▸ topic)",
               "a": "는"
             },
             {
@@ -723,6 +723,18 @@
             {
               "q": "바람는 시원해요. →",
               "a": "바람은 시원해요."
+            },
+            {
+              "q": "이 책는 재미있어요. →",
+              "a": "이 책은 재미있어요."
+            },
+            {
+              "q": "제 친구은 키가 커요. →",
+              "a": "제 친구는 키가 커요."
+            },
+            {
+              "q": "커피는 좋아하는데 차은 안 좋아해요. →",
+              "a": "커피는 좋아하는데 차는 안 좋아해요."
             }
           ]
         },
@@ -751,7 +763,7 @@
               "a": "지수는 운동은 좋아하지만 춤은 잘 못 춰요."
             },
             {
-              "q": "The noodles at this diner are tasty, but fried rice is salty.",
+              "q": "The noodles at this diner are tasty, but the fried rice is a little salty.",
               "a": "이 식당의 국수는 맛있는데 볶음밥은 조금 짜요."
             }
           ]
@@ -907,7 +919,7 @@
               "a": "을"
             },
             {
-              "q": "일요일 오후에 밀린 방 청소___ 깨끗하게 끝마쳤어요.  (On Sunday afternoon, I cleanly finished overdue room cleaning.)",
+              "q": "일요일 오후에 밀린 방 청소___ 깨끗하게 끝마쳤어요.  (On Sunday afternoon I finally finished the room cleaning I had put off.)",
               "a": "를"
             }
           ]
@@ -1066,7 +1078,7 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 의",
+            "en": "Fill in the particle · 의 + review",
             "ko": "조사 채우기"
           },
           "items": [
@@ -1083,15 +1095,15 @@
               "a": "의"
             },
             {
-              "q": "동생___ 방은 깨끗해요.  (My sibling's room is clean.)",
-              "a": "의"
+              "q": "저는 사과___ 좋아해요.  (I like apples.)",
+              "a": "를"
             },
             {
               "q": "이것은 우리 학교___ 자랑스러운 역사예요.  (This is the proud history of our school.)",
               "a": "의"
             },
             {
-              "q": "할아버지___ 오래된 시계가 아직도 잘 가요.  (Grandfather's old clock still runs well.)",
+              "q": "할아버지___ 오래된 시계가 아직도 잘 가요.  (My grandfather's old clock still runs well.)",
               "a": "의"
             },
             {
@@ -1099,11 +1111,11 @@
               "a": "의"
             },
             {
-              "q": "우리 동네___ 공원은 나무가 아주 울창해요.  (Our neighborhood park has very lush trees.)",
-              "a": "의"
+              "q": "오늘 날씨___ 정말 좋아요.  (The weather is really nice today.)",
+              "a": "가"
             },
             {
-              "q": "어머니___ 따뜻한 손길이 마음을 편안하게 해줘요.  (Mother's warm touch makes my heart comfortable.)",
+              "q": "어머니___ 따뜻한 손길이 마음을 편안하게 해 줘요.  (My mother's warm touch puts my heart at ease.)",
               "a": "의"
             },
             {
@@ -1111,8 +1123,8 @@
               "a": "의"
             },
             {
-              "q": "지수___ 밝은 미소가 주위 사람들을 행복하게 해요.  (Jisu's bright smile makes the people around her happy.)",
-              "a": "의"
+              "q": "저___ 대학생이에요.  (I am a university student. ▸ introducing myself)",
+              "a": "는"
             },
             {
               "q": "가을 산___ 단풍이 바람에 붉게 물들었어요.  (The autumn mountain's foliage turned red in the wind.)",
@@ -1244,7 +1256,7 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 에",
+            "en": "Fill in the particle · 에 + review",
             "ko": "조사 채우기"
           },
           "items": [
@@ -1261,8 +1273,8 @@
               "a": "에"
             },
             {
-              "q": "저녁 일곱 시___ 시작해요.  (It begins at 7 in the evening.)",
-              "a": "에"
+              "q": "아버지는 아침마다 신문___ 읽으세요.  (My father reads the newspaper every morning.)",
+              "a": "을"
             },
             {
               "q": "고양이가 따뜻한 소파___ 누워 있어요.  (The cat is lying on the warm sofa.)",
@@ -1281,16 +1293,16 @@
               "a": "에"
             },
             {
-              "q": "할머니 댁 마당___ 큰 감나무가 있어요.  (There is a big persimmon tree in grandma's yard.)",
-              "a": "에"
+              "q": "할머니 댁 마당에 큰 감나무___ 있어요.  (There is a big persimmon tree in my grandma's yard.)",
+              "a": "가"
             },
             {
               "q": "매년 봄 사월___ 아름다운 벚꽃 축제가 열려요.  (Every spring in April, a beautiful cherry blossom festival is held.)",
               "a": "에"
             },
             {
-              "q": "할머니 댁은 조용하고 공기 좋은 시골___ 있어요.  (My grandmother's house is in the quiet countryside with fresh air.)",
-              "a": "에"
+              "q": "이것은 제 동생___ 가방이에요.  (This is my younger sibling's bag.)",
+              "a": "의"
             },
             {
               "q": "시원한 거실 바닥___ 누워서 여유롭게 만화책을 읽었어요.  (Lying on the cool living room floor, I leisurely read comic books.)",
@@ -2011,12 +2023,12 @@
               "a": "께 / 에게 / 한테"
             },
             {
-              "q": "할머니___ 따뜻한 차를 드렸어요.  (I offered warm tea to grandmother.)",
+              "q": "할머니___ 따뜻한 차를 드렸어요.  (I offered warm tea to my grandmother.)",
               "a": "께 / 에게 / 한테"
             },
             {
-              "q": "고향에 계신 부모님___ 소식을 전했어요.  (I delivered news to my parents in my hometown.)",
-              "a": "께 / 에게 / 한테"
+              "q": "아침마다 강아지___ 밥을 줘요.  (Every morning I feed the puppy.)",
+              "a": "에게 / 한테"
             },
             {
               "q": "이웃집 아주머니___ 과일을 조금 드렸어요.  (I gave some fruit to the neighborhood aunt.)",
@@ -2595,7 +2607,7 @@
         "ko": "N밖에"
       },
       "sub": {
-        "en": "Nothing but that: and it feels like too little.",
+        "en": "Nothing but that, and it feels like too little.",
         "ko": "그것 말고는 없다는 뜻으로, 적어서 아쉽다는 느낌이 담깁니다."
       },
       "sections": [
@@ -2605,7 +2617,7 @@
             "en": "Meaning",
             "ko": "뜻"
           },
-          "text": "Nothing but that: and it feels like too little.\n그것 말고는 없다는 뜻으로, 적어서 아쉽다는 느낌이 담깁니다."
+          "text": "Nothing but that, and it feels like too little.\n그것 말고는 없다는 뜻으로, 적어서 아쉽다는 느낌이 담깁니다."
         },
         {
           "type": "text",
@@ -3065,15 +3077,15 @@
               "a": "이나"
             },
             {
-              "q": "다섯 그릇___ 비웠어요.  (I emptied five bowls.)",
+              "q": "다섯 그릇___ 비웠어요.  (I emptied as many as five bowls.)",
               "a": "이나"
             },
             {
-              "q": "삼십 분___ 늦었어요.  (I was thirty minutes late.)",
+              "q": "삼십 분___ 늦었어요.  (I was as much as thirty minutes late.)",
               "a": "이나"
             },
             {
-              "q": "일곱 병___ 마셨어요.  (I drank seven bottles.)",
+              "q": "일곱 병___ 마셨어요.  (I drank as many as seven bottles.)",
               "a": "이나"
             },
             {
@@ -3085,11 +3097,11 @@
               "a": "이나"
             },
             {
-              "q": "오늘 계단을 십 층___ 걸어 올라갔어요.  (Today I walked up ten floors of stairs.)",
+              "q": "오늘 계단을 십 층___ 걸어 올라갔어요.  (Today I walked up as many as ten floors of stairs.)",
               "a": "이나"
             },
             {
-              "q": "어제는 저녁을 두 그릇___ 먹었어요.  (Yesterday I ate two bowls of dinner.)",
+              "q": "어제는 저녁을 두 그릇___ 먹었어요.  (Yesterday I ate as many as two bowls for dinner.)",
               "a": "이나"
             },
             {
@@ -3153,7 +3165,7 @@
               "a": "여섯 번이나 확인했어요."
             },
             {
-              "q": "Working overtime last night, I drafted fifty sheets of documents at company.",
+              "q": "Working overtime last night, I wrote as many as fifty pages of documents at the office.",
               "a": "어젯밤에 야근하느라 회사에서 서류를 오십 장이나 작성했어요."
             },
             {
@@ -3467,7 +3479,7 @@
             "en": "Watch out",
             "ko": "조심할 것"
           },
-          "text": "Placing 한 before the noun makes it sound even more natural: 한 시간쯤."
+          "text": "Placing 한 before the number makes it sound even more natural: 한 시간쯤."
         },
         {
           "type": "practice",
@@ -3663,11 +3675,11 @@
               "a": "처럼 / 같이"
             },
             {
-              "q": "호랑이___ 용감해요.  (Brave like a tiger.)",
+              "q": "호랑이___ 용감해요.  (He is brave like a tiger.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "비단___ 부드러워요.  (Soft like silk.)",
+              "q": "비단___ 부드러워요.  (It is soft like silk.)",
               "a": "처럼 / 같이"
             },
             {
@@ -3713,15 +3725,15 @@
           "hint": "Model answers are in the Answer Key.",
           "items": [
             {
-              "q": "Smiles brightly like a flower.",
+              "q": "She smiles brightly like a flower.",
               "a": "꽃처럼 활짝 웃어요."
             },
             {
-              "q": "Reliable like a rock.",
+              "q": "He is reliable like a rock.",
               "a": "바위처럼 든든해요."
             },
             {
-              "q": "Shines like a jewel.",
+              "q": "It shines like a jewel.",
               "a": "보석같이 빛나요."
             }
           ]
@@ -5340,11 +5352,11 @@
           "hint": "Say which particle fits and why, using the two questions above.",
           "items": [
             {
-              "q": "하늘이 파래요 / 하늘은 파래요.  When would you say each?  (The sky is blue.)",
+              "q": "하늘이 파래요. / 하늘은 파래요.  When would you say each?  (The sky is blue.)",
               "a": "하늘이 파래요: you just looked up and noticed it. 하늘은 파래요: a general fact, or a contrast with something else."
             },
             {
-              "q": "제가 학생이에요 / 저는 학생이에요.  Which answers 「누가 학생이에요?」 and which introduces yourself?",
+              "q": "제가 학생이에요. / 저는 학생이에요.  Which answers 「누가 학생이에요?」 and which introduces yourself?",
               "a": "제가 학생이에요 answers who. 저는 학생이에요 introduces yourself (I am the topic)."
             },
             {
@@ -6778,7 +6790,7 @@
     "preface": {
       "en": [
         "Particles are the small words that glue Korean together: they tell you who does what, where, when and with whom. Get them right and your sentences sound natural; get them wrong and even simple ideas are hard to follow.",
-        "Each unit takes one particle: its meaning, its form, six examples, the contexts where it is used, the trap to avoid, examples with answers and a short check. The “Choose the right particle” part then puts the look-alikes side by side, 은/는 vs 이/가, 에 vs 에서, and more: and the review sets mix everything."
+        "Each unit takes one particle: its meaning, its form, six examples, the contexts where it is used, the trap to avoid, examples with answers and a short check. The “Choose the right particle” part then puts the look-alikes side by side, 은/는 vs 이/가, 에 vs 에서, and more, and the review sets mix everything."
       ],
       "ko": [
         "조사는 한국어를 이어 붙이는 작은 말입니다. 누가 무엇을 어디서 언제 누구와 하는지를 알려 줍니다. 조사를 맞게 쓰면 문장이 자연스럽고, 틀리면 쉬운 말도 알아듣기 어렵습니다.",
@@ -6968,5 +6980,7 @@
         37
       ]
     }
-  ]
+  ],
+  "crWide": true,
+  "akInOrder": true
 }
