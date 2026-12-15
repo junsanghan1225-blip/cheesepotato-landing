@@ -10,7 +10,11 @@
        { kind: 'note', title, items: [{ h, html, en }] },                  // 조심할 것
        { kind: 'quiz', title, sub, items: [{ q, ans, en, choices?: [{ k, label }], why }] },
          // q 안의 {_} 자리에 빈칸(입력 칸)이 들어간다. choices 가 있으면 고르기 — ans 는 맞는 k.
-       { kind: 'compare', title, a: { name, desc, ex }, b: {…}, diff: [html] } ] }
+       { kind: 'compare', title, a: { name, desc, ex }, b: {…}, diff: [html] },
+       { kind: 'speak', title, sub, items: [{ html, en, say, who, hide: 'mark' | 'all' }] },   // 말해 보기 — 가린 곳을 번호로 보임
+       { kind: 'write', title, sub, ph },      // 학생 문장 — 덱의 check(글) → { html, ok, tag, notes: [html] }
+       { kind: 'summary', title } ],           // 오늘 정리 — 틀린 문항 · 학생 문장 · 덱의 getActions() → [{ label, run }]
+     check?, getActions? }
    글자는 부르는 쪽이 이미 이스케이프한 HTML(html · q · ex)과 날 글자(그 밖)로 나뉜다. 날 글자는 여기서 이스케이프한다. */
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -47,6 +51,9 @@ export function cmOpen(deck, start = 0) {
   document.body.classList.add('cm-on');
   keyFn = onKey;
   document.addEventListener('keydown', keyFn, true);
+  /* 「오늘 정리」 장의 단추(숙제로 내기 등) — 부르는 쪽이 나중에 알려 준다(선생님인지 묻는 데 시간이 걸린다) */
+  D.acts = [];
+  if (D.getActions) Promise.resolve(D.getActions()).then((a) => { if (D === deck) { D.acts = a || []; if (D.slides[at].kind === 'summary') draw(); } }).catch(() => {});
   draw();
 }
 
@@ -73,14 +80,14 @@ function draw() {
         `<span class="cm-count">${at + 1} / ${n}</span>` +
         `<button type="button" class="cm-btn" data-cm="next"${at < n - 1 ? '' : ' disabled'} aria-label="${esc(t('다음', 'Next'))}">→</button>` +
         '<span class="cm-gap"></span>' +
-        (s.kind === 'quiz' ? `<button type="button" class="cm-btn" data-cm="all">${esc(t('정답 전부 보기', 'Show all answers'))}</button>` : '') +
+        (s.kind === 'quiz' || s.kind === 'speak' ? `<button type="button" class="cm-btn" data-cm="all">${esc(t('정답 전부 보기', 'Show all answers'))}</button>` : '') +
         `<button type="button" class="cm-btn" data-cm="full">${esc(t('전체 화면 (F)', 'Full screen (F)'))}</button>` +
         `<button type="button" class="cm-btn" data-cm="close">${esc(t('나가기 (Esc)', 'Exit (Esc)'))}</button>` +
       '</div>' +
     '</div>';
   wrapWords(root.querySelector('.cm-body'));
-  root.querySelector('.cm-body [data-cm-in]')?.focus({ preventScroll: true });
-  if (!root.querySelector('.cm-body [data-cm-in]')) root.querySelector('[data-cm="next"]')?.focus({ preventScroll: true });
+  const first = root.querySelector('.cm-body [data-cm-write], .cm-body [data-cm-in]:not([readonly])');
+  (first || root.querySelector('[data-cm="next"]'))?.focus({ preventScroll: true });
 }
 
 function slideHtml(s) {
@@ -137,6 +144,44 @@ function slideHtml(s) {
           '</div></li>';
       }).join('') + '</ol>';
   }
+  /* 말해 보기 — hide 'mark': 문법 자리만 가림(학생이 말한 뒤 번호를 눌러 보임) · 'all': 줄 전체를 가림(대화의 대답 줄) */
+  if (s.kind === 'speak') {
+    return `<h2 class="cm-h2">${esc(s.title)}</h2>` + (s.sub ? `<p class="cm-sub">${esc(s.sub)}</p>` : '') +
+      `<ol class="cm-list cm-speak${s.items.some((x) => x.who) ? ' cm-dlg' : ''}">` + s.items.map((x, i) => `<li class="cm-sp${x.hide ? ' hide-' + x.hide : ''}${x.st ? ' shown' : ''}">` +
+        (x.hide ? `<button type="button" class="cm-qno" data-cm-q="${i}" aria-label="${esc(t(`${i + 1}번 보기`, `Reveal ${i + 1}`))}">${x.who ? esc(x.who) : i + 1}</button>`
+          : `<span class="cm-no">${x.who ? esc(x.who) : i + 1}</span>`) +
+        `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` + (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + '</div>' +
+        sayBtn(x.say) + '</li>').join('') + '</ol>';
+  }
+  /* 학생 문장 — 선생님이 학생이 말한 문장을 치고 Enter. 부르는 쪽의 check(글) 가 { html, ok, tag, notes } 를 준다(문법 색칠 · 맞춤법). 새 것이 위로. */
+  if (s.kind === 'write') {
+    s.entries = s.entries || [];
+    return `<h2 class="cm-h2">${esc(s.title)}</h2>` + (s.sub ? `<p class="cm-sub">${esc(s.sub)}</p>` : '') +
+      `<input type="text" class="cm-in cm-wr-in" data-cm-write autocomplete="off" autocapitalize="off" spellcheck="false" lang="ko" placeholder="${esc(s.ph || '')}" aria-label="${esc(t('학생 문장', 'Student sentence'))}">` +
+      '<ol class="cm-list cm-wr-list">' + s.entries.map((e, i) => '<li>' +
+        `<span class="cm-no">${s.entries.length - i}</span><div class="cm-li"><div class="cm-ko" data-cm-words>${e.html}</div>` +
+        `<div class="cm-wr-tag ${e.ok ? 'ok' : 'no'}">${esc(e.tag)}</div>` + (e.notes || []).map((n) => `<div class="cm-why">${n}</div>`).join('') +
+        '</div></li>').join('') + '</ol>';
+  }
+  /* 오늘 정리 — 채점한 문항 중 틀린 것 · 학생 문장 · 숙제 단추(D.acts) */
+  if (s.kind === 'summary') {
+    const plain = (h) => { const d = document.createElement('div'); d.innerHTML = String(h).replace('{_}', ' ＿＿ '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+    const lab = (x, k) => x.choices ? (x.choices.find((c) => c.k === k)?.label || '') : k;
+    let ok = 0; const wrong = [], sents = [];
+    for (const sl of D.slides) {
+      if (sl.kind === 'quiz') for (const x of sl.items) { if (x.st === 'ok') ok++; else if (x.st === 'no') wrong.push(x); }
+      if (sl.kind === 'write') sents.push(...(sl.entries || []));
+    }
+    const n = ok + wrong.length;
+    return `<h2 class="cm-h2">${esc(s.title)}</h2>` +
+      `<p class="cm-sum-n">${n ? esc(t(`채점한 문항 ${n}개 중 ${ok}개 맞았어요.`, `${ok} of ${n} checked answers correct.`)) : esc(t('채점한 문항이 아직 없어요.', 'No answers checked yet.'))}</p>` +
+      (wrong.length ? `<div class="cm-note"><div class="cm-note-h">${esc(t('다시 볼 것', 'Review these'))}</div><ol class="cm-sum-l">` +
+        wrong.map((x) => `<li><div class="cm-ko">${esc(plain(x.q))}</div><div class="cm-why">${esc(t('학생', 'Student'))}: <s>${esc(lab(x, x.choices ? x.pick : x.val))}</s> → ${esc(t('정답', 'Answer'))}: <b>${esc(lab(x, x.ans))}</b></div></li>`).join('') + '</ol></div>'
+        : n ? `<div class="cm-note"><p class="cm-ko">${esc(t('틀린 문항이 없어요.', 'Nothing wrong.'))}</p></div>` : '') +
+      (sents.length ? `<div class="cm-note"><div class="cm-note-h">${esc(t('학생 문장', 'Student sentences'))} ${sents.length}</div><ol class="cm-sum-l">` +
+        sents.slice(0, 5).map((e) => `<li><div class="cm-ko">${e.html}</div><div class="cm-wr-tag ${e.ok ? 'ok' : 'no'}">${esc(e.tag)}</div></li>`).join('') + '</ol></div>' : '') +
+      (D.acts?.length ? `<div class="cm-acts">${D.acts.map((a, i) => `<button type="button" class="cm-btn cm-act" data-cm-act="${i}">${esc(a.label)}</button>`).join('')}</div>` : '');
+  }
   if (s.kind === 'compare') {
     const side = (k, o) => `<div class="cm-side"><div class="cm-tag">${k}</div><div class="cm-side-n" data-cm-words>${esc(o.name)}</div>` +
       `<p class="cm-sub">${esc(o.desc)}</p><p class="cm-ko" data-cm-words>${o.ex}</p></div>`;
@@ -164,7 +209,7 @@ function wrapWords(box) {
   });
 }
 
-function quizItems() { const s = D.slides[at]; return s.kind === 'quiz' ? s.items : null; }
+function quizItems() { const s = D.slides[at]; return s.kind === 'quiz' || s.kind === 'speak' ? s.items : null; }
 
 function reveal(i, force) {
   const it = quizItems()?.[i];
@@ -197,6 +242,8 @@ function onClick(ev) {
     else if (a === 'all') { const its = quizItems() || []; const allOn = its.every((x) => x.st); its.forEach((x) => { if (allOn) { x.st = ''; x.val = ''; x.pick = null; } else if (!x.st) x.st = 'shown'; }); draw(); }
     return;
   }
+  const act = ev.target.closest('[data-cm-act]');
+  if (act) { D.acts?.[Number(act.dataset.cmAct)]?.run?.(); return; }
   const q = ev.target.closest('[data-cm-q]');
   if (q) { reveal(Number(q.dataset.cmQ)); return; }
   const pk = ev.target.closest('[data-cm-pick]');
@@ -218,6 +265,15 @@ function full() {
 
 /* 빈칸 안의 Enter = 채점. 한글 조합 중 Enter 는 글자를 끝내는 것이라 건너뛴다. */
 function onInputKey(ev) {
+  const wr = ev.target.closest?.('[data-cm-write]');
+  if (wr && ev.key === 'Enter' && !ev.isComposing) {
+    ev.preventDefault();
+    const txt = wr.value.trim(), s = D.slides[at];
+    if (!txt || !D.check) return;
+    s.entries = [D.check(txt), ...(s.entries || [])];
+    draw();
+    return;
+  }
   const inp = ev.target.closest?.('[data-cm-in]');
   if (!inp || ev.key !== 'Enter' || ev.isComposing) return;
   ev.preventDefault();
@@ -226,11 +282,13 @@ function onInputKey(ev) {
 
 function onKey(ev) {
   if (!D) return;
+  /* 수업 화면 위에 다른 창(숙제로 내기 등)이 떠 있으면 그 창의 키다 */
+  if ([...document.querySelectorAll('[aria-modal="true"]')].some((e) => e !== root && !root.contains(e) && e.getClientRects().length)) return;   // 숨은 창(display:none)은 빼고
   const typing = ev.target.closest?.('input, textarea, [contenteditable="true"]');
   if (ev.key === 'Escape') { ev.preventDefault(); if (typing && typing.value) { typing.blur(); return; } cmClose(); return; }
   if (typing) {
-    if (typing.matches('[data-cm-in]')) {
-      const it = quizItems()?.[Number(typing.dataset.cmIn)];
+    if (typing.matches('[data-cm-in], [data-cm-write]')) {
+      const it = typing.dataset.cmIn != null ? quizItems()?.[Number(typing.dataset.cmIn)] : null;
       if (it) it.val = typing.value;
       /* 빈 칸에서는 ← → 로 장을 넘길 수 있게 — 쓰는 중이면 글자 사이를 움직인다 */
       if (!typing.value && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) { ev.preventDefault(); go(at + (ev.key === 'ArrowRight' ? 1 : -1)); }
