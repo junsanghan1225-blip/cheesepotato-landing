@@ -17,8 +17,8 @@
     ]
   },
   "examples": [
-    { "ko": "방학에 운전을 배우기로 했어요.", "en": "I decided to learn to drive during the vacation.", "from": 4, "was": "방학에 운전을 배우기로 하였습니다." },
-    { "ko": "친구와 공원에서 만나기로 했어요.", "en": "I agreed to meet my friend at the park.", "from": 6, "was": "친구와 공원에서 만나기로 하는데요." }
+    { "ko": "방학에 운전을 배우기로 했어요.", "en": "I decided to learn to drive during the vacation.", "from": 4 },
+    { "ko": "친구와 공원에서 만나기로 했어요.", "en": "I agreed to meet my friend at the park.", "from": 6 }
   ],
   "care": [
     { "ko": "「-기로」 앞에는 과거 「-았/었-」을 쓰지 않아요. 시간은 「했어요」가 말해요.", "en": "No past -았/었- before -기로. 했어요 already carries the past.", "bad": "영화를 봤기로 했어요.", "good": "영화를 보기로 했어요." },

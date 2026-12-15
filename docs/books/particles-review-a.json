@@ -15,7 +15,7 @@
    "problem": "「Reviewed by · 검수」 칸 이름이 두 줄로 갈라짐(검수 가 다음 줄)",
    "fix": "칸 폭 넓히거나 「Reviewed by · 검수」 한 줄로",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 판권 칸 이름을 한 줄로(이 책만 칸 폭 자동)"
   },
   {
    "page": "3",
@@ -23,7 +23,7 @@
    "problem": "\"...은/는 vs 이/가, 에 vs 에서, and more: and the review tests mix everything.\" 쌍점(:) 자리가 어색",
    "fix": "\"...and more, and the review tests mix everything.\"",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "6",
@@ -31,7 +31,7 @@
    "problem": "\"then swap, cover the Korean.\" 문장이 이어지지 않음",
    "fix": "\"then swap and cover the Korean.\"",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "10~11",
@@ -63,7 +63,7 @@
    "problem": "큰 제목 「N이/가」 아래 작은 제목도 「N이/가」 — 같은 글 두 번(조사 단원 20개)",
    "fix": "작은 제목을 뜻(Subject marker)으로 바꾸거나 빼기",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 영어 칸 = 한국어 칸인 단원 제목은 한 번만(책 도구, 그런 단원만)"
   },
   {
    "page": "20 외",
@@ -79,7 +79,7 @@
    "problem": "「씻어줘요」",
    "fix": "「씻어 줘요」(보조 용언 띄어 쓰기 — 책 안 다른 곳과 맞춤)",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "20",
@@ -87,7 +87,7 @@
    "problem": "영어 「yellow forsythias bloom」(지금) · 정답 「피었어요」(지난)",
    "fix": "정답을 「피어요」로 또는 영어를 「have bloomed」로",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 영어를 「have bloomed」로(정답 「피었어요」 그대로)"
   },
   {
    "page": "27",
@@ -103,7 +103,7 @@
    "problem": "문항이 2개뿐이라 쪽 3/4 이 빔",
    "fix": "문항을 5개로 늘리거나(2-8 처럼) 다음 칸을 이 쪽으로",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 5문항(3개 더)"
   },
   {
    "page": "29",
@@ -111,7 +111,7 @@
    "problem": "영어 「fried rice is salty」 · 정답 「조금 짜요」",
    "fix": "영어 「a little salty」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "35",
@@ -119,7 +119,7 @@
    "problem": "「I cleanly finished overdue room cleaning」 어색한 영어",
    "fix": "「On Sunday afternoon I finally finished cleaning my messy room.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "39",
@@ -127,7 +127,7 @@
    "problem": "문항이 2개(다른 단원은 3개)",
    "fix": "3번 하나 더(예: 「밥 먹었어요? / 밥을 먹었어요?」 — 말할 때 을/를 빼기)",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 3번 「밥 먹었어요? / 밥을 먹었어요?」"
   },
   {
    "page": "42",
@@ -135,7 +135,7 @@
    "problem": "「Here is my friend's house.」 · 「I read teacher's letter.」",
    "fix": "「This is my friend's house.」 · 「I read the teacher's letter.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "43",
@@ -159,7 +159,7 @@
    "problem": "「해줘요」",
    "fix": "「해 줘요」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "43 · 50",
@@ -167,7 +167,7 @@
    "problem": "12문항 정답이 모두 같은 조사(의 / 에) — 고를 것이 없어 연습이 너무 쉬움",
    "fix": "문항 3~4개에 다른 조사(이/가 · 은/는 · 을/를)를 섞어 「무엇이 들어갈까」를 생각하게",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 5-7 · 6-7 에 세 문항씩 앞 단원 조사(을/를 · 이/가 · 은/는 · 의)를 섞고 제목에 「+ review」"
   },
   {
    "page": "44",
@@ -183,7 +183,7 @@
    "problem": "「These are mother's clothes.」",
    "fix": "「These are my mother's clothes.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "52 · 68",
@@ -191,7 +191,7 @@
    "problem": "「① 에서」 「① 에 · 에서」 — 번호 뒤 띄어쓰기가 다른 보기(①에)와 다름",
    "fix": "「①에서」 「①에·에서」로 맞춤",
    "level": "낮음",
-   "decision": ""
+   "decision": "그대로 — 쪽 그림으로 보면 번호 뒤 간격이 모두 같다(글자만 뽑아 볼 때 달라 보인 것)"
   },
   {
    "page": "53",
@@ -199,7 +199,7 @@
    "problem": "「어머니가 집에 계셔요」 — 맞는 말이지만 책 다른 곳은 「계세요」",
    "fix": "「계세요」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "54",
@@ -207,7 +207,7 @@
    "problem": "「오늘 만나요」 마침표 없음(B 는 있음)",
    "fix": "「오늘 만나요.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 문장 짝은 A · B 둘 다 마침표(책 안 같은 꼴 25곳과 같게)"
   },
   {
    "page": "57",
@@ -247,7 +247,7 @@
    "problem": "예문 「하루에 물을 자주 마셔요」 — 횟수가 없음",
    "fix": "「하루에 물을 여덟 잔 마셔요」 / 「일주일에 두 번 운동해요」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 「하루에 물을 여덟 잔 마셔요」"
   },
   {
    "page": "68",
@@ -255,7 +255,7 @@
    "problem": "「I drop by the market.」",
    "fix": "「I'm going to the market.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "77",
@@ -263,7 +263,7 @@
    "problem": "「카페에서 친구를 만나요」 마침표 없음",
    "fix": "「…만나요.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "80 · 83",
@@ -271,7 +271,7 @@
    "problem": "「까지」 블록 밑에 「방향 조사」 — 까지는 방향이 아니라 끝(도착) 표시",
    "fix": "「끝 조사」 또는 「조사」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 까지 블록 이름표 10곳 모두 「조사」"
   },
   {
    "page": "82",
@@ -287,7 +287,7 @@
    "problem": "「강아지」 블록 이름표가 「사람」 · 영어 「to older brother」",
    "fix": "이름표 「대상」 · 「to my older brother」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 강아지 이름표 「말」(「대상」은 블록 이름표 목록에 없어 「말」), my 넣음"
   },
   {
    "page": "90",
@@ -295,7 +295,7 @@
    "problem": "「to older sister」",
    "fix": "「to my older sister」(책 전체의 「older brother · mother」 앞 my 빠진 곳 함께)",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 가족 앞 my 빠진 영어 15곳 함께"
   },
   {
    "page": "97",
@@ -303,7 +303,7 @@
    "problem": "「빵 ___ 우유예요」 빵 밑이 「목적어 말」 — 목적어가 아님",
    "fix": "「말」 또는 「이을 말」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 「말」"
   },
   {
    "page": "98",
@@ -311,7 +311,7 @@
    "problem": "「A 책과 연필 / B 책와 연필.」 마침표가 B 에만",
    "fix": "둘 다 마침표 없이",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 낱말 묶음이라 둘 다 마침표 없이"
   },
   {
    "page": "100",
@@ -335,7 +335,7 @@
    "problem": "「집부터 도서관까지」를 틀린 것으로 둠 — 말할 때는 「집부터」도 흔히 씀",
    "fix": "다른 문장으로(예: 「친구까지 편지를 보내요」) 또는 해설에 「글에서는 에서」 한 줄",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 「학교에 집까지 걸어가요」(에 → 에서)로 바꿈"
   },
   {
    "page": "104",
@@ -367,7 +367,7 @@
    "problem": "「Sujin comes, and Minsu came too.」 때가 섞임",
    "fix": "「Sujin came, and Minsu came too.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "114",
@@ -375,7 +375,7 @@
    "problem": "「에도 or 만?」 — 짝이 맞지 않음(부산 ___ 가요)",
    "fix": "「에도 or 에만?」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "117",
@@ -383,7 +383,7 @@
    "problem": "「동생」 밑이 「주어 말」인데 뒤 조사는 「주제 조사」",
    "fix": "「주제 말」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "122",
@@ -391,7 +391,7 @@
    "problem": "「Nothing but that: and it feels like too little.」 쌍점이 어색",
    "fix": "「Nothing but that, and it feels like too little.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "123",
@@ -399,7 +399,7 @@
    "problem": "제목 「오직 너 하나 · nobody but you」인데 예문은 「친구밖에 없어」",
    "fix": "제목을 「오직 그 사람뿐」으로 또는 예문을 「나한테는 너밖에 없어」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 예문을 「나한테는 너밖에 없어」"
   },
   {
    "page": "124",
@@ -407,7 +407,7 @@
    "problem": "「There is only ten minutes left.」",
    "fix": "「There are only ten minutes left.」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "136",
@@ -415,7 +415,7 @@
    "problem": "「Deciding between coffee or juice」",
    "fix": "「Deciding between coffee and juice」",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침"
   },
   {
    "page": "137",
@@ -431,7 +431,7 @@
    "problem": "「고향에 계신 부모님___ 안부를 전해요」 · 「고향에 계신 부모님___ 소식을 전했어요」 거의 같은 문장",
    "fix": "7번을 다른 문장으로(예: 「할아버지___ 전화를 드렸어요」)",
    "level": "낮음",
-   "decision": ""
+   "decision": "고침 — 7번 「아침마다 강아지___ 밥을 줘요」"
   }
  ]
 }
