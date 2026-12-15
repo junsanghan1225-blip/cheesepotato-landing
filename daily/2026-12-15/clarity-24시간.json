@@ -1,0 +1,337 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 285,
+     "sessionsWithMetricPercentage": 1.75,
+     "sessionsWithoutMetricPercentage": 98.25,
+     "pagesViews": 5,
+     "subTotal": 20
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 285,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 285,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 285,
+     "sessionsWithMetricPercentage": 2.46,
+     "sessionsWithoutMetricPercentage": 97.54,
+     "pagesViews": 41,
+     "subTotal": 41
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 285,
+     "sessionsWithMetricPercentage": 0.35,
+     "sessionsWithoutMetricPercentage": 99.65,
+     "pagesViews": 2,
+     "subTotal": 5
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 285,
+     "sessionsWithMetricPercentage": 0.35,
+     "sessionsWithoutMetricPercentage": 99.65,
+     "pagesViews": 2,
+     "subTotal": 2
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 58.49
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 285,
+     "totalBotSessionCount": 18,
+     "distinctUserCount": 278,
+     "pagesPerSessionPercentage": 1.3543859649122807
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 31,
+     "activeTime": 18
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "Chrome",
+     "sessionsCount": 255
+    },
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 14
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 9
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 4
+    },
+    {
+     "name": "SamsungInternet",
+     "sessionsCount": 2
+    },
+    {
+     "name": "EdgeMobile",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "PC",
+     "sessionsCount": 264
+    },
+    {
+     "name": "Mobile",
+     "sessionsCount": 17
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 4
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "Windows",
+     "sessionsCount": 262
+    },
+    {
+     "name": "IOS",
+     "sessionsCount": 17
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Linux",
+     "sessionsCount": 2
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "United States",
+     "sessionsCount": 71
+    },
+    {
+     "name": "Viet Nam",
+     "sessionsCount": 28
+    },
+    {
+     "name": "Indonesia",
+     "sessionsCount": 16
+    },
+    {
+     "name": "Mexico",
+     "sessionsCount": 11
+    },
+    {
+     "name": "Bangladesh",
+     "sessionsCount": 10
+    },
+    {
+     "name": "United Kingdom",
+     "sessionsCount": 9
+    },
+    {
+     "name": "Hungary",
+     "sessionsCount": 8
+    },
+    {
+     "name": "Brazil",
+     "sessionsCount": 8
+    },
+    {
+     "name": "France",
+     "sessionsCount": 8
+    },
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 7
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 21
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 7
+    },
+    {
+     "name": "Korean First Steps Workbook 독자 전용 코스 · Reader course",
+     "sessionsCount": 4
+    },
+    {
+     "name": "\"fish\" in Korean — 생선 (saengseon) and 1 more way to say it | CheesePotato",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Free Korean Grammar Worksheets (Printable PDF) — Beginner to Advanced | CheesePotato",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Free Korean Worksheets (Printable PDF) | CheesePotato",
+     "sessionsCount": 3
+    },
+    {
+     "name": "토픽 쓰기 연습 문제 200개, 모범답안 무료 — TOPIK II 51~54번 | CheesePotato",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Hangul Alphabet: Consonants & Vowels 보너스 연습 · Bonus practice — Korean First Steps Workbook",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Korean Demonstratives: 이 · 그 · 저 (Free PDF) | CheesePotato",
+     "sessionsCount": 2
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 9
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 9
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 6
+    },
+    {
+     "name": "chatgpt.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "duckduckgo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "search.yahoo.com",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 21
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 7
+    },
+    {
+     "url": "https://everykoreans.com/bonus/first-steps-workbook/",
+     "visitsCount": 4
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/fish.html",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/topik-writing/",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/worksheet/",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/worksheets/",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/bonus/first-steps-workbook/hangul-alphabet/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/demonstratives-worksheet/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 2
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}

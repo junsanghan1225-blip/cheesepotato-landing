@@ -1,194 +1,167 @@
-# 일간 사이트 성과 — 2026-12-13
+# 일간 사이트 성과 — 2026-12-15
 
-> 자동으로 모은 숫자입니다(GA4 · Search Console). GA4 는 2026-12-13 하루, Search Console 은 2026-12-05 ~ 2026-12-11(7일, 2~3일 늦게 확정). **숫자의 기준은 GA4 / Search Console 화면입니다.**
+> 자동으로 모은 숫자입니다(GA4 · Search Console). GA4 는 2026-12-15 하루, Search Console 은 2026-12-07 ~ 2026-12-13(7일, 2~3일 늦게 확정). **숫자의 기준은 GA4 / Search Console 화면입니다.**
 
 ## 한눈에 (GA4, 하루)
 
 | 방문자 | 새 방문자 | 방문(세션) | 본 쪽 수 | 평균 머문 시간 | 참여율 |
 |---|---|---|---|---|---|
-| 56 | 44 | 61 | 212 | 141초 | 96.7% |
+| 298 | 293 | 304 | 571 | 15초 | 34.2% |
 
 ## 많이 본 쪽 TOP 10
 
 | 쪽 | 본 횟수 | 방문자 |
 |---|---|---|
-| / | 65 | 20 |
-| /topik-vocabulary-list/ | 15 | 5 |
-| /topik-writing/ | 12 | 4 |
-| /dictionary/참기름.html | 9 | 4 |
+| / | 45 | 13 |
+| /worksheets/ | 40 | 3 |
+| /topik-vocabulary-list/ | 19 | 7 |
+| /bonus/first-steps-workbook/ | 10 | 1 |
 | /download/ | 8 | 2 |
-| /sentence/ | 7 | 3 |
-| /index.html | 6 | 3 |
-| /korean-word-for/fish.html | 6 | 1 |
-| /shop/particles-workbook/ | 6 | 3 |
-| /topik-grammar-list/ | 5 | 1 |
+| /topik-writing/ | 7 | 2 |
+| /adjective-noun-modifiers-worksheet/ | 4 | 1 |
+| /bonus/first-steps-workbook/hangul-alphabet/ | 4 | 1 |
+| /colors-shapes-opposites-worksheet/ | 4 | 1 |
+| /demonstratives-worksheet/ | 4 | 2 |
 
 ## 어디서 왔나 (유입)
 
 | 채널 | 출처 / 매체 | 방문 |
 |---|---|---|
-| Direct | (direct) / (none) | 35 |
-| AI Assistant | chatgpt.com / ai-assistant | 10 |
-| Organic Search | bing / organic | 6 |
-| Organic Search | duckduckgo / organic | 2 |
-| Organic Search | google / organic | 2 |
-| Organic Search | m.search.naver.com / referral | 2 |
+| Direct | (direct) / (none) | 284 |
+| AI Assistant | chatgpt.com / ai-assistant | 6 |
+| Unassigned | book / qr | 6 |
+| Organic Search | bing / organic | 5 |
 | Unassigned | (not set) | 2 |
-| Organic Search | cn.bing.com / referral | 1 |
-| Unassigned | hub / (not set) | 1 |
+| Organic Search | yahoo / organic | 1 |
+| Unassigned | app / course_side | 1 |
+| Unassigned | hub /  | 1 |
 
 ## 나라별
 
 | 나라 | 방문자 | 방문 |
 |---|---|---|
-| Singapore | 20 | 20 |
-| China | 9 | 9 |
-| United States | 7 | 7 |
-| Germany | 6 | 6 |
-| South Korea | 5 | 7 |
-| India | 2 | 2 |
-| Vietnam | 2 | 2 |
-| Colombia | 1 | 1 |
-| Netherlands | 1 | 1 |
-| Türkiye | 1 | 1 |
+| United States | 59 | 59 |
+| Singapore | 52 | 52 |
+| Vietnam | 30 | 30 |
+| Bangladesh | 13 | 13 |
+| Indonesia | 13 | 14 |
+| Philippines | 11 | 11 |
+| France | 8 | 8 |
+| Mexico | 8 | 8 |
+| United Kingdom | 8 | 8 |
+| Brazil | 7 | 7 |
 
 ## 나라 × 기기 × 유입 (사람 · 봇 가르기 — 머문 시간 0초 · 참여율 0% 가 몰려 있으면 봇 의심)
 
 | 나라 | 기기 | 유입 | 방문 | 평균 머문 시간 | 참여율 |
 |---|---|---|---|---|---|
-| Singapore | desktop | Direct | 19 | 2초 | 100.0% |
-| China | desktop | Direct | 7 | 184초 | 100.0% |
-| Germany | mobile | AI Assistant | 5 | 240초 | 100.0% |
-| United States | mobile | Direct | 4 | 34초 | 100.0% |
-| South Korea | desktop | Organic Search | 3 | 11초 | 100.0% |
-| United Kingdom | desktop | Organic Search | 3 | 5초 | 100.0% |
-| South Korea | mobile | Organic Search | 2 | 18초 | 100.0% |
-| United States | mobile | Organic Search | 2 | 4초 | 100.0% |
-| Uzbekistan | desktop | Unassigned | 2 | 387초 | 50.0% |
-| China | desktop | Organic Search | 1 | 1,260초 | 100.0% |
-| China | mobile | Unassigned | 1 | 694초 | 0.0% |
-| Colombia | desktop | Direct | 1 | 2초 | 100.0% |
-| Germany | desktop | Direct | 1 | 5초 | 100.0% |
-| India | mobile | AI Assistant | 1 | 15초 | 100.0% |
-| India | mobile | Organic Search | 1 | 142초 | 100.0% |
+| United States | desktop | Direct | 58 | 1초 | 8.6% |
+| Singapore | desktop | Direct | 52 | 0초 | 96.2% |
+| Vietnam | desktop | Direct | 29 | 0초 | 17.2% |
+| Bangladesh | desktop | Direct | 13 | 2초 | 23.1% |
+| Indonesia | desktop | Direct | 13 | 0초 | 15.4% |
+| Philippines | desktop | Direct | 11 | 0초 | 27.3% |
+| France | desktop | Direct | 8 | 0초 | 0.0% |
+| Mexico | desktop | Direct | 8 | 1초 | 25.0% |
+| Malaysia | desktop | Direct | 7 | 0초 | 0.0% |
+| Thailand | desktop | Direct | 7 | 0초 | 0.0% |
+| United Kingdom | desktop | Direct | 7 | 1초 | 28.6% |
+| Germany | desktop | Direct | 6 | 0초 | 16.7% |
+| Hungary | mobile | Unassigned | 6 | 196초 | 50.0% |
+| Brazil | desktop | Direct | 5 | 0초 | 0.0% |
+| China | mobile | Direct | 5 | 3초 | 80.0% |
 
 ## 중국에서 처음 열린 쪽
 
 | 쪽 | 방문 | 평균 머문 시간 | 참여율 |
 |---|---|---|---|
-| / | 3 | 660초 | 66.7% |
-| /dictionary/견뎌내다.html | 1 | 5초 | 100.0% |
-| /dictionary/공기.html | 1 | 1,260초 | 100.0% |
-| /dictionary/낙타.html | 1 | 0초 | 100.0% |
-| /topik-listening/lII-129.html | 1 | 0초 | 100.0% |
-| /topik-reading/t2-1701.html | 1 | 0초 | 100.0% |
-| /topik-reading/t2-294.html | 1 | 0초 | 100.0% |
+| / | 3 | 29초 | 66.7% |
+| /topik-writing/w51-10.html | 2 | 3초 | 100.0% |
+| /dictionary/속.html | 1 | 5초 | 100.0% |
+| /dictionary/오해.html | 1 | 5초 | 100.0% |
 
 ## 기기별
 
 | 기기 | 방문자 | 방문 |
 |---|---|---|
-| desktop | 37 | 42 |
-| mobile | 19 | 19 |
+| desktop | 286 | 287 |
+| mobile | 11 | 16 |
+| tablet | 1 | 1 |
 
 ## 이벤트 TOP 15
 
 | 이벤트 | 횟수 |
 |---|---|
-| page_view | 212 |
-| scroll | 78 |
-| session_start | 60 |
-| first_visit | 44 |
-| dead_click | 39 |
-| cp_screen | 29 |
-| user_engagement | 29 |
-| scroll_depth | 17 |
-| level_test_quick_auto | 14 |
-| level_test_start | 14 |
-| form_submit | 12 |
-| words_open | 7 |
-| click | 6 |
-| file_download | 6 |
-| form_start | 6 |
+| page_view | 571 |
+| session_start | 305 |
+| first_visit | 293 |
+| user_engagement | 103 |
+| scroll | 92 |
+| scroll_depth | 73 |
+| worksheet_action | 24 |
+| worksheet_inapp_notice | 24 |
+| cp_screen | 8 |
+| click | 7 |
+| dead_click | 6 |
+| login | 6 |
+| outbound_click | 6 |
+| download_gate_click | 4 |
+| lesson_complete | 4 |
 
 ## 핵심 이벤트(순위 밖이어도)
 
 | 이벤트 | 횟수 |
 |---|---|
-| level_test_open | 4 |
-| level_test_start | 14 |
+| lesson_start | 4 |
+| lesson_complete | 4 |
 | sign_up | 2 |
-| file_download | 6 |
-| download_gate_view | 1 |
-| download_gate_click | 2 |
-| download_start | 2 |
-
-## 레벨 테스트 깔때기
-
-| 단계 | 횟수 | 시작 대비 |
-|---|---|---|
-| 열기 | 4 | – |
-| 시작 | 14 | 100% |
-| 설정에서 그만둠 | 2 | 14% |
-
-> 시작 14 중 끝까지 간 사람 0%. 시작과 (완료 + 그만둠 + 뒤늦게 이탈)의 차이는 「이탈 기록이 없는 사람」입니다(봇이 섞였을 수 있음).
+| login | 6 |
+| file_download | 3 |
+| download_gate_view | 3 |
+| download_gate_click | 4 |
+| download_start | 1 |
 
 ## dead_click 를 cp_el 로 나눠 보면
 
 | cp_el | 횟수 |
 |---|---|
-| (not set) | 26 |
-| h1/단어 부정 (있다↔없다, 알다↔모르다) | 2 |
-| p.dx-en/sesame oil | 2 |
-| td/TOPIK I · Level 1 | 2 |
-| div.ex/집 안에서 식물을 가꾸며 마음의 안정을 얻는 | 1 |
-| header.dx-head/TOPIK II · 3급 · 명사 공기 [공 | 1 |
-| header.dx-head/초급 · Beginner · 부정을 나타낼  | 1 |
-| p.dx-meta/초급 · Beginner · 부정을 나타낼  | 1 |
-| td/A/V-았/었었어요 | 1 |
-| td/Expresses simple negativ | 1 |
-| td/Hours are read in native | 1 |
+| (비어 있음) | 4 |
+| body/치즈감자 TOPIK Words Books W | 1 |
+| span.tw-st/✓ 본 문항 | 1 |
 
 ## dead_click 를 cp_page 로 나눠 보면
 
 | cp_page | 횟수 |
 |---|---|
-| (not set) | 26 |
-| /sentence/25-1.html | 4 |
-| /topik-grammar-list/ | 3 |
-| /dictionary/%EC%B0%B8%EA%B8%B0%EB%A6%84.html | 2 |
-| /topik-vocabulary-list/ | 2 |
-| /dictionary/%EA%B3%B5%EA%B8%B0.html | 1 |
-| /topik-reading/t2-070.html | 1 |
+| (비어 있음) | 4 |
+| /topik-vocabulary-list/ | 1 |
+| /topik-writing/ | 1 |
 
 ## 검색 (Search Console)
 
-확정된 가장 최근 하루(2026-12-11): 클릭 1 · 노출 3
+확정된 가장 최근 하루(2026-12-13): 클릭 2 · 노출 5
 
-## 검색어 TOP 20 (2026-12-05 ~ 2026-12-11)
+## 검색어 TOP 20 (2026-12-07 ~ 2026-12-13)
 
 | 검색어 | 클릭 | 노출 | 클릭률 | 평균 순위 |
 |---|---|---|---|---|
-| all korean | 0 | 1 | 0.0% | 93.0 |
-| epic korean | 0 | 1 | 0.0% | 54.0 |
 | everyday korean | 0 | 1 | 0.0% | 29.0 |
+| everything in korean | 0 | 1 | 0.0% | 58.0 |
+| everything in korean language | 0 | 1 | 0.0% | 63.0 |
+| topik online course free | 0 | 1 | 0.0% | 56.0 |
 
 ## 검색에서 많이 열린 쪽 TOP 10
 
 | 쪽 | 클릭 | 노출 | 클릭률 | 평균 순위 |
 |---|---|---|---|---|
-| https://everykoreans.com/ | 7 | 27 | 25.9% | 31.7 |
+| https://everykoreans.com/ | 10 | 28 | 35.7% | 30.5 |
 | https://everykoreans.com/dictionary/%EC%A3%BC%EA%B6%8C.html | 1 | 1 | 100.0% | 2.0 |
-| https://everykoreans.com/blog/tag/english.html | 0 | 1 | 0.0% | 3.0 |
-| https://everykoreans.com/dictionary/%EA%B5%90%EC%9C%A1%EC%A0%81.html | 0 | 1 | 0.0% | 8.0 |
-| https://everykoreans.com/dictionary/%EB%8B%A8%EC%A0%81.html | 0 | 1 | 0.0% | 9.0 |
-| https://everykoreans.com/dictionary/%EB%8C%80%EB%82%98%EB%AC%B4.html | 0 | 1 | 0.0% | 7.0 |
-| https://everykoreans.com/dictionary/%EB%92%A4%EB%8D%AE%EB%8B%A4.html | 0 | 1 | 0.0% | 3.0 |
-| https://everykoreans.com/dictionary/%EC%83%9D%EC%88%98.html | 0 | 1 | 0.0% | 6.0 |
-| https://everykoreans.com/dictionary/%EC%9D%B5%ED%9E%88%EB%8B%A4.html | 0 | 1 | 0.0% | 4.0 |
-| https://everykoreans.com/dictionary/%EC%B1%85%EC%83%81.html | 0 | 1 | 0.0% | 5.0 |
+| https://everykoreans.com/blog/tag/english.html | 0 | 2 | 0.0% | 3.0 |
+| https://everykoreans.com/dictionary/%EC%84%A0%EC%A0%95.html | 0 | 1 | 0.0% | 10.0 |
+| https://everykoreans.com/topik2-words/food.html | 0 | 2 | 0.0% | 4.5 |
+| https://everykoreans.com/topik2-words/society.html | 0 | 1 | 0.0% | 17.0 |
 
-## 결제 (Polar, 2026-12-13 한국 날짜)
+## 결제 (Polar, 2026-12-15 한국 날짜)
 
 - 어제 주문 **0건** · 금액 **$0.00**(Polar 가 알려 준 순금액 기준)
 - 지금 구독 중: **0명**
@@ -198,51 +171,51 @@
 ## Clarity (최근 24시간 — 날짜 기준이 아니라 호출한 시각 기준)
 
 - **DeadClickCount**
-  - sessionsCount 52 · sessionsWithMetricPercentage 9.62 · sessionsWithoutMetricPercentage 90.38 · pagesViews 5 · subTotal 7
+  - sessionsCount 285 · sessionsWithMetricPercentage 1.75 · sessionsWithoutMetricPercentage 98.25 · pagesViews 5 · subTotal 20
 - **ExcessiveScroll**
-  - sessionsCount 52 · sessionsWithMetricPercentage 1.92 · sessionsWithoutMetricPercentage 98.08 · pagesViews 1 · subTotal 1
+  - sessionsCount 285 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **RageClickCount**
-  - sessionsCount 52 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 285 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **QuickbackClick**
-  - sessionsCount 52 · sessionsWithMetricPercentage 9.62 · sessionsWithoutMetricPercentage 90.38 · pagesViews 8 · subTotal 8
+  - sessionsCount 285 · sessionsWithMetricPercentage 2.46 · sessionsWithoutMetricPercentage 97.54 · pagesViews 41 · subTotal 41
 - **ScriptErrorCount**
-  - sessionsCount 52 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 285 · sessionsWithMetricPercentage 0.35 · sessionsWithoutMetricPercentage 99.65 · pagesViews 2 · subTotal 5
 - **ErrorClickCount**
-  - sessionsCount 52 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 285 · sessionsWithMetricPercentage 0.35 · sessionsWithoutMetricPercentage 99.65 · pagesViews 2 · subTotal 2
 - **ScrollDepth**
-  - averageScrollDepth 57.39
+  - averageScrollDepth 58.49
 - **Traffic**
-  - totalSessionCount 52 · totalBotSessionCount 39 · distinctUserCount 41 · pagesPerSessionPercentage 1.83
+  - totalSessionCount 285 · totalBotSessionCount 18 · distinctUserCount 278 · pagesPerSessionPercentage 1.35
 - **EngagementTime**
-  - totalTime 264 · activeTime 91
+  - totalTime 31 · activeTime 18
 - **Browser**
-  - name MobileSafari · sessionsCount 22
-  - name Edge · sessionsCount 12
-  - name Chrome · sessionsCount 11
+  - name Chrome · sessionsCount 255
+  - name MobileSafari · sessionsCount 14
+  - name Edge · sessionsCount 9
 - **Device**
-  - name PC · sessionsCount 24
-  - name Mobile · sessionsCount 16
-  - name Tablet · sessionsCount 12
+  - name PC · sessionsCount 264
+  - name Mobile · sessionsCount 17
+  - name Tablet · sessionsCount 4
 - **OS**
-  - name IOS · sessionsCount 23
-  - name Windows · sessionsCount 21
-  - name Android · sessionsCount 5
+  - name Windows · sessionsCount 262
+  - name IOS · sessionsCount 17
+  - name Android · sessionsCount 4
 - **Country**
-  - name Japan · sessionsCount 8
-  - name Korea, Republic of · sessionsCount 8
-  - name Germany · sessionsCount 6
+  - name United States · sessionsCount 71
+  - name Viet Nam · sessionsCount 28
+  - name Indonesia · sessionsCount 16
 - **PageTitle**
-  - name 치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free · sessionsCount 31
-  - name TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato · sessionsCount 11
-  - name "fish" in Korean — 생선 (saengseon) and 1 more way to say it | CheesePotato · sessionsCount 3
+  - name 치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free · sessionsCount 21
+  - name TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato · sessionsCount 7
+  - name Korean First Steps Workbook 독자 전용 코스 · Reader course · sessionsCount 4
 - **ReferrerUrl**
   - name everykoreans.com · sessionsCount 9
-  - name www.bing.com · sessionsCount 7
-  - name www.google.com · sessionsCount 2
+  - name www.bing.com · sessionsCount 9
+  - name accounts.google.com · sessionsCount 6
 - **PopularPages**
-  - url https://everykoreans.com/ · visitsCount 31
-  - url https://everykoreans.com/topik-vocabulary-list/ · visitsCount 11
-  - url https://everykoreans.com/korean-word-for/fish.html · visitsCount 3
+  - url https://everykoreans.com/ · visitsCount 21
+  - url https://everykoreans.com/topik-vocabulary-list/ · visitsCount 7
+  - url https://everykoreans.com/bonus/first-steps-workbook/ · visitsCount 4
 
 > 참고: 이 숫자는 Clarity 화면의 요약과 같은 기준이며, 녹화 · 히트맵은 Clarity 화면에서 직접 보세요.
 
