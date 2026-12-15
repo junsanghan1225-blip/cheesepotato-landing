@@ -179,9 +179,11 @@ function hubPage() {
   const gramBox = gram.length ? `<a class="wl-gram" id="grammar" href="/worksheet/"><span><b>문법 학습지 ${gram.length}장</b> <small>· Grammar worksheets</small><span>초급 ${gl('beginner')} · 중급 ${gl('intermediate')} · 고급 ${gl('advanced')} — 문법 하나에 한 장 · 설명 · 예문은 무료, 연습 · 정답은 Pro</span></span><em>보기 →</em></a>` : '';
   /* 레슨 키트 · 시험지(운영자 2026-12-14 「학습지 탭에도」) — lesson-kit/list.json(build-lesson-kit 가 만든다)에서 */
   const kit = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'lesson-kit/list.json'), 'utf8')); } catch (e) { return []; } })();
-  const kits = kit.filter((x) => x.t === 'kit'), tests = kit.filter((x) => x.t === 'test');
-  const kitBox = kit.length ? `<a class="wl-gram" id="lesson-kit" href="/lesson-kit/#kits"><span><b>레슨 키트 ${kits.length}개</b> <small>· Lesson kits</small><span>문법 하나에 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트 — ${kits.map((x) => esc(x.ko)).join(' · ')}</span></span><em>보기 →</em></a>` +
-    (tests.length ? `<a class="wl-gram" id="tests" href="/lesson-kit/#tests"><span><b>시험지 ${tests.length}장</b> <small>· Unit tests</small><span>문법 갈래가 끝날 때 20문항(고르기 · O/X 고치기 · 문장 쓰기) + 정답 — ${tests.map((x) => esc(x.ko)).join(' · ')}</span></span><em>보기 →</em></a>` : '') : '';
+  /* 시험지는 /tests/ 한 곳으로(운영자 2026-12-15 「따로 시험지 섹션」) — tests/list.json(build-tests 가 만든다)에 레슨 키트 갈래 시험도 들어 있다 */
+  const tests = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/list.json'), 'utf8')); } catch (e) { return kit.filter((x) => x.t === 'test'); } })();
+  const kits = kit.filter((x) => x.t === 'kit');
+  const kitBox = (kit.length || tests.length) ? `<a class="wl-gram" id="lesson-kit" href="/lesson-kit/#kits"><span><b>레슨 키트 ${kits.length}개</b> <small>· Lesson kits</small><span>문법 하나에 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트 — ${kits.map((x) => esc(x.ko)).join(' · ')}</span></span><em>보기 →</em></a>` +
+    (tests.length ? `<a class="wl-gram" id="tests" href="/tests/"><span><b>시험지 ${tests.length}편</b> <small>· Tests</small><span>수업 끝에 보는 문법 시험 — 고르기 · O/X 고치기 · 빈칸 · 문장 만들기, 정답 따로 인쇄 · 수업 모드 — ${tests.map((x) => esc(x.ko)).join(' · ')}</span></span><em>보기 →</em></a>` : '') : '';
   const jump = groups.filter(([k]) => cnt(k)).map(([k, name]) => `<a href="#${k.toLowerCase()}">${name} ${cnt(k)}</a>`).join('') + (gram.length ? `<a href="#grammar">문법 ${gram.length}</a>` : '') +
     (kits.length ? `<a href="#lesson-kit">레슨 키트 ${kits.length}</a>` : '') + (tests.length ? `<a href="#tests">시험지 ${tests.length}</a>` : '');
   return head('Free Korean Worksheets (Printable PDF)', 'Free printable Korean worksheets: numbers and counters, dates, hangul, grammar and more — each with an answer key. Print or save as PDF.', '/worksheets/', WL_CSS) +
