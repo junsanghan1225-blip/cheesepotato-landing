@@ -4,6 +4,7 @@
 
 | 무엇 | 어떻게 | 열쇠(이름 · 둔 곳) | 켜기 | 자세히 |
 |---|---|---|---|---|
+| 안티 올림 확인(1시간마다, 매시 25분) | Claude 예약 작업 「안티 올림 확인 (1시간마다)」(claude.ai/code 예약 작업, 2026-12-15) — 새 세션이 `node tools/ag-status.mjs` → 🆕 없으면 바로 끝, 있으면 「안티가 올렸어」 순서대로 검토 · PR 까지(머지 안 함) | 없음(세션의 GitHub 연결) | 켜짐 — 끄기: claude.ai/code 예약 작업에서 끄기, 또는 Claude 에게 「안티 확인 꺼줘」 | 운영자 「안티가 올리면 자동으로 · 1시간에 한 번씩」 |
 | 인스타 하루 4번 올리기 | `tools/insta-post.mjs` · `.github/workflows/insta-post.yml` | `IG_TOKEN` · GitHub Secrets | 변수 `INSTA_AUTO=on` | `docs/ops/insta-auto.md` |
 | 인스타 스토리 · 스레드(그날 게시물 겸) | 같은 도구 `story` · `threads` | `IG_TOKEN` · `THREADS_TOKEN` · GitHub Secrets | 인스타와 같이 | 같은 문서 「스토리 · 스레드」 |
 | 쓰레드 책 홍보 글 7개(하루 1개, KST 21:07) | `tools/threads-promo.mjs` · `.github/workflows/threads-promo.yml` · 그림 `assets/promo/` | `THREADS_TOKEN` | 기본 켜짐(끄기: 변수 `THREADS_PROMO=off`) | 같은 문서 「책 홍보 쓰레드 글」 |
