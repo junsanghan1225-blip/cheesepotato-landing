@@ -40,10 +40,10 @@
 ">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- 구글 태그 관리자. 구글이 주는 인라인 코드조각은 CSP 가 막아서 gtm.js 로 뺐다. -->
-<script src="gtm.js?v=c96b7035" async></script>
+<script src="gtm.js?v=ae52c778" async></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="early.js?v=c96b7035"></script>
+<script src="early.js?v=ae52c778"></script>
 <!-- 제목과 설명을 두 말로 쓴다. 이 사이트를 찾을 사람은 한국어를 **배우는**
      사람이고, 브라우저가 한국어가 아니면 화면도 영어로 뜬다. 그런데
      검색과 공유 미리보기만 한국어로 나가서, 정작 대상이 검색으로는 못 닿고
@@ -129,13 +129,13 @@
      Pretendard 는 통짜(2.0MB) 대신 조각난 쪽을 쓴다 — 브라우저가
      unicode-range 를 보고 화면에 실제로 나온 글자가 든 조각만 받는다.
      그래서 저장소는 무거워졌지만 학습자가 받는 양은 오히려 줄었다. -->
-<link rel="stylesheet" href="vendor/pretendard.css?v=c96b7035">
-<link rel="stylesheet" href="vendor/pressstart2p.css?v=c96b7035">
+<link rel="stylesheet" href="vendor/pretendard.css?v=ae52c778">
+<link rel="stylesheet" href="vendor/pressstart2p.css?v=ae52c778">
 <!-- 화면 상자 안에서만 쓰는 CSS 는 여기서 갈라 받는다. media="print" 라
      첫 페인트를 안 막고, 다 받아지면 app.js 가 media 를 all 로 바꾼다.
      자바스크립트가 없으면 <noscript> 쪽이 그냥 평범하게 걸린다. -->
-<link id="viewsCss" rel="stylesheet" href="app-views.css?v=c96b7035" media="print">
-<noscript><link rel="stylesheet" href="app-views.css?v=c96b7035"></noscript>
+<link id="viewsCss" rel="stylesheet" href="app-views.css?v=ae52c778" media="print">
+<noscript><link rel="stylesheet" href="app-views.css?v=ae52c778"></noscript>
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -2199,29 +2199,10 @@ body.hlp-open { overflow:hidden; }
 }
 @keyframes cgUp { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @media (min-width:601px) { .cg-back { align-items: center; } }
-/* ══ 첫 화면 「명료하게」(운영자 2026-11-28 — 듀오링고의 좋은 원칙만: 큰 제목 · 옅은 본문 · 한 구간 한 가지 · 눌리는 단추 · 4px 간격. 1주일 해 보고 12/5 에 숫자로 비교) ══
-   초록 · 부엉이 · 전용 글꼴은 따라 하지 않는다 — 우리 색(종이 · 잉크 · 주황 한 곳)과 우리 캐릭터 그대로 */
-.hero.hero-steps .hero-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
-.hero.hero-steps h1 { font-size:56px; line-height:1.15; letter-spacing:-.03em; margin:0 0 16px; }
-.hero.hero-steps h1 em { color:inherit; font-style:normal; }
-.hero.hero-steps .hero-sub { font-size:19px; line-height:1.6; color:#6A5E52; margin:0 0 32px; max-width:480px; }
-.hero.hero-steps .hero-acts { display:flex; flex-direction:column; gap:12px; max-width:360px; margin:0; }
-.hero.hero-steps .hero-acts::before { display:none; }
-.hero.hero-steps .hero-go, .hero.hero-steps .hero-go2 { width:100%; min-height:52px; padding:0 24px; border-radius:12px; font:inherit; font-size:16px; font-weight:800; cursor:pointer; }
-.hero.hero-steps .hero-go { border:0; background:#C4551C; color:#fff; box-shadow:inset 0 -4px 0 rgba(0,0,0,.18); }
-.hero.hero-steps .hero-go2 { border:2px solid var(--line); background:var(--surface); color:var(--ink); box-shadow:inset 0 -3px 0 var(--line); }
-.hero.hero-steps .hero-go:active, .hero.hero-steps .hero-go2:active { transform:translateY(2px); box-shadow:none; }
-.hero.hero-steps .hero-fine { display:none; }   /* 「문제 하나 풀어 보기」는 둘째 단추로 올렸다 */
-.hm-today2 .hm-today-l b { font-size:13px; letter-spacing:.06em; }
-.hm-today2 .hm-today-l p { font-size:28px; line-height:1.25; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:8px 0 16px; }
-.hm-today2 .hm-today-l a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:2px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:inset 0 -3px 0 var(--line); }
-.hm-proof-line b { font-size:24px; }
-@media (max-width:900px) {
-  .hero.hero-steps .hero-in { grid-template-columns:1fr; gap:16px; }
-  .hero.hero-steps h1 { font-size:36px; } .hero.hero-steps .hero-sub { font-size:17px; margin-bottom:24px; }
-  .hero.hero-steps .hero-acts { max-width:none; }
-  .hm-today2 .hm-today-l p { font-size:22px; }
-}
+/* 첫 화면 「명료하게」 1주일 시험(2026-11-29)은 되돌렸다(운영자 2026-12-15 「되돌려」 — 12/5 측정: 레벨 테스트 열기 7.4 → 3 · 시작 8 → 2.5 · 레슨 시작 18 → 6.5/일).
+   글 · 배치(큰 제목 56 · 옅은 본문 · 단추 둘 · 오늘의 문제 큰 글 · 숫자 크게)는 11/28 모습으로, 모양은 아래 화면 틀 A 그대로.
+   오늘의 문제 「더 보기」 링크만 화면 틀 A 의 보조 단추 모양을 유지한다(그 모양이 시험 때 붙인 칸 · 높이에 기대서 여기 남김) */
+.hm-today2 .hm-today-l a { display:inline-flex; align-items:center; padding:0 18px; }
 /* ══ 화면 틀 시안 「A」(운영자 2026-12-13, docs/plans/web-frame.md 0장) ══
    쪽 제목 PC 44 · 폰 30, 단추 한 모양 = 높이 44 · 모서리 8 · 눌린 그림자 없음. 주황 채움은 첫 단추 하나만,
    보조 단추는 「깃허브식」(옅은 잉크 면 + 옅은 테두리, --btn2-* 는 app-views.css — 운영자 2026-12-14 「깃허브식으로 맞추고」) */
@@ -2230,10 +2211,10 @@ body.hlp-open { overflow:hidden; }
 .hd-links a:hover { color:var(--ink); background:var(--line); }
 @media (max-width:900px) { .hd-links { display:none; } }
 .hero.hero-steps h1 { font-size:44px; line-height:1.2; letter-spacing:-.02em; }
-.hero.hero-steps .hero-go, .hero.hero-steps .hero-go2, .hm-today2 .hm-today-l a { min-height:44px; border-radius:8px; box-shadow:none; font-weight:700; }
-.hero.hero-steps .hero-go2, .hm-today2 .hm-today-l a { border:1px solid var(--btn2-bd); background:var(--btn2-bg); color:var(--ink); font-weight:600; }
-.hero.hero-steps .hero-go2:hover, .hm-today2 .hm-today-l a:hover { background:var(--btn2-hv); }
-.hero.hero-steps .hero-go:active, .hero.hero-steps .hero-go2:active { transform:none; }
+.hero.hero-steps .hero-go, .hm-today2 .hm-today-l a { min-height:44px; border-radius:8px; box-shadow:none; font-weight:700; }
+.hm-today2 .hm-today-l a { border:1px solid var(--btn2-bd); background:var(--btn2-bg); color:var(--ink); font-weight:600; }
+.hm-today2 .hm-today-l a:hover { background:var(--btn2-hv); }
+.hero.hero-steps .hero-go:active { transform:none; }
 @media (max-width:900px) { .hero.hero-steps h1 { font-size:36px; } }
 @media (max-width:600px) { .hero.hero-steps h1 { font-size:30px; } }</style>
 </head>
@@ -2529,8 +2510,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="hero-sub" data-ko="한글부터 TOPIK 6급까지, 차례대로 배워요.">From Hangul to TOPIK level 6, one step at a time.</p>
       <div class="hero-acts">
         <button class="hero-go" id="heroLevelTestBtn" type="button" data-en="Find my level and start →">내 레벨 찾고 시작하기 →</button>
-        <!-- 둘째 단추(운영자 2026-11-28 「듀오링고 원칙 — 1주일 해 보고 별로면 바꾸자」): 문제 하나 풀어 보기를 글자 링크에서 같은 크기 테두리 단추로 -->
-        <button class="hero-go2 hero-try" type="button" data-go="quiz" data-en="Try one TOPIK question">TOPIK 문제 하나 풀어 보기</button>
       </div>
       <!-- 운영자 2026-11-08 「정신없다 · CTA 를 높이자」 — 큰 단추 하나만 남기고, 나머지는 한 줄로 -->
       <p class="hero-fine"><span data-en="Free · no sign-up">무료 · 가입 없이</span> · <button class="hero-try hero-textlink" type="button" data-go="quiz" data-en="Try one question">문제 하나 풀어 보기</button></p>
@@ -4589,10 +4568,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="hlpScrim" class="hlp-scrim"></div>
 <aside id="hlpPanel" class="hlp-panel" aria-label="한국어 도우미" aria-hidden="true"></aside>
 
-<script src="app.js?v=c96b7035"></script>
-<script type="module" src="app.module.js?v=c96b7035"></script>
+<script src="app.js?v=ae52c778"></script>
+<script type="module" src="app.module.js?v=ae52c778"></script>
 
-<script src="analytics.js?v=c96b7035" defer></script>
-<script src="sale.js?v=c96b7035" defer></script>
+<script src="analytics.js?v=ae52c778" defer></script>
+<script src="sale.js?v=ae52c778" defer></script>
 </body>
 </html>
