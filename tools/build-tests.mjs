@@ -234,7 +234,7 @@ const JS_TAGS = `<script src="/lesson-kit.js?v=${vOf('lesson-kit.js')}" defer></
 <script src="/class-mode-page.js?v=${vOf('class-mode-page.js')}" data-cm-js="/class-mode.js?v=${vOf('class-mode.js')}" data-cm-css="/class-mode.css?v=${vOf('class-mode.css')}" defer></script>`;
 const PAGE_CSS = `<style>
 .ts-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.ts-btns button,.ts-btns a{font:600 14px/1 Pretendard,sans-serif;height:44px;display:inline-flex;align-items:center;border:1px solid var(--line,#d9d2c6);background:rgba(29,26,23,.04);color:var(--ink,#1B1512);border-radius:8px;padding:0 14px;cursor:pointer;text-decoration:none}
+.ts-btns button,.ts-btns a{font:600 14px/1 Pretendard,sans-serif;height:44px;display:inline-flex;align-items:center;border:1px solid rgba(27,21,18,.14);background:rgba(27,21,18,.06);color:var(--ink,#1B1512);border-radius:8px;padding:0 14px;cursor:pointer;text-decoration:none}
 .ts-btns .dark{background:var(--ink,#1B1512);border-color:var(--ink,#1B1512);color:#fff}
 .lk-doc[data-doc="ans"]{display:none}
 details.ts-show{margin:6px 0 24px;border-top:1px solid var(--line,#d9d2c6)}
@@ -255,6 +255,7 @@ ${PAPER_CSS}
   .lk-doc.on{display:block!important}
 }
 </style>`;
+/* 화면 틀 A(웹 정리 2, 2026-12-15): 목록은 넓은 쪽(main.wide), 한 편은 main.sheet — 둘 다 글 시작선 80(page.css). 전엔 가운데 820(시작선 252) */
 const head = (title, desc, url) => `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -274,7 +275,7 @@ ${PAGE_CSS}
 </head>
 <body>
 ${siteHeaderBlock({ lang: 'en', active: 'sheets' })}
-<main>
+<main class="${url === '/tests/' ? 'wide' : 'sheet'}">
 `;
 const end = `</main>\n${siteFooterBlock({ mode: 'en' })}\n</body>\n</html>\n`;
 

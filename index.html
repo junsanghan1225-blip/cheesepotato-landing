@@ -40,10 +40,10 @@
 ">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- 구글 태그 관리자. 구글이 주는 인라인 코드조각은 CSP 가 막아서 gtm.js 로 뺐다. -->
-<script src="gtm.js?v=c96b7035" async></script>
+<script src="gtm.js?v=ba68aa27" async></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="early.js?v=c96b7035"></script>
+<script src="early.js?v=ba68aa27"></script>
 <!-- 제목과 설명을 두 말로 쓴다. 이 사이트를 찾을 사람은 한국어를 **배우는**
      사람이고, 브라우저가 한국어가 아니면 화면도 영어로 뜬다. 그런데
      검색과 공유 미리보기만 한국어로 나가서, 정작 대상이 검색으로는 못 닿고
@@ -129,13 +129,13 @@
      Pretendard 는 통짜(2.0MB) 대신 조각난 쪽을 쓴다 — 브라우저가
      unicode-range 를 보고 화면에 실제로 나온 글자가 든 조각만 받는다.
      그래서 저장소는 무거워졌지만 학습자가 받는 양은 오히려 줄었다. -->
-<link rel="stylesheet" href="vendor/pretendard.css?v=c96b7035">
-<link rel="stylesheet" href="vendor/pressstart2p.css?v=c96b7035">
+<link rel="stylesheet" href="vendor/pretendard.css?v=ba68aa27">
+<link rel="stylesheet" href="vendor/pressstart2p.css?v=ba68aa27">
 <!-- 화면 상자 안에서만 쓰는 CSS 는 여기서 갈라 받는다. media="print" 라
      첫 페인트를 안 막고, 다 받아지면 app.js 가 media 를 all 로 바꾼다.
      자바스크립트가 없으면 <noscript> 쪽이 그냥 평범하게 걸린다. -->
-<link id="viewsCss" rel="stylesheet" href="app-views.css?v=c96b7035" media="print">
-<noscript><link rel="stylesheet" href="app-views.css?v=c96b7035"></noscript>
+<link id="viewsCss" rel="stylesheet" href="app-views.css?v=ba68aa27" media="print">
+<noscript><link rel="stylesheet" href="app-views.css?v=ba68aa27"></noscript>
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -2250,7 +2250,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <nav class="site-nav">
     <!-- 배우기가 이 사이트의 본체다. 헤더에서 가장 먼저 온다. -->
     <button class="nav-link" id="learnBtn" type="button" aria-label="배우기 열기">
-      <span class="nav-ico">📖</span><span class="nav-txt" data-en="Learn">배우기</span>
+      <span class="nav-ico" aria-hidden="true"></span><span class="nav-txt" data-en="Learn">배우기</span>
     </button>
     <!-- 내 코스 — 레벨에 맞춘 한 사람만의 길. 배우기 안 갈래(#learn/mine)지만
          배우기를 거쳐 찾아 들어가면 있는 줄도 모른다. 머리띠에 바로 둔다. -->
@@ -2261,7 +2261,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          사람이 배우기를 거쳐 찾아 들어가지 않게 머리띠에 바로 둔다.
          화면은 #learn/topik 그대로다(옆 메뉴의 topikBtn 과 같은 곳). -->
     <button class="nav-link" id="topikHdBtn" type="button" aria-label="TOPIK 연습 열기" data-en-aria="Open TOPIK practice">
-      <span class="nav-ico">🎯</span><span class="nav-txt">TOPIK</span>
+      <span class="nav-ico" aria-hidden="true"></span><span class="nav-txt">TOPIK</span>
     </button>
     <!-- 머리띠에서는 「Wordbook」이다. 「My wordbook」으로 두면 320px 짜리
          영어 화면에서 머리띠가 넘친다. 옆 메뉴는 자리가 넉넉해서 거기서는
@@ -2279,7 +2279,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Pro 이용자만 보이는 딱지(app.module.js proPaintAccount) — 누르면 내 Pro 상태 쪽 -->
     <button class="hd-pro" id="hdPro" type="button" hidden aria-label="Pro 이용 중" data-en-aria="Pro member">PRO</button>
     <button class="nav-link" id="authBtn" type="button" aria-label="로그인">
-      <span class="nav-ico">👤</span><span class="nav-txt">로그인</span>
+      <span class="nav-ico" aria-hidden="true"></span><span class="nav-txt">로그인</span>
     </button>
     <!-- 글자 크기 단추는 모의고사 화면(#tqPlay)으로 옮겼다. -->
     <button class="lang-btn" id="themeBtn" type="button" aria-label="어두운 모드로 바꾸기"><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -4589,10 +4589,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="hlpScrim" class="hlp-scrim"></div>
 <aside id="hlpPanel" class="hlp-panel" aria-label="한국어 도우미" aria-hidden="true"></aside>
 
-<script src="app.js?v=c96b7035"></script>
-<script type="module" src="app.module.js?v=c96b7035"></script>
+<script src="app.js?v=ba68aa27"></script>
+<script type="module" src="app.module.js?v=ba68aa27"></script>
 
-<script src="analytics.js?v=c96b7035" defer></script>
-<script src="sale.js?v=c96b7035" defer></script>
+<script src="analytics.js?v=ba68aa27" defer></script>
+<script src="sale.js?v=ba68aa27" defer></script>
 </body>
 </html>
