@@ -36,7 +36,10 @@ export function grammarMarkRe(name) {
   name = String(name || '');
   if (/^N[(이가-힣]/.test(name) && !/-/.test(name)) {
     const alts = [...new Set(name.split(/[\s,/·]+/).map((x) => x.replace(/^N/, '').replace(/[①②③]|\(.*?\)$/g, ''))
-      .flatMap((x) => (/^\(이\)/.test(x) ? ['이' + x.slice(3), x.slice(3)] : [x])).filter((x) => /^[가-힣]+$/.test(x)))]
+      .flatMap((x) => (/^\(이\)/.test(x) ? ['이' + x.slice(3), x.slice(3)] : [x]))
+      /* 「N이다」 — 초급이 실제로 쓰는 꼴은 이에요 · 예요 · 입니다(예전에는 「이다」만 찾아 예문 「학생이에요」에 색이 안 칠해졌다, 2026-12-15) */
+      .flatMap((x) => (x === '이다' ? ['이다', '이에요', '예요', '입니다', '이었어요', '였어요', '이었습니다', '였습니다'] : [x]))
+      .filter((x) => /^[가-힣]+$/.test(x)))]
       .sort((a, b) => b.length - a.length);
     return alts.length ? new RegExp(`(?<=[가-힣])(${alts.map(escRe).join('|')})(?=[\\s.,!?]|$)`, 'g') : null;
   }
@@ -59,8 +62,12 @@ export function grammarMarkRe(name) {
     const sp = spAfterLead ? '\\s' : '';
     before = `(?<=(?:${withF('ㄴ')}|는${kind.includes('ㄹ') ? `|${withF('ㄹ')}` : ''})${sp})`;
   }
+  const hadDa = /\s/.test(tpl) && /다$/.test(tpl);
   if (/\s/.test(tpl)) tpl = tpl.replace(/다$/, '');
-  const n = tpl.replace(/\s/g, '').length;
+  /* 「-는 데 걸리다/들다」 — 사이에 시간 · 돈이 들어가는 것이 바른 문장(「가는 데 10분 걸려요」). 「는 데」를 칠하고, 뒤에 걸리다 · 들다가 오는지만 본다.
+     예전에는 「데 걸리」가 붙어 있어야 해서 연습 문장이 「가는 데 걸리지요」처럼 시간이 빠진 말이 됐다(2026-12-15). */
+  if (tpl === '는 데 걸리') return new RegExp(`${before}는\\s+데(?=\\s(?:[^.?!]*\\s)?(?:걸리|걸려|걸렸|들어|들었|들지|든다|드는))`, 'g');
+  const n =tpl.replace(/\s/g, '').length;
   if (!/^[가-힣 ]+$/.test(tpl) || n < (kind === '아/어' || kind === '았/었' ? 3 : 2)) return null;
   /* 앞 글자 조건이 받침 없음 · ㅆ 처럼 넓은 것은 꼴이 두 글자 이상이어야 */
   const words = tpl.split(/\s+/), last = words[words.length - 1];
@@ -70,5 +77,10 @@ export function grammarMarkRe(name) {
   const np = NOT_PREV[tpl] ? `(?<![${NOT_PREV[tpl]}])` : '';
   const nn = (NOT_NEXT[tpl] ? `(?![${NOT_NEXT[tpl]}])` : '') + (YES_NEXT[tpl] ? `(?=[${YES_NEXT[tpl]}])` : '');
   /* 띄어 쓴 자리는 꼭 띄어야 한다 — 「-는 데」(시간이 걸리는 데) 와 「-는데」는 다른 문법 */
-  return new RegExp(before + notB + np + escRe(tpl).replace(/ /g, '\\s+') + after + nn, 'g');
+  /* 「-기로 하다 · -게 되다 · -아/어 보다」의 끝 동사는 활용한 꼴(했 · 됐 · 봤 …)도 잡는다. 예전에는 「하」만 찾아서
+     「-기로 했어요」에 색이 안 칠해지고, 그 검사를 맞추려고 연습 문장이 「-기로 하지요 · 하였습니다」처럼 어색해졌다(2026-12-15 「문법 깎기」). */
+  const CONJ = { 하: '하해했한할합', 되: '되돼됐된될됩', 보: '보봐봤본볼봅', 주: '주줘줬준줄줍', 가: '가갔간갈갑', 오: '오와왔온올옵', 이: '이예였' };
+  const lc = tpl.slice(-1);
+  const body = hadDa && CONJ[lc] ? escRe(tpl.slice(0, -1)).replace(/ /g, '\\s+') + `[${CONJ[lc]}]` : escRe(tpl).replace(/ /g, '\\s+');
+  return new RegExp(before + notB + np + body + after + nn, 'g');
 }

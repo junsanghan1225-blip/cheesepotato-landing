@@ -5960,6 +5960,18 @@ a.lt-chip:hover { border-color:var(--orange); }
 .ws-memo span { display:block; height:9mm; border-bottom:1px dotted #AAA; }
 .ws-ph u { text-decoration-thickness:2px; text-underline-offset:2px; }
 .sb-topbar { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+/* 문법 한 쪽에서는 단계 머리(탭 · 숫자 칸) · 「내 노트」를 숨긴다 — 뜻 · 예문이 첫 화면에 오게(2026-12-15 「문법 깎기」) */
+#sbWrap.sb-on-detail > .learn-head, #sbWrap.sb-on-detail > #sbToNotes { display:none; }
+/* 이전 · 다음 문법 — 워크북 쪽 넘김처럼 얇은 줄 하나, 단추 44px */
+.sb-nav { display:flex; align-items:stretch; gap:8px; margin:20px 0 8px; padding-top:16px; border-top:1px solid var(--line); }
+.sb-nav-b { flex:1 1 0; min-width:0; min-height:44px; display:flex; flex-direction:column; gap:2px; padding:8px 12px; font:inherit; text-align:left;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.sb-nav-b.next { text-align:right; align-items:flex-end; }
+.sb-nav-b.off { visibility:hidden; }
+.sb-nav-b:hover { border-color:var(--orange); }
+.sb-nav-k { font-size:12px; color:var(--ink-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+.sb-nav-n { font-size:16px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+.sb-nav-at { align-self:center; font-size:12px; color:var(--ink-3); white-space:nowrap; }
 
 /* ── 번역 연습(2026-10-06) — #learn/translate ── */
 .tr-page { max-width:720px; margin:0 auto; }

@@ -174,5 +174,14 @@ export const GRAMMAR_USAGE = ${JSON.stringify(USAGE)};
 /* 「블록으로 맞추기」 연습 문장 — 표현마다 [문장, 영어(있을 때)] 여덟까지. 위 예문 · 대화 · 쓰임 보기에 나온 문장은 뺐다. */
 export const GRAMMAR_PRACTICE = ${JSON.stringify(PRACTICE)};
 `);
+/* 화면용으로 단계별로 나눈다(운영자 2026-12-15 「문법은 주요 섹션 · 최대한 깎아줘」) — grammar-usage.js 는 연습 문장 290개 표현이 다 들어 1.2MB 라
+   문법 한 쪽을 열 때마다(그리고 sbNeed 를 부르는 길 · 번역 · 이야기 화면까지) 통째로 받았다. 화면은 이제 쓰임(작음)만 grammar-use.js 로 먼저 받고,
+   연습 문장은 그 문법의 단계 파일(grammar-practice-<단계>.js) 하나만 받는다. grammar-usage.js 는 도구들(학습지 · 블로그 · 앱 자료)이 그대로 읽는다. */
+const GEN = '/* 생성물 — tools/build-grammar-usage.mjs 가 만든다. 손으로 고치지 말 것. */\n';
+fs.writeFileSync(path.join(ROOT, 'grammar-use.js'), `${GEN}export const GRAMMAR_USAGE = ${JSON.stringify(USAGE)};\n`);
+for (const lv of ['beginner', 'intermediate', 'advanced']) {
+  const part = Object.fromEntries(Object.entries(PRACTICE).filter(([id]) => LV.get(id) === lv));
+  fs.writeFileSync(path.join(ROOT, `grammar-practice-${lv}.js`), `${GEN}export const GRAMMAR_PRACTICE = ${JSON.stringify(part)};\n`);
+}
 console.log(`grammar-usage.js — ${made}개 표현 · 연습 문장 ${Object.keys(PRACTICE).length}개 표현 ${Object.values(PRACTICE).reduce((a, x) => a + x.length, 0)}문장 (문장 풀 ${POOL.length}개)`);
 if (process.argv.includes('--list')) for (const p of PTS) if (USAGE[p.id]) console.log(`${p.id}\t${p.name}\n  ` + USAGE[p.id].map((u) => `${u[0].slice(0, u[5])}【${u[0].substr(u[5], u[6])}】${u[0].slice(u[5] + u[6])}  [${u[2]}]`).join('\n  '));
