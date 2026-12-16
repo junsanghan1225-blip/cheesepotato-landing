@@ -76,6 +76,13 @@ jobs:
               node tools/analytics-daily.mjs --past --date "$X" --out "$RUNNER_TEMP/an/$X"; X=$(date -d "$X + 1 day" +%F)
             done
           else
+            # 빈 날 메우기(2026-12-15): GitHub 예약 실행이 몇 시간씩 늦게 돌아 한국 자정을 넘기면 「어제」가 하루 건너뛰어
+            # 그 날 칸이 비었다(12/1 · 12/14). 기준일 앞 사흘 중 analytics-data 에 없는 날만 지난 날 방식으로 채운다
+            if git fetch -q --depth=1 origin analytics-data 2>/dev/null; then
+              for k in 3 2 1; do X=$(date -d "$D - $k day" +%F)
+                git cat-file -e "FETCH_HEAD:daily/$X" 2>/dev/null || { echo "빈 날 채움: $X"; node tools/analytics-daily.mjs --past --date "$X" --out "$RUNNER_TEMP/an/$X" || true; }
+              done
+            fi
             node tools/analytics-daily.mjs --date "$D" --out "$RUNNER_TEMP/an/$D"
             cat "$RUNNER_TEMP/an/$D/일간 성과 요약.md" >> $GITHUB_STEP_SUMMARY
           fi

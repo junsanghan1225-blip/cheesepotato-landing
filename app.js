@@ -74,6 +74,14 @@ function goLevelTest() {
 }
 document.getElementById('heroLevelTestBtn').addEventListener('click', () => goLevelTest());
 
+/* 첫 화면 주요 단추 클릭을 GA4 로 바로(운영자 2026-12-15 — 「명료하게」 시험을 되돌린 뒤 1주일 숫자를 단추별로 다시 재려고).
+   레벨 테스트 열기(level_test_open_home)는 열린 뒤에 세고, 이건 누른 순간을 센다. 레슨 시작 단추는 첫 화면에 따로 없다(lesson_start 는 레슨 안에서 셈) */
+const HOME_GA = { heroLevelTestBtn: 'home_leveltest_click', pathBasic: 'home_path_basic_click', pathMid: 'home_path_mid_click', pathAdv: 'home_path_adv_click', pathTopik: 'home_path_topik_click' };
+document.querySelectorAll('#heroLevelTestBtn, .hs-card[data-go], .hero-try[data-go]').forEach((b) => {
+  const name = b.classList.contains('hero-try') ? 'home_topik_try' : HOME_GA[b.id || b.dataset.go];
+  if (name) b.addEventListener('click', () => { try { window.cpGa && window.cpGa(name, { cp_page: 'home' }); } catch (e) {} });
+});
+
 /* 「무엇을 배우나」 카드(세 묶음). data-go 에 적힌 자리로 보낸다.
    낱말 사전은 배우기 갈래가 아니라 따로 뗀 화면(dictionary)이다 —
    예전엔 자료마당(엑셀 내려받기)으로 보냈는데, 「사전」이라 적어 놓고
