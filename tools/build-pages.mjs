@@ -226,6 +226,15 @@ h2 small{font-weight:500;font-size:12.5px;margin-left:4px;opacity:.8}
 .opts .onum{flex:none;color:var(--dim);font-weight:700}
 `.trim();
 
+/* 화면 틀 A(운영자 2026-12-13 「A」 — docs/plans/web-frame.md) 를 남은 만든 쪽에 같은 값으로(웹 정리 2, 2026-12-15).
+   쪽 제목 PC 44 · 태블릿 36 · 폰 30 · 굵기 800 · 잉크 / PC 글 시작선 80(= 1200 - 좌우 40, 메뉴줄 로고와 같은 줄) /
+   보조 단추 「깃허브식」(옅은 잉크 면 + 옅은 테두리 — DX_CSS .dx-s · app-views.css --btn2-* 와 같은 값, 운영자 2026-12-14). */
+const FRAME_H1 = (sel = 'h1') => `${sel}{font-size:44px;line-height:1.15;letter-spacing:-.02em;font-weight:800;color:var(--ink)}` +
+  `@media(max-width:900px){${sel}{font-size:36px}}@media(max-width:600px){${sel}{font-size:30px}}`;
+const FRAME_WIDE = '@media(min-width:601px){.wrap{max-width:1200px;padding-left:40px;padding-right:40px}}';
+const FRAME_BTN = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;box-shadow:none;box-sizing:border-box';
+const FRAME_BTN2 = 'border:1px solid rgba(var(--ink-rgb),.14);background:rgba(var(--ink-rgb),.06);color:var(--ink);font-weight:600';
+
 /* 쪽 하나를 조립한다. head 는 어느 쪽이나 같은 모양이라 여기 모아 둔다. */
 /* schema.org 자료. 사람에게는 안 보이고 기계가 읽는다.
    AI 답변 엔진과 검색이 「이 쪽이 무엇에 대한 것인가」를 가장 곧바로 아는
@@ -1064,12 +1073,12 @@ function twSections(items) {
 /* TOPIK 쓰기 · 읽기 · 듣기 모음 쪽이 같이 쓰는 요즘 모양(운영자 2026-11-21 「많이 촌스러워 · 제발 요즘 스타일로」 — 애플 · 앤키 참고):
    흰 큰 카드 · 넉넉한 여백, 번호는 작은 주황 글, 아래 「… 시작 →」. 문항 목록은 탭 + 한 줄 목록(/tw-list.js). 목록 쪽이라 넓은 폭(1120 + 40). */
 const HUB_MODERN_CSS = '.wrap{max-width:1200px;padding-left:40px;padding-right:40px}' +
-      'h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.035em;margin:6px 0 10px}' +
+      /* 화면 틀 A(웹 정리 2, 2026-12-15): 제목 44 / 36 / 30, 카드 큰 그림자 · 모서리 20 → 얇은 줄 · 12(디자인 약속), 단추 44 · 8 */
+      FRAME_H1('h1') + 'h1{margin:6px 0 10px}' +
       '.lead{font-size:17px;line-height:1.6;color:var(--dim);max-width:720px}' +
       '.tw-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0 14px}' +
-      '.tw-q{display:flex;flex-direction:column;gap:4px;min-height:170px;padding:22px 22px 20px;border:0;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;' +
-        'box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}' +
-      '.tw-q:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.09)}' +
+      '.tw-q{display:flex;flex-direction:column;gap:4px;min-height:170px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}' +
+      '.tw-q:hover{border-color:var(--ink)}' +
       '.tw-q b{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--cta,#C4561B)}.tw-q b::before{content:"Q"}' +
       '.tw-q span{font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.25}' +
       '.tw-q small{font-size:13.5px;color:var(--dim)}' +
@@ -1084,18 +1093,18 @@ const HUB_MODERN_CSS = '.wrap{max-width:1200px;padding-left:40px;padding-right:4
       '.tw-how-h{margin-top:44px}.tw-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}' +
       /* 쓰는 법 카드 전체를 누르면 「자세히 보기」로(2026-11-25 쓰기 첫 쪽 헛누름 30번 — 카드처럼 생겨서 아무 데나 누른다) */
       '.tw-faq details{border-bottom:1px solid var(--line);padding:12px 0}.tw-faq summary{cursor:pointer;font-weight:700;font-size:15.5px}.tw-faq p{margin:8px 0 0;color:var(--ink);font-size:15px;line-height:1.65}' +
-      '.tw-h{position:relative;cursor:pointer}.tw-h>a::after{content:"";position:absolute;inset:0}' +
-      '.tw-h{display:flex;flex-direction:column;padding:20px 22px;border-radius:20px;background:var(--line2)}.tw-h b{font-size:13px;color:var(--cta,#C4561B)}' +
+      '.tw-h{position:relative;cursor:pointer}.tw-h>a::before{content:"";position:absolute;inset:0}' +   // 누름 칸은 ::before(::after 는 「→」 — 같은 자리를 써서 화살표가 카드 왼쪽 위에 떠 있었다, 2026-12-15)
+      '.tw-h{display:flex;flex-direction:column;padding:20px 22px;border-radius:12px;background:var(--line2)}.tw-h b{font-size:13px;color:var(--cta,#C4561B)}' +
       '.tw-h ol{margin:10px 0 14px;padding-left:18px;font-size:14.5px;line-height:1.55;color:var(--ink)}.tw-h li{margin:0 0 6px}' +
       '.tw-h a{margin-top:auto;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}.tw-h a::after{content:" →"}.tw-h a:hover{color:var(--cta,#C4561B)}' +
       '@media(max-width:900px){.tw-pick,.tw-how{grid-template-columns:1fr 1fr}.cat .pts{grid-template-columns:1fr 1fr}}' +
       '.tw-bks{display:grid;grid-template-columns:1fr 1fr;gap:16px}' +
-      '.tw-bk{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:start;padding:22px;border-radius:20px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06)}' +
-      '.tw-bk-cv img{display:block;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 8px 20px rgba(0,0,0,.18)}' +
+      '.tw-bk{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}' +
+      '.tw-bk-cv img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}' +
       '.tw-bk-t b{font-size:13px;color:var(--cta,#C4561B)}.tw-bk-t h3{margin:4px 0 8px;font-size:19px;line-height:1.3;letter-spacing:-.02em}.tw-bk-t h3 a{color:var(--ink);text-decoration:none}' +
       '.tw-bk-t p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--dim)}.tw-bk-t small{display:block;font-size:13.5px;color:var(--ink)}' +
-      '.tw-bk-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tw-bk-go a{padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none}' +
-      '.tw-bk-buy{background:var(--ink);color:var(--bg)}.tw-bk-smp{border:1px solid var(--line);color:var(--ink)}' +
+      '.tw-bk-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tw-bk-go a{' + FRAME_BTN + ';font-size:14px;font-weight:600;text-decoration:none}' +
+      '.tw-bk-buy{background:var(--ink);color:var(--bg)}.tw-bk-smp{' + FRAME_BTN2 + '}' +
       '@media(max-width:900px){.tw-bks{grid-template-columns:1fr}}' +
       '@media(max-width:600px){.tw-how{grid-template-columns:1fr}.tw-bk{grid-template-columns:96px 1fr;gap:14px;padding:16px}.tw-bk-t h3{font-size:17px}}' +
       '@media(max-width:600px){.wrap{padding-left:20px;padding-right:20px}.tw-q{min-height:0;padding:18px}.tw-q span{font-size:18px}.cat .pts{grid-template-columns:1fr}}' +
@@ -1104,27 +1113,27 @@ const HUB_MODERN_CSS = '.wrap{max-width:1200px;padding-left:40px;padding-right:4
       '#tw-list,.tw-sub,.tw-tabs,.tw-tools,.tw-rows,.tw-more,.tw-empty,.tw-note{font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif}' +
       '.tw-sub{margin:0 0 16px;font-size:16px;color:var(--dim)}' +
       '.tw-tabs{display:grid;grid-template-columns:minmax(max-content,15fr) minmax(max-content,15fr) 30fr 50fr;gap:8px;margin-bottom:14px}' +
-      '.tw-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:14px 16px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}' +
+      '.tw-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}' +
       '.tw-t b{font-size:24px;letter-spacing:-.03em}.tw-t span{font-size:15px;color:var(--dim);white-space:nowrap}' +
       '.tw-t.on{background:var(--ink);color:var(--bg)}.tw-t.on span{color:inherit;opacity:.75}' +
       '.tw-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}' +
-      '.tw-find{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--dim)}' +
+      '.tw-find{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--dim)}' +
       '.tw-find input{flex:1;min-width:0;border:0;background:none;padding:12px 0;font:inherit;font-size:16px;color:var(--ink);outline:0}' +
       '.tw-find:focus-within{box-shadow:0 0 0 2px var(--ink)}' +
       '.tw-seg{display:flex;padding:3px;border-radius:10px;background:var(--line2)}' +
       '.tw-seg button{padding:8px 13px;border:0;border-radius:8px;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--dim);cursor:pointer}' +
       '.tw-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}' +
-      '.tw-rand{padding:10px 14px;border:0;border-radius:10px;background:var(--card);font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}' +
-      '.tw-rows{list-style:none;margin:0;padding:0;border-radius:12px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05);overflow:hidden}' +
+      '.tw-rand{' + FRAME_BTN + ';' + FRAME_BTN2 + ';font:inherit;font-size:15px;font-weight:600;cursor:pointer}' +
+      '.tw-rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}' +
       '.tw-rows li{display:grid;grid-template-columns:64px 180px minmax(0,1fr) 100px 104px;gap:16px;align-items:center;margin:0;padding:14px 22px;border-top:1px solid var(--line2)}' +
       '.tw-rows li:first-child{border-top:0}.tw-rows li[hidden]{display:none}' +
       '.tw-n{font-weight:800;font-size:15px;color:var(--cta,#C4561B);font-variant-numeric:tabular-nums}' +
       '.tw-ti{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}.tw-ti:hover{color:var(--cta,#C4561B)}' +
       '.tw-pv{font-size:15px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.tw-st{font-size:14px;color:#2E7D5B}' +
-      '.tw-go{justify-self:end;white-space:nowrap;padding:8px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none}' +
+      '.tw-go{justify-self:end;white-space:nowrap;' + FRAME_BTN + ';background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none}' +
       '.tw-more{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:15px;color:var(--dim)}' +
-      '.tw-more button{padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}' +
+      '.tw-more button{' + FRAME_BTN + ';' + FRAME_BTN2 + ';font:inherit;font-size:15px;cursor:pointer}' +
       '.tw-more[hidden],.tw-more button[hidden]{display:none}' +
       '.tw-empty{padding:24px 0;color:var(--dim)}.tw-note{margin-top:12px;font-size:14px;color:var(--dim)}' +
       '@media(max-width:900px){.tw-rows li{grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px}.tw-pv{grid-column:2;grid-row:2}.tw-st{grid-column:2;grid-row:3}.tw-st:empty{display:none}.tw-go{grid-column:3;grid-row:1/span 2}}' +
@@ -1310,14 +1319,15 @@ function tqFrame({ it, kind, list, label, main, appHref, typeKo }) {
 const TQ_CSS = [
   '@media(min-width:901px){.wrap{max-width:1200px;padding-left:40px;padding-right:40px}}',
   '.dx-lay{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:56px;align-items:start}.dx{min-width:0;max-width:760px}',
-  '.tq-app{display:inline-block;margin:18px 0 0;padding:10px 15px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.tq-app:hover{background:var(--soft)}',
+  FRAME_H1('.dx>h1'),   // 문항 제목 30 → 틀 A(쓰기 · 읽기 · 듣기 · EPS 한 문항 같이)
+  `.tq-app{${FRAME_BTN};margin:18px 0 0;${FRAME_BTN2};text-decoration:none;font-size:14.5px}.tq-app:hover{background:rgba(var(--ink-rgb),.1)}`,
   '.tq-nav{display:flex;justify-content:space-between;gap:16px;margin:26px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}',
   '.tq-nav a{flex:0 1 auto;min-width:0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45}.tq-nav a:hover{text-decoration:underline}.tq-nav a+a,.tq-nav span+a{text-align:right}',
   '.tw-note{margin:8px 0 0;font-size:13px;color:var(--dim)}.tw-ans{margin-top:22px}.tw-ans summary small{font-weight:500;color:var(--dim);margin-left:6px}',
   '.tq-nav b{display:block;font-size:12.5px;color:var(--dim);font-weight:600}',
   '.tq-lis{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 10px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card)}',
   '.tq-lis span{font-size:14px;color:var(--dim)}',
-  '.tq-play{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;font-size:15px;cursor:pointer}',
+  '.tq-play{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;font-size:15px;cursor:pointer}',
   '.tq-play .wd-say-i{border-left-color:var(--bg)}.tq-play.on{outline:2px solid var(--brand,#e4631f);outline-offset:2px}',
   '.tq-scr{margin:0 0 4px}.tq-scr>summary{cursor:pointer;padding:6px 0;font-size:14px;font-weight:700;color:var(--dim)}.tq-scr>summary:hover{color:var(--ink)}',
   /* 곁칸 상자 — 얇은 줄 · 작은 모서리, 머리 줄 아래로 한 줄씩(디자인 약속: 그림자 · 알약 없음) */
@@ -2393,7 +2403,9 @@ function wordHub(heads) {
   });
 }
 const DICT_HUB_CSS = [
-  '.dx-find{display:flex;margin:20px 0 6px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}',
+  /* 화면 틀 A(웹 정리 2, 2026-12-15): 가운데 720(글 시작선 300) → 넓은 쪽 80, 제목 30 → 44 / 36 / 30. 설명 · 찾기 칸은 720 까지 */
+  FRAME_WIDE, FRAME_H1('h1'), '.wrap>.lead{max-width:720px}',
+  '.dx-find{display:flex;max-width:720px;min-height:46px;margin:20px 0 6px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}',
   '.dx-find input{flex:1;min-width:0;border:0;padding:13px 16px;font:inherit;font-size:16px;background:transparent;color:var(--ink);outline:0}',
   '.dx-find button{border:0;padding:0 22px;font:inherit;font-weight:700;background:var(--ink);color:var(--bg);cursor:pointer}',
   '.dh-j{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 8px}',
@@ -3186,7 +3198,8 @@ const nbCard = (p) => { const c = catOfPost(p);
     `<p>${esc(p.excerpt || '')}</p><small>${ymd(p.date)} · ${readMins(postHtml(p))}분</small></div>`; };
 const NB_CSS = [
   '@media(min-width:601px){.wrap{max-width:1200px;padding-left:40px;padding-right:40px}}',
-  '.nb-hd{padding:10px 0 20px;border-bottom:2px solid var(--ink);margin-bottom:28px}.nb-hd h1{margin:0;font-size:30px;letter-spacing:-.02em}.nb-hd p{margin:6px 0 0;color:var(--dim);font-size:14.5px}',
+  '.nb-hd{padding:10px 0 20px;border-bottom:2px solid var(--ink);margin-bottom:28px}' + FRAME_H1('.nb-hd h1') + '.nb-hd h1{margin:0}' +   // 제목 30 → 화면 틀 A(웹 정리 2, 2026-12-15)
+  '.nb-hd p{margin:6px 0 0;color:var(--dim);font-size:14.5px}',
   '.nb-lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}.nb-main{min-width:0}',
   '.nb-side{font-size:14px;position:sticky;top:90px}',
   '.nb-pf{padding:0 0 18px;border-bottom:1px solid var(--line)}.nb-pf img{width:64px;height:64px;border-radius:10px;border:1px solid var(--line);display:block}',
@@ -3209,7 +3222,7 @@ const NB_CSS = [
   /* 글 쪽 */
   '.nb-open{margin:0 0 30px}.nb-open summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-size:14.5px;font-weight:700}',
   '.nb-open summary::-webkit-details-marker{display:none}.nb-open summary span{flex:none;font-weight:500;color:var(--dim);font-size:13px}.nb-open[open] summary span{color:var(--ink)}',
-  '.nb-ph .c{font-size:13.5px;color:var(--orange-deep,#AE4710);font-weight:700;text-decoration:none}.nb-ph h1{font-size:34px;margin:6px 0 14px;line-height:1.3;letter-spacing:-.02em}',
+  '.nb-ph .c{font-size:13.5px;color:var(--orange-deep,#AE4710);font-weight:700;text-decoration:none}' + FRAME_H1('.nb-ph h1') + '.nb-ph h1{margin:6px 0 14px}',
   '.nb-by{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--dim)}',
   '.nb-by img{width:30px;height:30px;border-radius:7px}.nb-by b{color:var(--ink)}.nb-by a{color:var(--ink);font-weight:700}',
   '.nb-art .blog-article{max-width:720px;margin-top:18px}',
@@ -3221,7 +3234,7 @@ const NB_CSS = [
   '@media(max-width:900px){.nb-lay{grid-template-columns:minmax(0,1fr);gap:0}.nb-side{position:static;margin:0 0 20px;padding:0 0 14px;border-bottom:1px solid var(--line)}',
   '.nb-pf{display:flex;gap:12px;align-items:center;border:0;padding:0 0 10px}.nb-pf img{width:44px;height:44px}.nb-pf b{margin:0}.nb-pf span{display:none}.nb-rss{display:none}',
   '.nb-cat{padding:0}.nb-cat h3{display:none}.nb-cat ul{display:flex;flex-wrap:wrap;gap:2px 14px}.nb-cat ul+h3+ul{margin-top:4px}.nb-cat li.sub a{padding-left:0;margin:0;border:0}.nb-cat li a{padding:4px 0}}',
-  '@media(max-width:600px){.nb-hd h1{font-size:26px}.nb-ph h1{font-size:27px}.nb-t td:last-child{width:78px}.nb-post .t{font-size:18.5px}}',
+  '@media(max-width:600px){.nb-t td:last-child{width:78px}.nb-post .t{font-size:18.5px}}',
 ].join('');
 /* 「읽었으면, 이제 해 보기」의 책 한 권 — 글 주소 · 제목 · 카테고리로 고른다(가장 가까운 책). 이름 · 가격은 shop.json */
 function nbBook(p) {
@@ -3875,7 +3888,10 @@ function localeHub(code, kind) {
     `<p class="hub-note">${esc(L.note)}</p>`,
     sections,
   ].join('\n');
-  return page({ url, kind: 'website', lang: code, title: K.title(n), desc: clip(K.desc(n)), body, extraHead: hubHreflang(HUB_KIND[kind]),
+  /* 화면 틀 A(웹 정리 2, 2026-12-15): 가운데 720(글 시작선 300) → 80, 제목 30 → 44 / 36 / 30, 큰 단추 둘 → 44 · 둘째는 깃허브식. 설명 · 목록 글은 720 까지 */
+  const extraCss = FRAME_WIDE + FRAME_H1('h1') + '.lead,.hub-note{max-width:720px}' +
+    `.ctas{max-width:720px}.ctas .cta{${FRAME_BTN};padding:10px 18px;font-size:15.5px}.cta.alt{${FRAME_BTN2}}.cta.alt:hover{background:rgba(var(--ink-rgb),.1)}`;
+  return page({ url, kind: 'website', lang: code, title: K.title(n), desc: clip(K.desc(n)), body, extraCss, extraHead: hubHreflang(HUB_KIND[kind]),
     jsonld: [crumbLd([[L.home, homeUrl], [K.name, url]])] });
 }
 for (const code of Object.keys(HUB_L)) {
