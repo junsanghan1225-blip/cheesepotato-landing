@@ -4,11 +4,11 @@
    "metricName": "DeadClickCount",
    "information": [
     {
-     "sessionsCount": 285,
-     "sessionsWithMetricPercentage": 1.75,
-     "sessionsWithoutMetricPercentage": 98.25,
-     "pagesViews": 5,
-     "subTotal": 20
+     "sessionsCount": 192,
+     "sessionsWithMetricPercentage": 2.6,
+     "sessionsWithoutMetricPercentage": 97.4,
+     "pagesViews": 6,
+     "subTotal": 23
     }
    ]
   },
@@ -16,11 +16,11 @@
    "metricName": "ExcessiveScroll",
    "information": [
     {
-     "sessionsCount": 285,
-     "sessionsWithMetricPercentage": 0,
-     "sessionsWithoutMetricPercentage": 100,
-     "pagesViews": 0,
-     "subTotal": 0
+     "sessionsCount": 192,
+     "sessionsWithMetricPercentage": 0.52,
+     "sessionsWithoutMetricPercentage": 99.48,
+     "pagesViews": 1,
+     "subTotal": 1
     }
    ]
   },
@@ -28,7 +28,31 @@
    "metricName": "RageClickCount",
    "information": [
     {
-     "sessionsCount": 285,
+     "sessionsCount": 192,
+     "sessionsWithMetricPercentage": 0.52,
+     "sessionsWithoutMetricPercentage": 99.48,
+     "pagesViews": 1,
+     "subTotal": 1
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 192,
+     "sessionsWithMetricPercentage": 1.56,
+     "sessionsWithoutMetricPercentage": 98.44,
+     "pagesViews": 6,
+     "subTotal": 6
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 192,
      "sessionsWithMetricPercentage": 0,
      "sessionsWithoutMetricPercentage": 100,
      "pagesViews": 0,
@@ -37,38 +61,14 @@
    ]
   },
   {
-   "metricName": "QuickbackClick",
-   "information": [
-    {
-     "sessionsCount": 285,
-     "sessionsWithMetricPercentage": 2.46,
-     "sessionsWithoutMetricPercentage": 97.54,
-     "pagesViews": 41,
-     "subTotal": 41
-    }
-   ]
-  },
-  {
-   "metricName": "ScriptErrorCount",
-   "information": [
-    {
-     "sessionsCount": 285,
-     "sessionsWithMetricPercentage": 0.35,
-     "sessionsWithoutMetricPercentage": 99.65,
-     "pagesViews": 2,
-     "subTotal": 5
-    }
-   ]
-  },
-  {
    "metricName": "ErrorClickCount",
    "information": [
     {
-     "sessionsCount": 285,
-     "sessionsWithMetricPercentage": 0.35,
-     "sessionsWithoutMetricPercentage": 99.65,
-     "pagesViews": 2,
-     "subTotal": 2
+     "sessionsCount": 192,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
     }
    ]
   },
@@ -76,7 +76,7 @@
    "metricName": "ScrollDepth",
    "information": [
     {
-     "averageScrollDepth": 58.49
+     "averageScrollDepth": 59.61
     }
    ]
   },
@@ -84,10 +84,10 @@
    "metricName": "Traffic",
    "information": [
     {
-     "totalSessionCount": 285,
-     "totalBotSessionCount": 18,
-     "distinctUserCount": 278,
-     "pagesPerSessionPercentage": 1.3543859649122807
+     "totalSessionCount": 192,
+     "totalBotSessionCount": 20,
+     "distinctUserCount": 181,
+     "pagesPerSessionPercentage": 1.09375
     }
    ]
   },
@@ -95,8 +95,8 @@
    "metricName": "EngagementTime",
    "information": [
     {
-     "totalTime": 31,
-     "activeTime": 18
+     "totalTime": 82,
+     "activeTime": 48
     }
    ]
   },
@@ -105,23 +105,23 @@
    "information": [
     {
      "name": "Chrome",
-     "sessionsCount": 255
+     "sessionsCount": 146
     },
     {
      "name": "MobileSafari",
-     "sessionsCount": 14
+     "sessionsCount": 29
     },
     {
      "name": "Edge",
-     "sessionsCount": 9
+     "sessionsCount": 11
     },
     {
      "name": "ChromeMobile",
      "sessionsCount": 4
     },
     {
-     "name": "SamsungInternet",
-     "sessionsCount": 2
+     "name": "Other",
+     "sessionsCount": 1
     },
     {
      "name": "EdgeMobile",
@@ -134,15 +134,15 @@
    "information": [
     {
      "name": "PC",
-     "sessionsCount": 264
+     "sessionsCount": 157
     },
     {
      "name": "Mobile",
-     "sessionsCount": 17
+     "sessionsCount": 29
     },
     {
      "name": "Tablet",
-     "sessionsCount": 4
+     "sessionsCount": 6
     }
    ]
   },
@@ -151,19 +151,23 @@
    "information": [
     {
      "name": "Windows",
-     "sessionsCount": 262
+     "sessionsCount": 150
     },
     {
      "name": "IOS",
-     "sessionsCount": 17
+     "sessionsCount": 30
     },
     {
      "name": "Android",
-     "sessionsCount": 4
+     "sessionsCount": 5
     },
     {
      "name": "Linux",
-     "sessionsCount": 2
+     "sessionsCount": 4
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 3
     }
    ]
   },
@@ -172,43 +176,43 @@
    "information": [
     {
      "name": "United States",
-     "sessionsCount": 71
+     "sessionsCount": 49
+    },
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 21
     },
     {
      "name": "Viet Nam",
-     "sessionsCount": 28
+     "sessionsCount": 19
+    },
+    {
+     "name": "France",
+     "sessionsCount": 14
     },
     {
      "name": "Indonesia",
-     "sessionsCount": 16
-    },
-    {
-     "name": "Mexico",
      "sessionsCount": 11
     },
     {
      "name": "Bangladesh",
-     "sessionsCount": 10
-    },
-    {
-     "name": "United Kingdom",
-     "sessionsCount": 9
+     "sessionsCount": 7
     },
     {
      "name": "Hungary",
-     "sessionsCount": 8
+     "sessionsCount": 6
     },
     {
      "name": "Brazil",
-     "sessionsCount": 8
+     "sessionsCount": 5
     },
     {
-     "name": "France",
-     "sessionsCount": 8
+     "name": "Germany",
+     "sessionsCount": 5
     },
     {
-     "name": "Korea, Republic of",
-     "sessionsCount": 7
+     "name": "United Kingdom",
+     "sessionsCount": 4
     }
    ]
   },
@@ -217,14 +221,18 @@
    "information": [
     {
      "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
-     "sessionsCount": 21
+     "sessionsCount": 30
+    },
+    {
+     "name": "토픽 쓰기 연습 문제 200개, 모범답안 무료 — TOPIK II 51~54번 | CheesePotato",
+     "sessionsCount": 9
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 4
     },
     {
      "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
-     "sessionsCount": 7
-    },
-    {
-     "name": "Korean First Steps Workbook 독자 전용 코스 · Reader course",
      "sessionsCount": 4
     },
     {
@@ -232,28 +240,24 @@
      "sessionsCount": 3
     },
     {
-     "name": "Free Korean Grammar Worksheets (Printable PDF) — Beginner to Advanced | CheesePotato",
-     "sessionsCount": 3
-    },
-    {
-     "name": "Free Korean Worksheets (Printable PDF) | CheesePotato",
-     "sessionsCount": 3
-    },
-    {
-     "name": "토픽 쓰기 연습 문제 200개, 모범답안 무료 — TOPIK II 51~54번 | CheesePotato",
-     "sessionsCount": 3
-    },
-    {
-     "name": "Download — CheesePotato",
+     "name": "공기 영어로 · 뜻 — \"air\" (gonggi) meaning in Korean",
      "sessionsCount": 2
     },
     {
-     "name": "Hangul Alphabet: Consonants & Vowels 보너스 연습 · Bonus practice — Korean First Steps Workbook",
-     "sessionsCount": 2
+     "name": "\"all\" in Korean — 다 (da) and 3 more ways to say it | CheesePotato",
+     "sessionsCount": 1
     },
     {
-     "name": "Korean Demonstratives: 이 · 그 · 저 (Free PDF) | CheesePotato",
-     "sessionsCount": 2
+     "name": "\"americano\" in Korean — 아메리카노 (amerikano) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"anger\" in Korean — 화 (hwa) with examples | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"app\" in Korean — 앱 (aep) with examples | CheesePotato",
+     "sessionsCount": 1
     }
    ]
   },
@@ -262,26 +266,38 @@
    "information": [
     {
      "name": "everykoreans.com",
-     "sessionsCount": 9
+     "sessionsCount": 10
     },
     {
      "name": "www.bing.com",
-     "sessionsCount": 9
+     "sessionsCount": 10
     },
     {
      "name": "accounts.google.com",
-     "sessionsCount": 6
+     "sessionsCount": 4
     },
     {
      "name": "chatgpt.com",
-     "sessionsCount": 1
+     "sessionsCount": 2
+    },
+    {
+     "name": "cn.bing.com",
+     "sessionsCount": 2
     },
     {
      "name": "duckduckgo.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "fr.search.yahoo.com",
      "sessionsCount": 1
     },
     {
-     "name": "search.yahoo.com",
+     "name": "m.search.naver.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.ecosia.org",
      "sessionsCount": 1
     }
    ]
@@ -291,14 +307,18 @@
    "information": [
     {
      "url": "https://everykoreans.com/",
-     "visitsCount": 21
+     "visitsCount": 30
+    },
+    {
+     "url": "https://everykoreans.com/topik-writing/",
+     "visitsCount": 9
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 4
     },
     {
      "url": "https://everykoreans.com/topik-vocabulary-list/",
-     "visitsCount": 7
-    },
-    {
-     "url": "https://everykoreans.com/bonus/first-steps-workbook/",
      "visitsCount": 4
     },
     {
@@ -306,28 +326,24 @@
      "visitsCount": 3
     },
     {
-     "url": "https://everykoreans.com/topik-writing/",
-     "visitsCount": 3
-    },
-    {
-     "url": "https://everykoreans.com/worksheet/",
-     "visitsCount": 3
-    },
-    {
-     "url": "https://everykoreans.com/worksheets/",
-     "visitsCount": 3
-    },
-    {
-     "url": "https://everykoreans.com/bonus/first-steps-workbook/hangul-alphabet/",
+     "url": "https://everykoreans.com/dictionary/%EA%B3%B5%EA%B8%B0.html",
      "visitsCount": 2
     },
     {
-     "url": "https://everykoreans.com/demonstratives-worksheet/",
-     "visitsCount": 2
+     "url": "https://everykoreans.com/bonus/topik2-writing-51-52/g51-recruit/",
+     "visitsCount": 1
     },
     {
-     "url": "https://everykoreans.com/download/",
-     "visitsCount": 2
+     "url": "https://everykoreans.com/connectors-reason-worksheet/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%8F%95%EB%8B%A4.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%82%AC%EA%B3%84%EC%A0%88.html",
+     "visitsCount": 1
     }
    ]
   }
