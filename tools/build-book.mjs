@@ -30,6 +30,9 @@ const REVIEW = args.includes('--review');
 const USD = args.includes('--usd');   // --usd: 예스24판과 같은 속(체크 칸 · 정답 상자 …)에 판권쪽 가격은 책 틀의 달러 가격 그대로 — Polar 판매용(운영자 2026-10-31)
 /* --student : 학생에게 개인으로 보내는 판(운영자 2026-11-05 「학생용도 따로」) — 정답 쪽 · 쪽 아래 작은 거꾸로 정답 상자 · 「정답은 뒤쪽」 글을 뺀다. 선생님이 정답을 따로 갖고 있다 */
 const STUDENT = args.includes('--student');
+/* --per-unit : 수업용 단원별 PDF(운영자 2026-12-15 「첫걸음 워크북 깎아서 학생 자료로 · 단원별 · 앞뒤 쪽만 빼기」) — 표지 · 판권 · 머리말 · 쓰는 법 · 목차 · 찾아보기 · 메모 없이
+   단원 하나 = PDF 하나(그 단원 쪽 + 그 단원 정답). 단원 번호 · 내용은 책과 같다(책을 가진 학생과 번호가 맞게). <out>/<책 id>/class/ 에 업무 형식 이름으로. */
+const PERUNIT = args.includes('--per-unit');
 const YES24 = args.includes('--yes24') || USD;
 const KRW = YES24 && args.includes('--krw') ? args[args.indexOf('--krw') + 1] : '';
 if (YES24 && !USD && !/^\d{1,3}(,\d{3})*$/.test(KRW)) { console.error('쓰는 법: --yes24 --krw 9,900'); process.exit(1); }
@@ -1021,9 +1024,9 @@ const dialogueOpener = (u) => {
   const rib = `<svg viewBox="0 0 78 26" preserveAspectRatio="none"><path d="M0 4h8v18H0l5 -9z M70 4h8l-5 9 5 9h-8z" fill="${LV ? LVG[1] : ACC}" opacity=".6"/><path d="M6 0h66v22H6z" fill="${LV ? LVG[0] : ACC}"/><path d="M6 22v4l6-4zM72 22v4l-6-4z" fill="#000" opacity=".28"/></svg>`;
   return `<div class="blk dop${LV ? ' lv' : ''}">${LV ? '<div class="fr"></div>' : ''}<div class="rb">${rib}<b>DIALOGUE</b><i>${esc(o.no)}</i></div><div class="dbx"><span></span></div><div class="tx"><h2>${esc(o.ko)}</h2><p>${esc(o.en)}</p></div><div class="dt"></div><div class="pl">${esc(o.place.en)}<small>${esc(o.place.ko)}</small></div>${LV ? `<div class="ft"><div class="mini">${lvMascot}</div>${logoSvg({ fg: LVG[0], one: true, height: '4mm' })}</div>` : ''}</div>`;
 };
-function answersBlock() {
+function answersBlock(only) {   // only: 이 단원들만(--per-unit 의 단원 파일 끝 정답)
   let h = `<div class="blk plain ak"><h2>Answer Key</h2><div class="k">정답</div>`;
-  for (const u of units) {
+  for (const u of (only || units)) {
     h += `<div class="u"><h4><span>UNIT ${String(u.no).padStart(2, '0')}</span>${esc(u.title.en)}${u.title.en === u.title.ko ? '' : `<small>${esc(u.title.ko)}</small>`}</h4>`;
     for (const s of u.sections.filter((x) => x.type === 'writing')) {
       const x = s.raw;
@@ -1379,7 +1382,27 @@ async function pdf(html, opts = {}) {
 }
 const countPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
 
+/* 학생용(--student): 「정답 쪽에서 확인」 글을 「선생님과 확인」으로 바꾼다 — 정답 쪽이 없는 판이라 안내만 남으면 안 된다 */
+const STU_FIX = [[/Check the Answer Key at the back\./g, 'Check with your teacher.'], [/check yourself with the answer key at the back/gi, 'check your answers with your teacher'], [/④ 정답 확인/g, '④ 선생님과 확인'], [/체크? ?정답/g, '정답'], [/뒤쪽 정답으로 확인하세요\./g, '선생님과 함께 확인하세요.'], [/뒤쪽 정답으로 확인하고/g, '선생님과 확인하고'], [/Model answers are in the Answer Key\./g, 'Ask your teacher for the model answers.'], [/(?:the )?Answer Key(?: at the back)?/g, 'your teacher']];
+const stu = (h) => (STUDENT ? STU_FIX.reduce((x, [a, b]) => x.replace(a, b), h) : h);
 const entries = indexEntries();
+if (PERUNIT) {
+  const cdir = path.join(outDir, bookId, 'class');
+  fs.mkdirSync(cdir, { recursive: true });
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');   // 한국 날짜
+  const bookKo = String(B.title.ko || bookId).replace(/[^0-9A-Za-z가-힣]+/g, '');
+  const ver = args.includes('--ver') ? args[args.indexOf('--ver') + 1] : 'v1.0';
+  let sum = 0;
+  for (const u of units) {
+    const buf = await pdf(stu(unitBlock(u) + (STUDENT ? '' : answersBlock([u]))));
+    const n = countPages(buf); sum += n;
+    const name = `에브리코리안즈_수업자료_${String(u.no).padStart(2, '0')}_${bookKo}_${String(u.title.ko || u.title.en).replace(/[^0-9A-Za-z가-힣]+/g, '').slice(0, 24)}_${STUDENT ? '학생용' : '수업용'}_${ver}_${today}.pdf`;
+    fs.writeFileSync(path.join(cdir, name), buf);
+    console.log(`  ${String(u.no).padStart(2, '0')} ${u.title.ko || u.title.en}: ${n}쪽`);
+  }
+  console.log(`단원별 ${units.length}개 · 모두 ${sum}쪽 → ${cdir}`);
+  await browser.close(); server.close(); process.exit(0);
+}
 const blocks = B.compact ? parts.flatMap((p) => p.sheets.map((sh) => { const u = units.find((x) => x.id === sh.id); return [`unit${u.no}`, unitBlock(u)]; })) : [
   ['title', titlePage()], ['copyright', copyrightPage()], ['preface', prefacePage()], ...(B.authorNote && B.authorBio ? [['note', notePage()]] : []), ...(B.authorBio ? [['author', authorPage()]] : []), ['how', howPage()], ...(B.selfStudy ? [['studymap', studyMap()]] : []), ...(B.noGuide ? [] : [['guide', guidePage()]]), ['toc', tocPage(null)], ...FRONT_LIST.map(([k, , , fn]) => [k, fn()]),
   ...parts.flatMap((p) => [[`part${p.no}`, partPage(p)], ...(TWM ? [[`qguide${p.no}`, qGuidePage(p)], [`qscore${p.no}`, qScorePage(p)], [`qworked${p.no}`, qWorkedPage(p)]] : []), ...p.sheets.flatMap((s) => { const u = units.find((x) => x.id === s.id); const mt = B.methodBefore && B.methodBefore[s.id]; return [...(mt ? [[`meth${u.no}`, methodsPages([B.methods.find((m) => m.type === mt)])]] : []), [`unit${u.no}`, unitBlock(u)]]; })]),
@@ -1413,9 +1436,6 @@ for (const [k] of blocks) { start[k] = at; at += counts[k]; }
 const starts = { front: Object.fromEntries(FRONT_LIST.map(([k]) => [k, start[k]])), preface: start.preface, guide: start.guide, unit: Object.fromEntries(units.map((u) => [u.no, start[`unit${u.no}`] + 1])), answers: start.answers, index: start.index, memo: start.memo };
 // 단원 첫 쪽(표지 쪽)은 목차에 그 단원의 첫 쪽으로 적는다 — unit 블록은 첫 쪽이 단원 표지이므로 start 그대로가 맞다
 for (const u of units) starts.unit[u.no] = start[`unit${u.no}`];
-/* 학생용(--student): 「정답 쪽에서 확인」 글을 「선생님과 확인」으로 바꾼다 — 정답 쪽이 없는 판이라 안내만 남으면 안 된다 */
-const STU_FIX = [[/Check the Answer Key at the back\./g, 'Check with your teacher.'], [/check yourself with the answer key at the back/gi, 'check your answers with your teacher'], [/④ 정답 확인/g, '④ 선생님과 확인'], [/체크? ?정답/g, '정답'], [/뒤쪽 정답으로 확인하세요\./g, '선생님과 함께 확인하세요.'], [/뒤쪽 정답으로 확인하고/g, '선생님과 확인하고'], [/Model answers are in the Answer Key\./g, 'Ask your teacher for the model answers.'], [/(?:the )?Answer Key(?: at the back)?/g, 'your teacher']];
-const stu = (h) => (STUDENT ? STU_FIX.reduce((x, [a, b]) => x.replace(a, b), h) : h);
 let final = blocks.map(([k, html]) => (k === 'toc' ? tocPage(starts) : html)).join('\n') + (REVIEW ? reviewSheet() : '');
 final = stu(final);
 
