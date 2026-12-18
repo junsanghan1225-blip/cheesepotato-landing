@@ -8109,6 +8109,18 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
 .wd-lay .wd-due { border-radius:8px; }
 /* 주제 · 게임 — 나란히 두 표 */
 .wd-two { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+/* 「단어 · 오늘」 한 줄 기둥(운영자 2026-12-18 「정신없어」) — 곁칸 없이 읽는 폭 760, 게임 → 주제를 위아래로 */
+.wd-lay.wd-calm { display:block; max-width:760px; }
+.wd-calm .wd-two { grid-template-columns:1fr; gap:6px; }
+.wd-calm .wd-sec-hd { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.wd-calm .wd-sec-hd .wd-gsrc { margin:0; }
+.wd-calm .wd-hgame span:not(.wd-n) { flex:1; }
+.wd-day-k2 { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.wd-day-path { font-weight:500; color:var(--ink-3); }
+.wd-day-path .wd-path-x { border:0; background:none; padding:0 0 0 6px; font:inherit; color:var(--ink-2); text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:0; }
+.wd-foot-links { margin:22px 0 0; font-size:13.5px; color:var(--ink-3); }
+.wd-foot-links a, .wd-foot-links button { color:var(--ink-2); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; border:0; background:none; padding:0; cursor:pointer; }
+.wd-x-ty { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
 .wd-two .wd-h3 { font-size:18px; margin:22px 0 8px; }
 .wd-two .wd-themes, .wd-two .wd-hgames { display:block; border-top:1px solid var(--ink); }
 .wd-two .wd-theme, .wd-two .wd-hgame { display:flex; flex-direction:row; align-items:center; gap:12px; width:100%; padding:11px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; transform:none !important; text-align:left; }
