@@ -364,7 +364,7 @@ const PT = () => PT_SETS[ptLevel] || PT_SETS.normal;
    번역이 다 들어오기 전에는 메뉴에 안 보인다(빈 사전이면 영어만 나와 헷갈린다). 미리 보기는 주소 끝에 ?i18n=all. */
 const LANGS = [['ko', '한국어', 'KO', 1], ['en', 'English', 'EN', 1], ['vi', 'Tiếng Việt', 'VI', 1], ['ja', '日本語', '日', 1], ['zh', '中文（简体）', '中', 1], ['id', 'Bahasa Indonesia', 'ID', 1], ['ne', 'नेपाली', 'NE', 1], ['my', 'မြန်မာ', 'MY', 1], ['ru', 'Русский', 'RU', 1], ['mn', 'Монгол', 'MN', 1], ['pt', 'Português', 'PT', 1], ['uz', 'Oʻzbekcha', 'UZ', 1]];   // 0 = 번역이 끝나기 전에는 메뉴에 안 보인다(?i18n=all 로만)
 const langShown = () => LANGS.filter((x) => x[3] || /[?&]i18n=all/.test(location.search));
-const I18N_URL = { vi: './i18n-vi.js?v=03b2269d', ja: './i18n-ja.js?v=03b2269d', zh: './i18n-zh.js?v=03b2269d', id: './i18n-id.js?v=03b2269d', ne: './i18n-ne.js?v=03b2269d', my: './i18n-my.js?v=03b2269d', ru: './i18n-ru.js?v=03b2269d', mn: './i18n-mn.js?v=03b2269d', pt: './i18n-pt.js?v=03b2269d', uz: './i18n-uz.js?v=03b2269d' };
+const I18N_URL = { vi: './i18n-vi.js?v=2fb17f07', ja: './i18n-ja.js?v=2fb17f07', zh: './i18n-zh.js?v=2fb17f07', id: './i18n-id.js?v=2fb17f07', ne: './i18n-ne.js?v=2fb17f07', my: './i18n-my.js?v=2fb17f07', ru: './i18n-ru.js?v=2fb17f07', mn: './i18n-mn.js?v=2fb17f07', pt: './i18n-pt.js?v=2fb17f07', uz: './i18n-uz.js?v=2fb17f07' };
 const trMemo = new Map();
 window.cpTr = (en) => {
   const L = window.cpI18n, s = String(en ?? '');
