@@ -8404,3 +8404,20 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
 .pdl-k.g { background:#9C6A3C; border-color:#8C5E33; color:#fff; } .pdl-k.y { background:#F2C14E; border-color:#E0A82E; color:#4A3300; } .pdl-k.x { background:#A8A29A; border-color:#9A948C; color:#fff; }
 .pdl-hbtn { border:1px solid var(--btn2-bd); border-style:solid; background:var(--btn2-bg); color:var(--ink); height:36px; font-weight:600; }
 @media (prefers-reduced-motion:reduce) { .wd-opt.right, .qz-choice.right, .wd-opt.wrong, .qz-choice.wrong { animation:none; } }
+
+/* ══ TOPIK 첫 화면 — 단어 「오늘」과 같은 틀(운영자 2026-12-18 「상위 4개를 Words 처럼 통일」 → 「TOPIK 부터」) ══════
+   허브 = 「오늘 풀 것」 카드(.wh-card) + 아이콘 칸 여섯(.wh-games) — 모양은 단어 화면 규칙을 그대로 쓴다.
+   TOPIK I · II 고르기 = 두꺼운 아래 테두리 누르는 칸(고른 칸은 잉크로 눌린 채), 곁칸 = 내 기록 · 책 */
+.tq-hub { margin:0 0 26px; }
+.tq-hub-t { margin:2px 0 0; font-size:30px; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+.tq-hub-m { margin:6px 0 0; font-size:14.5px; color:var(--ink-3); }
+.tq-hub-tiles { grid-template-columns:repeat(6, 1fr); margin-top:12px; }
+.tq-hub-tiles a.wh-game { text-decoration:none; }
+#learnView.topik-mode .tq-exam label { border:2px solid var(--line); border-bottom-width:5px; border-radius:12px; background:var(--surface); transition:transform .08s; }
+#learnView.topik-mode .tq-exam label:has(input:checked) { border:2px solid var(--ink); border-bottom-width:2px; transform:translateY(3px); background:var(--surface); }
+.tq-aside .wh-box { margin:0 0 12px; }
+.tq-recbox .wh-stats b { font-size:20px; }
+@media (max-width:700px) { .tq-hub-tiles { grid-template-columns:repeat(3, 1fr); } .tq-hub-t { font-size:24px; } }
+/* 갈래 처음 열 때 뜨는 안내 창의 단추 — 큰 주황 → 잉크(화면 틀 A · 주황은 진도 막대만) */
+.cg-go { background:var(--ink) !important; color:var(--bg) !important; border-radius:8px; height:44px; }
+.cg-go:hover { background:#000 !important; }
