@@ -160,7 +160,7 @@ function pdlEnter() {
       st.last = G.day;
       write(STATS_KEY, st);
     }
-    D.say?.(G.w.h);
+    // 끝나면 저절로 읽어 주던 목소리는 뺐다(운영자 2026-12-18 「목소리는 빼줘」) — 소리 단추로만
     D.track(win ? '오늘의감자들성공' : '오늘의감자들실패');
   }
   pdlSave(); pdlDraw();
