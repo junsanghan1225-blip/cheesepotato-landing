@@ -13,9 +13,18 @@
   document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => {
     const want = b.getAttribute('data-print');
     document.querySelectorAll('.lk-doc').forEach((d) => d.classList.toggle('on', d.getAttribute('data-doc') === want));
+    /* PDF 파일 이름 = 제목 — 인쇄하는 동안만 「치즈감자_레슨키트_38-5_숙제지」(운영자 2026-12-18 「파일 이름도 깔끔하게」) */
+    const id = (location.pathname.match(/lesson-kit\/([^/]+)/) || [])[1] || '';
+    const what = b.textContent.split('·')[0].replace(/인쇄|PDF|print/gi, '').replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim();
+    keepTitle = document.title;
+    document.title = ['치즈감자', '레슨키트', id, what].filter(Boolean).join('_');
     window.print();
   }));
-  window.addEventListener('afterprint', () => document.querySelectorAll('.lk-doc.on').forEach((d) => d.classList.remove('on')));
+  let keepTitle = null;
+  window.addEventListener('afterprint', () => {
+    document.querySelectorAll('.lk-doc.on').forEach((d) => d.classList.remove('on'));
+    if (keepTitle != null) { document.title = keepTitle; keepTitle = null; }
+  });
 
   if (!document.body.classList.contains('lk-slides')) return;
   const sl = [...document.querySelectorAll('.sl')];
