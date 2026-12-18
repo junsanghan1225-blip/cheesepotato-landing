@@ -15,7 +15,7 @@ for (const m of html.slice(start).matchAll(/<div\b|<\/div>/g)) {
   if (depth === 0) { end = start + m.index; break; }
 }
 const home = html.slice(start, end);
-const need = ['hmPaths', 'faq', 'hmMore', 'hmMe'];
+const need = ['hmPaths', 'faq', 'hmMore'];   // hmMe(내 길)는 2026-12-18 배우기 맨 위(#learnHub)로 옮겼다
 const out = need.filter((id) => html.includes(`id="${id}"`) && !home.includes(`id="${id}"`));
 if (out.length) { console.error(`첫 화면 덩어리가 #homeView 밖으로 빠졌다: ${out.join(', ')} — 위쪽 마크업에 </div> 가 남았는지 볼 것`); process.exit(1); }
 console.log(`layout: 이상 없음 — ${need.filter((id) => html.includes(`id="${id}"`)).join(' · ')} 모두 #homeView 안`);
