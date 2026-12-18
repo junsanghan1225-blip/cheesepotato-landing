@@ -1,0 +1,353 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 76,
+     "sessionsWithMetricPercentage": 5.26,
+     "sessionsWithoutMetricPercentage": 94.74,
+     "pagesViews": 5,
+     "subTotal": 9
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 76,
+     "sessionsWithMetricPercentage": 1.32,
+     "sessionsWithoutMetricPercentage": 98.68,
+     "pagesViews": 1,
+     "subTotal": 1
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 76,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 76,
+     "sessionsWithMetricPercentage": 9.21,
+     "sessionsWithoutMetricPercentage": 90.78999999999999,
+     "pagesViews": 14,
+     "subTotal": 14
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 76,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 76,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 49.52
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 76,
+     "totalBotSessionCount": 31,
+     "distinctUserCount": 64,
+     "pagesPerSessionPercentage": 1.5657894736842106
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 188,
+     "activeTime": 74
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "Chrome",
+     "sessionsCount": 26
+    },
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 16
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 9
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 9
+    },
+    {
+     "name": "YandexBrowser",
+     "sessionsCount": 8
+    },
+    {
+     "name": "Safari",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Other",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Firefox",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "PC",
+     "sessionsCount": 42
+    },
+    {
+     "name": "Mobile",
+     "sessionsCount": 27
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 7
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "IOS",
+     "sessionsCount": 28
+    },
+    {
+     "name": "Windows",
+     "sessionsCount": 24
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 16
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Linux",
+     "sessionsCount": 2
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "United States",
+     "sessionsCount": 29
+    },
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 13
+    },
+    {
+     "name": "Malaysia",
+     "sessionsCount": 6
+    },
+    {
+     "name": "United Kingdom",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Germany",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Japan",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Sweden",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Uzbekistan",
+     "sessionsCount": 2
+    },
+    {
+     "name": "China",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Hong Kong",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 24
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 18
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Free Korean Worksheets (Printable PDF) | CheesePotato",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Korean Grammar Worksheet: V-는 데 걸리다/들다 — Printable | CheesePotato",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Opening a Korean Bank Account: Application Forms, ARC Rules, and Limit Accounts | CheesePotato Blog",
+     "sessionsCount": 3
+    },
+    {
+     "name": "TOPIK 준비 글 | 치즈감자 블로그",
+     "sessionsCount": 3
+    },
+    {
+     "name": "꾀하다 영어로 · 뜻 — \"to seek\" (kkoehada) meaning in Korean",
+     "sessionsCount": 3
+    },
+    {
+     "name": "벌리다 영어로 · 뜻 — \"open\" (beollida) meaning in Korean",
+     "sessionsCount": 3
+    },
+    {
+     "name": "안다 영어로 · 뜻 — \"embrace\" (anda) meaning in Korean",
+     "sessionsCount": 3
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 18
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 10
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 6
+    },
+    {
+     "name": "chatgpt.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "yandex.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "duckduckgo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.ecosia.org",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 24
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 18
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 6
+    },
+    {
+     "url": "https://everykoreans.com/blog/cat/topik.html",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/blog/korean-bank-account-form-english.html",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EA%BE%80%ED%95%98%EB%8B%A4.html",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%B2%8C%EB%A6%AC%EB%8B%A4.html",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%95%88%EB%8B%A4.html",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%B2%A0.html",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/worksheet/43-2.html",
+     "visitsCount": 3
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
