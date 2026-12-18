@@ -1158,7 +1158,7 @@ export function wordsInit(D) {
     const m = run.match;
     const secs = ((m.end || Date.now()) - m.t0) / 1000;
     const head = `<div class="wd-study-hd"><button type="button" class="wd-x" data-act="quit" aria-label="${esc(t('그만하기', 'Quit'))}">✕</button>
-      ${bar(m.gone.size / 2, m.pick.length)}<span class="wd-n" id="wdTimer">${secs.toFixed(1)}${esc(t('초', 's'))}</span></div>`;
+      ${bar(m.gone.size / 2, m.pick.length)}<span class="wm-stat">${esc(t(`짝 ${m.gone.size / 2} / ${m.pick.length}`, `${m.gone.size / 2} / ${m.pick.length} pairs`))}</span><span class="wm-stat" id="wdTimer">${ico('timer')}<b>${secs.toFixed(1)}${esc(t('초', 's'))}</b></span></div>`;
     if (m.end) {
       const key = 'cp-words-match-best';
       let best = null;
@@ -1172,9 +1172,14 @@ export function wordsInit(D) {
           <button type="button" class="wd-btn ghost" data-tab="home">${esc(t('오늘 화면으로', 'Back to Today'))}</button>
         </div></div>`;
     }
-    return head + `<p class="wd-lead wd-center">${esc(t('낱말과 뜻을 짝지어 누르세요', 'Tap a word, then its meaning'))}</p>
-      <div class="wd-match">${m.tiles.map((x, i) => m.gone.has(i) ? '<span class="wd-tile gone"></span>'
-        : `<button type="button" class="wd-tile${x.ko ? ' ko' : ''}${m.sel === i ? ' sel' : ''}${m.bad && m.bad.includes(i) ? ' bad' : ''}" data-act="tile" data-i="${i}">${esc(x.text)}</button>`).join('')}</div>`;
+    /* 두 줄(낱말 | 뜻)로 나눠 보인다 — 단어 앱의 짝 맞추기처럼(운영자 2026-12-18 「여기도 다시」). 섞인 12칸 격자는 어디가 낱말이고 어디가 뜻인지 한 번 더 봐야 했다.
+       맞춘 칸은 사라지지 않고 흐려지며 ✓ — 칸이 빠지면 나머지가 움직여 헷갈렸다. 칸 번호(data-i)는 그대로라 누르는 셈은 같다. */
+    const tile = (x, i) => m.gone.has(i)
+      ? `<span class="wm-tile${x.ko ? ' ko' : ''} done">${ico('check')}<span>${esc(x.text)}</span></span>`
+      : `<button type="button" class="wm-tile${x.ko ? ' ko' : ''}${m.sel === i ? ' sel' : ''}${m.bad && m.bad.includes(i) ? ' bad' : ''}" data-act="tile" data-i="${i}">${esc(x.text)}</button>`;
+    const col = (ko) => m.tiles.map((x, i) => [x, i]).filter(([x]) => !!x.ko === ko).map(([x, i]) => tile(x, i)).join('');
+    return head + `<p class="wm-lead">${esc(t('낱말을 누르고, 맞는 뜻을 누르세요', 'Tap a word, then its meaning'))}</p>
+      <div class="wm-cols"><div class="wm-col"><span class="wm-h">${esc(t('낱말', 'Korean'))}</span>${col(true)}</div><div class="wm-col"><span class="wm-h">${esc(t('뜻', 'Meaning'))}</span>${col(false)}</div></div>`;
   }
   function tapTile(i) {
     const m = run.match;
@@ -1533,7 +1538,7 @@ export function wordsInit(D) {
     clearInterval(tick);
     if (run?.match && !run.match.end && view.tab === 'study') {
       tick = setInterval(() => {
-        const el = root.querySelector('#wdTimer');
+        const el = root.querySelector('#wdTimer b') || root.querySelector('#wdTimer');   // 시계 아이콘은 두고 숫자만 바꾼다
         if (!el || !run?.match || run.match.end) return clearInterval(tick);
         el.textContent = ((Date.now() - run.match.t0) / 1000).toFixed(1) + t('초', 's');
       }, 200);
