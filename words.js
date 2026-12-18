@@ -521,7 +521,17 @@ export function wordsInit(D) {
     const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
     const cap = caps().rev && d.length > caps().rev ? caps().rev : d.length;
     const goTx = caps().add && newToday() >= caps().add ? t('더 외우기', 'Keep going') : got ? t(`이어서 · ${ws.length - got}개 남음`, `Continue · ${ws.length - got} left`) : t(`오늘 ${ws.length}개 시작`, `Start today’s ${ws.length}`);
-    return `<div class="wd-today wd-lay wh">
+    /* PC 오른쪽 곁칸(운영자 2026-12-18 「옆이 너무 빈다」): 내 기록(외운 낱말 · 연속 · 오늘 푼 수 + 이번 주 막대) · 단어 워크북 · 팟캐스트. 폰은 아래로 */
+    const now = today(), wk = Array.from({ length: 7 }, (_, i) => now - 6 + i), wkMax = Math.max(1, ...wk.map((x) => S.days[x] || 0));
+    const gotAll = VOCAB.filter((x) => learned(idOf(x))).length;
+    const side = `<aside class="wh-side wd-aside">
+      <section class="wh-box"><div class="wh-box-h">${ico('trophy')}<b>${esc(t('내 기록', 'My progress'))}</b><button type="button" class="wh-link" data-tab="stats">${esc(t('자세히', 'More'))}</button></div>
+        <div class="wh-stats"><div><b>${gotAll.toLocaleString()}</b><span>${esc(t('외운 낱말', 'Learned'))}</span></div><div><b>${streak()}</b><span>${esc(t('연속 일수', 'Day streak'))}</span></div><div><b>${S.days[now] || 0}</b><span>${esc(t('오늘 푼 수', 'Today'))}</span></div></div>
+        <div class="wh-week" aria-label="${esc(t('최근 7일', 'Last 7 days'))}">${wk.map((x) => `<span title="${dayStr(x)} · ${S.days[x] || 0}"><i style="height:${Math.max(4, Math.round(((S.days[x] || 0) / wkMax) * 100))}%"${x === now ? ' class="on"' : ''}></i></span>`).join('')}</div><p class="wh-week-k">${esc(t('최근 7일 · 푼 문제 수', 'Last 7 days · answers'))}</p></section>
+      ${D.bookBox ? `<div class="wh-books">${D.bookBox(['topik1-vocab', 'topik2-vocab-1000'], 'words', t('단어 워크북', 'Vocabulary workbooks'))}</div>` : ''}
+      <button type="button" class="wh-box wh-pod" data-tab="pod"><span class="wh-ic" aria-hidden="true">${ico('play')}</span><span><b>${esc(t('팟캐스트', 'Podcast'))}</b><small>${esc(t('듣기로 낱말 익히기', 'Learn words by listening'))}</small></span></button>
+    </aside>`;
+    return `<div class="wd-today wd-lay wh"><div class="wh-main">
       ${d.length ? `<button type="button" class="wh-due" data-act="review"><span class="wh-ic" aria-hidden="true">${ico('flip')}</span><span class="wh-due-n">${cap}</span><span class="wh-due-t"><b>${esc(t('복습할 낱말', 'Words to review'))}</b><small>${esc(t('잊기 전에 먼저', 'Before they fade'))}</small></span><span class="wh-due-go">${esc(t('복습', 'Review'))} ${ico('arrow')}</span></button>` : ''}
       ${w ? `<section class="wh-card">
         <div class="wh-top"><span class="wh-k">${ico('card')}${esc(t('오늘의 낱말', 'Today’s words'))}</span><span class="wh-bar"><i style="width:${pct(got, ws.length)}%"></i></span><span class="wh-cnt">${got} / ${ws.length}</span></div>
@@ -539,8 +549,7 @@ export function wordsInit(D) {
         const g = l.filter((x) => learned(idOf(x))).length;
         return `<button type="button" class="wh-topic" data-act="topic" data-topic="${esc(tp.id)}" title="${esc(t(`${l.length}개`, `${l.length} words`))}"><span class="wh-ic" aria-hidden="true">${look(tp.id)[0]}</span><b>${esc(t(tp.ko, tp.en))}</b><span class="wh-bar"><i style="width:${pct(g, l.length)}%"></i></span></button>`;
       }).join('')}</div>
-      <p class="wh-more"><a href="/shop/topik1-vocab/">${ico('book')}${esc(t('TOPIK I 단어 워크북', 'TOPIK I vocabulary workbook'))}</a><a href="/shop/topik2-vocab-1000/">${ico('book')}${esc(t('TOPIK II 단어 워크북', 'TOPIK II vocabulary workbook'))}</a><button type="button" data-tab="pod">${ico('play')}${esc(t('팟캐스트', 'Podcast'))}</button></p>
-    </div>`;
+    </div>${side}</div>`;
   }
   /* 게임으로 공부(운영자 2026-10-07 「밑에 게임 학습도 — 학습하고 있는 단어로 바로」): 오늘 외우는 세션 낱말로 바로 판을 연다.
      블록 쌓기 · 스피드 퀴즈는 제 화면(레벨 낱말 · 내 단어장)으로 간다. */

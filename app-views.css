@@ -8123,7 +8123,22 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
 .wd-x-ty { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
 /* 「단어 · 오늘」 v3 — 단어 앱처럼 글을 줄이고 모양으로(운영자 2026-12-18 「글만 너무 많다 · 사전 웹사이트나 앱 참고」 → 「다시」).
    복습 = 숫자 하나 크게, 오늘의 낱말 = 카드 한 장, 게임 · 주제 = 아이콘 칸. 색은 잉크 · 회색, 주황은 진도 막대만 */
-.wd-lay.wh { display:block; max-width:760px; }
+.wd-lay.wh { display:grid; grid-template-columns:minmax(0,1fr) 300px; column-gap:36px; align-items:start; max-width:none; }
+.wh-main { min-width:0; }
+/* 오른쪽 곁칸 — 내 기록 · 워크북 · 팟캐스트(운영자 2026-12-18 「옆이 너무 빈다」) */
+.wh-side { display:flex; flex-direction:column; gap:12px; }
+.wh-box { display:block; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.wh-box-h { display:flex; align-items:center; gap:8px; margin-bottom:12px; } .wh-box-h b { flex:1; font-size:14.5px; } .wh-box-h .wd-i { width:18px; height:18px; }
+.wh-stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+.wh-stats div { display:flex; flex-direction:column; gap:2px; } .wh-stats b { font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; } .wh-stats span { font-size:12px; color:var(--ink-3); }
+.wh-week { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; height:44px; margin-top:14px; align-items:end; }
+.wh-week span { height:100%; display:flex; align-items:flex-end; } .wh-week i { display:block; width:100%; border-radius:3px; background:var(--line); } .wh-week i.on { background:var(--orange); }
+.wh-week-k { margin:6px 0 0; font-size:11.5px; color:var(--ink-3); }
+.wh-side .wh-books > * { margin:0 !important; }
+.wh-pod { display:flex; align-items:center; gap:12px; width:100%; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.wh-pod span:last-child { display:flex; flex-direction:column; gap:2px; } .wh-pod b { font-size:14.5px; } .wh-pod small { font-size:12.5px; color:var(--ink-3); }
+.wh-pod:hover { border-color:var(--ink); }
+@media (max-width:980px) { .wd-lay.wh { display:block; } .wh-side { position:static; margin-top:28px; } }
 .wh-due { display:flex; align-items:center; gap:14px; width:100%; margin:0 0 14px; padding:14px 18px; border:1px solid var(--ink); border-radius:10px; background:var(--surface); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
 .wh-due-n { font-size:30px; font-weight:800; line-height:1; min-width:36px; }
 .wh-due-t { flex:1; display:flex; flex-direction:column; gap:2px; } .wh-due-t b { font-size:15px; } .wh-due-t small { font-size:13px; color:var(--ink-3); }
