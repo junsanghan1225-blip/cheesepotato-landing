@@ -131,11 +131,65 @@ function shopPage() {
   const singles = anySingle
     ? `<div class="box shop-list">\n${sheets.map((w) => `  <div class="shop-row"><span class="shop-lv">${esc(w.level)}</span><span class="shop-t"><a href="/${w.id}-worksheet/">${esc(w.title.en)}</a><small>${esc(w.title.ko)}</small></span>${SHOP.singles?.[w.id] ? buy(SHOP.singles[w.id], SHOP.singlePrice, 'PDF') : soon}</div>`).join('\n')}\n</div>`
     : '';
-  return head(`${pub.en} — Korean Books & Worksheet Shop`, 'Korean workbooks, TOPIK practice books and printable worksheet PDFs with answer keys — made by a Korean teacher.', '/shop/', SHOP_CSS) +
-`${shopHead()}
-<h1 id="books">Books</h1>
-<p>책 · original Korean workbooks and TOPIK practice books. TOPIK questions are newly written in the official format — not past papers. These books are independent study aids and are not operated, endorsed or certified by NIIED or the TOPIK Center.</p>
-${books}
+  /* 상위 4개 통일(운영자 2026-12-18 「Words 처럼 다 통일」): 단어 「오늘」 틀 — 짧은 제목 · 탭 · 왼쪽 큰 카드 한 장 + 누르는 칸 격자 · 오른쪽 곁칸.
+     탭은 라디오 + CSS 로 고른다(스크립트 없이 — CSP). 위 books(옛 격자)는 쓰지 않는다 */
+  void books;
+  const onBooks = (SHOP.series || []).flatMap((g) => g.books.map((id) => SHOP.books.find((k) => k.id === id)).filter((k) => k && k.status === 'on').map((k) => ({ k, g })));
+  const groups = (SHOP.series || []).map((g) => ({ g, n: onBooks.filter((x) => x.g === g).length })).filter((x) => x.n);
+  const feat = onBooks[0];
+  const px = (k) => `<span data-px="${esc(k.price)}">$${esc(k.price)}</span>`;
+  const tile = ({ k, g }) => `<a class="bs-item${feat && k === feat.k ? ' bs-dup' : ''}" data-s="${esc(g.id)}" href="/shop/${k.id}/"><span class="bs-cv">${k.coverImg ? `<img src="${esc(k.coverImg)}" alt="${esc(k.title.ko)} — ${esc(k.title.en)}" width="700" height="995" loading="lazy">` : cover(k)}</span><b>${esc(k.title.en)}</b><small>${esc(k.title.ko)}</small><span class="bs-px">${px(k)} · PDF</span></a>`;
+  const tabCss = groups.map(({ g }) => `#bs-${g.id}:checked~.bs-tabs label[for=bs-${g.id}]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}#bs-${g.id}:checked~.bs-lay .bs-item:not([data-s=${g.id}]){display:none}`).join('');
+  const featHtml = feat ? `<div class="bs-feat"><a class="bs-fcv" href="/shop/${feat.k.id}/"><img src="${esc(feat.k.coverImg)}" alt="${esc(feat.k.title.ko)}" width="700" height="995"></a><div class="bs-fb"><span class="bs-k">${esc(feat.g.title.en)}</span><h2>${esc(feat.k.title.en)}</h2><p class="bs-ko">${esc(feat.k.title.ko)}</p><p>${esc(feat.k.about?.en || '')}</p><p class="bs-fpx">${px(feat.k)} <small>PDF · ${esc(String(feat.k.sample?.pages || ''))}${feat.k.sample?.pages ? '-page free sample' : ''}</small></p><div class="bs-btns"><a class="bs-go" href="/shop/${feat.k.id}/" data-ev="책클릭" data-ev-from="상점-대표">See the book</a>${feat.k.sample ? `<a class="bs-sub" href="/shop/${feat.k.id}/#sample" data-ev="책클릭" data-ev-from="상점-대표샘플">Free sample</a>` : ''}</div></div></div>` : '';
+  const IC = {
+    gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg>',
+    sheet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>',
+    card: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>',
+  };
+  const side = `<aside class="bs-side">
+<div class="bs-box"><h3>${IC.gift}Try before you buy</h3><p>Every book has a free sample PDF — open a book and press <b>Free sample</b>.</p><a class="bs-ln" href="/worksheets/">${IC.sheet}<span>Free worksheets<small>무료 학습지 · print with answer keys</small></span></a></div>
+<div class="bs-box"><h3>${IC.card}How buying works</h3><ol class="bs-steps"><li>Pay with Polar, our payment partner.</li><li>The PDF downloads right away.</li><li>A copy arrives by email.</li></ol><p class="bs-sm"><a href="/refund.html">Refunds</a> · <a href="/terms.html">Terms</a></p></div>
+<p class="bs-note">TOPIK questions are newly written in the official format — not past papers. Independent study aids, not operated or endorsed by NIIED or the TOPIK Center.</p>
+</aside>`;
+  const shopBody = `<div class="bs">
+${groups.length > 1 ? `<input type="radio" name="bs" id="bs-all" class="bs-r" checked>${groups.map(({ g }) => `<input type="radio" name="bs" id="bs-${esc(g.id)}" class="bs-r">`).join('')}
+<div class="bs-tabs"><label for="bs-all">All <i>${onBooks.length}</i></label>${groups.map(({ g, n }) => `<label for="bs-${esc(g.id)}">${esc(g.title.en.replace(/ Series$/, ''))} <i>${n}</i></label>`).join('')}</div>` : ''}
+<div class="bs-lay"><div class="bs-main">
+${featHtml}
+<div class="bs-grid">
+${onBooks.map(tile).join('\n')}
+</div>
+</div>
+${side}</div></div>`;
+  const BS_CSS = `<style>
+.bs-hd{margin-top:-24px}.bs-hd h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 4px}.bs-hd h1 small{font-size:20px;color:var(--ink-3);font-weight:600;margin-left:8px}.bs-hd p{margin:0 0 18px;color:var(--ink-3)}
+.bs-r{position:absolute;opacity:0;pointer-events:none}
+.bs-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.bs-tabs label{cursor:pointer;padding:9px 14px;border:2px solid var(--line);border-radius:8px;font-weight:700;font-size:14.5px;background:var(--tint)}.bs-tabs label i{font-style:normal;color:var(--ink-3);font-weight:600;margin-left:4px}
+#bs-all:checked~.bs-tabs label[for=bs-all]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}
+.bs-r:not(#bs-all):checked~.bs-lay .bs-feat{display:none}#bs-all:checked~.bs-lay .bs-dup{display:none}
+${tabCss}
+.bs-lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.bs-feat{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:20px;border:2px solid var(--ink);border-bottom-width:5px;border-radius:12px;background:var(--surface,#fff);margin:0 0 22px}
+.bs-fcv img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.bs-k{font-size:12.5px;font-weight:700;color:var(--ink-3)}.bs-fb h2{font-size:24px;line-height:1.25;margin:4px 0 2px;border:0;padding:0}.bs-ko{margin:0 0 8px;color:var(--ink-3)}.bs-fb p{margin:0 0 8px;font-size:14.5px;line-height:1.55}
+.bs-fpx{font-size:22px;font-weight:800}.bs-fpx small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:4px}
+.bs-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bs-go,.bs-sub{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none}.bs-go{background:var(--ink);color:var(--bg,#F2EEE4)}.bs-sub{border:2px solid var(--ink);border-bottom-width:4px;color:var(--ink);background:var(--surface,#fff)}
+.bs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bs-item{display:flex;flex-direction:column;padding:10px 10px 12px;border:2px solid var(--line);border-bottom-width:5px;border-radius:10px;background:var(--surface,#fff);color:var(--ink);text-decoration:none;transition:transform .08s}
+.bs-item:hover{border-color:var(--ink)}.bs-item:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.bs-cv{display:block;margin:0 0 10px}.bs-cv img{display:block;width:100%;height:auto;aspect-ratio:700/995;object-fit:cover;border-radius:5px;border:1px solid var(--line)}
+.bs-item b{font-size:14px;line-height:1.35}.bs-item small{font-size:12.5px;color:var(--ink-3);margin:2px 0 8px;line-height:1.4}.bs-px{margin-top:auto;font-size:13px;font-weight:700}
+.bs-side{display:grid;gap:14px}.bs-box{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff)}
+.bs-box h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15.5px}.bs-box svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.bs-box p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.bs-ln{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.bs-ln:hover{border-color:var(--ink)}.bs-ln small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-3)}
+.bs-steps{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.7}.bs-steps li::marker{color:var(--ink-3);font-weight:700}.bs-sm{font-size:13px!important}.bs-sm a{color:var(--ink)}.bs-note{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-3)}
+@media(max-width:900px){.bs-lay{grid-template-columns:minmax(0,1fr)}.bs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.bs-hd h1{font-size:30px}.bs-feat{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}.bs-fb h2{font-size:18px}.bs-fb p:not(.bs-ko):not(.bs-fpx){display:none}.bs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bs-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.bs-tabs label{flex:none;padding:8px 11px;font-size:13.5px}}
+</style>
+`;
+  return head(`${pub.en} — Korean Books & Worksheet Shop`, 'Korean workbooks, TOPIK practice books and printable worksheet PDFs with answer keys — made by a Korean teacher.', '/shop/', SHOP_CSS + BS_CSS) +
+`<div class="bs-hd" id="books"><h1>Books <small>책</small></h1><p>Korean workbooks and TOPIK practice books by a Korean teacher — PDF, with answer keys.</p></div>
+${shopBody}
 ${bundlesHtml()}${onPacks.length || anySingle ? `<details class="shop-later"><summary><span>Worksheet packs &amp; single sheets · 학습지 묶음 · 낱장</span></summary>
 ${onPacks.length ? `<h2 id="packs">Worksheet packs · 학습지 묶음</h2>
 <p>Every worksheet stays free to use on the site — the packs are clean print-ready PDFs you keep.</p>
@@ -143,7 +197,7 @@ ${packs}` : ''}
 ${anySingle ? `<h2 id="singles">Single worksheets · 낱장</h2>
 ${singles}` : ''}
 </details>` : ''}
-${shopFoot}<script src="/sale.js" defer></script>` + foot;
+<script src="/sale.js" defer></script>` + foot;
 }
 /* Yes24 식 책 쪽(운영자 2026-10-18 「판매페이지 · 미리보기 · 책소개」) — shop.json 책에 page 가 있으면 소개 · 특징 · 미리보기 · 저자 · 책 정보 · 자주 묻는 질문을 더 보여 준다. 미리보기 그림은 assets/books/<id>/pv-N.jpg, 크게 보기는 CSS :target(스크립트 없음). */
 /* ── 책 상세 쪽(/shop/<id>/) — 예스24 · 교보문고 식 정보 + 마케팅 랜딩 요소(운영자 2026-10-27 「시안 C 에 B 의 색 있는 윗부분을 섞어서」) ──
