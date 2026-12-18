@@ -1207,7 +1207,6 @@ export function wordsInit(D) {
     const a = m.tiles[m.sel], b = m.tiles[i];
     if (a.k === b.k && a.ko !== b.ko) {
       m.gone.add(m.sel); m.gone.add(i); m.just = [m.sel, i];   // 방금 맞춘 두 칸 — 한 번만 「톡」 튀는 움직임
-      if ((a.ko ? a : b).text) sayWord((a.ko ? a : b).text);
     } else { m.miss++; m.bad = [m.sel, i]; }
     m.sel = -1;
     if (m.gone.size === m.tiles.length) {
@@ -1272,8 +1271,8 @@ export function wordsInit(D) {
     }
     /* 받아쓰기는 뜻 대신 소리가 문제다 — 뜻은 답한 뒤에 보인다. */
     const q = c.dict
-      ? `<div class="wd-q"><button type="button" class="wd-listen" data-say="${esc(w.h)}" aria-label="${esc(t('다시 듣기', 'Play again'))}">${icon}</button>
-          <span class="wd-pos">${fb ? esc(mean(w)) : esc(t('듣고 한국어로 쓰세요 · 눌러서 다시 듣기', 'Listen and type it in Korean · tap to replay'))}</span></div>`
+      ? `<div class="wd-q"><button type="button" class="wd-listen" data-say="${esc(w.h)}" aria-label="${esc(t('듣기', 'Play'))}">${icon}</button>
+          <span class="wd-pos">${fb ? esc(mean(w)) : esc(t('소리 단추를 눌러 듣고, 한국어로 쓰세요', 'Tap to listen, then type it in Korean'))}</span></div>`
       : `<div class="wd-q"><b class="wd-big wd-big-en">${esc(mean(w))}</b><span class="wd-pos">${esc(w.p || '')}${w.e !== mean(w) ? ' · ' + esc(w.e) : ''}</span></div>`;
     return head + q + `
 <form class="wd-type" data-act="type">
@@ -1352,7 +1351,9 @@ export function wordsInit(D) {
     run.res[id] = run.res[id] === 'no' || !ok ? 'no' : 'know';
   }
   function testGrade() { for (const [id, how] of Object.entries(run.res)) grade(id, how); }
-  function sayIf(w) { if (run.dir === 'ko' || run.mode !== 'card') sayWord(w.h); }
+  /* 저절로 나오는 목소리는 뺐다(운영자 2026-12-18 「목소리는 빼줘 · 소리 나는 건」) — 소리는 소리 단추를 누를 때만.
+     카드 뒤집기 · 맞힘 · 짝 맞춤 · 받아쓰기 첫 문제 · 표현 퀴즈 답에서 읽어 주던 것을 모두 끔 */
+  function sayIf() {}
   function answerType(said) {
     const c = run.cur;
     if (!c || run.fb) return;
@@ -1365,7 +1366,6 @@ export function wordsInit(D) {
     if (c.test) testMark(c, ok);
     else if (!ok) { c.miss++; run.q.splice(Math.min(3, run.q.length), 0, c); }
     else finishWord(c);
-    sayWord(c.w.h);
     draw();
   }
   function nextAfterFb() {
@@ -1550,8 +1550,7 @@ export function wordsInit(D) {
     if (hadFocus) { const q = root.querySelector('#wdQ'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (e) {} }
     const ty = root.querySelector('#wdType');
     if (ty && !ty.disabled) ty.focus();
-    /* 받아쓰기 문제는 나오자마자 한 번 들려준다. */
-    if (run?.cur?.dict && !run.cur.played && !run.fb) { run.cur.played = true; sayWord(run.cur.w.h); }
+    // 받아쓰기도 저절로 읽지 않는다 — 큰 소리 단추를 눌러 듣는다(운영자 2026-12-18 「목소리는 빼줘」)
     /* 짝 맞추기 시계 — 판 전체를 다시 그리지 않고 숫자만 바꾼다. */
     clearInterval(tick);
     if (run?.match && !run.match.end && view.tab === 'study') {
@@ -1657,7 +1656,7 @@ export function wordsInit(D) {
     if (act === 'xone') { const xi = xById(a.dataset.k); if (xi) xs.ty = xi.ty; view = { tab: 'xone', id: a.dataset.k }; mark('expr/' + a.dataset.k); D.track('표현보기'); draw(); return window.scrollTo?.(0, 0); }
     if (act === 'xquiz') { xQuizStart(); view = { tab: 'expr' }; return draw(); }
     if (act === 'xqend') { xs.quiz = null; return draw(); }
-    if (act === 'xans') { const Q = xs.quiz; if (!Q || Q.picked != null) return; Q.picked = +a.dataset.k; const q = Q.qs[Q.i]; if (q.opts[Q.picked] === q.x) Q.right++; else Q.miss.push(q.x); D.say(q.x.h); return draw(); }
+    if (act === 'xans') { const Q = xs.quiz; if (!Q || Q.picked != null) return; Q.picked = +a.dataset.k; const q = Q.qs[Q.i]; if (q.opts[Q.picked] === q.x) Q.right++; else Q.miss.push(q.x); return draw(); }
     if (act === 'xnext') { const Q = xs.quiz; if (Q) { Q.i++; Q.picked = null; } return draw(); }
     if (act === 'xsave') { const x = xById(a.dataset.k); if (x) D.saveWords([{ word: x.h, meaning: x.en, tag: x.ty === 'idiom4' ? '사자성어' : x.ty === 'proverb' ? '속담' : '관용 표현', vocab_id: x.id, source: 'expr' }], a); return; }
     if (act === 'hgame') {

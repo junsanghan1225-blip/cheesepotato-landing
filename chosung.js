@@ -166,7 +166,7 @@ function chsReveal(ok, ans) {
     G.score += pts; G.right++; sfx.ok();
   } else { G.missed.push(w); sfx.out(); }
   G.log.push({ w, ok });
-  D.say?.(w.h);
+  // 저절로 읽어 주던 목소리는 뺐다(운영자 2026-12-18 「목소리는 빼줘」) — 듣고 싶으면 결과 칸의 소리 단추
   const other = ok && ans !== w.h;
   $('chsRes').innerHTML = `${ok ? `<p class="chs-ok">${esc(t(`정답! +${pts}`, `Correct! +${pts}`))}</p>` : `<p class="chs-no">${esc(t('아쉬워요', 'So close'))}</p>`}
     ${other ? `<p class="chs-other">${esc(t(`「${ans}」도 정답 — 원래 답은`, `“${ans}” works too — the planned word was`))}</p>` : ''}
