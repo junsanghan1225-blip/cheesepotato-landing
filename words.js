@@ -482,8 +482,10 @@ export function wordsInit(D) {
       </nav>
     </div>
     <div class="wd-body" id="wdBody">${body}</div>
-    <p class="wd-src">${esc(t('어휘 급수: 국립국어원 「국제 통용 한국어 표준 교육과정」(공공누리 1유형) · 뜻풀이 일부: 국립국어원 한국어기초사전(CC BY-SA 2.0 KR) · 예문: 치즈감자',
-      'Word levels: National Institute of Korean Language, International Standard Curriculum (KOGL Type 1) · some definitions: Basic Korean Dictionary (CC BY-SA 2.0 KR) · examples: Cheesepotato'))}</p>`;
+    ${/* 출처 줄은 「기록」 탭 맨 아래에만(운영자 2026-12-18 「다른 데 놔 · 정신없어」) — 모든 단어 화면 본문 밑에 떠 있었다.
+         출처는 꼬리말(한국어기초사전 CC BY-SA)과 「사용한 오픈소스」 쪽(notices.html — 교육과정 공공누리 1유형)에 그대로 있다. */
+    view.tab === 'stats' ? `<p class="wd-src">${esc(t('어휘 급수: 국립국어원 「국제 통용 한국어 표준 교육과정」(공공누리 1유형) · 뜻풀이 일부: 국립국어원 한국어기초사전(CC BY-SA 2.0 KR) · 예문: 치즈감자',
+      'Word levels: National Institute of Korean Language, International Standard Curriculum (KOGL Type 1) · some definitions: Basic Korean Dictionary (CC BY-SA 2.0 KR) · examples: Cheesepotato'))}</p>` : ''}`;
   }
   const bar = (n, of) => `<span class="wd-bar"><i style="width:${of ? Math.round((n / of) * 100) : 0}%"></i></span>`;
   const wordRow = (w, extra = '') =>
@@ -1157,8 +1159,10 @@ export function wordsInit(D) {
   function drawMatch() {
     const m = run.match;
     const secs = ((m.end || Date.now()) - m.t0) / 1000;
-    const head = `<div class="wd-study-hd"><button type="button" class="wd-x" data-act="quit" aria-label="${esc(t('그만하기', 'Quit'))}">✕</button>
-      ${bar(m.gone.size / 2, m.pick.length)}<span class="wm-stat">${esc(t(`짝 ${m.gone.size / 2} / ${m.pick.length}`, `${m.gone.size / 2} / ${m.pick.length} pairs`))}</span><span class="wm-stat" id="wdTimer">${ico('timer')}<b>${secs.toFixed(1)}${esc(t('초', 's'))}</b></span></div>`;
+    /* 머리 — 짝 점(맞춘 만큼 채움) · 큰 시계 칩. 막대 대신 점이라 「몇 개 남았나」가 바로 보인다(퀴즐릿 매치 · 듀오링고 짝 맞추기 참고) */
+    const head = `<div class="wd-study-hd wm-hd"><button type="button" class="wd-x" data-act="quit" aria-label="${esc(t('그만하기', 'Quit'))}">✕</button>
+      <span class="wm-dots" aria-label="${esc(t(`짝 ${m.gone.size / 2} / ${m.pick.length}`, `${m.gone.size / 2} of ${m.pick.length} pairs`))}">${m.pick.map((_, j) => `<i class="${j < m.gone.size / 2 ? 'on' : ''}"></i>`).join('')}</span>
+      <span class="wm-clock" id="wdTimer">${ico('timer')}<b>${secs.toFixed(1)}${esc(t('초', 's'))}</b></span></div>`;
     if (m.end) {
       const key = 'cp-words-match-best';
       let best = null;
@@ -1174,21 +1178,35 @@ export function wordsInit(D) {
     }
     /* 두 줄(낱말 | 뜻)로 나눠 보인다 — 단어 앱의 짝 맞추기처럼(운영자 2026-12-18 「여기도 다시」). 섞인 12칸 격자는 어디가 낱말이고 어디가 뜻인지 한 번 더 봐야 했다.
        맞춘 칸은 사라지지 않고 흐려지며 ✓ — 칸이 빠지면 나머지가 움직여 헷갈렸다. 칸 번호(data-i)는 그대로라 누르는 셈은 같다. */
-    const tile = (x, i) => m.gone.has(i)
-      ? `<span class="wm-tile${x.ko ? ' ko' : ''} done">${ico('check')}<span>${esc(x.text)}</span></span>`
-      : `<button type="button" class="wm-tile${x.ko ? ' ko' : ''}${m.sel === i ? ' sel' : ''}${m.bad && m.bad.includes(i) ? ' bad' : ''}" data-act="tile" data-i="${i}">${esc(x.text)}</button>`;
-    const col = (ko) => m.tiles.map((x, i) => [x, i]).filter(([x]) => !!x.ko === ko).map(([x, i]) => tile(x, i)).join('');
-    return head + `<p class="wm-lead">${esc(t('낱말을 누르고, 맞는 뜻을 누르세요', 'Tap a word, then its meaning'))}</p>
-      <div class="wm-cols"><div class="wm-col"><span class="wm-h">${esc(t('낱말', 'Korean'))}</span>${col(true)}</div><div class="wm-col"><span class="wm-h">${esc(t('뜻', 'Meaning'))}</span>${col(false)}</div></div>`;
+    /* 정사각형 칸(운영자 「깔끔하고 정사각형 · 재미있게」 · 「다른 사이트 참고」): 누르면 쑥 들어가는 두꺼운 아래 테두리(듀오링고식 버튼),
+       맞추면 초록으로 한 번 「톡」 → 흐린 칸 + ✓, 틀리면 빨갛게 흔들기. 칸 구석에 자판 글자(낱말 1~6 · 뜻 A~F) — 자판으로도 논다. */
+    const keyOf = (ko, n) => (ko ? String(n + 1) : 'ABCDEFGH'[n]);
+    const tile = (x, i, n) => {
+      const k = keyOf(!!x.ko, n);
+      if (m.gone.has(i)) return `<span class="wm-sq${x.ko ? ' ko' : ''} done${m.just && m.just.includes(i) ? ' pop' : ''}"><em>${ico('check')}</em><span>${esc(x.text)}</span></span>`;
+      return `<button type="button" class="wm-sq${x.ko ? ' ko' : ''}${m.sel === i ? ' sel' : ''}${m.bad && m.bad.includes(i) ? ' bad' : ''}" data-act="tile" data-i="${i}" data-key="${k}"><kbd>${k}</kbd><span>${esc(x.text)}</span></button>`;
+    };
+    const col = (ko) => m.tiles.map((x, i) => [x, i]).filter(([x]) => !!x.ko === ko).map(([x, i], n) => tile(x, i, n)).join('');
+    return head + `<p class="wm-lead">${esc(t('낱말 하나, 뜻 하나 — 짝을 찾아 누르세요', 'Tap a word, then its meaning'))}</p>
+      <div class="wm-board"><div class="wm-grp"><span class="wm-h">${esc(t('낱말', 'Korean'))}</span><div class="wm-grid">${col(true)}</div></div>
+      <div class="wm-grp"><span class="wm-h">${esc(t('뜻', 'Meaning'))}</span><div class="wm-grid">${col(false)}</div></div></div>`;
   }
+  /* 짝 맞추기 자판 — 낱말 1~6 · 뜻 A~F(칸 구석 글자). 짝 맞추기 판이 떠 있을 때만, 글 칸에 쓰는 중이면 건너뛴다 */
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '')) return;
+    if (!run?.match || run.match.end || view.tab !== 'study') return;
+    const b = root.querySelector(`.wm-sq[data-key="${CSS.escape(e.key.toUpperCase())}"]`);
+    if (!b) return;
+    e.preventDefault(); tapTile(+b.dataset.i);
+  });
   function tapTile(i) {
     const m = run.match;
     if (!m || m.end || m.gone.has(i)) return;
-    m.bad = null;
+    m.bad = null; m.just = null;
     if (m.sel < 0 || m.sel === i) { m.sel = m.sel === i ? -1 : i; return draw(); }
     const a = m.tiles[m.sel], b = m.tiles[i];
     if (a.k === b.k && a.ko !== b.ko) {
-      m.gone.add(m.sel); m.gone.add(i);
+      m.gone.add(m.sel); m.gone.add(i); m.just = [m.sel, i];   // 방금 맞춘 두 칸 — 한 번만 「톡」 튀는 움직임
       if ((a.ko ? a : b).text) sayWord((a.ko ? a : b).text);
     } else { m.miss++; m.bad = [m.sel, i]; }
     m.sel = -1;
