@@ -26,3 +26,6 @@
 | 검색 유입 진단(필요할 때 한 번) | `tools/seo-diagnose.mjs` · analytics-daily 를 「diag」 체크하고 수동 실행 → 결과는 그 실행 요약 · 로그 | analytics-daily 와 같은 키 | 수동 |
 | TOPIK 쓰기 깔때기(필요할 때) | `tools/writing-funnel.mjs` · analytics-daily 를 「writing」 체크하고 수동 실행 | analytics-daily 와 같은 키 | 수동 |
 - PixelLab 픽셀 그림: tools/pixellab-icons.mjs (키 = 환경 비밀 값 api.pixellab.ai, NODE_USE_ENV_PROXY=1) → assets/pixel/
+| JS 오류 모으기(사용자 브라우저, 2026-12-18) | `analytics.js` 맨 아래 — 잡히지 않은 오류 · 약속 거절을 GA4 이벤트 `js_error`(cp_msg · cp_src · cp_page · cp_kind)로. 외부 스크립트 · 확장 프로그램 · 망 끊김은 거름, 같은 오류는 한 쪽에서 한 번 | 없음 — GA4 맞춤 측정기준 `cp_msg` · `cp_src` 를 등록해야 표가 보임 | 켜짐 | 매일 보고(`tools/analytics-daily.mjs`) 「JS 오류 상위 5」 |
+| 서버 함수 시험(2026-12-18) | `tools/test-functions.mjs` — 함수 코드를 그대로 Node 에서(가짜 Deno · 메모리 표) 54가지 · `--live` 는 배포 주소에 거절되어야 하는 요청만 | 없음(비밀 값 안 씀, 공개 anon 키만) | CI `check-functions` · preflight · 주간 점검(`--live`) | `docs/ops/security.md` |
+| 장애 화면 시험(2026-12-18) | `tools/test-outage.mjs` — Supabase 를 가로채 500 · 느림 15초 · 끊김일 때 로그인 · 결제 단추 · 결제 돌아옴 · AI 채점 · 발음 · 도우미 화면 + JS 오류 모으기 | 없음(가짜 세션 · Polar 는 가로챔) | 주간 점검 이슈 아래 · 손으로 | 인수 시험(사람 눈) `docs/ops/acceptance.md` |

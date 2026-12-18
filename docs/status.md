@@ -117,6 +117,7 @@
 - 결제: **켜짐(2026-10-04, 운영자 「결제 켜줘」)** — Polar(2026-10-03 승인, Paddle 은 거절). 코드는 Polar 로 옮김(결제 링크 · polar-webhook · 약관 쪽). 운영자가 docs/ops/billing-setup.md 1~5
   (함수 배포 · 웹훅 · secret · Success URL)를 마치고 「결제 켜줘」 → `ON = true`,
   FAQ · `llms.txt` 의 「가입하면 모의고사 여러 회차」 문구를 「1회차 무료 · 전 회차 Pro」로 고치고, 실제 결제로 시험.
+  품질 점검(2026-12-18): 웹훅 자동 시험(서명 · 멱등 · 모르는 이벤트 · 환불, `tools/test-functions.mjs`) · 패스 같은 주문 두 번 → 90일 한 번만(고침, **재배포 대기**) · 시험 모드 한 바퀴 체크리스트 `docs/ops/billing-setup.md` 8 · 보안 표 `docs/ops/security.md`.
 
 ## 19. 요금제 나누기
 - **요금제 나누기**(운영자 2026-10-08 「TOPIK 시험 패스와 한 달씩 꾸준히 공부하는 학생을 정확히 나누자 · 레벨테스트 뒤 자연스럽게 구독까지」): 가격 화면 카드마다 「이런 분께」, 학생 길에 맞는 카드에 「추천」(TOPIK 학생 → 시험 패스, 그 밖 → Pro — `proOpen(from, pick)` · `proPick`). 레벨테스트 끝 상자(`ltProHtml`)도 길에 맞게: TOPIK → 시험 패스(시험까지 N일), 일반 → Pro 7일 무료.
