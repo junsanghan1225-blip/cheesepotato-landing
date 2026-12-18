@@ -18,13 +18,13 @@ export const GLOSSARY = {"아침":{"head":"아침","en":"morning; breakfast","po
 /* 말 → 그 말이 든 파일. 화면이 필요할 때만 불러온다.
    문자열을 그대로 적어 두어야 tools/stamp.mjs 가 자국을 찍는다. */
 export const GLOSS_LANGS = {
-  ja: './glossary-ja.js?v=ea625af4',
-  zh: './glossary-zh.js?v=ea625af4',
-  vi: './glossary-vi.js?v=ea625af4',
-  ru: './glossary-ru.js?v=ea625af4',
-  es: './glossary-es.js?v=ea625af4',
-  fr: './glossary-fr.js?v=ea625af4',
-  ar: './glossary-ar.js?v=ea625af4',
-  mn: './glossary-mn.js?v=ea625af4',
-  id: './glossary-id.js?v=ea625af4',
+  ja: './glossary-ja.js?v=5996c936',
+  zh: './glossary-zh.js?v=5996c936',
+  vi: './glossary-vi.js?v=5996c936',
+  ru: './glossary-ru.js?v=5996c936',
+  es: './glossary-es.js?v=5996c936',
+  fr: './glossary-fr.js?v=5996c936',
+  ar: './glossary-ar.js?v=5996c936',
+  mn: './glossary-mn.js?v=5996c936',
+  id: './glossary-id.js?v=5996c936',
 };

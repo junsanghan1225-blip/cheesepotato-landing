@@ -13,16 +13,16 @@
    어느 날 갑자기 다른 코드가 실려 왔다.
    이제 vendor/ 안에 받아 두고 CSP 로 바깥을 막는다. 버전을 올릴 때는
    tools/vendor.mjs 의 PIN 을 고치고 다시 돌린다. */
-import { createClient } from './vendor/supabase-js.js?v=ea625af4';
+import { createClient } from './vendor/supabase-js.js?v=5996c936';
 // TOPIK 읽기 "문제 풀이 영상" 목록. 아주 작은 파일이라(id 목록뿐) 다른
 // 자료처럼 갈래를 열 때 지연 로딩하지 않고 그냥 처음부터 받는다.
-import { TQ_VIDEO_IDS } from './topik-video.js?v=ea625af4';
+import { TQ_VIDEO_IDS } from './topik-video.js?v=5996c936';
 // 코스 아이콘 — 이모지 대신 선 아이콘(course-icons.js 머리말)
 // 구독(Paddle) — billing.js 머리말
-import { BILLING, billingLive, isPro, proInfo, proByClass, proBonusUntil, proBonusRaw, loadPro, openCheckout, waitPro } from './billing.js?v=ea625af4';
-import { myLevelBadge, potatoLevel, cheeseLevel, CHEESE_OF_LEVEL } from './levels.js?v=ea625af4';
-import { courseIcon } from './course-icons.js?v=ea625af4';
-import { AUDIO_REMOTE, audioKey } from './audio-key.js?v=ea625af4';
+import { BILLING, billingLive, isPro, proInfo, proByClass, proBonusUntil, proBonusRaw, loadPro, openCheckout, waitPro } from './billing.js?v=5996c936';
+import { myLevelBadge, potatoLevel, cheeseLevel, CHEESE_OF_LEVEL } from './levels.js?v=5996c936';
+import { courseIcon } from './course-icons.js?v=5996c936';
+import { AUDIO_REMOTE, audioKey } from './audio-key.js?v=5996c936';
 // 앱(package.json)과 같은 줄기를 쓴다. 갈리면 앱에서는 읽히는 파일이
 // 여기서는 안 읽히는(또는 그 반대) 일이 생긴다.
 /* 엑셀 라이브러리는 422KB — 이 판에서 가장 무거운 조각이다. 그런데 쓰는
@@ -34,7 +34,7 @@ import { AUDIO_REMOTE, audioKey } from './audio-key.js?v=ea625af4';
    자국(?v=)은 tools/stamp.mjs 가 아래 줄에 알아서 붙인다 — 정적으로 쓰든
    동적으로 쓰든 같은 글자를 찾으므로 바꿔도 그대로 찍힌다. */
 let XLSX = null;
-const needXLSX = async () => (XLSX ??= await import('./vendor/xlsx.js?v=ea625af4'));
+const needXLSX = async () => (XLSX ??= await import('./vendor/xlsx.js?v=5996c936'));
 // 커리큘럼. 내용과 엔진을 갈라 두면 글을 고치다 화면을 깨지 않는다.
 // 갈래 목록(drawSections)·코스(drawCourses)·문제만 풀기(dqDraw) 를 열 때만
 // 받는다 — 배우기 갈래 목록도 안 본 사람에게 코스 71개 레슨을 다 물릴
@@ -42,9 +42,9 @@ const needXLSX = async () => (XLSX ??= await import('./vendor/xlsx.js?v=ea625af4
 let COURSES = [], coursesP = null;
 /* 앱은 courses.js 대신 courses-lite.js 를 받는다 — 중·고급 레슨 본문을 뺀 목록이다
    (tools/build-courses-lite.mjs). 본문은 그 레슨을 열 때 upperBlocksNeed() 가 채운다. */
-const coursesNeed = () => (coursesP ??= import('./courses-lite.js?v=ea625af4').then((m) => { COURSES = m.COURSES; }));
+const coursesNeed = () => (coursesP ??= import('./courses-lite.js?v=5996c936').then((m) => { COURSES = m.COURSES; }));
 let upperP = null;
-const upperBlocksNeed = () => (upperP ??= coursesNeed().then(() => import('./courses-grammar-detailed.js?v=ea625af4')).then((m) => {
+const upperBlocksNeed = () => (upperP ??= coursesNeed().then(() => import('./courses-grammar-detailed.js?v=5996c936')).then((m) => {
   const byId = new Map(m.DETAILED_GRAMMAR_COURSES.flatMap((c) => c.lessons.map((l) => [l.id, l.blocks])));
   for (const c of COURSES) for (const l of c.lessons) if (!l.blocks && byId.has(l.id)) { l.blocks = byId.get(l.id); delete l.lazy; }
 }));
@@ -59,7 +59,7 @@ const blocksNeed = async (course) => { if (course.lessons.some((l) => !l.blocks)
    tqGloss 는 그대로 동기다 — 아직 안 왔으면 빈 뜻을 돌려주고, 부르는
    쪽은 이미 "사전에 없는 말"을 다룰 줄 안다. */
 let GLOSSARY = {}, GLOSS_LANGS = {}, glossP = null;
-const glossNeed = () => (glossP ??= import('./glossary.js?v=ea625af4').then((m) => {
+const glossNeed = () => (glossP ??= import('./glossary.js?v=5996c936').then((m) => {
   GLOSSARY = m.GLOSSARY; GLOSS_LANGS = m.GLOSS_LANGS;
   dictBuildEntries();
 }).catch((e) => {
@@ -67,12 +67,12 @@ const glossNeed = () => (glossP ??= import('./glossary.js?v=ea625af4').then((m) 
   glossP = null;
   throw e;
 }));
-import { glossFind } from './gloss-find.js?v=ea625af4';
+import { glossFind } from './gloss-find.js?v=5996c936';
 /* 홈 화면 "오늘의 단어" 카드. 표제어·품사·짧은 뜻풀이 3개만 든
    작은 자료라(사전 전체 356KB 와 달리) 홈에 들어오면 바로 받는다 —
    빈 카드로 몇 초 떠 있는 것보다 낫다. */
 let WOTD_POOL = [], wotdP = null;
-const wotdNeed = () => (wotdP ??= import('./wotd.js?v=ea625af4').then((m) => {
+const wotdNeed = () => (wotdP ??= import('./wotd.js?v=5996c936').then((m) => {
   WOTD_POOL = m.WOTD_POOL;
 }).catch((e) => { wotdP = null; throw e; }));
 /* 그날의 낱말을 고른다. 한국 자정을 기준으로 하루씩 넘어가게
@@ -109,7 +109,7 @@ function hmQuizRender() {
   const box = $('hmQuiz');
   if (!box || box.dataset.done) return;
   box.dataset.done = '1';
-  const go = () => (hmQuizP ??= Promise.all([import('./topik.js?v=ea625af4'), import('./insta-pick.js?v=ea625af4')])).then(([tk, ip]) => {
+  const go = () => (hmQuizP ??= Promise.all([import('./topik.js?v=5996c936'), import('./insta-pick.js?v=5996c936')])).then(([tk, ip]) => {
     const q = ip.quizOfDay(tk.TOPIK_READING);
     if (!q) { box.hidden = true; return; }
     box.innerHTML = `<div class="hm-quiz-k"><b>${esc(t('오늘의 TOPIK 1문제', "Today's TOPIK question"))}</b><span>${esc(t(`TOPIK I · ${q.grade}급 · 기출 아님`, `TOPIK I · level ${q.grade} · not a past paper`))}</span></div>` +
@@ -146,11 +146,11 @@ window.wotdRender = () => { wotdRender(); hmQuizRender(); hmDoorIcons(); try { t
    나중 화면은 그 약속(??=)을 그대로 쓴다. */
 let GRAMMAR = [], GRAMMAR_EN = {}, grammarP = null;
 const grammarNeed = () => (grammarP ??= Promise.all([
-  import('./grammar.js?v=ea625af4'), import('./grammar-en.js?v=ea625af4'),
+  import('./grammar.js?v=5996c936'), import('./grammar-en.js?v=5996c936'),
 ]).then(([a, b]) => { GRAMMAR = a.GRAMMAR; GRAMMAR_EN = b.GRAMMAR_EN; }));
-import { grammarScan } from './grammar-find.js?v=ea625af4';
+import { grammarScan } from './grammar-find.js?v=5996c936';
 /* 문법 이름 → 예문에서 칠할 꼴. 쓰임 보기 도구(tools/build-grammar-usage.mjs)와 같은 것을 써서 찾은 곳과 칠한 곳이 어긋나지 않게. */
-import { grammarMarkRe } from './grammar-mark.js?v=ea625af4';
+import { grammarMarkRe } from './grammar-mark.js?v=5996c936';
 // TOPIK 쓰기·듣기 문항. 읽기(topik.js·topik2.js)와 같은 tqNeedData() 로
 // 함께 받는다 — 유형 연습(topik) 갈래 하나가 세 기술을 다 쓰므로 따로
 // 가를 까닭이 없다. 값은 tqNeedData 정의부에서 채운다.
@@ -167,7 +167,7 @@ let GRAMMAR_DRILL = {}, GRAMMAR_USAGE = {}, GRAMMAR_WORDS = {}, GRAMMAR_PRACTICE
 let GRAMMAR_PAIRS = [], sbDataReady = false;   // 헷갈리는 문법 비교(grammar-pairs.js, 2026-10-06)
 /* 쓰임 보기(tools/build-grammar-usage.mjs 생성물) — TOPIK 연습 · 읽기 지문 · 낱말 예문에서 그 문법이 쓰인 문장 */
 /* 같이 알면 좋은 단어(tools/build-grammar-words.mjs 생성물, 원본 docs/grammar-words.json) */
-const sbNeed = () => (sbDataP ??= Promise.all([import('./sentences.js?v=ea625af4'), import('./grammar-drill.js?v=ea625af4'), import('./grammar-use.js?v=ea625af4'), import('./grammar-words.js?v=ea625af4'), import('./grammar-pairs.js?v=ea625af4'), import('./grammar-topik.js?v=ea625af4')]).then(([m, d, u, w, gp, tp]) => {
+const sbNeed = () => (sbDataP ??= Promise.all([import('./sentences.js?v=5996c936'), import('./grammar-drill.js?v=5996c936'), import('./grammar-use.js?v=5996c936'), import('./grammar-words.js?v=5996c936'), import('./grammar-pairs.js?v=5996c936'), import('./grammar-topik.js?v=5996c936')]).then(([m, d, u, w, gp, tp]) => {
   GRAMMAR_TOPIK = tp.GRAMMAR_TOPIK || {};
   GRAMMAR_PAIRS = gp.GRAMMAR_PAIRS || [];
   sbDataReady = true;
@@ -181,9 +181,9 @@ const sbNeed = () => (sbDataP ??= Promise.all([import('./sentences.js?v=ea625af4
    그 문법을 열 때 그 단계 것 하나만 받는다. 오기 전에는 sbPrReady 가 거짓이라 블록 · 빈칸이 대신 쓰는 예문으로 굳지 않는다. */
 const sbPrP = {}, sbPrDone = new Set();
 const SB_PR_FILES = {
-  beginner: () => import('./grammar-practice-beginner.js?v=ea625af4'),
-  intermediate: () => import('./grammar-practice-intermediate.js?v=ea625af4'),
-  advanced: () => import('./grammar-practice-advanced.js?v=ea625af4'),
+  beginner: () => import('./grammar-practice-beginner.js?v=5996c936'),
+  intermediate: () => import('./grammar-practice-intermediate.js?v=5996c936'),
+  advanced: () => import('./grammar-practice-advanced.js?v=5996c936'),
 };
 const sbPrNeed = (lv) => (sbPrP[lv] ??= (SB_PR_FILES[lv] || SB_PR_FILES.intermediate)().then((m) => { Object.assign(GRAMMAR_PRACTICE, m.GRAMMAR_PRACTICE || {}); sbPrDone.add(lv); }));
 const sbPrReady = (p) => sbDataReady && sbPrDone.has(p.lv in SB_PR_FILES ? p.lv : 'intermediate');
@@ -192,7 +192,7 @@ const sbPrReady = (p) => sbDataReady && sbPrDone.has(p.lv in SB_PR_FILES ? p.lv 
 // 숫자 게임의 읽기와 문제 만들기. 화면을 모르는 순수 계산이라 따로 뒀다.
 // 게임 목록에서 「숫자 읽기」를 시작할 때만 받는다 — XLSX 와 같은 자리다.
 let makeRound = null;
-const needNumbers = async () => (makeRound ??= (await import('./numbers.js?v=ea625af4')).makeRound);
+const needNumbers = async () => (makeRound ??= (await import('./numbers.js?v=5996c936')).makeRound);
 
 // 이 키는 공개돼도 되는 값이다. 이미 APK 안에 같은 것이 들어 있고,
 // 접근을 막는 건 키가 아니라 테이블에 걸린 RLS 다.
@@ -455,8 +455,8 @@ let tqDataP = null;
    유형 연습(topik) 갈래 하나가 이 넷을 다 쓰므로 갈라 봤자 요청만
    늘어난다. */
 const tqNeedData = () => (tqDataP ??= Promise.all([
-  import('./topik.js?v=ea625af4'), import('./topik2.js?v=ea625af4'),
-  import('./topik-writing.js?v=ea625af4'), import('./topik-listening.js?v=ea625af4'), import('./difficulty.js?v=ea625af4'),
+  import('./topik.js?v=5996c936'), import('./topik2.js?v=5996c936'),
+  import('./topik-writing.js?v=5996c936'), import('./topik-listening.js?v=5996c936'), import('./difficulty.js?v=5996c936'),
 ]).then(([a, b, c, d, e]) => {
   TQ_DATA.I  = { reading: a.TOPIK_READING,  blueprint: a.TOPIK_BLUEPRINT,  slots: a.TOPIK_SLOTS };
   TQ_DATA.II = { reading: b.TOPIK2_READING, blueprint: b.TOPIK2_BLUEPRINT, slots: b.TOPIK2_SLOTS };
@@ -468,14 +468,14 @@ const tqNeedData = () => (tqDataP ??= Promise.all([
 let READING = null, rdP = null;
 // 지문의 밑줄 문법 말풍선이 GRAMMAR 를 쓰므로 같이 받아 둔다.
 const rdNeed = () => (rdP ??= Promise.all([
-  import('./reading.js?v=ea625af4'), grammarNeed(),
+  import('./reading.js?v=5996c936'), grammarNeed(),
 ]).then(([m]) => { READING = m.READING; }));
 
 let CONVO = null, cvP = null;
-const cvNeed = () => (cvP ??= import('./convo.js?v=ea625af4').then((m) => { CONVO = m.CONVO; }));
+const cvNeed = () => (cvP ??= import('./convo.js?v=5996c936').then((m) => { CONVO = m.CONVO; }));
 /* 동화책 — 배우기 › 동화책을 열 때 받는다. 문법 밑줄 · 낱말 뜻(rdGrammarify)을 쓰니 grammarNeed 도 같이 */
 let STORIES = [], bkP = null;
-const bkNeed = () => (bkP ??= Promise.all([import('./stories.js?v=ea625af4'), grammarNeed()]).then(([m]) => { STORIES = m.STORIES; }));
+const bkNeed = () => (bkP ??= Promise.all([import('./stories.js?v=5996c936'), grammarNeed()]).then(([m]) => { STORIES = m.STORIES; }));
 
 /* 배우기를 열면 여섯 다 미리 불을 붙인다. 기다리지 않는다 — 갈래 목록은
    이 자료가 없어도 그려지고, 사람이 갈래를 고르는 사이에 도착한다.
@@ -566,7 +566,7 @@ function open(view) {
   if (view === 'learn' || view === 'lesson') warmLearn();
   // 다른 화면에서 홈으로 되돌아왔을 때도 오늘의 단어를 채운다.
   try { if (guideOpen) { guideOpen = null; $('cgWrap')?.classList.add('hidden'); } } catch (e) {}   // 다른 화면으로 가면 안내 창이 남지 않게(봤다고 적지는 않는다)
-  if (view === 'home') { wotdRender(); hmQuizRender(); hmDoorIcons(); todayRender(); hmMyPathRender(); }
+  if (view === 'home') { wotdRender(); hmQuizRender(); hmDoorIcons(); hmMyPathRender(); }   // 오늘 할 일은 배우기 맨 위로(backToSections) — 첫 화면은 모두 같다
   if (view === 'account') { try { stShow('account'); stDraw(); } catch (e) {} }
   window.scrollTo({ top: 0, behavior: 'auto' });
   window.cpMark(view);
@@ -754,9 +754,9 @@ $('dictBtn').addEventListener('click', () => { const go = !showing('wordsView');
    합쳐 200KB 남짓(압축)이라 첫 화면 모두에게 물릴 까닭이 없다. 사이트 공용 도구는 넘겨준다. */
 let wordsApi = null, wordsP = null;
 /* TOPIK II 예문은 500개씩 조각으로 따로 받는다(tools/build-vocab.mjs) — 조각 주소는 이 파일의 자국을 빌린다. */
-const VOCAB2_URL = './vocab-topik2.js?v=ea625af4';
+const VOCAB2_URL = './vocab-topik2.js?v=5996c936';
 const wordsNeed = () => (wordsP ??= Promise.all([
-  import('./words.js?v=ea625af4'), import('./vocab-topik1.js?v=ea625af4'), import(VOCAB2_URL),
+  import('./words.js?v=5996c936'), import('./vocab-topik1.js?v=5996c936'), import(VOCAB2_URL),
 ]).then(([m, d, d2]) => {
   wordsApi = m.wordsInit({
     root: $('wordsRoot'), t, esc, track, alog, say, glossFind, glossNeed, ICON: DICT_SAY_ICON,
@@ -771,7 +771,7 @@ const wordsNeed = () => (wordsP ??= Promise.all([
     mark: (sub) => window.cpMark('words', sub),
     today: (slot, topic) => { tdMark(slot); clsMark('vocab', topic || null, {}); actLog('vocab'); },   // topic — 주제별 단어 숙제(db/update_cls_mark_vocab.sql)
     pron: (text) => window.ptWith?.(text),
-    loadExpr: () => import('./expressions.js?v=ea625af4').then((m) => m.EXPR),   // 사자성어 · 속담 · 관용 표현(tools/build-expressions.mjs)
+    loadExpr: () => import('./expressions.js?v=5996c936').then((m) => m.EXPR),   // 사자성어 · 속담 · 관용 표현(tools/build-expressions.mjs)
     loadRefs: (k) => import(VOCAB2_URL.replace('vocab-topik2.js', `topik-refs/${k}.js`)).then((m) => m.R),   // 낱말의 TOPIK 쓰임(tools/build-topik-refs.mjs)
     openTopik: (p) => { window.cpOpen('learn', p); },
     askAI: wdAskAI,   // 세션을 끝내면 「오늘」 카드의 낱말 · 복습 칸 · 반 숙제(단어 세션)
@@ -861,7 +861,7 @@ async function vocabSync() {
   if (!wordsP) return;
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return;
-  const m = await import('./words.js?v=ea625af4');
+  const m = await import('./words.js?v=5996c936');
   const ok = await m.syncVocab(async () => {
     const { data, error } = await sb.from('settings').select('vocab').eq('user_id', session.user.id).maybeSingle();
     return error ? undefined : (data?.vocab || {});
@@ -1175,14 +1175,14 @@ let dictOpen = null;  // 지금 "더 보기"(예문·뜻풀이)를 펼쳐 둔 �
    평소엔 안 쓰는 522KB 를 첫 화면 모두에게 물릴 까닭이 없다. */
 let dictSensesP = null;
 const dictLoadSenses = () => (dictSensesP ??=
-  import('./glossary-senses.js?v=ea625af4').then((m) => m.SENSES).catch(() => ({})));
+  import('./glossary-senses.js?v=5996c936').then((m) => m.SENSES).catch(() => ({})));
 
 /* 예문. 국립국어원 자료엔 없어서 Gemini 로 새로 지은 것이다(있는 만큼만
    — docs/antigravity/glossary-examples-gemini-prompt.md 참고). 뜻풀이와 같은 자리에서
    같이 받는다 — 펼치는 손짓 하나에 몰아 두는 편이 화면이 덜 복잡하다. */
 let dictExamplesP = null;
 const dictLoadExamples = () => (dictExamplesP ??=
-  import('./glossary-examples.js?v=ea625af4').then((m) => m.EXAMPLES).catch(() => ({})));
+  import('./glossary-examples.js?v=5996c936').then((m) => m.EXAMPLES).catch(() => ({})));
 
 function dictVisible() {
   const q = dictQuery.trim().toLowerCase();
@@ -7744,7 +7744,7 @@ function ntMemoTouchNow() {
   ntMemoCount();
 }
 var nbModP = null, nbMod = null;
-function nbNeed() { return (nbModP ??= import('./note-editor.js?v=ea625af4').then((m) => { nbMod = m; return m; })); }
+function nbNeed() { return (nbModP ??= import('./note-editor.js?v=5996c936').then((m) => { nbMod = m; return m; })); }
 /* 처음 한 번은 파일을 받은 뒤 그린다(메모장을 여는 순간 — 그동안 블록 칸은 잠깐 빈다) */
 function nbRender() { if (nbMod) return nbMod.nbRender(); nbNeed().then((m) => m.nbRender()).catch(() => {}); }
 /* note-editor.js 가 쓰는 이 파일의 이름 — 읽기(get) · 그 파일이 바꾸는 것만 쓰기(set) */
@@ -9581,7 +9581,7 @@ let TRAVEL_CATEGORIES = null;
 let TRAVEL_PHRASES = null;
 let TRAVEL_VOCAB = null;
 let tvP = null;
-const tvNeed = () => (tvP ??= import('./travel-data.js?v=ea625af4').then((m) => {
+const tvNeed = () => (tvP ??= import('./travel-data.js?v=5996c936').then((m) => {
   TRAVEL_CATEGORIES = m.TRAVEL_CATEGORIES;
   TRAVEL_PHRASES = m.TRAVEL_PHRASES;
   TRAVEL_VOCAB = m.TRAVEL_VOCAB;
@@ -9948,6 +9948,8 @@ async function openSection(id, quiet) {
      뒤로 가기가 배우기를 통째로 빠져나간다. */
   window.cpMark('learn', s.id);
   $('lsecList').classList.add('hidden');
+  $('learnHub')?.classList.add('hidden');   // 갈래 안에서는 오늘 할 일 · 내 길을 접는다
+  $('learnView').classList.remove('sb-detail');   // 문법 한 쪽이면 sbShow 가 다시 붙인다
   $('lsecWrap').classList.remove('hidden');
   $('learnView').classList.add('in-sec');
   /* TOPIK 은 배우기 안의 갈래가 아니라 따로 선 화면처럼 보인다 — 「배우기」
@@ -10181,11 +10183,14 @@ function backToCourses() {
 
 function backToSections() {
   lsecOpen = null;
-  $('learnView').classList.remove('in-sec', 'topik-mode', 'course-mode');
+  $('learnView').classList.remove('in-sec', 'topik-mode', 'course-mode', 'sb-detail');
   window.cpMark('learn');
   $('lsecWrap').classList.add('hidden');
   $('llWrap').classList.add('hidden');
   $('lsecList').classList.remove('hidden');
+  /* 배우기 맨 위 — 오늘 할 일 · 반 숙제 · 내 길(2026-12-18 첫 화면에서 옮겨 옴). 레벨이 없으면 todayRender 가 스스로 숨는다 */
+  $('learnHub')?.classList.remove('hidden');
+  try { todayRender(); hmMyPathRender(); } catch (e) {}
   drawSections();
 }
 
@@ -10422,15 +10427,16 @@ function sbDrawDetail() {
   if (sbReplyTo && !posts.some((o) => o.key === sbReplyTo)) { sbReplyTo = null; sbReplyDraft = ''; }
 
   $('sbDetail').innerHTML =
-    `<div class="sb-topbar"><button class="wb-out" id="sbBack" type="button">← ${t('표현 목록', 'All grammar points')}</button>` +
-    `<button class="wb-out" id="sbWsBtn" type="button">${t('학습지 PDF', 'Worksheet PDF')}</button>` +
-    `<button class="wb-out" id="sbClassBtn" type="button" title="${esc(t('화면 공유용 — 한 장씩 크게, 정답은 숨김', 'For screen sharing: one big slide at a time, answers hidden'))}">${t('수업 모드', 'Class mode')}</button></div>` +
-    '<div class="sb-head" style="margin-top:16px;">' +
+    /* 뒤로 가기는 작은 글 링크 하나, 할 일 단추 둘은 뜻풀이 밑(운영자 2026-12-18 「버튼부터 정리」) */
+    `<div class="sb-topbar"><button class="sb-backlink" id="sbBack" type="button">← ${t('문법 목록', 'All grammar points')}</button></div>` +
+    '<div class="sb-head" style="margin-top:8px;">' +
       (p.cat.emoji ? `<div class="sb-head-emoji" aria-hidden="true">${p.cat.emoji}</div>` : '') +
       `<div class="sb-head-cat">${esc(isEn() ? window.cpTr(p.cat.en) : p.cat.ko)}</div>` +
       `<div class="sb-head-name">${esc(p.name)}</div>` +
       `<p class="sb-desc">${esc(gTx(p.id, 'desc', p.desc))}</p>` +
     '</div>' +
+    `<div class="sb-acts"><button class="wb-out" id="sbClassBtn" type="button" title="${esc(t('화면 공유용 — 한 장씩 크게, 정답은 숨김', 'For screen sharing: one big slide at a time, answers hidden'))}">${t('수업 모드', 'Class mode')}</button>` +
+    `<button class="wb-out" id="sbWsBtn" type="button">${t('학습지 PDF', 'Worksheet PDF')}</button></div>` +
     '<div class="sb-facts">' +
       `<div class="sb-fact"><div class="sb-fact-k">${t('형태', 'Form')}</div><div class="sb-fact-v">${esc(gTx(p.id, 'form', more[0]))}</div></div>` +
       `<div class="sb-fact"><div class="sb-fact-k">${t('자주 함께 쓰는 말', 'Often paired with')}</div><div class="sb-fact-v">${esc(more[1])}</div></div>` +
@@ -10924,7 +10930,7 @@ function sbCmpShow(v) {
 function sbCmpDraw() {
   const L = (o) => (isEn() && o?.en ? o.en : o?.ko || '');
   if (sbCmp === 'list') {
-    $('sbDetail').innerHTML = `<button class="wb-out" id="sbCmpBack" type="button">← ${t('표현 목록', 'All grammar points')}</button>` +
+    $('sbDetail').innerHTML = `<button class="sb-backlink" id="sbCmpBack" type="button">← ${t('문법 목록', 'All grammar points')}</button>` +
       `<div class="sb-head" style="margin-top:16px;"><div class="sb-head-name">${t('헷갈리는 문법 비교', 'Grammar look-alikes')}</div>` +
       `<p class="sb-desc">${t('비슷해 보이는 두 문법의 차이를 보고, 퀴즈로 구별해 봐요.', 'See how two similar grammar points differ, then quiz yourself.')}</p></div>` +
       '<div class="gc-list">' + GRAMMAR_PAIRS.map((x) => `<button type="button" class="gc-item" data-cmp="${esc(x.id)}"><b>${esc(L(x.title))}</b><span>${esc(L(x.gist))}</span></button>`).join('') + '</div>';
@@ -10984,7 +10990,7 @@ function sbPracticeHtml(p) {
    문법 화면이 쓰는 자료(SB_MORE · GRAMMAR_DRILL · 연습 문장 · GRAMMAR_PAIRS)를 그대로 한 장씩 넘기는 덱으로 묶는다.
    그리기 · 넘기기 · 정답 · 표시는 class-mode.js(그 단추를 처음 누를 때만 받는다)가 맡는다 — 다른 화면도 덱만 만들면 쓴다. */
 let cmModP = null;
-const cmNeed = () => (cmModP ??= import('./class-mode.js?v=ea625af4').then((m) => { m.cmStyle('./class-mode.css?v=ea625af4'); return m; }));
+const cmNeed = () => (cmModP ??= import('./class-mode.js?v=5996c936').then((m) => { m.cmStyle('./class-mode.css?v=5996c936'); return m; }));
 function sbClassDeck(p) {
   const more = SB_MORE[p.id] || ['', '', '', ''], en = GRAMMAR_EN[p.id] || {}, re = sbMarkRe(p);
   const chunk = (a, n) => { const out = []; for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); return out; };
@@ -11143,6 +11149,7 @@ function sbShow(id) {
   $('sbDetail').classList.toggle('hidden', !id);
   /* 문법 한 쪽에서는 단계 탭 · 숫자 칸 · 「내 노트」를 숨긴다 — 폰에서 첫 화면의 1/3 을 차지해 뜻 · 예문이 밀려 내려갔다(2026-12-15 「문법 깎기」) */
   $('sbWrap').classList.toggle('sb-on-detail', !!id);
+  $('learnView').classList.toggle('sb-detail', !!id);   // 문법 한 쪽에서는 갈래 머리의 「← 배우기」를 숨긴다(「← 문법 목록」 하나만)
   if (id) sbDrawDetail(); else sbDrawList();
   const p = id && sbFind(id);
   if (p && !sbPrReady(p)) {
@@ -14837,46 +14844,120 @@ function sbWsHtml(p) {
   for (const e of exs) {
     if (blanks.length >= 5 || !re) break;
     re.lastIndex = 0; const m = [...e.ko.matchAll(re)].find((x) => x[0]);
-    if (m) blanks.push({ ko: e.ko.slice(0, m.index) + '(　　　　　)' + e.ko.slice(m.index + m[0].length), ans: m[0], en: e.en });
+    if (m) blanks.push({ ko: e.ko.slice(0, m.index) + '\u0001' + e.ko.slice(m.index + m[0].length), ans: m[0], en: e.en });
   }
   const dr = GRAMMAR_DRILL[p.id]?.x || [];
   const memo = sbMemoNote(p);
   const memoTxt = memo ? nbToText(nbBlocks(memo)).trim() : '';
-  const run = `<div class="ws-run"><b>치즈감자</b><span>문법 학습지 · Grammar worksheet</span></div>`;
-  let k = 0; const L = () => 'ABCD'[k++];
-  const secA = blanks.length ? `<h3 class="ws-k">${L()}. 빈칸 채우기 <small>Fill in the blank with ${esc(p.name)}</small></h3>
-    <ol class="ws-bl">${blanks.map((b) => `<li><b>${esc(b.ko)}</b>${b.en ? `<span>${esc(b.en)}</span>` : ''}</li>`).join('')}</ol>` : '';
-  const secB = dr.length ? `<h3 class="ws-k">${L()}. 바꿔 쓰기 <small>Change the form — ${esc(GRAMMAR_DRILL[p.id].t || '')}</small></h3>
-    <ol class="ws-dr">${dr.map(([b]) => `<li><b>${esc(b)}</b> → <span class="ws-line"></span></li>`).join('')}</ol>` : '';
-  const secC = `<h3 class="ws-k">${L()}. 직접 써 보기 <small>Write three sentences of your own</small></h3><div class="ws-write"><span></span><span></span><span></span></div>`;
-  const page1 = `<section class="ws-sec ws-first">${run}
-    <h2 class="ws-h"><span>G</span>${esc(p.name)} <small>${esc(isEn() ? window.cpTr(p.cat.en) : p.cat.ko)}</small></h2>
-    <p class="ws-gdesc">${esc(p.desc || '')}<br><small>${esc(en('desc', ''))}</small></p>
-    <table class="ws-voc ws-voc2"><tr><th>형태 Form</th><td>${esc(more[0] || '')}</td></tr>
-      ${more[1] ? `<tr><th>자주 함께 Often with</th><td>${esc(more[1])}</td></tr>` : ''}
-      ${more[2] ? `<tr><th>주의 Watch out</th><td>${esc(more[2])}</td></tr>` : ''}</table>
-    <h3 class="ws-k">예문 <small>Examples — 소리 내어 읽어 보세요</small></h3>
-    <ol class="ws-ph">${shown.map((e) => `<li><b>${hi(e.ko)}</b>${e.en ? `<span>${esc(e.en)}</span>` : ''}<em>□□□</em></li>`).join('')}</ol>
-    ${secA}${secB}${secC}
-    <h3 class="ws-k">내 메모 <small>My notes</small></h3><div class="ws-memo">${memoTxt ? esc(memoTxt).replace(/\n/g, '<br>') : '<span></span><span></span>'}</div></section>`;
-  const key = `<section class="ws-sec ws-key">${run}<h2 class="ws-h"><span>★</span>정답 <small>Answers</small></h2>
-    ${blanks.length ? `<p><b>빈칸</b> — ${blanks.map((b, i) => `${i + 1}) ${esc(b.ans)}`).join(' · ')}</p>` : ''}
-    ${dr.length ? `<p><b>바꿔 쓰기</b> — ${dr.map(([b, a], i) => `${i + 1}) ${esc(b)} → ${esc(a)}`).join(' · ')}</p>` : ''}
-    <p class="ws-key-n">직접 써 본 문장은 사이트의 「직접 써 보기 · 검사」로 맞춤법을 확인할 수 있어요 · everykoreans.com/sentence/</p></section>`;
-  return `<div class="mk-wm" aria-hidden="true">everykoreans</div>${page1}${key}`;
+  /* 모양은 운영자가 확정한 레슨 키트 숙제지(2026-12-14 v0.3)와 같다(운영자 2026-12-18 「학습지 별로 · 전에 만든 시험지 · 학습지 틀 참고」):
+     흰 바탕 · 검정 · 머리카락 줄 · 작은 대문자 머리 줄 · 검정 번호 칸 구역 제목 · 주황은 제목 밑 막대 한 곳 · 정답은 2쪽 아래에 거꾸로.
+     1쪽 정리(뜻 · 만들기 · 예문 · 조심) / 2쪽 연습(빈칸 · 바꿔 쓰기 · 직접 쓰기). 만들기 표 = 바꾸기 문항 앞 셋, 나머지는 연습으로. */
+  const d = new Date(), date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  const runH = (part) => `<div class="lk-run"><span>GRAMMAR · ${esc(p.id)} · ${part}</span><span class="lk-name">이름 ______________ &nbsp; 날짜 <span class="lk-date">${date}</span></span></div>`;
+  const foot = (n) => `<div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span><b>${n}</b></span></div>`;
+  const H3 = (no, ko, enT = '') => `<h3><span class="no">${no}</span>${ko}${enT ? ` <small>${enT}</small>` : ''}</h3>`;
+  const ln = '<span class="lk-ln"></span>';
+  const formRows = dr.length > 4 ? dr.slice(0, 3) : [], drill = dr.slice(formRows.length, formRows.length + 6);
+  /* 빈칸을 셋 못 만들면(문법 표시 규칙이 그 문장에서 문법을 못 찾는 경우 — 예 V-아/어 보다) 「영어 보고 한국어로 쓰기」로 채운다 */
+  const trans = blanks.length >= 3 ? [] : exs.filter((e) => e.en && !blanks.some((b) => b.en === e.en)).slice(0, Math.max(0, (GRAMMAR_PAIRS.some((x) => x.a === p.id || x.b === p.id) ? 4 : 5) - blanks.length));   // 고르기(짝 퀴즈)가 붙으면 하나 줄여 2쪽에 맞춘다
+  let s1 = 0, s2 = 0;
+  /* 1쪽이 반쯤 비던 것을 채운다(운영자 2026-12-18 「너무 빈 · 섹션 조금 더」) — 화면에 이미 있는 자료만: 대화 · 같이 쓰는 단어 ·
+     TOPIK 스타일 예문(기출 아님) · 헷갈리는 짝. A4 한 쪽을 넘지 않게 각각 개수를 줄여 넣는다. */
+  const dlg = (p.dlg || []).slice(0, 4).map((l) => { const m = /^([AB]):\s*(.+)$/.exec(l); return m ? [m[1], m[2]] : ['', l]; });
+  const words = (GRAMMAR_WORDS[p.id] || []).slice(0, 4);
+  const topik = (GRAMMAR_TOPIK[p.id] || []).slice(0, 2);
+  const pair = GRAMMAR_PAIRS.find((x) => x.a === p.id || x.b === p.id) || null;
+  const pA = pair && sbFind(pair.a), pB = pair && sbFind(pair.b);
+  const pairQ = pair && pA && pB ? (pair.quiz || []).slice(0, 4) : [];
+  /* data-opt — A4 를 넘치면 큰 숫자부터 뺀다(sbWsFit). 구역 번호는 뺀 뒤 다시 매긴다 */
+  /* 구역마다 모양을 다르게(운영자 2026-12-18 「각 섹션마다 개성있고 깔끔하게」) — 색은 그대로 잉크 · 회색, 주황은 제목 밑 막대 하나.
+     만들기 = 공식 칸 · 예문 = 굵은 밑줄 · 대화 = 말 주고받기(B 는 들여서) · 조심 = 왼쪽 줄 · 짝 = 두 칸 나란히 · 단어 = 두 칸 격자 · TOPIK = <보기> 상자 */
+  const secDlg = dlg.length ? `<div class="lk-sec" data-opt="1">${H3(++s1, '대화', 'Dialogue')}<div class="lk-talk">${dlg.map(([w, x]) => `<div class="${w === 'B' ? 'b' : 'a'}"><span class="who">${w}</span><span>${hi(x)}</span></div>`).join('')}</div></div>` : '';
+  const secWords = words.length ? `<div class="lk-sec" data-opt="3">${H3(++s1, '같이 쓰는 단어', 'Words')}<div class="lk-wd">${words.map(([w, ex, wen]) => `<div><b>${esc(w)}</b>${wen ? `<i>${esc(wen)}</i>` : ''}<span>${hi(ex)}</span></div>`).join('')}</div></div>` : '';
+  const secTopik = topik.length ? `<div class="lk-sec" data-opt="4">${H3(++s1, 'TOPIK 에서는 이렇게', 'TOPIK style')}<div class="lk-box lk-tp"><span class="t">TOPIK 스타일 · 기출 아님</span>${topik.map(([ko, ten]) => `<p>${hi(ko)}${ten ? `<small>${esc(ten)}</small>` : ''}</p>`).join('')}</div></div>` : '';
+  const secPair = pair && pA && pB ? `<div class="lk-sec" data-opt="2">${H3(++s1, `헷갈리는 짝 · ${esc(pA.id === p.id || pA.name === p.name ? pB.name : pA.name)}`, 'Look-alike')}<p class="lk-mute">${esc(pair.gist?.ko || '')}</p>
+<div class="lk-vs"><div><b>${esc(pA.name)}</b><span>${esc(pair.ex?.a || '')}</span></div><em>vs</em><div><b>${esc(pB.name)}</b><span>${esc(pair.ex?.b || '')}</span></div></div></div>` : '';
+  /* 공식 — 「V + 아 / 어 + 보다」처럼 + 가 있으면 칸으로 나눠 보인다. 없으면 글 그대로 */
+  /* 공식 뒤에 「 · 가다 / 오다 계열에 붙는다」처럼 덧말이 붙어 있으면 칸 밑에 회색으로. 칸이 너무 길면(14자 넘게) 글 그대로 */
+  const fx = (s) => {
+    const [f, ...rest] = String(s).split(' · '), parts = f.split('+').map((x) => x.trim());
+    if (parts.length < 2 || parts.some((x) => !x || x.length > 14)) return `<p>${esc(s)}</p>`;
+    return `<div class="lk-fx">${parts.map((x) => `<span>${esc(x)}</span>`).join('<i>+</i>')}</div>${rest.length ? `<p class="lk-mute">${esc(rest.join(' · '))}</p>` : ''}`;
+  };
+  const sc = (n) => `<span class="lk-c">${n}</span>`;
+  const page1 = `<section class="lk-pg">${runH('정리')}
+<div class="lk-head"><div class="lk-eye">${esc(p.cat.ko)} · 문법 학습지</div><h1 class="lk-h1">${esc(p.name)}</h1><span class="lk-bar"></span>
+<p class="lk-lead">${esc(p.desc || '')}${en('desc', '') ? `<small>${esc(en('desc', ''))}</small>` : ''}</p></div>
+${more[0] || formRows.length ? `<div class="lk-sec">${H3(++s1, '만들기', 'Form')}${more[0] ? fx(more[0]) : ''}
+${formRows.length ? `<div class="lk-fr">${formRows.map(([a, b]) => `<span>${esc(a)} <i>→</i> <b>${esc(b)}</b></span>`).join('')}</div>` : ''}</div>` : ''}
+${shown.length ? `<div class="lk-sec">${H3(++s1, '예문', 'Examples')}<ol class="lk-ex lk-ex2">${shown.map((e, i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><span><span class="k">${hi(e.ko)}</span>${e.en ? `<span class="e">${esc(e.en)}</span>` : ''}</span></li>`).join('')}</ol></div>` : ''}
+${secDlg}
+${more[2] || more[1] ? `<div class="lk-sec">${H3(++s1, '조심', 'Watch out')}<div class="lk-note">${more[2] ? `<p>${esc(more[2])}</p>` : ''}${more[1] ? `<p class="lk-mute"><b>자주 같이 쓰는 말</b> ${esc(more[1])}</p>` : ''}</div></div>` : ''}
+${secPair}${secWords}${secTopik}
+${memoTxt ? `<div class="lk-sec">${H3(++s1, '내 메모', 'My notes')}<p>${esc(memoTxt).replace(/\n/g, '<br>')}</p></div>` : ''}
+${foot(1)}</section>`;
+  const ansCols = [];
+  if (blanks.length) ansCols.push(['빈칸', blanks.map((b) => esc(b.ans))]);
+  if (trans.length) ansCols.push(['한국어로 쓰기', trans.map((e) => esc(e.ko))]);
+  if (pairQ.length) ansCols.push(['고르기', pairQ.map((q) => `(${q.ans === 'a' ? 1 : 2}) ${esc(q.ok)}`)]);
+  if (drill.length) ansCols.push(['바꿔 쓰기', drill.map(([b, a]) => `${esc(b)} → ${esc(a)}`)]);
+  const flip = ansCols.length ? `<div class="lk-flip" aria-label="정답(거꾸로)"><div class="lk-flip-h"><b>정답</b><span>ANSWER KEY · ${esc(p.name)}</span></div>
+<div class="lk-flip-c" style="grid-template-columns:repeat(${ansCols.length},1fr)">${ansCols.map(([tt, rows], i) => `<div><div class="lk-flip-t">${i + 1} · ${tt}</div><ol>${rows.map((r, j) => `<li><span class="n">${j + 1}</span><span>${r}</span></li>`).join('')}</ol></div>`).join('')}</div></div>` : '';
+  const page2 = `<section class="lk-pg">${runH('연습')}
+${blanks.length ? `<div class="lk-sec" style="margin-top:6mm">${H3(++s2, `빈칸에 「${esc(p.name)}」을 알맞게 넣으세요.`, 'Fill in')}
+<ol class="lk-q">${blanks.map((b, i) => `<li><span class="n">${i + 1}</span><div>${esc(b.ko).replace('\u0001', ln)}${b.en ? `<div class="lk-mute" style="font-size:8.6pt">${esc(b.en)}</div>` : ''}</div></li>`).join('')}</ol></div>` : ''}
+${trans.length ? `<div class="lk-sec"${blanks.length ? '' : ' style="margin-top:6mm"'}>${H3(++s2, `영어를 보고 「${esc(p.name)}」로 쓰세요.`, 'Translate')}
+<ol class="lk-q">${trans.map((e, i) => `<li><span class="n">${i + 1}</span><div>${esc(e.en)}<div class="lk-wl"><span class="lk-arrow">→</span>${ln}</div></div></li>`).join('')}</ol></div>` : ''}
+${pairQ.length ? `<div class="lk-sec"${blanks.length || trans.length ? '' : ' style="margin-top:6mm"'}>${H3(++s2, '알맞은 것을 고르세요.', 'Choose')}
+<ol class="lk-q">${pairQ.map((q, i) => `<li><span class="n">${i + 1}</span><div>${esc(q.q).replace(/_{3,}/, ln)}<div class="lk-opts lk-mute">${sc(1)} ${esc(pA.name)} <span style="width:6mm"></span>${sc(2)} ${esc(pB.name)}</div></div></li>`).join('')}</ol></div>` : ''}
+${drill.length ? `<div class="lk-sec"${blanks.length || trans.length || pairQ.length ? '' : ' style="margin-top:6mm"'}>${H3(++s2, '바꿔 쓰세요.', esc(GRAMMAR_DRILL[p.id].t || 'Change the form'))}
+<ol class="lk-q lk-cols">${drill.map(([b], i) => `<li><span class="n">${i + 1}</span><div class="lk-wl">${esc(b)} <span class="lk-arrow" style="margin-left:1.4mm">→</span>${ln}</div></li>`).join('')}</ol></div>` : ''}
+<div class="lk-sec" data-opt="1">${H3(++s2, `「${esc(p.name)}」로 내 문장을 써 보세요.`, 'Write')}
+<ol class="lk-q">${[1, 2, 3].map((n) => `<li><span class="n">${n}</span><div class="lk-wl">${ln}</div></li>`).join('')}</ol></div>
+${flip}
+${foot(2)}</section>`;
+  return page1 + page2;
 }
-function sbWsPrint() {
+async function sbWsPrint() {
   const p = sbPoint && sbFind(sbPoint);
   if (!p) return;
   if (sbMemoTimer) sbMemoSave();
   track('문법학습지');
-  $('ntPrintView').innerHTML = `<div class="ws">${sbWsHtml(p)}</div>`;
-  document.body.classList.add('nt-printing', 'mk-printing', 'ws-printing');
-  wsPageOn(true);
+  try { await Promise.all([sbNeed(), sbPrNeed(p.lv)]); } catch { /* 연습 문장을 못 받아도 정리 쪽은 찍는다 */ }
+  $('ntPrintView').innerHTML = `<div class="gk">${sbWsHtml(p)}</div>`;
+  sbWsFit($('ntPrintView'));
+  /* 여백 0 — 브라우저가 쪽 위아래에 찍는 날짜 · 주소 · 「여행 한국어 A1」 꼬리말이 안 나온다(쪽 번호 · 머리 줄은 종이 안에 있다) */
+  document.body.classList.add('nt-printing', 'gk-printing');
+  gkPageOn(true);
   window.print();
 }
+/* A4 한 쪽에 맞추기 — 인쇄 때 쪽은 297mm 로 잘리므로(overflow:hidden), 화면 밖에서 종이 크기로 재 보고 넘치면
+   data-opt 가 큰 구역부터 뺀다(TOPIK 예문 → 단어 → 짝 → 대화 / 2쪽은 고르기). 끝나면 구역 번호를 1부터 다시 매긴다. */
+function sbWsFit(view) {
+  const keep = view.style.cssText;
+  view.style.cssText = 'display:block;position:absolute;left:-10000px;top:0;max-width:none;width:210mm';
+  try {
+    const lim = view.querySelector('.lk-pg') ? (297 / 25.4) * 96 : 0;
+    for (const pg of view.querySelectorAll('.lk-pg')) {
+      pg.style.cssText = 'width:210mm;max-width:none;padding:14mm 17mm 16mm;border:0;margin:0';
+      const opts = [...pg.querySelectorAll('[data-opt]')].sort((a, b) => b.dataset.opt - a.dataset.opt);
+      while (pg.scrollHeight > lim && opts.length) opts.shift().remove();
+      pg.style.cssText = '';
+      pg.querySelectorAll('.lk-sec > h3 .no').forEach((n, i) => { n.textContent = String(i + 1); });
+    }
+  } finally { view.style.cssText = keep; }
+}
+let gkPageSheet = null;
+function gkPageOn(on) {
+  try {
+    if (!gkPageSheet) { gkPageSheet = new CSSStyleSheet(); gkPageSheet.replaceSync('@page { size:A4; margin:0; }'); }
+    const rest = document.adoptedStyleSheets.filter((x) => x !== gkPageSheet);
+    document.adoptedStyleSheets = on ? [...rest, gkPageSheet] : rest;
+  } catch { /* 여백 칸을 모르는 브라우저 — 기본 여백으로 찍힌다 */ }
+}
+window.addEventListener('afterprint', () => { document.body.classList.remove('gk-printing'); gkPageOn(false); });
 async function wsPrint() {
-  const [, sm] = await Promise.all([tvNeed(), import('./sentences.js?v=ea625af4')]);
+  const [, sm] = await Promise.all([tvNeed(), import('./sentences.js?v=5996c936')]);
   if (!TRAVEL_CATEGORIES) return;
   track('학습지인쇄');
   const GP = new Map(sm.SB_CATS.flatMap((c) => c.points).map((p) => [p.id, p]));
@@ -15162,7 +15243,7 @@ async function gameVocabWords(min, have = []) {
   const push = (word, meaning) => { if (word && meaning && !seen.has(word)) { seen.add(word); out.push({ word, meaning }); } };
   guestRead().forEach((g) => push(g.word, g.meaning));
   try {
-    const d = await import('./vocab-topik1.js?v=ea625af4');
+    const d = await import('./vocab-topik1.js?v=5996c936');
     let st = {};
     try { st = JSON.parse(localStorage.getItem('cp-words-v1') || '{}').w || {}; } catch (e) {}
     const mean = (w) => w.s || w.e.split(';')[0];
@@ -15225,7 +15306,7 @@ function gameBestRead(key) {
    함수 선언(끌어올림) + var 로 둔 것은 일부러다 — 모듈을 읽는 도중 open() 이 먼저 불려도 TDZ 오류가 나지 않게. */
 var gqMod = null;
 async function gq() {
-  if (!gqMod) { const m = await import('./games-quick.js?v=ea625af4'); m.init({ t, esc, open, showing, gameLoadWords, gameShuffle, gameBest, gameBestRead, needNumbers, gameWordsNow: () => gameWords }); gqMod = m; }
+  if (!gqMod) { const m = await import('./games-quick.js?v=5996c936'); m.init({ t, esc, open, showing, gameLoadWords, gameShuffle, gameBest, gameBestRead, needNumbers, gameWordsNow: () => gameWords }); gqMod = m; }
   return gqMod;
 }
 function qzStart() { return gq().then((m) => m.qzStart()); }
@@ -15244,15 +15325,15 @@ let blkMod = null;
 async function blkOpen() {
   if (!blkMod) {
     $('blkRoot').innerHTML = `<p class="blk-wait">${esc(t('불러오는 중…', 'Loading…'))}</p>`;
-    try { blkMod = await import('./word-blocks.js?v=ea625af4'); } catch (e) { $('blkRoot').innerHTML = `<p class="blk-wait">${esc(t('게임을 못 불러왔어요. 새로고침해 주세요.', 'Could not load the game. Please refresh.'))}</p>`; return; }
+    try { blkMod = await import('./word-blocks.js?v=5996c936'); } catch (e) { $('blkRoot').innerHTML = `<p class="blk-wait">${esc(t('게임을 못 불러왔어요. 새로고침해 주세요.', 'Could not load the game. Please refresh.'))}</p>`; return; }
     blkMod.blkBind($('blkRoot'));
     blkMod.blkMount({
       root: $('blkRoot'), t, esc, say, track, save: saveWords,
       vocab: async (two) => {
-        const [a, b] = await Promise.all([import('./vocab-topik1.js?v=ea625af4'), two ? import(VOCAB2_URL) : null]);
+        const [a, b] = await Promise.all([import('./vocab-topik1.js?v=5996c936'), two ? import(VOCAB2_URL) : null]);
         return b ? [...a.VOCAB, ...b.VOCAB] : a.VOCAB;
       },
-      topics: async () => (await import('./vocab-topik1.js?v=ea625af4')).VOCAB_TOPICS,   // 주제별 갈래 — 큰 주제 이름
+      topics: async () => (await import('./vocab-topik1.js?v=5996c936')).VOCAB_TOPICS,   // 주제별 갈래 — 큰 주제 이름
       mine: myWords,                                                                    // 내 단어장 갈래 — 담아 둔 낱말(로그인 · 이 브라우저)
     });
     return;
@@ -15270,14 +15351,14 @@ const gameToast = (msg) => {
   clearTimeout(gameToast.t); gameToast.t = setTimeout(() => el.classList.remove('on'), 1800);
 };
 const gameVocab = async (two) => {
-  const [a, b] = await Promise.all([import('./vocab-topik1.js?v=ea625af4'), two ? import(VOCAB2_URL) : null]);
+  const [a, b] = await Promise.all([import('./vocab-topik1.js?v=5996c936'), two ? import(VOCAB2_URL) : null]);
   return b ? [...a.VOCAB, ...b.VOCAB] : a.VOCAB;
 };
 let chsMod = null, pdlMod = null;
 async function chsOpen() {
   if (!chsMod) {
     $('chsRoot').innerHTML = `<p class="blk-wait">${esc(t('불러오는 중…', 'Loading…'))}</p>`;
-    try { chsMod = await import('./chosung.js?v=ea625af4'); } catch (e) { $('chsRoot').innerHTML = `<p class="blk-wait">${esc(t('게임을 못 불러왔어요. 새로고침해 주세요.', 'Could not load the game. Please refresh.'))}</p>`; return; }
+    try { chsMod = await import('./chosung.js?v=5996c936'); } catch (e) { $('chsRoot').innerHTML = `<p class="blk-wait">${esc(t('게임을 못 불러왔어요. 새로고침해 주세요.', 'Could not load the game. Please refresh.'))}</p>`; return; }
     chsMod.chsBind($('chsRoot'));
     chsMod.chsMount({ root: $('chsRoot'), t, esc, say, track, save: saveWords, toast: gameToast, vocab: gameVocab });
     return;
@@ -15287,7 +15368,7 @@ async function chsOpen() {
 async function pdlOpenView() {
   if (!pdlMod) {
     $('pdlRoot').innerHTML = `<p class="blk-wait">${esc(t('불러오는 중…', 'Loading…'))}</p>`;
-    try { pdlMod = await import('./potdle.js?v=ea625af4'); } catch (e) { $('pdlRoot').innerHTML = `<p class="blk-wait">${esc(t('게임을 못 불러왔어요. 새로고침해 주세요.', 'Could not load the game. Please refresh.'))}</p>`; return; }
+    try { pdlMod = await import('./potdle.js?v=5996c936'); } catch (e) { $('pdlRoot').innerHTML = `<p class="blk-wait">${esc(t('게임을 못 불러왔어요. 새로고침해 주세요.', 'Could not load the game. Please refresh.'))}</p>`; return; }
     pdlMod.pdlBind($('pdlRoot'));
     pdlMod.pdlMount({ root: $('pdlRoot'), t, esc, say, track, save: saveWords, toast: gameToast, vocab: gameVocab });
     return;
@@ -15421,7 +15502,7 @@ function ltAdaptNext() {
    낱말 급수를 우리 레벨(L)에 얹는다: TOPIK I 1급 생활 낱말 L2 · 그 밖 L3, 2급 생활 L4 · 그 밖 L5, TOPIK II 3 · 4급 L6, 5 · 6급 L7.
    오답 보기는 같은 레벨 · 같은 품사에서, 뜻이 겹치지 않게 고른다. */
 let ltVocabP = null;
-const ltVocabPool = () => (ltVocabP ??= Promise.all([import('./vocab-topik1.js?v=ea625af4'), import(VOCAB2_URL)]).then(([a, b]) => {
+const ltVocabPool = () => (ltVocabP ??= Promise.all([import('./vocab-topik1.js?v=5996c936'), import(VOCAB2_URL)]).then(([a, b]) => {
   const en = (w) => String(w.s || w.e || '').split(';')[0].trim();
   /* 2026-10-05 부터 낱말마다 우리 레벨(v, tools/vocab-level.mjs)이 있다 — 그것을 그대로 쓴다. 옛 자료(v 없음)는 급수로 어림. */
   const lvOf = (w) => w.v || (w.l === 1 ? 3 : w.l === 2 ? 5 : w.l <= 4 ? 6 : 7);
@@ -16010,7 +16091,7 @@ $('lrWrap').addEventListener('click', (ev) => {
    주소: #learn/translate · #learn/translate/<글 id> */
 let TRANSLATE_SETS = null;
 const trNeed = () => TRANSLATE_SETS ? Promise.resolve() :
-  import('./translate.js?v=ea625af4').then((m) => { TRANSLATE_SETS = m.TRANSLATE_SETS || []; });
+  import('./translate.js?v=5996c936').then((m) => { TRANSLATE_SETS = m.TRANSLATE_SETS || []; });
 const TR_DONE = 'cp_tr_done';
 const TR_TIERS = [['beginner', '초급', 'Beginner'], ['intermediate', '중급', 'Intermediate'], ['advanced', '고급', 'Advanced']];
 let trTier = null, tr = null;   // tr = { id, i, val, res: ''|'ok'|'no'|'self', hint, ok }
@@ -16118,7 +16199,7 @@ $('trWrap').addEventListener('keydown', (ev) => {
 let WEAVE = null;
 let WVL = null;   // weave-link.js — 마지막 말을 -는데 · -지만 으로 바꾸는 함수(검사와 같은 파일)
 const wvNeed = () => WEAVE ? Promise.resolve() :
-  Promise.all([import('./weave.js?v=ea625af4'), import('./weave-link.js?v=ea625af4')]).then(([m, l]) => { WVL = l; WEAVE = { roles: m.WEAVE_ROLES || {}, con: m.WEAVE_CONNECTORS || [], stories: m.WEAVE_STORIES || [], quests: m.WEAVE_QUESTS || [], pred: m.WEAVE_PRED || {} }; WVFORMS = l.buildForms(WEAVE.pred); });
+  Promise.all([import('./weave.js?v=5996c936'), import('./weave-link.js?v=5996c936')]).then(([m, l]) => { WVL = l; WEAVE = { roles: m.WEAVE_ROLES || {}, con: m.WEAVE_CONNECTORS || [], stories: m.WEAVE_STORIES || [], quests: m.WEAVE_QUESTS || [], pred: m.WEAVE_PRED || {} }; WVFORMS = l.buildForms(WEAVE.pred); });
 const WV_DONE = 'cp_wv_done';
 const WV_TIERS = [['beginner', '초급', 'Beginner'], ['intermediate', '중급', 'Intermediate'], ['advanced', '고급', 'Advanced']];
 const WV_ROLE_EN = { add: 'Adding', order: 'Order', result: 'Result', contrast: 'Contrast', condition: 'Condition', reason: 'Reason', example: 'Example', summary: 'Wrap-up', hold: 'Buying time', fix: 'Fixing what you said' };
@@ -16567,7 +16648,7 @@ $('wvWrap').addEventListener('input', (ev) => { if (ev.target.id === 'wvqIn' && 
    주소: #learn/path · #learn/path/<길> · #learn/path/<길>/<레슨 id> */
 let PATH_GRAMMAR = null;
 const pathNeed = () => PATH_GRAMMAR ? Promise.resolve() :
-  import('./path-map.js?v=ea625af4').then((m) => { PATH_GRAMMAR = m.PATH_GRAMMAR || {}; });
+  import('./path-map.js?v=5996c936').then((m) => { PATH_GRAMMAR = m.PATH_GRAMMAR || {}; });
 const PATHS = [
   { id: 'basic', icon: '🥔', lvs: [0, 1, 2, 3, 4, 5], ko: '기초부터', en: 'From the basics',
     subKo: '한글 · 첫 문장부터 초급 끝까지', subEn: 'Hangul and first sentences up to upper beginner' },
@@ -17593,7 +17674,7 @@ $('ltSetup').addEventListener('click', (ev) => {
     track('레벨테스트한글못읽음'); ltFunnel.done = true;   // 그만둠이 아니라 갈 곳을 고른 것 — 이탈로 세지 않는다
     ltSaveLevel(0, null, null, { self: 0 });
     $('ltDlg').close();
-    window.cpOpen('home');   // 「오늘 할 일」이 L0 에 맞춰 한글 첫 레슨(누군가 만든 글자)을 맨 위에 둔다 — 「이어서」 한 번이면 시작
+    window.cpOpen('learn');   // 배우기 맨 위 「오늘 할 일」이 L0 에 맞춰 한글 첫 레슨(누군가 만든 글자)을 맨 위에 둔다 — 「이어서」 한 번이면 시작
     return;
   }
   if (a === 'dateNext') { ltSetupShow(next()); return; }
@@ -17654,7 +17735,7 @@ window.ltOpen = ltOpen;
 const LT_QUIT_TX = () => t('그만둘까요? 지금까지 푼 것은 저장돼요. 다시 열면 이어서 풀 수 있어요.', 'Stop for now? Your answers are saved: open the test again to continue.');
 $('ltReportGo')?.addEventListener('click', () => { track('레벨리포트열기'); $('ltDlg').close(); window.cpOpen('learn', 'report'); });
 $('ltDailyGo')?.addEventListener('click', () => {
-  track('레벨테스트후오늘공부'); $('ltDlg').close(); window.cpOpen('home');
+  track('레벨테스트후오늘공부'); $('ltDlg').close(); window.cpOpen('learn');   // 오늘 할 일은 배우기 맨 위(2026-12-18)
   // 첫 화면의 「오늘 할 일」이 새 레벨로 그려진 뒤 첫 칸으로
   setTimeout(() => { todayRender(); $('todayCard')?.querySelector('[data-td="daily"]')?.click(); }, 400);
 });
@@ -17727,10 +17808,10 @@ $('ltPurposeGrid').addEventListener('click', (ev) => {
    빠지고, 고쳐 올려도 브라우저가 예전 문제를 계속 들고 있게 된다. */
 let LT_CUSTOM = { overall: [], reading: [], writing: [], listening: [] };
 let ltCustomOverallP = null, ltCustomReadingP = null, ltCustomWritingP = null, ltCustomListeningP = null;
-const ltCustomOverallNeed = () => (ltCustomOverallP ??= import('./leveltest-overall.js?v=ea625af4').then((m) => { LT_CUSTOM.overall = m.LT_CUSTOM_OVERALL; }));
-const ltCustomReadingNeed = () => (ltCustomReadingP ??= import('./leveltest-reading.js?v=ea625af4').then((m) => { LT_CUSTOM.reading = m.LT_CUSTOM_READING; }));
-const ltCustomWritingNeed = () => (ltCustomWritingP ??= import('./leveltest-writing.js?v=ea625af4').then((m) => { LT_CUSTOM.writing = m.LT_CUSTOM_WRITING; }));
-const ltCustomListeningNeed = () => (ltCustomListeningP ??= import('./leveltest-listening.js?v=ea625af4').then((m) => { LT_CUSTOM.listening = m.LT_CUSTOM_LISTENING; }));
+const ltCustomOverallNeed = () => (ltCustomOverallP ??= import('./leveltest-overall.js?v=5996c936').then((m) => { LT_CUSTOM.overall = m.LT_CUSTOM_OVERALL; }));
+const ltCustomReadingNeed = () => (ltCustomReadingP ??= import('./leveltest-reading.js?v=5996c936').then((m) => { LT_CUSTOM.reading = m.LT_CUSTOM_READING; }));
+const ltCustomWritingNeed = () => (ltCustomWritingP ??= import('./leveltest-writing.js?v=5996c936').then((m) => { LT_CUSTOM.writing = m.LT_CUSTOM_WRITING; }));
+const ltCustomListeningNeed = () => (ltCustomListeningP ??= import('./leveltest-listening.js?v=5996c936').then((m) => { LT_CUSTOM.listening = m.LT_CUSTOM_LISTENING; }));
 const LT_CUSTOM_NEED = {
   overall: ltCustomOverallNeed, reading: ltCustomReadingNeed,
   writing: ltCustomWritingNeed, listening: ltCustomListeningNeed,
@@ -18472,7 +18553,7 @@ async function ltWeekHtml(level, grade) {
     const lessonMins = list.reduce((x, c) => x + c.lessons.reduce((y, l) => y + (l.minutes || 7), 0), 0);
     let nWords = 0;
     try {
-      const [a, b] = await Promise.all([import('./vocab-topik1.js?v=ea625af4'), import(VOCAB2_URL)]);
+      const [a, b] = await Promise.all([import('./vocab-topik1.js?v=5996c936'), import(VOCAB2_URL)]);
       nWords = [...a.VOCAB, ...b.VOCAB].filter((w) => w.v === L).length;
     } catch (e) { /* 낱말 자료를 못 받으면 레슨만으로 어림 */ }
     const dL = lessonMins ? Math.ceil((lessonMins * LV_NEED.lessons) / (mainMin * 5 / 7)) : 0;
@@ -19194,7 +19275,7 @@ function hlpEnScore(q, gloss) {
 }
 /* 베트남어 · 일본어 뜻으로 찾기(운영자 2026-10-11 「E」) — 작은 색인(search-tr.js, tools/build-search.mjs)을 화면 말이 vi · ja 이거나 그 글자로 칠 때만 받는다 */
 let hlpTr = null, hlpTrP = null, hlpEnMap = null;
-const hlpTrNeed = () => (hlpTrP ??= import('./search-tr.js?v=ea625af4').then((m) => { hlpTr = m.SEARCH_TR; }).catch(() => { hlpTrP = null; }));
+const hlpTrNeed = () => (hlpTrP ??= import('./search-tr.js?v=5996c936').then((m) => { hlpTr = m.SEARCH_TR; }).catch(() => { hlpTrP = null; }));
 const HLP_JA = /[぀-ヿ一-鿿]/, HLP_VI = /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/i;
 function hlpTrLang(q) {
   if (/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(q)) return '';
@@ -20066,7 +20147,7 @@ function fbMount(host, place, level = null) {
    openSection 이 epsDraw 를 부른다. let · const 면 그때 「초기화 전 접근」으로 죽는다. */
 var EPS = null;
 var epsP = null;
-function epsNeed() { return (epsP ??= import('./eps.js?v=ea625af4').then((m) => { EPS = m; })); }
+function epsNeed() { return (epsP ??= import('./eps.js?v=5996c936').then((m) => { EPS = m; })); }
 const EPS_SECS = ['reading', 'listening'];
 const EPS_MOCK_SEC = 70 * 60;
 const EPS_NUM = ['①', '②', '③', '④'];
@@ -20490,7 +20571,7 @@ const SS_PAGES = [
   ['3D 시험장', '3D exam room', 'exam-room/', '시험장 시험 시간 타이머 교실 3d exam room timer classroom mock'], ['블로그', 'Blog', 'blog/', '블로그 blog 글'],
 ];
 let ssIdx = null, ssP = null, ssT = 0;
-const ssNeed = () => (ssP ??= import('./search-index.js?v=ea625af4').then((m) => { ssIdx = m.SEARCH_INDEX; }).catch(() => { ssP = null; }));
+const ssNeed = () => (ssP ??= import('./search-index.js?v=5996c936').then((m) => { ssIdx = m.SEARCH_INDEX; }).catch(() => { ssP = null; }));
 const ssNorm = (s) => String(s || '').toLowerCase().replace(/[\s\-~]+/g, '');
 /* 문법 이름의 다른 꼴 — 「A/V-아/어서」를 「-아서」 · 「-어서」로도, 「-(으)니까」를 「-니까」 · 「-으니까」로도 찾게 */
 const ssGramForms = (name) => {
@@ -20605,7 +20686,7 @@ if ($('ssIn')) {
    여기 남긴 것: 여러 화면이 부르는 「했음」(clsMark) · 로그인 때 반에 들었는지(clsCheckIn) · 반 학생 표시(clsBodyMark) · 화면을 여는 얇은 다리 · CLS_G.
    함수 선언(끌어올림) + var 로 둔 것은 일부러다 — 주소로 바로 들어와 이 줄을 읽기 전에 불려도 TDZ 오류가 나지 않게. */
 var clsModP = null;
-function clsNeed() { return (clsModP ??= import('./class-hw.js?v=ea625af4').then((m) => { window.cpClsReady = true; return m; })); }
+function clsNeed() { return (clsModP ??= import('./class-hw.js?v=5996c936').then((m) => { window.cpClsReady = true; return m; })); }
 function clsDraw(sub) { return clsNeed().then((m) => m.clsDraw(sub)); }
 /* 첫 화면 「반 숙제」 카드 — 반 학생이 아니면 파일을 받지 않고 숨기기만 한다(예전과 같은 결과) */
 function clsHomeRender(reset) {
