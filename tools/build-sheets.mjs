@@ -186,21 +186,68 @@ function hubPage() {
     (tests.length ? `<a class="wl-gram" id="tests" href="/tests/"><span><b>시험지 ${tests.length}편</b> <small>· Tests</small><span>수업 끝에 보는 문법 시험 — 고르기 · O/X 고치기 · 빈칸 · 문장 만들기, 정답 따로 인쇄 · 수업 모드 — ${tests.map((x) => esc(x.ko)).join(' · ')}</span></span><em>보기 →</em></a>` : '') : '';
   const jump = groups.filter(([k]) => cnt(k)).map(([k, name]) => `<a href="#${k.toLowerCase()}">${name} ${cnt(k)}</a>`).join('') + (gram.length ? `<a href="#grammar">문법 ${gram.length}</a>` : '') +
     (kits.length ? `<a href="#lesson-kit">레슨 키트 ${kits.length}</a>` : '') + (tests.length ? `<a href="#tests">시험지 ${tests.length}</a>` : '');
-  return head('Free Korean Worksheets (Printable PDF)', 'Free printable Korean worksheets: numbers and counters, dates, hangul, grammar and more — each with an answer key. Print or save as PDF.', '/worksheets/', WL_CSS) +
-`<h1>Free Korean worksheets</h1>
-<p>학습지 모음 · ${all.length}편 · 인쇄하거나 PDF · Word 로 저장 · 모든 학습지에 정답지가 있어요</p>
-<nav class="wl-jump" aria-label="급별 바로가기">${jump}</nav>
-${gramBox}
-${kitBox}
-<div class="wl">
-${sec}
+  /* 상위 4개 통일(운영자 2026-12-18 「Words 처럼 다 통일」): 단어 「오늘」 틀 — 짧은 제목 · 급 탭(라디오 + CSS, 스크립트 없음) ·
+     왼쪽 큰 아이콘 칸 넷(문법 · 레슨 키트 · 시험지 · 급별) + 누르는 칸 목록 · 오른쪽 곁칸(인쇄하는 법 · 선생님께). 위 sec · jump(옛 목록)는 쓰지 않는다 */
+  void sec; void jump;
+  const IC = {
+    gram: '<path d="M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h3"/>',
+    kit: '<path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/>',
+    test: '<path d="M6 3h12v18H6zM9 8l1.5 1.5L13 7M9 14h6M9 17h4"/>',
+    sheet: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/>',
+    print: '<path d="M7 9V3h10v6M5 9h14v8h-3M8 17H5V9M8 14h8v7H8z"/>',
+    teach: '<path d="M3 5h18v11H3zM8 20h8M12 16v4M7 9h6M7 12h4"/>',
+  };
+  const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+  const tiles = [
+    gram.length ? ['/worksheet/', 'gram', '문법 학습지', 'Grammar', `${gram.length}장`, `초급 ${gl('beginner')} · 중급 ${gl('intermediate')} · 고급 ${gl('advanced')}`] : null,
+    kits.length ? ['/lesson-kit/#kits', 'kit', '레슨 키트', 'Lesson kits', `${kits.length}개`, '숙제지 · 수업 화면 · 말하기 카드'] : null,
+    tests.length ? ['/tests/', 'test', '시험지', 'Tests', `${tests.length}편`, '수업 끝 문법 시험 · 정답 따로'] : null,
+    ['#wl-list', 'sheet', '주제별 학습지', 'Topic worksheets', `${all.length}편`, '숫자 · 날짜 · 한글 · 생활 낱말'],
+  ].filter(Boolean);
+  const tileHtml = `<div class="wl-tiles">${tiles.map(([u, k, ko, en, n, sub]) => `<a class="wl-tile" href="${u}">${ic(k)}<b>${ko} <i>${n}</i></b><small>${en}</small><span>${sub}</span></a>`).join('')}</div>`;
+  const lvs = groups.filter(([k]) => cnt(k));
+  const tabCss = lvs.map(([k]) => `#wl-${k}:checked~.wl-tabs label[for=wl-${k}]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}#wl-${k}:checked~.wl-rows .wl-card:not([data-lv=${k}]){display:none}`).join('');
+  const LVN = Object.fromEntries(groups.map(([k, name]) => [k, name]));
+  const list = `<div class="wl-filter" id="wl-list"><input type="radio" name="wl" id="wl-every" class="wl-r" checked>${lvs.map(([k]) => `<input type="radio" name="wl" id="wl-${k}" class="wl-r">`).join('')}
+<div class="wl-tabs"><label for="wl-every">전체 <i>${all.length}</i></label>${lvs.map(([k, name]) => `<label for="wl-${k}">${name} <i>${cnt(k)}</i></label>`).join('')}</div>
+<div class="wl-rows">
+${all.map((x) => `<a class="wl-card" data-lv="${x.lv}" href="${x.u}"><b>${esc(x.ko)}</b><em>${esc(x.en)}</em><span>${esc(LVN[x.lv] || x.lv)}</span></a>`).join('\n')}
+</div></div>`;
+  const side = `<aside class="wl-side">
+<div class="wl-box"><h3>${ic('print')}인쇄하는 법 <small>How to print</small></h3><ol><li>학습지를 열고 <b>Print / PDF</b> 를 눌러요.</li><li>정답지는 <b>Answer key</b> 에서 따로 뽑아요.</li><li>Word 로 받아 고쳐 써도 돼요.</li></ol></div>
+<div class="wl-box"><h3>${ic('teach')}선생님께 <small>For teachers</small></h3><p>없는 주제가 있으면 알려 주세요. 새 학습지를 계속 더하고 있어요.</p><a class="wl-ln" href="/for-teachers.html">교사용 무료 수업 도구 →</a></div>
+</aside>`;
+  const WL2_CSS = `<style>
+.wl-hd{margin-top:-24px}.wl-hd h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 4px}.wl-hd h1 small{font-size:20px;color:var(--ink-3);font-weight:600;margin-left:8px}.wl-hd p{margin:0 0 18px;color:var(--ink-3)}
+.wl-lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.wl-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 26px}
+.wl-tile{display:flex;flex-direction:column;gap:2px;padding:16px 14px;border:2px solid var(--ink);border-bottom-width:5px;border-radius:12px;background:var(--surface,#fff);color:var(--ink);text-decoration:none}
+.wl-tile:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}.wl-tile:hover{background:var(--tint)}
+.wl-tile svg,.wl-box svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.wl-tile b{font-size:16px}.wl-tile b i{font-style:normal;font-weight:600;color:var(--ink-3);font-size:14px}.wl-tile small{font-size:12.5px;color:var(--ink-3)}.wl-tile span{font-size:12.5px;line-height:1.45;color:var(--ink-2);margin-top:6px}
+.wl-r{position:absolute;opacity:0;pointer-events:none}
+.wl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.wl-tabs label{cursor:pointer;padding:9px 14px;border:2px solid var(--line);border-radius:8px;font-weight:700;font-size:14.5px;background:var(--tint)}.wl-tabs label i{font-style:normal;color:var(--ink-3);font-weight:600;margin-left:4px}
+#wl-every:checked~.wl-tabs label[for=wl-every]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}
+${tabCss}
+.wl-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wl-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:11px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:10px;background:var(--surface,#fff);color:var(--ink);text-decoration:none}
+.wl-card:hover{border-color:var(--ink)}.wl-card b{font-size:15px;line-height:1.35;word-break:keep-all}.wl-card em{grid-column:1;font-style:normal;font-size:12px;color:var(--ink-3)}.wl-card span{grid-column:2;grid-row:1/3;font-size:11.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.wl-side{display:grid;gap:14px}.wl-box{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff)}
+.wl-box h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15.5px}.wl-box h3 small{font-weight:500;color:var(--ink-3);font-size:12.5px}.wl-box h3 svg{width:20px;height:20px;margin:0;flex:none}
+.wl-box ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}.wl-box ol li::marker{color:var(--ink-3);font-weight:700}.wl-box p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.wl-ln{display:block;padding:10px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.wl-ln:hover{border-color:var(--ink)}
+@media(max-width:900px){.wl-lay{grid-template-columns:minmax(0,1fr)}.wl-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wl-hd h1{font-size:30px}.wl-rows{grid-template-columns:1fr}.wl-tile{padding:14px 12px}.wl-tile span{display:none}.wl-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.wl-tabs label{flex:none;padding:8px 11px;font-size:13.5px}}
+</style>
+`;
+  return head('Free Korean Worksheets (Printable PDF)', 'Free printable Korean worksheets: numbers and counters, dates, hangul, grammar and more — each with an answer key. Print or save as PDF.', '/worksheets/', WL_CSS + WL2_CSS) +
+`<div class="wl-hd"><h1>Worksheets <small>학습지</small></h1><p>인쇄하거나 PDF · Word 로 저장 · 모든 학습지에 정답지가 있어요 · Free, with answer keys</p></div>
+<div class="wl-lay"><div class="wl-main">
+${tileHtml}
+${list}
 </div>
+${side}</div>
 <style>${HUB_BOOKS_CSS}</style>${hubBooks([...new Set([...booksWithSheets(sheets.map((w) => w.id)), 'particles-workbook'])], 'worksheets-hub')}
-<div class="next">
-  <h3>없는 학습지가 있나요?</h3>
-  <p>교사 선생님은 주제를 알려 주세요. 새 학습지를 계속 더하고 있어요. <small>Teachers: tell us the topic.</small></p>
-  <div class="btns"><a class="btn sub" href="/for-teachers.html">교사용 무료 수업 도구 · For teachers</a></div>
-</div>
 ` + foot;
 }
 
