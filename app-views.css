@@ -6990,11 +6990,12 @@ body:has(.wd-word2) .hlp-fab { display:none; }
 /* 오늘 공부 — 한 칸을 끝내면 아래에서 올라오는 「다음 →」(운영자 2026-10-07 「한 흐름으로」) */
 .daily-sheet { position:fixed; left:50%; bottom:16px; z-index:9000; width:min(480px, calc(100vw - 24px)); transform:translate(-50%, 140%); transition:transform .3s cubic-bezier(.2,1.2,.4,1); }
 .daily-sheet.on { transform:translate(-50%, 0); }
-.daily-sheet .ds-in { padding:16px; border-radius:12px; background:var(--ink); color:#fff; box-shadow:0 18px 40px rgba(0,0,0,.35); }
-.ds-bar { height:8px; border-radius:999px; background:rgba(255,255,255,.18); overflow:hidden; margin:0 0 10px; } .ds-bar i { display:block; height:100%; background:#FFD23F; border-radius:999px; }
-.ds-k { margin:0; font-size:13px; font-weight:800; color:#FFE699; } .ds-t { margin:4px 0 12px; font-size:16px; word-break:keep-all; }
-.ds-btns { display:flex; gap:8px; } .ds-go { flex:1; padding:12px; border:none; border-radius:8px; background:#FFD23F; color:#4A3300; font:inherit; font-weight:900; font-size:15px; cursor:pointer; }
-.ds-x { padding:12px 14px; border:1px solid rgba(255,255,255,.3); border-radius:8px; background:none; color:#fff; font:inherit; font-size:13px; cursor:pointer; }
+/* 아래에서 올라오는 안내(오늘 공부 다음 · 로그인 문) — 검정 판 · 노란 단추였던 것을 종이 카드 · 검정 단추로(운영자 2026-12-18 단어 게임 「다시」 — 화면 틀 A) */
+.daily-sheet .ds-in { padding:16px; border-radius:12px; background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:0 8px 24px rgba(27,21,18,.12); }
+.ds-bar { height:6px; border-radius:3px; background:var(--line); overflow:hidden; margin:0 0 10px; } .ds-bar i { display:block; height:100%; background:var(--orange); border-radius:3px; }
+.ds-k { margin:0; font-size:13px; font-weight:700; color:var(--ink-3); } .ds-t { margin:4px 0 12px; font-size:15.5px; line-height:1.5; word-break:keep-all; color:var(--ink); }
+.ds-btns { display:flex; gap:8px; } .ds-go { flex:1; height:44px; padding:0 14px; border:none; border-radius:8px; background:var(--ink); color:var(--bg); font:inherit; font-weight:700; font-size:15px; cursor:pointer; }
+.ds-x { height:44px; padding:0 14px; border:1px solid var(--btn2-bd); border-radius:8px; background:var(--btn2-bg); color:var(--ink); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
 
 .lt-daily-go { display:block; width:100%; margin:14px 0 8px; font-size:17px; }
 .ds-rem { display:block; width:100%; margin-top:10px; padding:10px; border:none; border-radius:8px; background:rgba(255,255,255,.1); color:#FFE699; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; text-align:center; }
@@ -8189,6 +8190,55 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
   .wh-card { padding:18px 16px 18px; }
   .wh-hd { flex-wrap:wrap; }
 }
+/* 짝 맞추기 — 두 줄(낱말 | 뜻), 맞춘 칸은 흐리게 + ✓(운영자 2026-12-18 「여기도 다시」). 고른 칸 = 굵은 잉크 테두리, 틀림 = 빨간 테두리 흔들기 */
+.wm-stat { display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:700; color:var(--ink-2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.wm-stat .wd-i { width:15px; height:15px; } .wm-stat b { font-weight:700; }
+.wm-lead { margin:4px 0 16px; font-size:14px; color:var(--ink-3); text-align:center; }
+.wm-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:720px; margin:0 auto; }
+.wm-col { display:flex; flex-direction:column; gap:8px; }
+.wm-h { font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--ink-3); padding-left:2px; }
+.wm-tile { display:flex; align-items:center; justify-content:center; gap:8px; min-height:58px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font:inherit; font-size:15px; text-align:center; cursor:pointer; word-break:keep-all; transition:border-color .12s, background .12s; }
+.wm-tile.ko { font-size:21px; font-weight:800; }
+.wm-tile:hover { border-color:var(--ink-3); }
+.wm-tile.sel { border:2px solid var(--ink); padding:9px 11px; background:var(--btn2-bg); }
+.wm-tile.bad { border:2px solid var(--red); padding:9px 11px; animation:wdShake .35s ease; }
+.wm-tile.done { cursor:default; color:var(--ink-3); background:none; border-style:dashed; }
+.wm-tile.done .wd-i { width:16px; height:16px; color:var(--ink-3); flex:none; }
+@media (max-width:600px) { .wm-tile { min-height:52px; font-size:14px; } .wm-tile.ko { font-size:19px; } .wm-cols { gap:10px; } }
+/* 짝 맞추기 v2 — 정사각형 「누르는」 칸(운영자 「깔끔하고 정사각형 · 재미있게」 · 「다른 사이트 참고 · 단순하게밖에 못해?」).
+   듀오링고 짝 맞추기의 두꺼운 아래 테두리 버튼 · 퀴즐릿 매치의 큰 시계를 우리 색(종이 · 잉크)으로. 맞음 = 초록 한 번, 틀림 = 빨강 흔들기 */
+.wm-hd { gap:14px; }
+.wm-dots { flex:1; display:flex; gap:6px; }
+.wm-dots i { flex:1; height:10px; border-radius:3px; background:var(--line); transition:background .25s; }
+.wm-dots i.on { background:var(--ink); }
+.wm-clock { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border-radius:8px; background:var(--ink); color:var(--bg); font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.wm-clock .wd-i { width:15px; height:15px; }
+.wm-board { display:grid; grid-template-columns:1fr 1fr; gap:28px; max-width:860px; margin:0 auto; }
+.wm-grp { display:flex; flex-direction:column; gap:10px; }
+.wm-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+.wm-sq { position:relative; aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; padding:10px; border:2px solid var(--line); border-bottom-width:5px; border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-size:14.5px; line-height:1.3; text-align:center; word-break:keep-all; cursor:pointer; transition:transform .08s, border-color .12s, background .12s; -webkit-tap-highlight-color:transparent; }
+.wm-sq.ko { font-size:24px; font-weight:800; letter-spacing:-.02em; }
+.wm-grp:last-child .wm-sq:not(.done) { background:var(--btn2-bg); }
+.wm-sq:hover { border-color:var(--ink-3); }
+.wm-sq:active { transform:translateY(3px); border-bottom-width:2px; }
+.wm-sq kbd { position:absolute; top:7px; left:9px; font:inherit; font-size:11px; font-weight:700; color:var(--ink-3); }
+.wm-sq.sel { border-color:var(--ink); transform:translateY(3px); border-bottom-width:2px; background:var(--surface) !important; }
+.wm-sq.sel kbd { color:var(--ink); }
+.wm-sq.bad { border-color:var(--red); animation:wdShake .35s ease; }
+.wm-sq.done { cursor:default; border-style:dashed; border-bottom-width:2px; background:none; color:var(--ink-3); flex-direction:column; gap:4px; font-size:13px; }
+.wm-sq.done.ko { font-size:18px; }
+.wm-sq.done em { display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--ink); color:var(--bg); font-style:normal; }
+.wm-sq.done em .wd-i { width:13px; height:13px; }
+.wm-sq.pop { animation:wmPop .45s ease; }
+@keyframes wmPop { 0% { transform:scale(1); background:color-mix(in srgb, var(--green) 30%, transparent); border-color:var(--green); } 40% { transform:scale(1.07); } 100% { transform:scale(1); } }
+@media (max-width:700px) {
+  .wm-board { grid-template-columns:1fr; gap:16px; }
+  .wm-sq { font-size:13.5px; padding:8px; border-radius:10px; }
+  .wm-sq.ko { font-size:21px; }
+  .wm-sq kbd { display:none; }
+  .wm-grid { gap:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .wm-sq.pop, .wm-sq.bad { animation:none; } }
 /* 오늘 10개 카드 · 찾기 결과 — 주황을 걷어 냄(운영자 2026-12-18 「단어 남은 것」, 「선생님의 워크북」: 주황은 위 진행 막대 한 곳만).
    카드 = 흰 종이 · 얇은 줄, 소리 단추 = 보조 단추 모양, 「뜻 보기」 = 보조 단추, 레벨 · 품사 = 회색 글, 「TOPIK I」 알약 = 회색 작은 글 */
 .wd-intro { background:var(--surface) !important; border:1px solid var(--line); border-radius:10px; box-shadow:none; }
