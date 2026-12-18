@@ -18,6 +18,8 @@ import { createRequire } from 'node:module';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { needFont } from './lib/need-font.mjs';
+needFont();   // 글꼴 없으면 멈춤(다른 글꼴로 조용히 찍히는 것 막기)
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PW = process.env.PLAYWRIGHT_PATH || '/opt/node22/lib/node_modules/playwright/index.mjs';

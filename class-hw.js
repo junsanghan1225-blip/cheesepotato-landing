@@ -1163,4 +1163,6 @@ async function clsNextToast() {
 }
 
 const clsHomeReset = () => { clsHomeAt = 0; };
-export { clsDraw, clsHomeRender, clsHomeReset, clsNextToast };
+/* 수업 모드(class-mode.js)의 「오늘 정리」 장이 쓴다 — 선생님(반 주인)이면 그 자리에서 「숙제로 내기」 창을 연다(2026-12-15) */
+async function clsCanGive() { await clsFabUpdate().catch(() => {}); return !!clsFabTeacher; }
+export { clsDraw, clsHomeRender, clsHomeReset, clsNextToast, clsCanGive, clsQuickOpen };

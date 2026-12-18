@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { needFont } from './lib/need-font.mjs';
+needFont();   // 글꼴 없으면 멈춤(다른 글꼴로 조용히 찍히는 것 막기)
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const a = process.argv.slice(2);

@@ -176,7 +176,15 @@ function sheet(p) {
   if (scr.length) quiz.push({ kind: 'quiz', title: '⑤ 순서대로 써요 · Put the words in order', sub, items: scr.map((x) => ({ q: `<span class="cm-chips">${x.mix.map(esc).join(' / ')}</span><br>{_}`, ans: x.ko, en: x.en || '' })) });
   if (writes.length) quiz.push({ kind: 'quiz', title: `⑤ 한국어로 써요 · Write it in Korean (${p.name})`, sub: '번호를 누르면 예시 답 · Click a number for a model answer', items: writes.map((w) => ({ q: esc(w.en), ans: w.ko })) });
   const cmp = pair ? [{ kind: 'note', title: '⑥ 헷갈리는 짝 · Often confused', items: [{ h: pair.title.ko, html: esc(pair.gist.ko), en: pair.gist.en || '' }] }] : [];
-  return { sheet1, sheet2, sheet3, deck: { open: [...deck, ...cmp], full: [...deck, ...quiz, ...cmp] }, has: { order: scr.length, rows: rows.length, blanks: blanks.length, writes: writes.length, copies: copyList.length } };
+  /* ⑦ 말해 보기(2026-12-15) — 예문의 문법 자리를 가리고 학생이 말한 뒤 보인다 · 대화는 B(대답) 줄을 가린다. 학습지에 이미 실린 예문 · 대화라 잠긴 쪽에도 넣는다.
+     ⑨ 오늘 정리(틀린 문항)는 연습이 있는 쪽에만. 학생 문장 검사 · 숙제 단추는 사이트 문법 화면에만(맞춤법 검사기 · 로그인이 거기 있다). */
+  const spSub = '학생이 먼저 말하고, 번호(숫자 키)를 누르면 보여요 · The student says it first, then click the number';
+  const speak = [];
+  const hid = [p.ex, more[3]].filter(Boolean).map((s) => ({ html: hi(p, s), say: s, hide: 'mark' })).filter((x) => x.html.includes('<mark'));
+  if (hid.length) speak.push({ kind: 'speak', title: '⑦ 말해 보기 — 빈 곳 · Say the missing part', sub: spSub, items: hid });
+  if (p.dlg?.length >= 2) speak.push({ kind: 'speak', title: '⑦ 말해 보기 — 대답하기 · Answer', sub: spSub, items: p.dlg.map((l) => { const m = /^([AB가나])\s*[:：]\s*(.*)$/.exec(l), s = m ? m[2] : l, who = m ? m[1] : 'A'; return { who, html: hi(p, s), say: s, hide: /[B나]/.test(who) ? 'all' : '' }; }) });
+  const sum = [{ kind: 'summary', title: '⑨ 오늘 정리 · Today’s review' }];
+  return { sheet1, sheet2, sheet3, deck: { open: [...deck, ...cmp, ...speak], full: [...deck, ...quiz, ...cmp, ...speak, ...sum] }, has: { order: scr.length, rows: rows.length, blanks: blanks.length, writes: writes.length, copies: copyList.length } };
 }
 
 const CSS = `.ws-doc{max-width:820px;margin:0 auto}.ws-p{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;margin:18px 0}

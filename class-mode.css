@@ -93,3 +93,24 @@ body.cm-on { overflow: hidden; }
 /* 학습지 「순서대로 써요」의 섞인 낱말 */
 .cm-chips { color: var(--cm-ink2); }
 .cm small { font-size: .6em; color: var(--cm-ink3); }
+
+/* 말해 보기 — 가린 곳은 글자를 투명하게(자리 길이는 남는다), 번호를 누르면 보인다 */
+.cm-sp.hide-mark:not(.shown) mark { color: transparent; background: none; border-bottom: .08em solid var(--cm-ink); }
+.cm-sp.hide-all:not(.shown) .cm-ko { color: transparent; border-bottom: .06em dashed var(--cm-ink3); }
+.cm-sp.hide-all:not(.shown) .cm-ko mark { background: none; color: transparent; }
+.cm-sp.shown .cm-qno { background: var(--cm-ink); color: var(--cm-paper); }
+/* 학생 문장 */
+.cm .cm-wr-in { width: 100%; text-align: left; margin: 0 0 .4em; padding: .1em .2em; }
+.cm-wr-tag { font-size: .6em; font-weight: 800; margin-top: .1em; }
+.cm-wr-tag.ok { color: var(--cm-ok); }
+.cm-wr-tag.no { color: var(--cm-no); }
+.cm .cm-bad { text-decoration: underline wavy var(--cm-no); text-underline-offset: .2em; }
+/* 오늘 정리 */
+.cm-sum-n { font-size: 1.1em; font-weight: 800; margin: 0 0 .6em; }
+.cm .cm-sum-l { list-style: decimal; padding-left: 1.2em; font-size: .85em; }
+.cm .cm-sum-l li { margin: 0 0 .3em; }
+.cm-sum-l s { color: var(--cm-no); }
+.cm-acts { display: flex; gap: .5em; margin-top: .6em; }
+.cm .cm-act { font-size: .7em; padding: .35em 1em; border-color: var(--cm-ink); color: var(--cm-ink); font-weight: 800; }
+/* 수업 화면 위에 뜨는 「숙제로 내기」 창(class-hw.js) */
+body.cm-on .cls-dlg { z-index: 2147483001; }
