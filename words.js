@@ -515,29 +515,32 @@ export function wordsInit(D) {
        오른쪽 곁칸 — 내 길 진도 · 책. 전에는 가운데 좁은 한 칸에 검정 카드 · 갈색 게임 띠 · 색 아이콘 카드였다. */
     /* 2026-12-18 운영자 「정신없어」: 오른쪽 곁칸(인사 · 내 길 막대 · 책 두 권)을 빼고 한 줄 기둥으로 — 복습 → 오늘의 낱말 → 게임 → 주제.
        내 길 진도는 오늘의 낱말 머리 줄 오른쪽에 숫자 한 줄로, 책 · 팟캐스트는 맨 아래 글 링크 한 줄로. 「세션 N」 같은 속말은 뺐다. */
-    return `<div class="wd-today wd-lay wd-calm"><div class="wd-main">
-      ${dueLine}
-      ${w ? `<div class="wd-day">
-        <span class="wd-day-k wd-day-k2"><span>${esc(d.length ? t('② ', '② ') : '')}${esc(t(`오늘의 낱말 ${ws.length}개`, `Today’s ${ws.length} words`))}</span>
-          <span class="wd-day-path">${esc(pathName)} · ${doneAll.toLocaleString()} / ${list.length.toLocaleString()} <button type="button" class="wd-path-x" data-act="pathchange">${esc(t('바꾸기', 'Change'))}</button></span></span>
-        <button type="button" class="wd-day-w" data-word="${esc(w.h)}"><b>${esc(w.h)}</b><span>${esc(roman(w.h))}</span></button>
-        <p class="wd-day-m">${esc(mean(w))}</p>${w.x?.[0] ? `<p class="wd-day-x">${esc(w.x[0][0])} <small>${esc(w.x[0][1] || '')}</small></p>` : ''}
-        <div class="wd-day-btns">
-          <button type="button" class="dict-say wd-day-say" data-say="${esc(w.h)}" aria-label="${esc(t('발음 듣기', 'Play'))}">${icon}<span>${esc(t('듣기', 'Listen'))}</span></button>
-          <button type="button" class="wd-day-go" data-act="session" data-topic="${esc(path.topic)}" data-n="${n}">${esc(caps().add && newToday() >= caps().add ? t(`오늘 새 낱말 ${newToday()}개 완료 — 더 해도 돼요`, `${newToday()} new words done today — keep going if you like`) : got ? t(`이어서 · ${ws.length - got}개 남음`, `Continue · ${ws.length - got} left`) : t(`오늘 ${ws.length}개 시작`, `Start today’s ${ws.length}`))}${ico('arrow')}</button>
-        </div>
-        <div class="wd-day-rest">${ws.map((x) => `<button type="button" class="${learned(idOf(x)) ? 'ok' : x === w ? 'on' : ''}" data-word="${esc(x.h)}">${esc(x.h)}</button>`).join('')}</div>
-      </div>` : `<div class="wd-day"><span class="wd-day-k">${esc(pathName)}</span><b class="wd-choose-t">${esc(t('이 길의 낱말을 다 봤어요!', 'You have seen every word on this path!'))}</b></div>`}
-      <div class="wd-two"><section>${homeGames()}</section>
-      <section>
-      <div class="wd-sec-hd"><h3 class="wd-h3">${esc(t('주제별로 외우기', 'By topic'))}</h3><button type="button" class="wd-more" data-tab="learn">${esc(t('모두 보기', 'See all'))}${ico('chev')}</button></div>
-      <div class="wd-themes">${tops.map(([tp, l], i) => {
+    /* 2026-12-18 운영자 「글만 너무 많다 · 다른 사전 웹사이트나 앱 참고」 → 「너무 별로야 다시」: 단어 앱(사전 단어장 · 플래시카드 앱)처럼
+       글을 줄이고 모양으로 — ① 복습은 숫자 하나 크게 ② 오늘의 낱말은 카드 한 장(낱말 · 소리 · 뜻 · 예문 한 줄 · 큰 시작 단추, 진도는 막대)
+       ③ 게임은 아이콘 칸(이름만, 설명은 마우스를 올리면) ④ 주제도 아이콘 칸 + 얇은 진도 막대. 줄글 설명 · 「세션」 · 「하기」 반복은 없앴다. */
+    const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+    const cap = caps().rev && d.length > caps().rev ? caps().rev : d.length;
+    const goTx = caps().add && newToday() >= caps().add ? t('더 외우기', 'Keep going') : got ? t(`이어서 · ${ws.length - got}개 남음`, `Continue · ${ws.length - got} left`) : t(`오늘 ${ws.length}개 시작`, `Start today’s ${ws.length}`);
+    return `<div class="wd-today wd-lay wh">
+      ${d.length ? `<button type="button" class="wh-due" data-act="review"><span class="wh-ic" aria-hidden="true">${ico('flip')}</span><span class="wh-due-n">${cap}</span><span class="wh-due-t"><b>${esc(t('복습할 낱말', 'Words to review'))}</b><small>${esc(t('잊기 전에 먼저', 'Before they fade'))}</small></span><span class="wh-due-go">${esc(t('복습', 'Review'))} ${ico('arrow')}</span></button>` : ''}
+      ${w ? `<section class="wh-card">
+        <div class="wh-top"><span class="wh-k">${ico('card')}${esc(t('오늘의 낱말', 'Today’s words'))}</span><span class="wh-bar"><i style="width:${pct(got, ws.length)}%"></i></span><span class="wh-cnt">${got} / ${ws.length}</span></div>
+        <div class="wh-word"><button type="button" class="wh-w" data-word="${esc(w.h)}">${esc(w.h)}</button>
+          <button type="button" class="dict-say wh-say" data-say="${esc(w.h)}" aria-label="${esc(t('발음 듣기', 'Play'))}">${icon}</button></div>
+        <p class="wh-rom">${esc(roman(w.h))}</p>
+        <p class="wh-mean">${esc(mean(w))}</p>
+        ${w.x?.[0] ? `<p class="wh-ex">${esc(w.x[0][0])}${w.x[0][1] ? `<small>${esc(w.x[0][1])}</small>` : ''}</p>` : ''}
+        <button type="button" class="wh-start" data-act="session" data-topic="${esc(path.topic)}" data-n="${n}">${esc(goTx)} ${ico('arrow')}</button>
+      </section>` : `<section class="wh-card"><span class="wh-k">${esc(pathName)}</span><p class="wh-mean">${esc(t('이 길의 낱말을 다 봤어요!', 'You have seen every word on this path!'))}</p></section>`}
+      <p class="wh-path">${ico('up')}${esc(pathName)} <b>${doneAll.toLocaleString()}</b> / ${list.length.toLocaleString()} <button type="button" class="wh-link" data-act="pathchange">${esc(t('바꾸기', 'Change'))}</button></p>
+      ${homeGames()}
+      <div class="wh-hd"><h3>${esc(t('주제', 'Topics'))}</h3><button type="button" class="wh-link" data-tab="learn">${esc(t('모두 보기', 'See all'))}</button></div>
+      <div class="wh-topics">${tops.map(([tp, l]) => {
         const g = l.filter((x) => learned(idOf(x))).length;
-        return `<button type="button" class="wd-theme" data-act="topic" data-topic="${esc(tp.id)}"><span class="wd-n">${i + 1}</span><b>${esc(t(tp.ko, tp.en))}</b>
-          <span class="wd-meta">${esc(t(`${l.length}개 · ${Math.round((g / l.length) * 100)}%`, `${l.length} words · ${Math.round((g / l.length) * 100)}%`))}</span></button>`;
-      }).join('')}</div></section></div>
-      <p class="wd-foot-links">${esc(t('더 있어요', 'More'))} — <a href="/shop/topik1-vocab/">${esc(t('TOPIK I 단어 워크북', 'TOPIK I vocabulary workbook'))}</a> · <a href="/shop/topik2-vocab-1000/">${esc(t('TOPIK II 단어 워크북', 'TOPIK II vocabulary workbook'))}</a> · <button type="button" data-tab="pod">${esc(t('팟캐스트로 듣기', 'Listen to the podcast'))}</button></p>
-    </div></div>`;
+        return `<button type="button" class="wh-topic" data-act="topic" data-topic="${esc(tp.id)}" title="${esc(t(`${l.length}개`, `${l.length} words`))}"><span class="wh-ic" aria-hidden="true">${look(tp.id)[0]}</span><b>${esc(t(tp.ko, tp.en))}</b><span class="wh-bar"><i style="width:${pct(g, l.length)}%"></i></span></button>`;
+      }).join('')}</div>
+      <p class="wh-more"><a href="/shop/topik1-vocab/">${ico('book')}${esc(t('TOPIK I 단어 워크북', 'TOPIK I vocabulary workbook'))}</a><a href="/shop/topik2-vocab-1000/">${ico('book')}${esc(t('TOPIK II 단어 워크북', 'TOPIK II vocabulary workbook'))}</a><button type="button" data-tab="pod">${ico('play')}${esc(t('팟캐스트', 'Podcast'))}</button></p>
+    </div>`;
   }
   /* 게임으로 공부(운영자 2026-10-07 「밑에 게임 학습도 — 학습하고 있는 단어로 바로」): 오늘 외우는 세션 낱말로 바로 판을 연다.
      블록 쌓기 · 스피드 퀴즈는 제 화면(레벨 낱말 · 내 단어장)으로 간다. */
@@ -562,20 +565,21 @@ export function wordsInit(D) {
     </button>`;
   }
   function homeGames() {
+    /* 아이콘은 게임마다 다르게(아이콘 칸으로 바꾸니 같은 그림이 둘씩 보였다) */
     const G = [['blocks', 'stack', t('단어 감자', 'Word potatoes'), t('낱말과 뜻 감자를 묶어 캐기', 'Box a word with its meaning')],
-      ['match', 'grid', t('짝 맞추기', 'Match'), t('오늘 낱말 · 시간 재기', 'Today’s words, timed')],
+      ['match', 'link', t('짝 맞추기', 'Match'), t('오늘 낱말 · 시간 재기', 'Today’s words, timed')],
       ['dict', 'ear', t('받아쓰기', 'Dictation'), t('듣고 한국어로 쓰기', 'Hear it, type it')],
-      ['test', 'check', t('미니 시험', 'Mini test'), t('섞어서 풀고 점수', 'Mixed, scored')],
+      ['test', 'test', t('미니 시험', 'Mini test'), t('섞어서 풀고 점수', 'Mixed, scored')],
       ['potdle', 'grid', t('오늘의 감자들', 'Potato Wordle'), t('하루 한 낱말 · 한글 워들', 'One word a day · Korean Wordle')],
-      ['chosung', 'check', t('초성 퀴즈', 'Initials quiz'), t('ㅎㄱ → 학교 떠올려 쓰기', 'ㅎㄱ → type 학교')],
+      ['chosung', 'q', t('초성 퀴즈', 'Initials quiz'), t('ㅎㄱ → 학교 떠올려 쓰기', 'ㅎㄱ → type 학교')],
       ['quiz', 'timer', t('스피드 퀴즈', 'Speed quiz'), t('60초 동안 많이', 'As many as you can in 60s')]];
     /* 어떤 낱말로 — 지금 외우는 세션 · 내 레벨에서 랜덤 10 · 아무 레벨 랜덤 10(운영자 2026-10-07) */
     const src = gameSrc();
-    const SRC = [['now', t('지금 외우는 낱말', 'My current words')], ['lv', t('내 레벨 랜덤', 'Random · my level')], ['any', t('아무 레벨 랜덤', 'Random · any level')]];
-    /* 「하기」 글자는 뺐다(줄 전체가 단추) — 일곱 줄마다 같은 말이 반복돼 어수선했다(운영자 2026-12-18 「정신없어」). 어떤 낱말로는 제목 줄 오른쪽 작은 글로 */
-    return `<div class="wd-sec-hd"><h3 class="wd-h3">${esc(t('게임으로 공부', 'Learn with games'))}</h3>
-      <div class="wd-group wd-gsrc" role="radiogroup" aria-label="${esc(t('어떤 낱말로', 'Which words'))}">${SRC.map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === src}" class="wd-chip${k === src ? ' on' : ''}" data-act="gsrc" data-k="${k}">${esc(l)}</button>`).join('')}</div></div>
-      <div class="wd-hgames">${G.map(([k, ic, n, d], i) => `<button type="button" class="wd-hgame" data-act="hgame" data-k="${k}"><span class="wd-n">${i + 1}</span><span class="wd-hgame-ic" aria-hidden="true">${ico(ic)}</span><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('')}</div>`;
+    const SRC = [['now', t('오늘 낱말', 'Today’s')], ['lv', t('내 레벨', 'My level')], ['any', t('전체', 'All')]];
+    /* 아이콘 칸 — 이름만 보이고 설명은 title(마우스를 올리면). 어떤 낱말로는 제목 줄 오른쪽 작은 세 칸 고르개(운영자 2026-12-18 「글만 너무 많다」) */
+    return `<div class="wh-hd"><h3>${esc(t('게임', 'Games'))}</h3>
+      <div class="wh-seg" role="radiogroup" aria-label="${esc(t('어떤 낱말로', 'Which words'))}">${SRC.map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === src}" class="${k === src ? 'on' : ''}" data-act="gsrc" data-k="${k}">${esc(l)}</button>`).join('')}</div></div>
+      <div class="wh-games">${G.map(([k, ic, n, d]) => `<button type="button" class="wh-game" data-act="hgame" data-k="${k}" title="${esc(d)}"><span class="wh-ic" aria-hidden="true">${ico(ic)}</span><b>${esc(n)}</b></button>`).join('')}</div>`;
   }
 
   /* 외우기 탭의 보기 — 주제별(기본) · 목적별. 이 브라우저에만 기억한다. */
@@ -1559,7 +1563,7 @@ export function wordsInit(D) {
         <button type="button" class="wd-x" data-act="topic" data-topic="${esc(it.topic)}" aria-label="${esc(t('로드맵으로', 'Back to the map'))}">✕</button>
         <span class="wd-segs wd-segs-hd" aria-hidden="true">${it.words.map((_, j) => `<i class="${j <= it.i ? 'on' : ''}"></i>`).join('')}</span>
         <button type="button" class="wd-link" data-act="introskip">${esc(t('건너뛰기', 'Skip'))}</button></div>
-      <p class="wd-intro-k">${esc(topicName(it.topic))} · ${esc(t(`${sessionName(it.topic, it.n)} 새 낱말`, `${sessionName(it.topic, it.n)} — new words`))} <b>${it.i + 1} / ${it.words.length}</b></p>
+      <p class="wd-intro-k">${esc(topicName(it.topic))} · ${esc(t('새 낱말', 'New words'))} <b>${it.i + 1} / ${it.words.length}</b></p>
       <div class="wd-intro">
         <span class="wd-card-meta">${esc([lvTag(w)[0] || '', w.p || ''].filter(Boolean).join(' · '))}</span>
         <div class="wd-intro-w"><b>${esc(w.h)}</b><button type="button" class="wd-intro-say" data-say="${esc(w.h)}" aria-label="${esc(t('발음 듣기', 'Play'))}">${ico('sound')}</button></div>
