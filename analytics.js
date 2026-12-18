@@ -251,3 +251,58 @@
     }, 700);
   }, true);
 })();
+
+/* JS 오류 모으기(2026-12-18 품질 점검 「사용자 브라우저 JS 오류가 안 모인다」) — 잡히지 않은 오류(window error)와
+   잡히지 않은 약속 거절(unhandledrejection)을 GA4 이벤트 js_error 로 바로 보낸다(cpGa).
+   cp_msg = 메시지 앞 100자(메일 · 긴 숫자 · 토큰 · 따옴표 안 글자는 지움 — 입력 글자가 메시지에 섞일 수 있다),
+   cp_src = 우리 파일 경로:줄, cp_page = 쪽(해시는 첫 두 토막, 「=」 가 든 해시는 로그인 토큰일 수 있어 뺌), cp_kind = error / promise.
+   거르는 것: 다른 주소의 파일(확장 프로그램 · 광고 · GTM · Clarity 등 외부 스크립트), 「Script error.」(외부 파일이라 내용이 가려진 것),
+   망 끊김(Failed to fetch 등 — 오류가 아니라 연결 문제), 그림 · 파일 못 받음. 같은 오류는 한 쪽에서 한 번만, 한 방문에 5개까지.
+   매일 보고(tools/analytics-daily.mjs)에 「JS 오류 상위 5」로 나온다 — GA4 맞춤 측정기준 cp_msg · cp_src 를 등록해야 보인다(docs/todo.md). */
+(function () {
+  var seen = {}, n = 0, ORIGIN = location.origin;
+  var NET = /Failed to fetch|NetworkError|Load failed|network error|AbortError|aborted|ERR_|timeout|Importing a module script failed|ChunkLoadError/i;
+  var FOREIGN = /extension:\/\/|chrome-extension|moz-extension|safari-(web-)?extension|webkit-masked-url|googletagmanager|clarity\.ms|google-analytics|gtag\/js/i;
+  var clean = function (m) {
+    return String(m || '').replace(/\s+/g, ' ').trim()
+      .replace(/eyJ[\w-]{6,}(\.[\w-]+){0,2}/g, '<token>')
+      .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '<email>')
+      .replace(/(["'`“‘「])[^"'`”’」]{1,200}(["'`”’」])/g, '"…"')
+      .replace(/\d{4,}/g, '#').slice(0, 100);
+  };
+  var ours = function (src) {   // 우리 주소의 파일이면 경로, 아니면 null. 빈 값(인라인 · eval)은 ''
+    if (!src) return '';
+    try { var u = new URL(src, location.href); return u.origin === ORIGIN ? u.pathname : null; } catch (e) { return null; }
+  };
+  var send = function (kind, msg, src, line) {
+    try {
+      if (n >= 5 || !msg || /^Script error\.?$/i.test(msg) || NET.test(msg) || FOREIGN.test(String(src) + ' ' + msg)) return;
+      var file = ours(src);
+      if (file === null) return;
+      var m = clean(msg), key = m + '|' + file + ':' + (line || 0), page = location.pathname, h = location.hash;
+      if (h && h.indexOf('=') < 0) page += h.split('/').slice(0, 2).join('/').slice(0, 40);
+      var sk = 'cp_jserr:' + page + '|' + key;
+      if (seen[key]) return;
+      seen[key] = 1;
+      try { if (sessionStorage.getItem(sk)) return; sessionStorage.setItem(sk, '1'); } catch (e) {}
+      n++;
+      window.cpGa && window.cpGa('js_error', { cp_msg: m, cp_src: (file + ':' + (line || 0)).slice(-100), cp_page: page.slice(0, 100), cp_kind: kind });
+      try { if (window.clarity) window.clarity('event', 'js_error'); } catch (e) {}
+    } catch (e) {}
+  };
+  window.addEventListener('error', function (ev) {
+    if (ev.target && ev.target !== window) return;   // 그림 · 파일 못 받음(자원 오류)은 뺀다
+    send('error', ev.message || (ev.error && ev.error.message), ev.filename, ev.lineno);
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    var r = ev.reason, msg = r && r.message ? (r.name && r.name !== 'Error' ? r.name + ': ' : '') + r.message : String(r);
+    /* 약속 거절에는 파일 · 줄이 따로 없다 — 쌓인 호출(stack) 중 우리 주소의 첫 줄을 쓴다. stack 이 있는데 우리 것이 하나도 없으면 외부 것 */
+    var st = (r && r.stack) || '', src = '', line = 0;
+    if (st) {
+      var re = /(https?:\/\/[^\s)]+?):(\d+):\d+/g, mm, found = false;
+      while ((mm = re.exec(st))) { if (ours(mm[1])) { src = mm[1]; line = +mm[2]; found = true; break; } }
+      if (!found && /https?:\/\//.test(st)) return;
+    }
+    send('promise', msg, src, line);
+  });
+})();

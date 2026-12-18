@@ -121,10 +121,11 @@ async function collect() {
     return {
       overview: [['1048', '1046', '1563', '4310', '333', '0.41']],
       pages: [['/', '900', '700'], ['/topik-writing/', '300', '220']], sources: [['Direct', '(direct) / (none)', '600'], ['Organic Search', 'google / organic', '400']],
-      countries: [['Korea', '300', '400'], ['Vietnam', '200', '260']], events: [['page_view', '4310'], ['lesson_start', '871'], ['level_test_open', '14'], ['level_test_start', '28'], ['level_test_half', '4'], ['level_test_complete', '4'], ['level_test_quit_setup', '6'], ['book_click', '44'], ['sample_click', '3']], devices: [['mobile', '800', '1100'], ['desktop', '248', '463']],
+      countries: [['Korea', '300', '400'], ['Vietnam', '200', '260']], events: [['page_view', '4310'], ['lesson_start', '871'], ['js_error', '9'], ['level_test_open', '14'], ['level_test_start', '28'], ['level_test_half', '4'], ['level_test_complete', '4'], ['level_test_quit_setup', '6'], ['book_click', '44'], ['sample_click', '3']], devices: [['mobile', '800', '1100'], ['desktop', '248', '463']],
       scDay: [['0', '0']], scQ: [['토픽 쓰기 연습', '12', '300', '0.04', '6.2']], scP: [['https://everykoreans.com/topik-writing/', '30', '900', '0.033', '7.1']],
       mix: [['China', 'desktop', 'Direct', '20', '0', '0']], cnPages: [['/', '20', '0', '0']],
       params: [{ event: 'book_click', dim: 'book_id', rows: [['first-steps-workbook', '9']] }, { event: 'dead_click', dim: 'cp_el', rows: [], note: '미등록' }],
+      jsErr: { rows: [["TypeError: Cannot read properties of null (reading 'classList')", '/app.module.js:12345', '7', '3']] },
     };
   }
   const tok = await token();
@@ -154,7 +155,12 @@ async function collect() {
     } catch (e) { return { event, dim, rows: [], note: /not a valid|customEvent|dimension/i.test(String(e.message)) ? '미등록' : String(e.message).slice(0, 80) }; }
   };
   const params = await Promise.all(PARAM_QUERIES.map(([ev, dim]) => byParam(ev, dim)));
-  return { overview, pages, sources, countries, events, devices, scDay, scQ, scP, mix, cnPages, params };
+  /* JS 오류 상위 5(2026-12-18 품질 점검) — analytics.js 가 보내는 js_error 를 메시지 × 파일:줄 로. 맞춤 측정기준 cp_msg · cp_src 가 등록돼야 읽힌다 */
+  let jsErr;
+  try {
+    jsErr = { rows: await q(['customEvent:cp_msg', 'customEvent:cp_src'], ['eventCount', 'totalUsers'], 5, { ...sorted('eventCount'), dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'js_error', matchType: 'EXACT' } } } }) };
+  } catch (e) { jsErr = { rows: [], note: /not a valid|customEvent|dimension/i.test(String(e.message)) ? '미등록' : String(e.message).slice(0, 80) }; }
+  return { overview, pages, sources, countries, events, devices, scDay, scQ, scP, mix, cnPages, params, jsErr };
 }
 
 function summary(d) {
@@ -189,6 +195,14 @@ function summary(d) {
   for (const pr of d.params || []) {
     if (pr.note) { L.push(`> ${pr.event} × ${pr.dim}: ${pr.note}${pr.note === '미등록' ? ' — GA4 맞춤 측정기준을 등록하면 보입니다' : ''}`, ''); continue; }
     if (pr.rows.length) L.push(...table(`${pr.event} 를 ${pr.dim} 로 나눠 보면`, [pr.dim, '횟수'], pr.rows.map((r) => [r[0] || '(비어 있음)', fmt(r[1])])));
+  }
+  /* JS 오류 상위 5 — 사용자 브라우저에서 난 오류(analytics.js js_error). 0이면 칸만 짧게 */
+  {
+    const total = num(ev.js_error || 0), je = d.jsErr || { rows: [] };
+    if (je.note || !je.rows.length) L.push('## JS 오류 상위 5 (사용자 브라우저)', '');
+    if (je.note) L.push(`> 오류 ${fmt(total)}번 · 메시지별 표: ${je.note}${je.note === '미등록' ? ' — GA4 맞춤 측정기준 cp_msg · cp_src 를 등록하면 보입니다' : ''}`, '');
+    else if (!je.rows.length) L.push(`> 어제 잡힌 JS 오류 ${fmt(total)}번.`, '');
+    else L.push(...table(`JS 오류 상위 5 (사용자 브라우저) — 어제 ${fmt(total)}번`, ['메시지(앞 100자)', '파일:줄', '횟수', '사람 수'], je.rows.map((r) => [r[0], r[1], fmt(r[2]), fmt(r[3])])));
   }
   const sd = d.scDay[0] || [0, 0];
   L.push('## 검색 (Search Console)', '', `확정된 가장 최근 하루(${SC_END}): 클릭 ${fmt(sd[0])} · 노출 ${fmt(sd[1])}`, '');

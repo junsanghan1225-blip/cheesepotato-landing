@@ -67,7 +67,8 @@ Deno.serve(async (req) => {
   const url = new URL(req.url);
   if (req.method === 'GET' && url.searchParams.get('u')) {
     const u = url.searchParams.get('u') || '';
-    if (url.searchParams.get('s') !== await sign(u)) return new Response('Bad link', { status: 400 });
+    /* CRON_KEY 가 비어 있으면 빈 열쇠 서명은 누구나 만들 수 있다 — 그때는 수신 거부 링크도 받지 않는다(2026-12-18 품질 점검) */
+    if (!env('CRON_KEY') || url.searchParams.get('s') !== await sign(u)) return new Response('Bad link', { status: 400 });
     await sb.from('reminder_prefs').update({ email_on: false }).eq('user_id', u);
     return new Response('<p style="font-family:sans-serif;padding:24px">✓ 알림 메일을 껐어요 · Reminder emails turned off. <a href="https://everykoreans.com">everykoreans.com</a></p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
