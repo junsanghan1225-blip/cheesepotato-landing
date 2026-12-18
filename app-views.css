@@ -8360,3 +8360,47 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
 .wb-out:hover, .tq-omr-submit:hover { background:var(--btn2-hv); border-color:var(--btn2-bd); color:var(--ink); }
 .tq-lv-chip, .tq-lv-chip[data-g] { background:var(--btn2-bg); color:var(--ink-2); box-shadow:inset 0 0 0 1px var(--btn2-bd); }
 .lsec-help, .txt-btn { border-radius:8px; }
+
+/* ══ 단어 게임 공통 겉모습(운영자 2026-12-18 「다른 게임도」 — 짝 맞추기 v2 와 같은 모양) ══════════════════════
+   두꺼운 아래 테두리 「누르는」 칸(누르면 쑥) · 고름/주요 = 잉크 · 맞음 = 초록 톡 · 틀림 = 빨강 흔들기 · 시간 막대는 평평하게.
+   그라데이션 · 복숭아 바탕 · 주황 동그라미 · 노란 그림자 칸을 걷어 냈다. 게임 코드는 그대로, 겉모습만 여기서 덮는다(맨 아래라 앞 규칙을 이긴다). */
+.wd-opt, .qz-choice, .blk-lv, .pdl-k {
+  border:2px solid var(--line); border-bottom-width:5px; border-radius:12px; background:var(--surface); color:var(--ink);
+  box-shadow:none; transition:transform .08s, border-color .12s, background .12s; -webkit-tap-highlight-color:transparent;
+}
+.wd-opt:hover:not(:disabled), .qz-choice:hover:not(:disabled), .blk-lv:hover { border-color:var(--ink-3); }
+.wd-opt:active:not(:disabled), .qz-choice:active:not(:disabled), .blk-lv:active, .pdl-k:active { transform:translateY(3px); border-bottom-width:2px; }
+.wd-opt { min-height:72px; font-size:16.5px; font-weight:600; }
+.wd-opts { gap:10px; }
+.wd-opt.right, .qz-choice.right { border-color:var(--green); background:color-mix(in srgb, var(--green) 14%, var(--surface)); color:var(--ink); animation:wmPop .45s ease; }
+.wd-opt.wrong, .qz-choice.wrong { border-color:var(--red); background:color-mix(in srgb, var(--red) 10%, var(--surface)); color:var(--ink); animation:wdShake .35s ease; }
+.qz-choices { gap:10px; }
+.qz-choice { padding:16px 18px; font-size:16.5px; font-weight:600; }
+.qz-choice.picked { border-color:var(--ink); background:var(--surface); box-shadow:none; transform:translateY(3px); border-bottom-width:2px; }
+/* 고르기 칸(단어 감자 · 초성 퀴즈 시작 화면) — 고른 칸은 잉크 테두리로 눌린 채 */
+.blk-lv { padding:14px 8px; }
+.blk-lv.on { border-color:var(--ink); background:var(--surface); transform:translateY(3px); border-bottom-width:2px; }
+.blk-lv.on b { color:var(--ink); }
+/* 받아쓰기 · 미니 시험의 소리 단추 — 주황 동그라미 → 잉크 정사각 누르는 칸 */
+.wd-listen { width:84px; height:84px; border-radius:16px; background:var(--ink); color:var(--bg); border:0; border-bottom:5px solid #000; }
+.wd-listen:active { transform:translateY(3px); border-bottom-width:2px; }
+.wd-type input:focus { border-color:var(--ink); box-shadow:0 0 0 3px rgba(var(--ink-rgb),.12); }
+/* 스피드 퀴즈 — 묻는 칸은 종이 카드, 시간 막대는 평평한 잉크(급할 때만 빨강) */
+.claw-ask { background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+.claw-ask-label { color:var(--ink-3); }
+.qz-time { height:10px; border-radius:3px; background:var(--line); }
+.qz-time-fill { background:var(--ink); border-radius:3px; }
+.qz-time.hurry .qz-time-fill { background:var(--red); }
+.pot-time { height:10px; border-radius:3px; }
+.pot-time i { background:var(--ink); border-radius:3px; }
+/* 초성 퀴즈 — 노란 그라데이션 · 그림자 칸 → 잉크 정사각 칸, 갈색 점박이 카드 → 종이 카드 */
+.chs-demo span, .chs-tiles span { background:var(--ink); color:var(--bg); box-shadow:none; border-radius:12px; border-bottom:5px solid #000; }
+.chs-card { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; }
+/* 오늘의 감자들(워들) — 색 뜻(맞음 · 자리 다름 · 없음)은 그대로, 그라데이션만 평평하게. 자판은 작은 누르는 칸 */
+.pdl-c.g { background:#9C6A3C; border-color:#8C5E33; }
+.pdl-c.y { background:#F2C14E; border-color:#E0A82E; }
+.pdl-c.fill { border-color:var(--ink); }
+.pdl-k { height:50px; border-width:1.5px; border-bottom-width:4px; border-radius:8px; }
+.pdl-k.g { background:#9C6A3C; border-color:#8C5E33; color:#fff; } .pdl-k.y { background:#F2C14E; border-color:#E0A82E; color:#4A3300; } .pdl-k.x { background:#A8A29A; border-color:#9A948C; color:#fff; }
+.pdl-hbtn { border:1px solid var(--btn2-bd); border-style:solid; background:var(--btn2-bg); color:var(--ink); height:36px; font-weight:600; }
+@media (prefers-reduced-motion:reduce) { .wd-opt.right, .qz-choice.right, .wd-opt.wrong, .qz-choice.wrong { animation:none; } }
