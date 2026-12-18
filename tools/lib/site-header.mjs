@@ -7,8 +7,8 @@
    · 색은 그 쪽의 변수(--bg · --ink · --ink-2/--ink2 · --line)를 읽고, 없으면 같은 값으로. 어두운 모드도 그 변수를 따라간다 */
 
 const L = {
-  ko: { topik: 'TOPIK', words: '단어', books: '책', sheets: '학습지', go: '무료로 배우기', menu: '메뉴', home: '치즈감자 첫 화면' },
-  en: { topik: 'TOPIK', words: 'Words', books: 'Books', sheets: 'Worksheets', go: 'Start free', menu: 'Menu', home: 'CheesePotato home' },
+  ko: { topik: 'TOPIK', words: '단어', books: '책', sheets: '학습지', go: '무료로 배우기', menu: '메뉴', home: '치즈감자 첫 화면', search: '검색', login: '로그인', dl: '다운로드' },
+  en: { topik: 'TOPIK', words: 'Words', books: 'Books', sheets: 'Worksheets', go: 'Start free', menu: 'Menu', home: 'CheesePotato home', search: 'Search', login: 'Sign in', dl: 'Download' },
 };
 const LINKS = [['topik', '/#learn/topik'], ['words', '/#words'], ['books', '/shop/'], ['sheets', '/worksheets/']];
 
@@ -59,7 +59,11 @@ export function siteHeader({ lang = 'ko', active = '' } = {}) {
   return `<header class="sh"><div class="sh-in">` +
     `<a class="sh-brand" href="/" aria-label="${t.home}"><img src="/logo-256.png" alt="" width="28" height="28"><span>치즈감자</span></a>` +
     `<nav class="sh-nav" aria-label="${t.menu}">${nav}</nav>` +
-    `<a class="sh-go" href="/#learn">${t.go}</a>` +
+    /* 오른쪽 단추는 첫 화면 머리띠와 같은 차례(운영자 2026-12-18 「맨 위 메뉴 맞추기」): 검색 · 로그인 · 다운로드 · ☰.
+       만든 쪽에는 앱 스크립트가 없어 첫 화면 주소로 건다 — /#search 는 검색 줄을, /#account 는 로그인 화면을 연다(app.js cpStart) */
+    `<a class="sh-ic" href="/#search" aria-label="${t.search}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>${t.search}</span></a>` +
+    `<a class="sh-ic" href="/#account" aria-label="${t.login}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span>${t.login}</span></a>` +
+    `<a class="sh-go" href="https://play.google.com/store/apps/details?id=com.cheesepotato.app" target="_blank" rel="noopener noreferrer" data-ev="앱다운로드클릭" data-ev-from="만든쪽머리줄">${t.dl}</a>` +
     `<details class="sh-menu"><summary aria-label="${t.menu}"><i></i><i></i><i></i></summary><nav class="sh-pan" aria-label="${t.menu}">${cols}</nav></details>` +
     `</div></header>`;
 }
@@ -75,6 +79,8 @@ export const SITE_HEADER_CSS =
   `.sh-nav{display:flex;gap:2px}.sh-nav a{display:block;padding:8px 12px;border-radius:5px;color:${INK2};font-size:15px;font-weight:600;line-height:1.2}` +
   `.sh-nav a:hover{color:${INK};background:${LINE}}.sh-nav a[aria-current]{color:${INK};box-shadow:inset 0 -2px 0 ${INK};border-radius:0}` +
   `.sh-go{margin-left:10px;padding:9px 14px;border-radius:8px;background:${INK};color:${BG};font-size:14.5px;font-weight:700;line-height:1.2;white-space:nowrap}` +
+  `.sh-ic{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:5px;color:${INK2};font-size:15px;font-weight:600;line-height:1.2}.sh-ic:hover{color:${INK};background:${LINE}}` +
+  `.sh-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.sh-nav{margin-right:6px}` +
   /* ☰ 은 PC · 폰 모두 — 열면 머리글 아래로 다섯 칸(PC 다섯 줄 · 폰 두 줄) */
   `.sh-in{position:relative}.sh-menu{margin-left:8px}` +
   `.sh-menu summary{list-style:none;cursor:pointer;width:40px;height:40px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border:1px solid ${LINE};border-radius:8px}` +
@@ -87,8 +93,8 @@ export const SITE_HEADER_CSS =
   `.sh-col{display:flex;flex-direction:column;min-width:0}` +
   `.sh-pan a{padding:6px 0;color:${INK2};font-size:14.5px;font-weight:500;line-height:1.35}.sh-pan a:hover{color:${INK};text-decoration:underline;text-underline-offset:3px}` +
   `.sh-pan .sh-h{color:${INK};font-size:15.5px;font-weight:700;padding:0 0 8px;margin-bottom:4px;border-bottom:1px solid ${LINE}}.sh-pan a[aria-current]{text-decoration:underline;text-underline-offset:4px}` +
-  `@media(max-width:900px){.sh-pan{left:20px;right:20px;grid-template-columns:repeat(3,1fr);gap:18px 18px}}` +
-  `@media(max-width:600px){.sh-in{height:56px;padding:0 20px}.sh-menu[open]>summary::before{top:56px}.sh-nav{display:none}.sh-go{padding:8px 12px;font-size:14px;margin-left:0}` +
+  `@media(max-width:900px){.sh-ic span{display:none}.sh-pan{left:20px;right:20px;grid-template-columns:repeat(3,1fr);gap:18px 18px}}` +
+  `@media(max-width:600px){.sh-in{height:56px;padding:0 20px}.sh-menu[open]>summary::before{top:56px}.sh-nav{display:none}.sh-go{display:none}.sh-ic{padding:8px}.sh-ic span{display:none}` +
   `.sh-pan{left:12px;right:12px;top:52px;grid-template-columns:1fr 1fr;padding:16px 16px 18px;max-height:calc(100vh - 66px)}.sh-pan a{padding:7px 0}}` +
   `@media print{.sh{display:none}}`;
 
