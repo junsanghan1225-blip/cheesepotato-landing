@@ -27,10 +27,18 @@ main { max-width:820px; margin:0 auto; padding:56px 22px 96px; }
    넓은 쪽 안의 설명 문단은 720 까지만 — 한 줄이 너무 길면 읽다가 눈이 줄을 잃는다. */
 main.wide { max-width:1200px; padding-left:40px; padding-right:40px; }
 main.wide > p, main.wide > .lead { max-width:720px; }
-main.read { max-width:760px; }
-@media (max-width:600px) { main.wide, main.read { padding-left:20px; padding-right:20px; } }
+/* 화면 틀 A(웹 정리 2, 2026-12-15): 읽는 쪽도 가운데가 아니라 글 시작선 80(넓은 쪽 · 메뉴줄 로고와 같은 줄)에서 — 글은 720 까지.
+   main.sheet = 인쇄 학습지 · 시험지 한 편: 같은 시작선, 종이 미리보기는 표가 들어가서 820 까지(예전 폭 그대로) */
+main.read, main.sheet { max-width:1200px; padding-left:40px; padding-right:40px; }
+main.read > * { max-width:720px; }
+main.sheet > * { max-width:820px; }
+main.sheet > h1 + p { max-width:720px; }
+@media (max-width:600px) { main.wide, main.read, main.sheet { padding-left:20px; padding-right:20px; } }
 
-h1 { font-size:clamp(30px,6vw,42px); font-weight:700; color:var(--ink); letter-spacing:-.045em; line-height:1.14; margin-bottom:10px; word-break:keep-all; }
+/* 쪽 제목 — 화면 틀 A(운영자 2026-12-13): PC 44 · 태블릿 36 · 폰 30 · 굵기 800 · 잉크 */
+h1 { font-size:44px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.15; margin-bottom:10px; word-break:keep-all; }
+@media (max-width:900px) { h1 { font-size:36px; } }
+@media (max-width:600px) { h1 { font-size:30px; } }
 h1 + p { color:var(--ink-3); font-size:14.5px; }
 h2 { font-size:clamp(22px,4vw,27px); font-weight:700; color:var(--ink); letter-spacing:-.035em; margin:56px 0 16px; padding-top:26px; border-top:1px solid var(--line); word-break:keep-all; }
 h3 { font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-.02em; margin:30px 0 10px; word-break:keep-all; }
@@ -55,9 +63,12 @@ tr:last-child td { border-bottom:none; }
 @media (prefers-reduced-motion: reduce) { * { transition-duration:.001ms !important; } }
 /* 손으로 쓴 쪽의 공통 모양(소개 · 무료 도구 쪽, 2026-10-10) — teacher.html 과 같은 결 */
 .btns { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 8px; }
-.btn { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:12px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15.5px; border:0; cursor:pointer; }
-.btn.main { background:#C4551C; color:#fff !important; }
-.btn.sub { background:var(--surface); color:var(--ink) !important; border:1px solid var(--line); }
+/* 단추 한 모양(화면 틀 A): 높이 44 · 모서리 8 · 그림자 없음. 주황은 한 이름(--orange-deep, 흰 글자 대비 5.6) — 예전 #C4551C 따로 값.
+   보조 단추는 「깃허브식」(옅은 잉크 면 + 옅은 테두리, 운영자 2026-12-14) */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 20px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15.5px; border:0; cursor:pointer; }
+.btn.main { background:var(--orange-deep); color:#fff !important; }
+.btn.sub { background:rgba(27,21,18,.06); color:var(--ink) !important; border:1px solid rgba(27,21,18,.14); font-weight:600; }
+.btn.sub:hover { background:rgba(27,21,18,.1); filter:none; }
 .btn:hover { filter:brightness(1.05); }
 .note { font-size:13.5px; color:var(--ink-3); }
 .lead { font-size:17px; color:var(--ink-2); }

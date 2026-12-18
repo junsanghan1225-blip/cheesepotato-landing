@@ -1645,7 +1645,7 @@ addEventListener('visibilitychange', () => { if (document.visibilityState === 'h
 function paintAuthNav(signedIn) {
   [$('authBtn')].forEach((btn) => {   // ☰ 메뉴의 로그인 줄(sideAuthBtn)은 2026-11-21 뺐다 — 머리띠 둥근 단추 하나(폰에서도 보임)
     if (!btn) return;
-    btn.querySelector('.nav-ico').textContent = signedIn ? '🧀' : '👤';
+    // 아이콘 칸(.nav-ico)은 화면에 안 보인다(index.html — 글자 단추) — 숨은 이모지 🧀 · 👤 도 넣지 않는다(웹 정리 2, 2026-12-15 「이모지를 아이콘으로 쓰지 않기」)
     btn.querySelector('.nav-txt').textContent = signedIn ? t('내 계정', 'Account') : t('로그인', 'Log in');   // 머리띠 둥근 단추 글(운영자 2026-11-21 「Log in」 단추 사진)
     btn.setAttribute('aria-label', signedIn ? '내 계정' : '로그인');
   });

@@ -208,6 +208,14 @@ main{max-width:none;padding:0 0 70px}.hd-in{max-width:1120px}.pg2 table{min-widt
 .dex{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.dex div{border:1px solid #d9d5ca;border-radius:8px;padding:14px;font-size:14px}.dex b{display:block;font-size:15px;margin-bottom:4px}.dex p{margin:0 0 4px;line-height:1.55}.dex p.ko{color:var(--ink-3);font-size:13px}
 @media(max-width:900px){.pg2-pv{display:flex;overflow-x:auto;gap:10px;padding-bottom:6px}.pg2-pv a{flex:0 0 110px;font-size:11px}}   /* 책 쪽 시안 B: 미리보기는 가로로 넘기는 작은 그림 줄 */
 @media(max-width:600px){.dex{grid-template-columns:1fr}.dsp{gap:10px}.dsp figcaption{font-size:12px}.drd li{grid-template-columns:1fr}.drd li em{grid-column:1}}
+/* 화면 틀 A(웹 정리 2, 2026-12-15) — 위 규칙을 덮는다: 글 시작선 100 → 80(1200 - 좌우 40, 메뉴줄 로고와 같은 줄) · 표지 옆 배치는 그대로,
+   책 이름 34 / 24 / 22 → 44 / 36 / 30 · 굵기 800, 단추 높이 44 · 그림자 없음, 보조 단추(← All books · 샘플)는 깃허브식. 주황은 --orange-deep 한 이름 */
+.pg2 .in{max-width:1200px;padding:0 40px}
+.pg2 .pg2-a h1{font-size:44px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.pg2 .btn{min-height:44px;padding:0 20px;font-size:15px;box-shadow:none}.pg2-bar .btn{padding:0 12px}
+.pg2 .btn.sub,.pg2 .pg2-card .btn.sub{background:rgba(27,21,18,.06);border:1px solid rgba(27,21,18,.14);color:var(--ink);font-weight:600}.pg2 .btn.sub:hover{background:rgba(27,21,18,.1)}
+@media(max-width:900px){.pg2 .pg2-a h1{font-size:36px}}
+@media(max-width:600px){.pg2 .in{padding:0 20px}.pg2 .pg2-a h1{font-size:30px}}
 </style>\n`;
 
 

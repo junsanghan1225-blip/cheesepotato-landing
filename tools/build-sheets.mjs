@@ -86,7 +86,7 @@ const head = (title, desc, url, extra = '') => `<!DOCTYPE html>
 ${extra}</head>
 <body>
 ${siteHeaderBlock({ lang: 'en', active: activeOf(url) })}
-<main${/^\/(shop|worksheets)\/$/.test(url) ? ' class="wide"' : ''}>
+<main${/^\/(shop|worksheets)\/$/.test(url) ? ' class="wide"' : /-worksheet\/$/.test(url) ? ' class="sheet"' : ''}>
 `;
 const foot = `</main>
 ${siteFooterBlock({ mode: 'en' })}

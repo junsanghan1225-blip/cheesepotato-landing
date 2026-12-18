@@ -46,8 +46,9 @@
 .nw-bar { display:grid; gap:8px; margin:20px 0 12px; }
 .nw-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .nw-row > span { width:96px; font-size:13.5px; font-weight:700; color:var(--ink-3); }
-.nw-b { min-height:40px; padding:8px 18px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
-.nw-b:hover { border-color:var(--ink); }
+/* 화면 틀 A(2026-12-15): 단추 높이 44, 보조 단추는 깃허브식(옅은 잉크 면 + 옅은 테두리) */
+.nw-b { min-height:44px; padding:0 18px; border:1px solid rgba(27,21,18,.14); border-radius:8px; background:rgba(27,21,18,.06); color:var(--ink); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.nw-b:hover { background:rgba(27,21,18,.1); }
 .nw-b.dark { background:var(--ink); border-color:var(--ink); color:var(--bg); }
 body.show-ans .nw-ans { display:block; }
 body.show-ans .nw-work { display:none; }
@@ -122,6 +123,14 @@ main{max-width:none;padding:0 0 70px}.hd-in{max-width:1120px}.pg2 table{min-widt
 .dex{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.dex div{border:1px solid #d9d5ca;border-radius:8px;padding:14px;font-size:14px}.dex b{display:block;font-size:15px;margin-bottom:4px}.dex p{margin:0 0 4px;line-height:1.55}.dex p.ko{color:var(--ink-3);font-size:13px}
 @media(max-width:900px){.pg2-pv{display:flex;overflow-x:auto;gap:10px;padding-bottom:6px}.pg2-pv a{flex:0 0 110px;font-size:11px}}   /* 책 쪽 시안 B: 미리보기는 가로로 넘기는 작은 그림 줄 */
 @media(max-width:600px){.dex{grid-template-columns:1fr}.dsp{gap:10px}.dsp figcaption{font-size:12px}.drd li{grid-template-columns:1fr}.drd li em{grid-column:1}}
+/* 화면 틀 A(웹 정리 2, 2026-12-15) — 위 규칙을 덮는다: 글 시작선 100 → 80(1200 - 좌우 40, 메뉴줄 로고와 같은 줄) · 표지 옆 배치는 그대로,
+   책 이름 34 / 24 / 22 → 44 / 36 / 30 · 굵기 800, 단추 높이 44 · 그림자 없음, 보조 단추(← All books · 샘플)는 깃허브식. 주황은 --orange-deep 한 이름 */
+.pg2 .in{max-width:1200px;padding:0 40px}
+.pg2 .pg2-a h1{font-size:44px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.pg2 .btn{min-height:44px;padding:0 20px;font-size:15px;box-shadow:none}.pg2-bar .btn{padding:0 12px}
+.pg2 .btn.sub,.pg2 .pg2-card .btn.sub{background:rgba(27,21,18,.06);border:1px solid rgba(27,21,18,.14);color:var(--ink);font-weight:600}.pg2 .btn.sub:hover{background:rgba(27,21,18,.1)}
+@media(max-width:900px){.pg2 .pg2-a h1{font-size:36px}}
+@media(max-width:600px){.pg2 .in{padding:0 20px}.pg2 .pg2-a h1{font-size:30px}}
 </style>
 <style>.pg2{--c1:#2E9E41;--c2:#1C6B2B}</style>
 <style>
