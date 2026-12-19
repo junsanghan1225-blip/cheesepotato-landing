@@ -1,0 +1,341 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 39,
+     "sessionsWithMetricPercentage": 5.13,
+     "sessionsWithoutMetricPercentage": 94.87,
+     "pagesViews": 2,
+     "subTotal": 5
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 39,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 39,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 39,
+     "sessionsWithMetricPercentage": 12.82,
+     "sessionsWithoutMetricPercentage": 87.18,
+     "pagesViews": 11,
+     "subTotal": 11
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 39,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 39,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 51.65
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 39,
+     "totalBotSessionCount": 35,
+     "distinctUserCount": 35,
+     "pagesPerSessionPercentage": 1.5897435897435896
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 159,
+     "activeTime": 50
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "Chrome",
+     "sessionsCount": 14
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 9
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 7
+    },
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 5
+    },
+    {
+     "name": "GoogleApp",
+     "sessionsCount": 2
+    },
+    {
+     "name": "SamsungInternet",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Firefox",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "PC",
+     "sessionsCount": 24
+    },
+    {
+     "name": "Mobile",
+     "sessionsCount": 14
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "Windows",
+     "sessionsCount": 22
+    },
+    {
+     "name": "IOS",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 5
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 2
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "United States",
+     "sessionsCount": 11
+    },
+    {
+     "name": "Singapore",
+     "sessionsCount": 5
+    },
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Brazil",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Germany",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Hong Kong",
+     "sessionsCount": 2
+    },
+    {
+     "name": "India",
+     "sessionsCount": 2
+    },
+    {
+     "name": "United Kingdom",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Viet Nam",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Thailand",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 17
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 5
+    },
+    {
+     "name": "\"fish\" in Korean — 생선 (saengseon) and 1 more way to say it | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Free Korean Grammar Worksheets (Printable PDF) — Beginner to Advanced | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "TOPIK 읽기 연습 문항 2111개 | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "\"letter\" in Korean — 편지 (pyeonji) and 1 more way to say it | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "\"suit\" in Korean — 벌 (beol) and 2 more ways to say it | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Beginner Connectives Test 1 — 초급 연결 어미 시험 1 (26 questions, printable) | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Free Korean Worksheets (Printable PDF) | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 7
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 7
+    },
+    {
+     "name": "search.yahoo.com",
+     "sessionsCount": 3
+    },
+    {
+     "name": "www.google.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "www.ecosia.org",
+     "sessionsCount": 1
+    },
+    {
+     "name": "yandex.com",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 17
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 5
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/fish.html",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/topik-reading/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/worksheet/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%98%A4%EB%B2%84%ED%95%98%EB%8B%A4.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/letter.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-for/suit.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/korean-word-today/",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}

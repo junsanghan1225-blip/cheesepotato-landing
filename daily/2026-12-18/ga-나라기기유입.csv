@@ -1,0 +1,16 @@
+나라,기기,유입,세션,평균참여시간(초),참여율
+Singapore,desktop,Direct,564,0.35844219148936168,0.99645390070921991
+United States,desktop,Direct,73,0.370141,0.98630136986301364
+United States,mobile,Direct,13,43.628523307692305,1
+Singapore,desktop,Unassigned,6,0.26607716666666664,0.33333333333333331
+United States,desktop,Organic Search,6,119.88113683333334,1
+South Korea,desktop,Unassigned,5,1020.2082797999999,0.2
+Germany,mobile,AI Assistant,4,4.8705015,1
+United States,mobile,AI Assistant,4,31.6847915,0.5
+Brazil,desktop,Direct,3,127.27977166666666,0.66666666666666663
+China,mobile,Direct,3,4.9602416666666667,1
+South Korea,desktop,Organic Search,3,540.244359,1
+India,mobile,Unassigned,2,398.376196,1
+United Kingdom,desktop,Organic Search,2,4.743493,1
+United States,mobile,Unassigned,2,8.9963085,0
+Chile,desktop,Organic Search,1,5.244448,1
