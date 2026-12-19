@@ -197,50 +197,50 @@
 ## Clarity (최근 24시간 — 날짜 기준이 아니라 호출한 시각 기준)
 
 - **DeadClickCount**
-  - sessionsCount 39 · sessionsWithMetricPercentage 5.13 · sessionsWithoutMetricPercentage 94.87 · pagesViews 2 · subTotal 5
+  - sessionsCount 35 · sessionsWithMetricPercentage 5.71 · sessionsWithoutMetricPercentage 94.29 · pagesViews 2 · subTotal 5
 - **ExcessiveScroll**
-  - sessionsCount 39 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 35 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **RageClickCount**
-  - sessionsCount 39 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 35 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **QuickbackClick**
-  - sessionsCount 39 · sessionsWithMetricPercentage 12.82 · sessionsWithoutMetricPercentage 87.18 · pagesViews 11 · subTotal 11
+  - sessionsCount 35 · sessionsWithMetricPercentage 14.29 · sessionsWithoutMetricPercentage 85.71 · pagesViews 11 · subTotal 11
 - **ScriptErrorCount**
-  - sessionsCount 39 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 35 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **ErrorClickCount**
-  - sessionsCount 39 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
+  - sessionsCount 35 · sessionsWithMetricPercentage 0 · sessionsWithoutMetricPercentage 100 · pagesViews 0 · subTotal 0
 - **ScrollDepth**
-  - averageScrollDepth 51.65
+  - averageScrollDepth 52.89
 - **Traffic**
-  - totalSessionCount 39 · totalBotSessionCount 35 · distinctUserCount 35 · pagesPerSessionPercentage 1.59
+  - totalSessionCount 35 · totalBotSessionCount 34 · distinctUserCount 31 · pagesPerSessionPercentage 1.63
 - **EngagementTime**
-  - totalTime 159 · activeTime 50
+  - totalTime 160 · activeTime 47
 - **Browser**
-  - name Chrome · sessionsCount 14
-  - name Edge · sessionsCount 9
-  - name ChromeMobile · sessionsCount 7
+  - name Chrome · sessionsCount 13
+  - name Edge · sessionsCount 8
+  - name ChromeMobile · sessionsCount 6
 - **Device**
-  - name PC · sessionsCount 24
-  - name Mobile · sessionsCount 14
+  - name PC · sessionsCount 21
+  - name Mobile · sessionsCount 13
   - name Tablet · sessionsCount 1
 - **OS**
-  - name Windows · sessionsCount 22
-  - name IOS · sessionsCount 10
+  - name Windows · sessionsCount 20
+  - name IOS · sessionsCount 9
   - name Android · sessionsCount 5
 - **Country**
-  - name United States · sessionsCount 11
-  - name Singapore · sessionsCount 5
-  - name Korea, Republic of · sessionsCount 4
+  - name United States · sessionsCount 10
+  - name Singapore · sessionsCount 4
+  - name Korea, Republic of · sessionsCount 3
 - **PageTitle**
-  - name 치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free · sessionsCount 17
-  - name TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato · sessionsCount 5
+  - name 치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free · sessionsCount 15
+  - name TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato · sessionsCount 4
   - name "fish" in Korean — 생선 (saengseon) and 1 more way to say it | CheesePotato · sessionsCount 2
 - **ReferrerUrl**
   - name everykoreans.com · sessionsCount 7
-  - name www.bing.com · sessionsCount 7
+  - name www.bing.com · sessionsCount 6
   - name search.yahoo.com · sessionsCount 3
 - **PopularPages**
-  - url https://everykoreans.com/ · visitsCount 17
-  - url https://everykoreans.com/topik-vocabulary-list/ · visitsCount 5
+  - url https://everykoreans.com/ · visitsCount 15
+  - url https://everykoreans.com/topik-vocabulary-list/ · visitsCount 4
   - url https://everykoreans.com/korean-word-for/fish.html · visitsCount 2
 
 > 참고: 이 숫자는 Clarity 화면의 요약과 같은 기준이며, 녹화 · 히트맵은 Clarity 화면에서 직접 보세요.

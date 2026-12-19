@@ -4,9 +4,9 @@
    "metricName": "DeadClickCount",
    "information": [
     {
-     "sessionsCount": 39,
-     "sessionsWithMetricPercentage": 5.13,
-     "sessionsWithoutMetricPercentage": 94.87,
+     "sessionsCount": 35,
+     "sessionsWithMetricPercentage": 5.71,
+     "sessionsWithoutMetricPercentage": 94.29,
      "pagesViews": 2,
      "subTotal": 5
     }
@@ -16,7 +16,7 @@
    "metricName": "ExcessiveScroll",
    "information": [
     {
-     "sessionsCount": 39,
+     "sessionsCount": 35,
      "sessionsWithMetricPercentage": 0,
      "sessionsWithoutMetricPercentage": 100,
      "pagesViews": 0,
@@ -28,7 +28,7 @@
    "metricName": "RageClickCount",
    "information": [
     {
-     "sessionsCount": 39,
+     "sessionsCount": 35,
      "sessionsWithMetricPercentage": 0,
      "sessionsWithoutMetricPercentage": 100,
      "pagesViews": 0,
@@ -40,9 +40,9 @@
    "metricName": "QuickbackClick",
    "information": [
     {
-     "sessionsCount": 39,
-     "sessionsWithMetricPercentage": 12.82,
-     "sessionsWithoutMetricPercentage": 87.18,
+     "sessionsCount": 35,
+     "sessionsWithMetricPercentage": 14.29,
+     "sessionsWithoutMetricPercentage": 85.71000000000001,
      "pagesViews": 11,
      "subTotal": 11
     }
@@ -52,7 +52,7 @@
    "metricName": "ScriptErrorCount",
    "information": [
     {
-     "sessionsCount": 39,
+     "sessionsCount": 35,
      "sessionsWithMetricPercentage": 0,
      "sessionsWithoutMetricPercentage": 100,
      "pagesViews": 0,
@@ -64,7 +64,7 @@
    "metricName": "ErrorClickCount",
    "information": [
     {
-     "sessionsCount": 39,
+     "sessionsCount": 35,
      "sessionsWithMetricPercentage": 0,
      "sessionsWithoutMetricPercentage": 100,
      "pagesViews": 0,
@@ -76,7 +76,7 @@
    "metricName": "ScrollDepth",
    "information": [
     {
-     "averageScrollDepth": 51.65
+     "averageScrollDepth": 52.89
     }
    ]
   },
@@ -84,10 +84,10 @@
    "metricName": "Traffic",
    "information": [
     {
-     "totalSessionCount": 39,
-     "totalBotSessionCount": 35,
-     "distinctUserCount": 35,
-     "pagesPerSessionPercentage": 1.5897435897435896
+     "totalSessionCount": 35,
+     "totalBotSessionCount": 34,
+     "distinctUserCount": 31,
+     "pagesPerSessionPercentage": 1.6285714285714286
     }
    ]
   },
@@ -95,8 +95,8 @@
    "metricName": "EngagementTime",
    "information": [
     {
-     "totalTime": 159,
-     "activeTime": 50
+     "totalTime": 160,
+     "activeTime": 47
     }
    ]
   },
@@ -105,15 +105,15 @@
    "information": [
     {
      "name": "Chrome",
-     "sessionsCount": 14
+     "sessionsCount": 13
     },
     {
      "name": "Edge",
-     "sessionsCount": 9
+     "sessionsCount": 8
     },
     {
      "name": "ChromeMobile",
-     "sessionsCount": 7
+     "sessionsCount": 6
     },
     {
      "name": "MobileSafari",
@@ -126,10 +126,6 @@
     {
      "name": "SamsungInternet",
      "sessionsCount": 1
-    },
-    {
-     "name": "Firefox",
-     "sessionsCount": 1
     }
    ]
   },
@@ -138,11 +134,11 @@
    "information": [
     {
      "name": "PC",
-     "sessionsCount": 24
+     "sessionsCount": 21
     },
     {
      "name": "Mobile",
-     "sessionsCount": 14
+     "sessionsCount": 13
     },
     {
      "name": "Tablet",
@@ -155,11 +151,11 @@
    "information": [
     {
      "name": "Windows",
-     "sessionsCount": 22
+     "sessionsCount": 20
     },
     {
      "name": "IOS",
-     "sessionsCount": 10
+     "sessionsCount": 9
     },
     {
      "name": "Android",
@@ -167,7 +163,7 @@
     },
     {
      "name": "MacOSX",
-     "sessionsCount": 2
+     "sessionsCount": 1
     }
    ]
   },
@@ -176,15 +172,15 @@
    "information": [
     {
      "name": "United States",
-     "sessionsCount": 11
+     "sessionsCount": 10
     },
     {
      "name": "Singapore",
-     "sessionsCount": 5
+     "sessionsCount": 4
     },
     {
      "name": "Korea, Republic of",
-     "sessionsCount": 4
+     "sessionsCount": 3
     },
     {
      "name": "Brazil",
@@ -221,11 +217,11 @@
    "information": [
     {
      "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
-     "sessionsCount": 17
+     "sessionsCount": 15
     },
     {
      "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
-     "sessionsCount": 5
+     "sessionsCount": 4
     },
     {
      "name": "\"fish\" in Korean — 생선 (saengseon) and 1 more way to say it | CheesePotato",
@@ -270,7 +266,7 @@
     },
     {
      "name": "www.bing.com",
-     "sessionsCount": 7
+     "sessionsCount": 6
     },
     {
      "name": "search.yahoo.com",
@@ -283,10 +279,6 @@
     {
      "name": "www.ecosia.org",
      "sessionsCount": 1
-    },
-    {
-     "name": "yandex.com",
-     "sessionsCount": 1
     }
    ]
   },
@@ -295,11 +287,11 @@
    "information": [
     {
      "url": "https://everykoreans.com/",
-     "visitsCount": 17
+     "visitsCount": 15
     },
     {
      "url": "https://everykoreans.com/topik-vocabulary-list/",
-     "visitsCount": 5
+     "visitsCount": 4
     },
     {
      "url": "https://everykoreans.com/korean-word-for/fish.html",
