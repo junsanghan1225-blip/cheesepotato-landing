@@ -8,6 +8,7 @@
 ## 하는 중
 | 일 | 지시서 | 브랜치 | 모두 | 올라옴 | 넣음 | 다음에 줄 말 |
 |---|---|---|---|---|---|---|
+| 문법마다 「짚을 점」 2~4개(설명 · 맞는/틀린 예 · 확인 문제, 20문법 = 한 묶음, 견본 6개 있음) | `antigravity-grammar-points-task.md` | `ag/grammar-points-N` | 15 | 0 | 0 | 「AGENTS.md 를 먼저 읽고, 이 지시서대로 1묶음 해 줘」 — 묶음 목록은 `node tools/build-grammar-points.mjs --todo N` |
 | 레슨 키트 연습 문항(초급 — 고르기 5 · 문장 연결 4 · 말하기 10 · 역할극 2 · 낱말 12, 문법 10개 = 한 묶음) | `antigravity-lesson-kit-task.md` | `ag/lesson-kit-N` | 3 | 0 | 0 | 2026-12-15 초급 묶음 1~3 이슈 #802 · #803 · #804. 첫 말: 「AGENTS.md 와 docs/antigravity/github-workflow.md 를 읽고, 이슈 #N 을 시작해.」 — 결과 `docs/lesson-kit/ag/batch-N.json`, 검사 `check-lesson-kit` |
 | 문법 다듬기 — ① 「…지요」로 굳은 연습 문장 14문법 끝맺음 바꾸기 ② TOPIK 예문 없는 71문법 채우기 | `antigravity-grammar-polish-task.md` | `ag/grammar-polish-1` · `-2` | 2 | 0 | 0 | 「AGENTS.md 와 docs/antigravity/antigravity-grammar-polish-task.md 를 읽고 묶음 1 부터.」 |
 | 시험지(주제별 문법 시험 20~40문항) — 초급 5 · 중급 7 · 고급 7 | `antigravity-tests-task.md` | `ag/tests-N` | 3 | 0 | 0 | **아직 안 줌** — 운영자가 견본 3편을 검사해 「이 모양으로」 한 뒤 이슈를 연다. 첫 말: 「AGENTS.md 와 docs/antigravity/github-workflow.md 를 읽고, 라벨 antigravity 인 열린 이슈 [안티] 시험지 1묶음을 시작해.」 |

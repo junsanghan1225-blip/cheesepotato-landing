@@ -124,6 +124,16 @@ function slideHtml(s) {
         (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') + '</div>' +
         sayBtn(x.say) + '</li>').join('') + '</ol>';
   }
+  /* 짚을 점 — 한 줄 설명 + 맞는(○) · 틀린(✕) 예. 틀린 예는 줄을 긋고 듣기 단추가 없다 */
+  if (s.kind === 'point') {
+    return `<h2 class="cm-h2">${esc(s.title)}</h2><p class="cm-pt-lead" data-cm-words>${s.lead}</p>` +
+      (s.en ? `<p class="cm-en" lang="en">${esc(s.en)}</p>` : '') +
+      '<ol class="cm-list cm-pt">' + s.items.map((x) => `<li class="cm-pt-${x.ox}">` +
+        `<span class="cm-no">${x.ox === 'o' ? '○' : '✕'}</span>` +
+        `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` +
+        (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') + '</div>' +
+        sayBtn(x.say) + '</li>').join('') + '</ol>';
+  }
   if (s.kind === 'note') {
     return `<h2 class="cm-h2">${esc(s.title)}</h2>` + s.items.map((x) =>
       `<div class="cm-note">${x.h ? `<div class="cm-note-h">${esc(x.h)}</div>` : ''}<p class="cm-ko" data-cm-words>${x.html}</p>` +

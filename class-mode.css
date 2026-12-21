@@ -130,5 +130,11 @@ body.cm-on { overflow: hidden; }
 .cm-gl b { color: var(--cm-ink2); font-weight: 700; }
 .cm-cex .cm-gl { display: block; }
 @media (orientation: portrait) { .cm-flow { order: 9; flex-basis: 100%; } }
+/* 짚을 점(2026-12-21) — 설명 한 줄은 크게, 틀린 예(✕)는 빨간 줄로 긋는다 */
+.cm-pt-lead { font-size: 1.05em; font-weight: 700; line-height: 1.5; margin: 0 0 .2em; }
+.cm-pt { margin-top: .6em; }
+.cm-pt .cm-pt-o .cm-no { color: var(--cm-ok); }
+.cm-pt .cm-pt-x .cm-no { color: var(--cm-no); }
+.cm-pt .cm-pt-x .cm-ko { text-decoration: line-through; text-decoration-color: var(--cm-no); color: var(--cm-ink3); }
 /* 수업 화면 위에 뜨는 「숙제로 내기」 창(class-hw.js) */
 body.cm-on .cls-dlg { z-index: 2147483001; }
