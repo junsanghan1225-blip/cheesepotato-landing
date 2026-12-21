@@ -112,31 +112,19 @@ body.cm-on { overflow: hidden; }
 .cm-sum-l s { color: var(--cm-no); }
 .cm-acts { display: flex; gap: .5em; margin-top: .6em; }
 .cm .cm-act { font-size: .7em; padding: .35em 1em; border-color: var(--cm-ink); color: var(--cm-ink); font-weight: 800; }
-/* 장마다 다른 모양(운영자 2026-12-21 「너무 단조롭다」) — 모든 장이 「작은 제목 + 줄 목록」이라 넘겨도 같은 장 같았다.
-   제목은 굵은 밑줄, 뜻 장엔 대표 예문 카드, 만들기는 공식 칸, 예문 · 연습은 누르는 카드(두 칸), 조심은 굵은 세로줄 상자, 짝은 vs 두 카드. 주황은 여전히 지금 짚는 곳만 */
-.cm-h2 { font-size: 1.25em; color: var(--cm-ink); padding-bottom: .3em; margin-bottom: .7em; border-bottom: 2px solid var(--cm-ink); }
-.cm-k-cover .cm-h1 { border-left: 0; padding-left: 0; }
-.cm-cex { display: flex; align-items: center; gap: .6em; margin-top: 1.1em; padding: .6em .9em; border: 2px solid var(--cm-ink); border-bottom-width: 5px; border-radius: 10px; background: #fff; font-size: 1.05em; }
-.cm-cex-h { flex: none; font-size: .55em; font-weight: 800; color: var(--cm-paper); background: var(--cm-ink); border-radius: 5px; padding: .2em .5em; }
+/* 기존 틀 그대로 + 요소 몇 개(운영자 2026-12-21 「기존 틀은 유지하고 요소를 조금 더」): 뜻 장 대표 예문 줄 · 함께 쓰는 말 칩 · 만들기 공식 칸 */
+.cm-cex { display: flex; align-items: center; gap: .6em; margin-top: 1em; padding: .45em .8em; border: 1px solid var(--cm-line); border-radius: 8px; background: #fff; font-size: .95em; }
+.cm-cex-h { flex: none; font-size: .55em; font-weight: 800; color: var(--cm-ink3); border: 1px solid var(--cm-line); border-radius: 5px; padding: .15em .5em; }
 .cm-cex .cm-ko { flex: 1; }
 .cm-cex .cm-say { margin-top: 0; }
-.cm-form { display: flex; flex-wrap: wrap; align-items: center; gap: .3em; font-size: 1.4em; margin: .2em 0 .4em; }
-.cm-fx { display: inline-block; padding: .15em .55em; border: 2px solid var(--cm-ink); border-bottom-width: 4px; border-radius: 8px; background: #fff; }
-.cm-fx-p { font-style: normal; font-weight: 800; color: var(--cm-ink3); }
-.cm-k-form .cm-tbl { background: #fff; border: 1px solid var(--cm-line); border-radius: 8px; overflow: hidden; }
-.cm-k-form .cm-tbl th { background: rgba(27,21,18,.05); }
-.cm-k-list .cm-list, .cm-k-quiz .cm-quiz { display: grid; grid-template-columns: 1fr 1fr; gap: .5em .7em; }
-.cm-k-list .cm-list li, .cm-k-quiz .cm-quiz li { border: 2px solid var(--cm-line); border-bottom-width: 4px; border-radius: 10px; padding: .5em .7em; background: #fff; }
-.cm-k-list .cm-no { width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; border-radius: 5px; background: var(--cm-ink); color: var(--cm-paper); font-size: .8em; }
-.cm-k-quiz .cm-qi.ok { border-color: var(--cm-ok); }
-.cm-k-quiz .cm-qi.no { border-color: var(--cm-no); }
-.cm-k-note .cm-note { border: 1px solid var(--cm-line); border-left: .35em solid var(--cm-ink); border-radius: 8px; padding: .6em .9em; background: #fff; }
-.cm-k-compare .cm-two { position: relative; gap: 2em; }
-.cm-k-compare .cm-side { border: 2px solid var(--cm-ink); border-bottom-width: 5px; border-radius: 12px; padding: .7em .9em; background: #fff; }
-.cm-k-compare .cm-two::after { content: 'vs'; position: absolute; left: 50%; top: 2.2em; transform: translateX(-50%); width: 1.8em; height: 1.8em; line-height: 1.8em; text-align: center; border-radius: 50%; background: var(--cm-ink); color: var(--cm-paper); font-size: .7em; font-weight: 800; }
-.cm-k-compare .cm-diff { border-top: 1px solid var(--cm-line); padding-top: .6em; }
-.cm-k-speak .cm-sp { font-size: 1.15em; padding: .6em 0; }
-.cm-k-summary .cm-sum-n { font-size: 1.6em; }
-@media (orientation: portrait) { .cm-k-list .cm-list, .cm-k-quiz .cm-quiz { grid-template-columns: 1fr; } .cm-k-compare .cm-two { grid-template-columns: 1fr; gap: 1.4em; } .cm-k-compare .cm-two::after { display: none; } }
+.cm-chips2 { display: flex; flex-wrap: wrap; gap: .35em; margin-top: .8em; font-size: .62em; color: var(--cm-ink3); align-items: center; }
+.cm-chips2 b { font-weight: 700; color: var(--cm-ink); border: 1px solid var(--cm-line); border-radius: 5px; padding: .1em .55em; background: #fff; }
+.cm-form .cm-fx { display: inline-block; padding: .05em .45em; border: 1px solid var(--cm-ink); border-radius: 5px; background: #fff; }
+.cm-form .cm-fx-p { font-style: normal; color: var(--cm-ink3); margin: 0 .25em; }
+.cm-flow { flex: 1; display: flex; justify-content: center; gap: .2em; }
+.cm-fl { font: inherit; width: 1.8em; height: 1.8em; padding: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--cm-ink3); cursor: pointer; }
+.cm-fl:hover { border-color: var(--cm-line); color: var(--cm-ink); }
+.cm-fl.on { background: var(--cm-ink); color: var(--cm-paper); }
+@media (orientation: portrait) { .cm-flow { order: 9; flex-basis: 100%; } }
 /* 수업 화면 위에 뜨는 「숙제로 내기」 창(class-hw.js) */
 body.cm-on .cls-dlg { z-index: 2147483001; }
