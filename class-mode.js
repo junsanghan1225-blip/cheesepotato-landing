@@ -97,11 +97,15 @@ function slideHtml(s) {
     return `<div class="cm-tag">${esc(s.tag || '')}</div>` +
       `<h1 class="cm-h1" data-cm-words>${esc(s.name || s.title)}</h1>` +
       (s.lines || []).map((l) => `<p class="cm-lead" data-cm-words>${l}</p>`).join('') +
-      (s.en ? `<p class="cm-en" lang="en">${esc(s.en)}</p>` : '');
+      (s.en ? `<p class="cm-en" lang="en">${esc(s.en)}</p>` : '') +
+      (s.ex ? `<div class="cm-cex"><span class="cm-cex-h">${esc(t('대표 예문', 'Key example'))}</span><span class="cm-ko" data-cm-words>${s.ex}</span>${sayBtn(s.exSay)}</div>` : '') +
+      (s.ex2 ? `<div class="cm-cex"><span class="cm-cex-h">${esc(t('예문', 'Example'))}</span><span class="cm-ko" data-cm-words>${s.ex2}</span>${sayBtn(s.ex2Say)}</div>` : '');
   }
   if (s.kind === 'form') {
+    /* 「V + 아 / 어 + 보다」 — + 로 나눠 칸으로(학습지 만들기 칸과 같은 모양) */
+    const fx = (f) => String(f).split(/\s\+\s/).map((x) => `<span class="cm-fx">${esc(x)}</span>`).join('<i class="cm-fx-p">+</i>');
     return `<h2 class="cm-h2">${esc(s.title)}</h2>` +
-      (s.form ? `<p class="cm-form" data-cm-words>${esc(s.form)}</p>` : '') +
+      (s.form ? `<p class="cm-form" data-cm-words>${fx(s.form)}</p>` : '') +
       (s.formEn ? `<p class="cm-en" lang="en">${esc(s.formEn)}</p>` : '') +
       `<div class="cm-cols" style="--cols:${s.cols.length}">` + s.cols.map((c) =>
         `<table class="cm-tbl"><thead><tr><th colspan="2">${esc(c.h)}</th></tr></thead><tbody>` +
