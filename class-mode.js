@@ -101,7 +101,7 @@ function slideHtml(s) {
       `<h1 class="cm-h1" data-cm-words>${esc(s.name || s.title)}</h1>` +
       (s.lines || []).map((l) => `<p class="cm-lead" data-cm-words>${l}</p>`).join('') +
       (s.en ? `<p class="cm-en" lang="en">${esc(s.en)}</p>` : '') +
-      (s.ex ? `<div class="cm-cex"><span class="cm-cex-h">${esc(t('대표 예문', 'Key example'))}</span><span class="cm-ko" data-cm-words>${s.ex}</span>${sayBtn(s.exSay)}</div>` : '') +
+      (s.ex ? `<div class="cm-cex"><span class="cm-cex-h">${esc(t('대표 예문', 'Key example'))}</span><span class="cm-ko" data-cm-words>${s.ex}${s.exGl ? `<span class="cm-gl">${s.exGl}</span>` : ''}</span>${sayBtn(s.exSay)}</div>` : '') +
       (s.with?.length ? `<div class="cm-chips2">${esc(t('함께 쓰는 말', 'Often with'))}${s.with.map((w) => `<b>${esc(w)}</b>`).join('')}</div>` : '');
   }
   if (s.kind === 'form') {
@@ -121,7 +121,7 @@ function slideHtml(s) {
       s.items.map((x, i) => '<li>' +
         `<span class="cm-no">${x.who ? esc(x.who) : i + 1}</span>` +
         `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` +
-        (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + '</div>' +
+        (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') + '</div>' +
         sayBtn(x.say) + '</li>').join('') + '</ol>';
   }
   if (s.kind === 'note') {
@@ -143,7 +143,7 @@ function slideHtml(s) {
         return `<li class="cm-qi${st ? ' ' + st : ''}">` +
           `<button type="button" class="cm-qno" data-cm-q="${i}" aria-label="${esc(t(`${i + 1}번 정답 보기`, `Show answer ${i + 1}`))}">${i + 1}</button>` +
           `<div class="cm-li"><div class="cm-ko" data-cm-words>${q}</div>` +
-          (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') +
+          (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') +
           (x.choices ? '<div class="cm-ch">' + x.choices.map((c) =>
             `<button type="button" class="cm-chb${st && c.k === x.ans ? ' ok' : ''}${x.pick === c.k && c.k !== x.ans ? ' no' : ''}" data-cm-pick="${i}" data-k="${esc(c.k)}">${esc(c.label)}</button>`).join('') + '</div>' : '') +
           (showAns && !x.choices ? `<div class="cm-ans">${esc(t('정답', 'Answer'))}: <b>${esc(x.ans)}</b></div>` : '') +
@@ -157,7 +157,7 @@ function slideHtml(s) {
       `<ol class="cm-list cm-speak${s.items.some((x) => x.who) ? ' cm-dlg' : ''}">` + s.items.map((x, i) => `<li class="cm-sp${x.hide ? ' hide-' + x.hide : ''}${x.st ? ' shown' : ''}">` +
         (x.hide ? `<button type="button" class="cm-qno" data-cm-q="${i}" aria-label="${esc(t(`${i + 1}번 보기`, `Reveal ${i + 1}`))}">${x.who ? esc(x.who) : i + 1}</button>`
           : `<span class="cm-no">${x.who ? esc(x.who) : i + 1}</span>`) +
-        `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` + (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + '</div>' +
+        `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` + (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') + '</div>' +
         sayBtn(x.say) + '</li>').join('') + '</ol>';
   }
   /* 학생 문장 — 선생님이 학생이 말한 문장을 치고 Enter. 부르는 쪽의 check(글) 가 { html, ok, tag, notes } 를 준다(문법 색칠 · 맞춤법). 새 것이 위로. */
