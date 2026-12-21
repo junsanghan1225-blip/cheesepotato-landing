@@ -125,6 +125,10 @@ body.cm-on { overflow: hidden; }
 .cm-fl { font: inherit; width: 1.8em; height: 1.8em; padding: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--cm-ink3); cursor: pointer; }
 .cm-fl:hover { border-color: var(--cm-line); color: var(--cm-ink); }
 .cm-fl.on { background: var(--cm-ink); color: var(--cm-paper); }
+/* 급보다 어려운 낱말의 짧은 뜻(2026-12-21) — 문장 바로 밑 작게. x.gl 은 부르는 쪽이 이스케이프한 html */
+.cm-gl { font-size: .55em; color: var(--cm-ink3); margin-top: .15em; }
+.cm-gl b { color: var(--cm-ink2); font-weight: 700; }
+.cm-cex .cm-gl { display: block; }
 @media (orientation: portrait) { .cm-flow { order: 9; flex-basis: 100%; } }
 /* 수업 화면 위에 뜨는 「숙제로 내기」 창(class-hw.js) */
 body.cm-on .cls-dlg { z-index: 2147483001; }
