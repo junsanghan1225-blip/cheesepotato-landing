@@ -65,6 +65,29 @@
    (401 = secret 이 틀렸거나 JWT 확인을 안 껐다 · `no user` = 로그인하지 않은 채 링크로 바로 결제했다).
 4. 확인했으면 Polar → **Sales(Orders) → 그 주문 → Refund** 로 환불하고, 구독도 **Cancel** — 기간이 끝나면 Pro 가 닫힌다.
 
+## 8. 시험 모드(sandbox)로 한 바퀴 — 진짜 돈 없이 (2026-12-18 품질 점검)
+
+> 결제 → 웹훅 → Pro 켜짐 → 환불 → 꺼짐을 **가짜 카드로** 확인한다. 웹훅 함수를 고치거나 다시 배포한 뒤, 또는 석 달에 한 번.
+> 웹훅 함수(`polar-webhook`)는 `POLAR_SANDBOX_WEBHOOK_SECRET` 이 있을 때만 시험 모드 서명도 받는다(2026-12-18 부터 — 이 파일을 한 번 다시 배포해야 한다). 진짜 secret 은 건드리지 않는다.
+> 자동 시험(`node tools/test-functions.mjs`)이 서명 · 같은 이벤트 두 번 · 모르는 이벤트 · 환불을 이미 코드로 본다 — 이 절은 **Polar 와 Supabase 가 실제로 이어져 있는지** 보는 것.
+
+준비(처음 한 번)
+1. **sandbox.polar.sh** 에 들어가 시험용 조직을 만든다(진짜 Polar 와 따로 — 같은 구글 계정으로 들어가도 된다).
+2. 시험용 상품 두 개: 「Pro 월 구독(시험)」 $4.99 매달 · 「시험 패스(시험)」 $15 한 번. 각각 **결제 링크(Checkout Link)** 를 만든다. Success URL 은 `https://everykoreans.com/?pro=done&checkout_id={CHECKOUT_ID}`.
+3. sandbox → **Settings → Webhooks → Add Endpoint** — URL `https://tjgoevtvobvmlyefgxel.supabase.co/functions/v1/polar-webhook`, Format **Raw**, Events: `subscription.*` 전부 + `order.paid` · `order.refunded`. 나온 secret 을 복사한다(채팅에 붙이지 않는다).
+4. Supabase → **Edge Functions → Secrets** → `POLAR_SANDBOX_WEBHOOK_SECRET` = 3의 secret. (진짜 `POLAR_WEBHOOK_SECRET` 은 그대로 둔다.)
+5. 시험에 쓸 **내 계정의 user id**: Supabase → **Authentication → Users** → 내 시험 계정 줄의 UID(진짜 구독이 없는 계정으로 — 결과가 그 줄에 적힌다).
+
+한 바퀴(체크하며)
+- [ ] ① 결제: sandbox 결제 링크 끝에 `?external_customer_id=<5의 UID>` 를 붙여 연다 → 카드 `4242 4242 4242 4242` · 아무 미래 날짜 · 아무 CVC 로 결제.
+- [ ] ② 웹훅: sandbox → Webhooks → Deliveries 가 **200**(401 이면 4의 secret 이 틀림 · `no user` 면 ①의 UID 를 안 붙임).
+- [ ] ③ Pro 켜짐: Supabase → Table editor → `subscriptions` 에 그 UID 줄 `status = active`(패스면 `pass` · 끝 날짜 90일 뒤). 사이트에 그 계정으로 로그인 → 내 계정에 Pro · TOPIK 모의고사 2회차가 열린다.
+- [ ] ④ 같은 것 두 번: Deliveries 에서 그 이벤트를 **Redeliver** → 표가 그대로(패스면 끝 날짜가 90일 더 늘지 않는다).
+- [ ] ⑤ 환불 · 꺼짐: sandbox → Orders → 그 주문 → **Refund**. 구독이면 Subscriptions → 그 구독 → **Revoke(바로 끝내기)**. → 표 `status = canceled` · 끝 날짜가 지금 → 사이트 새로 고침 뒤 2회차가 다시 잠긴다.
+- [ ] ⑥ 정리: Supabase Secrets 에서 `POLAR_SANDBOX_WEBHOOK_SECRET` 을 **지운다**(다음 시험 때 다시 넣는다). 시험 계정의 `subscriptions` 줄은 canceled 로 남아 있어도 된다.
+
+결과(②~⑤ 중 다른 것)는 캡처와 함께 Claude 에게 「시험 결제 N번 이상해」.
+
 ## 구독자가 해지할 때
 
 내 계정 → 구독 정보 → 「구독 관리 · 해지」 → Polar 고객 포털(`https://polar.sh/everykoreans/portal`, 결제한 메일로 들어감).

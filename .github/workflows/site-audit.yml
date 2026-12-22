@@ -1,4 +1,5 @@
 # 주간 점검 — 매주 월요일 한국 07:30, 사이트를 폰 · PC 폭으로 열어 개선할 곳(JS 오류 · 깨진 링크 · 접근성 · 가로 스크롤 · 쪽 무게 · 검색 기본)을 모아 GitHub 이슈 「[주간 점검]」으로 알린다.
+# 2026-12-18 부터 서버 함수 거절 시험(test-functions --live) · 장애 화면 시험(test-outage)도 같은 이슈 아래에 붙는다.
 # 도구: tools/site-audit.mjs(운영자 2026-11-14 「곳곳에 도구를 설치해 개선점을 찾자 · 유지 보수는 일주일마다」). 점수(Lighthouse)는 lighthouse.yml 이 따로 낸다.
 # 이슈는 주마다 새로 열고, 지난주 이슈는 닫는다. 끄기: 저장소 Variables SITE_AUDIT=off. 비밀 값은 쓰지 않는다.
 name: site-audit
@@ -25,7 +26,19 @@ jobs:
           PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright/index.mjs
           AXE_PATH: ${{ github.workspace }}/node_modules/axe-core/axe.min.js
         run: node tools/site-audit.mjs --out /tmp/audit.md && cat /tmp/audit.md >> "$GITHUB_STEP_SUMMARY"
+      # 2026-12-18 품질 점검: 서버 함수(배포 주소에 거절되어야 하는 요청만 — 비밀 값 없음) · 장애 화면(Supabase 를 가로채 500 · 느림 · 끊김) · JS 오류 모으기
+      - name: 서버 함수 · 장애 화면
+        if: always()
+        env:
+          PLAYWRIGHT_PATH: ${{ github.workspace }}/node_modules/playwright/index.mjs
+          CHROMIUM_PATH: ''
+        run: |
+          node tools/test-functions.mjs --live --out /tmp/fn.md || echo "## 서버 함수 시험 — 도구가 멈췄어요(실행 기록 보기)" > /tmp/fn.md
+          node tools/test-outage.mjs --out /tmp/outage.md || echo "## 장애 화면 시험 — 도구가 멈췄어요(실행 기록 보기)" > /tmp/outage.md
+          touch /tmp/audit.md
+          { echo; cat /tmp/fn.md; echo; cat /tmp/outage.md; } | tee -a "$GITHUB_STEP_SUMMARY" >> /tmp/audit.md
       - name: 이슈로 알리기
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
