@@ -112,5 +112,29 @@ body.cm-on { overflow: hidden; }
 .cm-sum-l s { color: var(--cm-no); }
 .cm-acts { display: flex; gap: .5em; margin-top: .6em; }
 .cm .cm-act { font-size: .7em; padding: .35em 1em; border-color: var(--cm-ink); color: var(--cm-ink); font-weight: 800; }
+/* 기존 틀 그대로 + 요소 몇 개(운영자 2026-12-21 「기존 틀은 유지하고 요소를 조금 더」): 뜻 장 대표 예문 줄 · 함께 쓰는 말 칩 · 만들기 공식 칸 */
+.cm-cex { display: flex; align-items: center; gap: .6em; margin-top: 1em; padding: .45em .8em; border: 1px solid var(--cm-line); border-radius: 8px; background: #fff; font-size: .95em; }
+.cm-cex-h { flex: none; font-size: .55em; font-weight: 800; color: var(--cm-ink3); border: 1px solid var(--cm-line); border-radius: 5px; padding: .15em .5em; }
+.cm-cex .cm-ko { flex: 1; }
+.cm-cex .cm-say { margin-top: 0; }
+.cm-chips2 { display: flex; flex-wrap: wrap; gap: .35em; margin-top: .8em; font-size: .62em; color: var(--cm-ink3); align-items: center; }
+.cm-chips2 b { font-weight: 700; color: var(--cm-ink); border: 1px solid var(--cm-line); border-radius: 5px; padding: .1em .55em; background: #fff; }
+.cm-form .cm-fx { display: inline-block; padding: .05em .45em; border: 1px solid var(--cm-ink); border-radius: 5px; background: #fff; }
+.cm-form .cm-fx-p { font-style: normal; color: var(--cm-ink3); margin: 0 .25em; }
+.cm-flow { flex: 1; display: flex; justify-content: center; gap: .2em; }
+.cm-fl { font: inherit; width: 1.8em; height: 1.8em; padding: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--cm-ink3); cursor: pointer; }
+.cm-fl:hover { border-color: var(--cm-line); color: var(--cm-ink); }
+.cm-fl.on { background: var(--cm-ink); color: var(--cm-paper); }
+/* 급보다 어려운 낱말의 짧은 뜻(2026-12-21) — 문장 바로 밑 작게. x.gl 은 부르는 쪽이 이스케이프한 html */
+.cm-gl { font-size: .55em; color: var(--cm-ink3); margin-top: .15em; }
+.cm-gl b { color: var(--cm-ink2); font-weight: 700; }
+.cm-cex .cm-gl { display: block; }
+@media (orientation: portrait) { .cm-flow { order: 9; flex-basis: 100%; } }
+/* 짚을 점(2026-12-21) — 설명 한 줄은 크게, 틀린 예(✕)는 빨간 줄로 긋는다 */
+.cm-pt-lead { font-size: 1.05em; font-weight: 700; line-height: 1.5; margin: 0 0 .2em; }
+.cm-pt { margin-top: .6em; }
+.cm-pt .cm-pt-o .cm-no { color: var(--cm-ok); }
+.cm-pt .cm-pt-x .cm-no { color: var(--cm-no); }
+.cm-pt .cm-pt-x .cm-ko { text-decoration: line-through; text-decoration-color: var(--cm-no); color: var(--cm-ink3); }
 /* 수업 화면 위에 뜨는 「숙제로 내기」 창(class-hw.js) */
 body.cm-on .cls-dlg { z-index: 2147483001; }

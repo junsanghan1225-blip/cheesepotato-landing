@@ -1977,6 +1977,17 @@ const DX_CSS = [
   '.dx-bk b{display:block;font-size:14.5px}.dx-bk span{display:block;font-size:13px;color:var(--dim);margin:2px 0 8px}',
   'a.dx-bk-go{font-weight:700;color:var(--orange-deep,#AE4710)}',
   '@media(max-width:900px){.dx-lay{grid-template-columns:minmax(0,1fr);gap:28px}.dx-side{position:static;border-top:2px solid var(--ink);padding-top:20px}}',
+  /* 상위 4개와 같은 틀(운영자 2026-12-18 「사전 쪽도 같은 틀로」) — 위 규칙을 덮는다: 머리를 누르는 카드 한 장으로, 곁칸은 테두리 상자 ·
+     「이 낱말로 더 하기」는 누르는 칸, 찾기 칸 테두리 2px. 주황은 걷는다(급수 글자 · 뜻 번호 · 책 보기) */
+  '.dx-head{padding:20px 22px;border:2px solid var(--ink);border-bottom-width:5px;border-radius:12px;background:var(--card);margin:0 0 6px}',
+  '.dx-meta b{color:var(--ink)}.dx-ko li::marker{color:var(--dim)}a.dx-bk-go{color:var(--ink)}',
+  '.dx-find{border-width:2px}',
+  '.dx-s{border:2px solid var(--ink);border-bottom-width:4px;background:var(--card)}.dx-s:hover{background:var(--soft)}',
+  '.dx-side section{padding:16px;margin:0 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.dx-side section:last-child{border:1px solid var(--line)}',
+  '.dx-side h3{font-size:15px}',
+  '.dx-side ol{list-style:none;padding:0;display:grid;gap:8px;line-height:1.4}.dx-side ol a{display:block;padding:9px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}.dx-side ol a:hover{border-color:var(--ink)}',
+  '@media(max-width:900px){.dx-side{border-top:0;padding-top:0}}',
+  '@media(max-width:600px){.dx-head{padding:16px}}',
   '@media(max-width:600px){.dx-tabs{top:56px;gap:16px}.dx-map{grid-template-columns:auto 1fr}.dx-mc{grid-column:1;grid-row:1/3;font-size:17px;padding:8px 12px}.dx-ml{grid-column:2;grid-row:1}.dx-mr{grid-column:2;grid-row:2}.dx-ml,.dx-mr{align-items:stretch;padding:0 0 0 14px}.dx-ml .dx-mg{justify-content:flex-start;border-right:0;border-left:1px solid var(--ink)}.dx-ml .dx-mg b{text-align:left}.dx-ml .dx-mg::after{display:none}.dx-ml .dx-mg::before{content:\'\';position:absolute;top:50%;left:-15px;width:14px;border-top:1px solid var(--ink)}.dx-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:15px 0}.dx-head h1{font-size:30px}.dx-en{font-size:19px}}',
 ].join('');
 
@@ -2383,14 +2394,21 @@ function wordHub(heads) {
   const jump = `<nav class="dh-j" aria-label="자음 바로가기">${[...groups.keys()].map((c) => `<a href="#cho-${esc(c)}">${esc(c)}</a>`).join('')}</nav>`;
   const n = heads.length.toLocaleString('ko-KR');
 
+  /* 상위 4개와 같은 틀(운영자 2026-12-18 「사전 쪽도 같은 틀로」): 짧은 제목 · 왼쪽 찾기 + 자음 칸 + 목록 · 오른쪽 곁칸 */
+  const side = '<aside class="dh-side">' +
+    '<section><h3>급수별 낱말 <small>By level</small></h3><a class="dh-ln" href="/topik1-words/"><b>TOPIK I 낱말</b><small>1 · 2급 · 뜻 · 예문</small></a><a class="dh-ln" href="/topik2-words/"><b>TOPIK II 낱말</b><small>3 ~ 6급</small></a></section>' +
+    '<section><h3>외우기 <small>Practice</small></h3><a class="dh-ln" href="/?utm_source=dict-hub#words"><b>오늘의 낱말 10개</b><small>카드 · 게임 · 복습</small></a><a class="dh-ln" href="/korean-word-today/"><b>오늘의 한 낱말</b><small>Word of the day</small></a></section>' +
+    '<section><h3>내려받기 <small>Download</small></h3><a class="dh-ln" href="/topik-vocabulary-list/"><b>TOPIK 낱말 목록</b><small>CSV · Anki</small></a></section>' +
+    '<p class="dh-src">뜻풀이 · 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR)</p></aside>';
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › 사전</nav>',
-    `<h1>한국어 낱말 사전 — ${n}개</h1>`,
-    '<p class="lead">국립국어원 한국어기초사전 뜻풀이를 담은 낱말입니다. 표제어마다 뜻풀이와 예문이 있고, 앱 사전에서 발음을 듣고 단어장에 담을 수 있습니다.<br>' +
-      `${n} Korean words with meanings and example sentences, from the National Institute of Korean Language's basic dictionary.</p>`,
+    `<h1>사전 <small>Dictionary · 낱말 ${n}개</small></h1>`,
+    `<p class="lead">낱말마다 뜻풀이 · 예문 · 발음 · 관련어 — ${n} Korean words with meanings and examples.</p>`,
+    '<div class="dh-lay"><div class="dh-main">',
     DX_FIND,   // 「사전 열기」 큰 단추 대신 바로 찾는 칸(2026-11-22 참고 사전)
     jump,
     sections,
+    '</div>' + side + '</div>',
   ].join('\n');
 
   return page({
@@ -2411,6 +2429,15 @@ const DICT_HUB_CSS = [
   '.dh-j{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 8px}',
   '.dh-j a{min-width:36px;box-sizing:border-box;text-align:center;padding:7px 0;border:1px solid var(--ink);border-radius:5px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}',
   '.dh-j a:hover{background:var(--ink);color:var(--bg)}',
+  /* 같은 틀(2026-12-18): 제목 옆 작은 글 · 두 칸 · 자음 칸은 누르는 칸 · 곁칸 테두리 상자 */
+  'h1 small{font-size:20px;font-weight:600;color:var(--dim);margin-left:8px;letter-spacing:0}',
+  '.dh-lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}.dh-main{min-width:0}',
+  '.dh-j{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}.dh-j a{min-width:0;padding:8px 0;border-width:2px;border-bottom-width:4px;border-radius:8px;background:var(--card)}',
+  '.dh-side{display:grid;gap:14px;margin-top:20px}.dh-side section{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}',
+  '.dh-side h3{margin:0 0 10px;font-size:15px}.dh-side h3 small{font-weight:500;font-size:12.5px;color:var(--dim);margin-left:4px}',
+  '.dh-ln{display:block;padding:9px 12px;margin:0 0 8px;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;color:var(--ink);text-decoration:none}.dh-ln:last-child{margin:0}.dh-ln:hover{border-color:var(--ink)}',
+  '.dh-ln b{display:block;font-size:14.5px}.dh-ln small{display:block;font-size:12.5px;color:var(--dim)}.dh-src{margin:0;font-size:12px;color:var(--dim)}',
+  '@media(max-width:900px){.dh-lay{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){h1 small{display:block;margin:6px 0 0;font-size:16px}}',
   '.dh{border-bottom:1px solid var(--line)}',
   '.dh>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;padding:13px 2px;font-weight:800;font-size:19px}',
   '.dh>summary::-webkit-details-marker{display:none}.dh>summary small{font-size:13px;font-weight:600;color:var(--dim);margin-left:6px}',

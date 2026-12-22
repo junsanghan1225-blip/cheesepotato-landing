@@ -79,7 +79,10 @@ function draw() {
         `<button type="button" class="cm-btn" data-cm="prev"${at ? '' : ' disabled'} aria-label="${esc(t('이전', 'Previous'))}">←</button>` +
         `<span class="cm-count">${at + 1} / ${n}</span>` +
         `<button type="button" class="cm-btn" data-cm="next"${at < n - 1 ? '' : ' disabled'} aria-label="${esc(t('다음', 'Next'))}">→</button>` +
-        '<span class="cm-gap"></span>' +
+        /* 수업 흐름 줄 — 장 제목 앞의 ①②… 를 모아 지금 칸을 표시(2026-12-21 「요소를 조금 더」). 누르면 그 칸 첫 장으로 */
+        (() => { const secs = []; D.slides.forEach((x, i) => { const k = (x.title || '').charAt(0); if (/[①-⑳]/.test(k) && !secs.some((z) => z.k === k)) secs.push({ k, i, n: (x.title || '').slice(1).split('—')[0].trim() }); });
+          const cur = (s.title || '').charAt(0);
+          return secs.length > 2 ? `<span class="cm-flow">${secs.map((z) => `<button type="button" class="cm-fl${z.k === cur ? ' on' : ''}" data-cm-go="${z.i}" title="${esc(z.n)}">${z.k}</button>`).join('')}</span>` : '<span class="cm-gap"></span>'; })() +
         (s.kind === 'quiz' || s.kind === 'speak' ? `<button type="button" class="cm-btn" data-cm="all">${esc(t('정답 전부 보기', 'Show all answers'))}</button>` : '') +
         `<button type="button" class="cm-btn" data-cm="full">${esc(t('전체 화면 (F)', 'Full screen (F)'))}</button>` +
         `<button type="button" class="cm-btn" data-cm="close">${esc(t('나가기 (Esc)', 'Exit (Esc)'))}</button>` +
@@ -97,11 +100,15 @@ function slideHtml(s) {
     return `<div class="cm-tag">${esc(s.tag || '')}</div>` +
       `<h1 class="cm-h1" data-cm-words>${esc(s.name || s.title)}</h1>` +
       (s.lines || []).map((l) => `<p class="cm-lead" data-cm-words>${l}</p>`).join('') +
-      (s.en ? `<p class="cm-en" lang="en">${esc(s.en)}</p>` : '');
+      (s.en ? `<p class="cm-en" lang="en">${esc(s.en)}</p>` : '') +
+      (s.ex ? `<div class="cm-cex"><span class="cm-cex-h">${esc(t('대표 예문', 'Key example'))}</span><span class="cm-ko" data-cm-words>${s.ex}${s.exGl ? `<span class="cm-gl">${s.exGl}</span>` : ''}</span>${sayBtn(s.exSay)}</div>` : '') +
+      (s.with?.length ? `<div class="cm-chips2">${esc(t('함께 쓰는 말', 'Often with'))}${s.with.map((w) => `<b>${esc(w)}</b>`).join('')}</div>` : '');
   }
   if (s.kind === 'form') {
+    /* 「V + 아 / 어 + 보다」 — + 로 나눠 칸으로(학습지 만들기 칸과 같은 모양) */
+    const fx = (f) => String(f).split(/\s\+\s/).map((x) => `<span class="cm-fx">${esc(x)}</span>`).join('<i class="cm-fx-p">+</i>');
     return `<h2 class="cm-h2">${esc(s.title)}</h2>` +
-      (s.form ? `<p class="cm-form" data-cm-words>${esc(s.form)}</p>` : '') +
+      (s.form ? `<p class="cm-form" data-cm-words>${fx(s.form)}</p>` : '') +
       (s.formEn ? `<p class="cm-en" lang="en">${esc(s.formEn)}</p>` : '') +
       `<div class="cm-cols" style="--cols:${s.cols.length}">` + s.cols.map((c) =>
         `<table class="cm-tbl"><thead><tr><th colspan="2">${esc(c.h)}</th></tr></thead><tbody>` +
@@ -114,7 +121,17 @@ function slideHtml(s) {
       s.items.map((x, i) => '<li>' +
         `<span class="cm-no">${x.who ? esc(x.who) : i + 1}</span>` +
         `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` +
-        (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + '</div>' +
+        (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') + '</div>' +
+        sayBtn(x.say) + '</li>').join('') + '</ol>';
+  }
+  /* 짚을 점 — 한 줄 설명 + 맞는(○) · 틀린(✕) 예. 틀린 예는 줄을 긋고 듣기 단추가 없다 */
+  if (s.kind === 'point') {
+    return `<h2 class="cm-h2">${esc(s.title)}</h2><p class="cm-pt-lead" data-cm-words>${s.lead}</p>` +
+      (s.en ? `<p class="cm-en" lang="en">${esc(s.en)}</p>` : '') +
+      '<ol class="cm-list cm-pt">' + s.items.map((x) => `<li class="cm-pt-${x.ox}">` +
+        `<span class="cm-no">${x.ox === 'o' ? '○' : '✕'}</span>` +
+        `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` +
+        (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') + '</div>' +
         sayBtn(x.say) + '</li>').join('') + '</ol>';
   }
   if (s.kind === 'note') {
@@ -136,7 +153,7 @@ function slideHtml(s) {
         return `<li class="cm-qi${st ? ' ' + st : ''}">` +
           `<button type="button" class="cm-qno" data-cm-q="${i}" aria-label="${esc(t(`${i + 1}번 정답 보기`, `Show answer ${i + 1}`))}">${i + 1}</button>` +
           `<div class="cm-li"><div class="cm-ko" data-cm-words>${q}</div>` +
-          (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') +
+          (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') +
           (x.choices ? '<div class="cm-ch">' + x.choices.map((c) =>
             `<button type="button" class="cm-chb${st && c.k === x.ans ? ' ok' : ''}${x.pick === c.k && c.k !== x.ans ? ' no' : ''}" data-cm-pick="${i}" data-k="${esc(c.k)}">${esc(c.label)}</button>`).join('') + '</div>' : '') +
           (showAns && !x.choices ? `<div class="cm-ans">${esc(t('정답', 'Answer'))}: <b>${esc(x.ans)}</b></div>` : '') +
@@ -150,7 +167,7 @@ function slideHtml(s) {
       `<ol class="cm-list cm-speak${s.items.some((x) => x.who) ? ' cm-dlg' : ''}">` + s.items.map((x, i) => `<li class="cm-sp${x.hide ? ' hide-' + x.hide : ''}${x.st ? ' shown' : ''}">` +
         (x.hide ? `<button type="button" class="cm-qno" data-cm-q="${i}" aria-label="${esc(t(`${i + 1}번 보기`, `Reveal ${i + 1}`))}">${x.who ? esc(x.who) : i + 1}</button>`
           : `<span class="cm-no">${x.who ? esc(x.who) : i + 1}</span>`) +
-        `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` + (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + '</div>' +
+        `<div class="cm-li"><div class="cm-ko" data-cm-words>${x.html}</div>` + (x.en ? `<div class="cm-en" lang="en">${esc(x.en)}</div>` : '') + (x.gl ? `<div class="cm-gl">${x.gl}</div>` : '') + '</div>' +
         sayBtn(x.say) + '</li>').join('') + '</ol>';
   }
   /* 학생 문장 — 선생님이 학생이 말한 문장을 치고 Enter. 부르는 쪽의 check(글) 가 { html, ok, tag, notes } 를 준다(문법 색칠 · 맞춤법). 새 것이 위로. */
@@ -232,6 +249,8 @@ function check(i, val) {
 }
 
 function onClick(ev) {
+  const fl = ev.target.closest('[data-cm-go]');
+  if (fl) { go(Number(fl.dataset.cmGo)); return; }
   const b = ev.target.closest('[data-cm]');
   if (b) {
     const a = b.dataset.cm;

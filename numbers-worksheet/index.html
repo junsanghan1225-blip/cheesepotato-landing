@@ -26,16 +26,16 @@
 .nw-c th:nth-child(1) { width:20%; } .nw-c th:nth-child(2) { width:34%; } .nw-c th:nth-child(3) { width:32%; } .nw-c th:nth-child(4) { width:14%; }
 .nw-g { font-size:14px; font-weight:800; margin:12px 0 4px; color:#1B1512; }
 .nw-sub { font-size:13.5px; color:var(--ink-3); margin:0 0 10px; }
-.nw-h3 { font-size:15px; font-weight:800; margin:18px 0 8px; color:var(--orange-deep); }
+.nw-h3 { font-size:15px; font-weight:800; margin:18px 0 8px; color:var(--ink); padding-bottom:4px; border-bottom:2px solid var(--ink); }
 .nw-tw { overflow-x:auto; margin:0 0 8px; }
 .nw-t { width:100%; border-collapse:collapse; font-size:14px; margin:0; }
 .nw-t th, .nw-t td { border:1px solid #cfc7bd; padding:5px 7px; text-align:center; }
-.nw-t th { background:#fff3e6; font-weight:800; }
+.nw-t th { background:#f3f0e8; font-weight:800; }
 .nw-t td.l { text-align:left; }
 .nw-t .k { font-weight:800; font-size:15px; }
 .nw-two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .nw-two > div { border:1px solid #cfc7bd; border-radius:10px; padding:8px 10px; font-size:13.5px; line-height:1.6; }
-.nw-two b { color:var(--orange-deep); }
+.nw-two b { color:var(--ink); }
 .nw-q { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; font-size:15px; }
 .nw-q li { list-style:none; padding:5px 0; border-bottom:1px dashed #cfc7bd; }
 .nw-q ol { margin:0; padding:0; }
@@ -56,7 +56,8 @@ body.show-ans .nw-work { display:none; }
 @media print {
   @page { size:A4; margin:11mm; }
   body { background:#fff; }
-  .hd, .no-print, .ft, h1, h1 + p { display:none !important; }
+  .hd, .no-print, .ft, h1, h1 + p, .ws-hd { display:none !important; }
+  .ws-lay { display:block; } .ws-box { border:0; padding:0; }
   main { padding:0 !important; max-width:none; }
   .box { border:0; padding:0; margin:0; }
   .nw-paper { border:0; padding:0; margin:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:12.5px; }
@@ -66,14 +67,28 @@ body.show-ans .nw-work { display:none; }
   .pg { break-after:page; }
 }
 </style>
+<style>
+/* 이 쪽만의 틀 — 첫 <style> 은 build-sheets 가 만든 학습지 쪽에 그대로 옮겨 쓰므로 따로 둔다 */
+/* 상위 4개와 같은 틀(운영자 2026-12-18 「숫자 학습지도」): 짧은 제목 · 왼쪽 학습지 · 오른쪽 곁칸, 주황 · 복숭아 바탕 뺌 */
+.ws-hd{margin-top:-24px}.ws-hd h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 4px}.ws-hd h1 small{font-size:20px;color:var(--ink-3);font-weight:600;margin-left:8px}.ws-hd p{margin:0 0 18px;color:var(--ink-3)}
+.ws-lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.ws-box{margin:0;padding:18px;border:2px solid var(--ink);border-bottom-width:5px;border-radius:12px}.ws-box .nw-bar{margin-top:0}
+.ws-side{display:grid;gap:14px}.ws-sbox{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff)}
+.ws-sbox h3{margin:0 0 8px;font-size:15.5px}.ws-sbox h3 small{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:4px}
+.ws-sbox ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}.ws-sbox ol li::marker{color:var(--ink-3);font-weight:700}.ws-sbox ol li{margin:0 0 4px}.ws-sbox p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink-2)}.ws-sbox p.ws-ko{margin:0;font-size:13px;color:var(--ink-3)}
+.ws-ln{display:block;padding:10px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;background:var(--surface,#fff);color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.ws-ln:hover{border-color:var(--ink)}
+.ws-ln2 small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+@media(max-width:900px){.ws-lay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ws-hd h1{font-size:30px}.ws-hd h1 small{display:block;margin:6px 0 0;font-size:17px}.ws-box{padding:14px}}
+</style>
 </head>
 <body>
 <style>.sh{position:sticky;top:0;z-index:30;background:var(--bg,#F2EEE4);border-bottom:1px solid var(--line,rgba(27,21,18,.11));font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}.sh-in{box-sizing:border-box;max-width:1200px;height:64px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:6px}.sh a{text-decoration:none}.sh-brand{display:flex;align-items:center;gap:9px;margin-right:auto;color:var(--ink,#1B1512);font-size:16px;font-weight:800;letter-spacing:-.02em}.sh-brand img{width:28px;height:28px;border-radius:7px}.sh-nav{display:flex;gap:2px}.sh-nav a{display:block;padding:8px 12px;border-radius:5px;color:var(--ink-2,var(--ink2,#4E3E31));font-size:15px;font-weight:600;line-height:1.2}.sh-nav a:hover{color:var(--ink,#1B1512);background:var(--line,rgba(27,21,18,.11))}.sh-nav a[aria-current]{color:var(--ink,#1B1512);box-shadow:inset 0 -2px 0 var(--ink,#1B1512);border-radius:0}.sh-go{margin-left:10px;padding:9px 14px;border-radius:8px;background:var(--ink,#1B1512);color:var(--bg,#F2EEE4);font-size:14.5px;font-weight:700;line-height:1.2;white-space:nowrap}.sh-ic{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:5px;color:var(--ink-2,var(--ink2,#4E3E31));font-size:15px;font-weight:600;line-height:1.2}.sh-ic:hover{color:var(--ink,#1B1512);background:var(--line,rgba(27,21,18,.11))}.sh-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.sh-nav{margin-right:6px}.sh-in{position:relative}.sh-menu{margin-left:8px}.sh-menu summary{list-style:none;cursor:pointer;width:40px;height:40px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border:1px solid var(--line,rgba(27,21,18,.11));border-radius:8px}.sh-menu summary::-webkit-details-marker{display:none}.sh-menu summary i{display:block;width:16px;height:2px;background:var(--ink,#1B1512);border-radius:1px}.sh-menu[open] summary{border-color:var(--ink,#1B1512)}.sh-menu[open]>summary::before{content:'';position:fixed;left:0;right:0;top:64px;bottom:0;background:rgba(27,21,18,.28);cursor:default}.sh-pan{z-index:1;position:absolute;left:40px;right:40px;top:58px;display:grid;grid-template-columns:repeat(5,1fr);gap:0 22px;padding:18px 22px 20px;background:var(--bg,#F2EEE4);border:1px solid var(--ink,#1B1512);border-radius:8px;max-height:calc(100vh - 80px);overflow:auto;box-sizing:border-box}.sh-col{display:flex;flex-direction:column;min-width:0}.sh-pan a{padding:6px 0;color:var(--ink-2,var(--ink2,#4E3E31));font-size:14.5px;font-weight:500;line-height:1.35}.sh-pan a:hover{color:var(--ink,#1B1512);text-decoration:underline;text-underline-offset:3px}.sh-pan .sh-h{color:var(--ink,#1B1512);font-size:15.5px;font-weight:700;padding:0 0 8px;margin-bottom:4px;border-bottom:1px solid var(--line,rgba(27,21,18,.11))}.sh-pan a[aria-current]{text-decoration:underline;text-underline-offset:4px}@media(max-width:900px){.sh-ic span{display:none}.sh-pan{left:20px;right:20px;grid-template-columns:repeat(3,1fr);gap:18px 18px}}@media(max-width:600px){.sh-in{height:56px;padding:0 20px}.sh-menu[open]>summary::before{top:56px}.sh-nav{display:none}.sh-go{display:none}.sh-ic{padding:8px}.sh-ic span{display:none}.sh-pan{left:12px;right:12px;top:52px;grid-template-columns:1fr 1fr;padding:16px 16px 18px;max-height:calc(100vh - 66px)}.sh-pan a{padding:7px 0}}@media print{.sh{display:none}}</style>
 <header class="sh"><div class="sh-in"><a class="sh-brand" href="/" aria-label="CheesePotato home"><img src="/logo-256.png" alt="" width="28" height="28"><span>치즈감자</span></a><nav class="sh-nav" aria-label="Menu"><a href="/#learn/topik">TOPIK</a><a href="/#words">Words</a><a href="/shop/">Books</a><a href="/worksheets/" aria-current="page">Worksheets</a></nav><a class="sh-ic" href="/#search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></a><a class="sh-ic" href="/#account" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span>Sign in</span></a><a class="sh-go" href="https://play.google.com/store/apps/details?id=com.cheesepotato.app" target="_blank" rel="noopener noreferrer" data-ev="앱다운로드클릭" data-ev-from="만든쪽머리줄">Download</a><details class="sh-menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary><nav class="sh-pan" aria-label="Menu"><div class="sh-col"><a class="sh-h" href="/#home">Today's study</a><a href="/#learn/mine">My course (by level)</a><a href="/#learn/report">Level test results</a><a href="/#learn/wrong">My mistakes</a><a href="/#learn/class">My class · homework</a><a href="/#pro">Subscription · Pro</a></div><div class="sh-col"><a class="sh-h" href="/#learn/path">Learn Korean</a><a href="/#learn/courses">All courses</a><a href="/#learn/sentence">Grammar</a><a href="/#learn/convo">Practice a conversation</a></div><div class="sh-col"><a class="sh-h" href="/#learn/topik">TOPIK</a><a href="/#learn/topik/listening">Listening</a><a href="/#learn/topik/reading">Reading</a><a href="/#learn/topik/II/writing">Writing · AI scoring</a><a href="/exam-room/">TOPIK exam room</a><a href="/ox/">OX quiz</a><a href="/#learn/eps">EPS-TOPIK (work in Korea)</a></div><div class="sh-col"><a class="sh-h" href="/#words">Words</a><a href="/#games">Games</a><a href="/#blocks">Word potatoes</a><a href="/#potdle">Potato Wordle</a></div><div class="sh-col"><a class="sh-h" href="/shop/" aria-current="page">Books</a><a href="/worksheets/">Worksheets</a><a href="/blog/">Blog</a></div></nav></details></div></header>
-<main>
-<h1>Korean numbers worksheet</h1>
-<p>수사 학습지 · Sino-Korean vs native Korean · print or save as PDF · Free</p>
-<div class="box">
+<main class="wide">
+<div class="ws-hd"><h1>Numbers &amp; counters <small>수사 · 세는 말</small></h1><p>Sino-Korean vs native Korean · print or save as PDF, with an answer key · Free</p></div>
+<div class="ws-lay"><div class="ws-main">
+<div class="box ws-box">
   <div class="nw-bar no-print"><div class="nw-row"><span>Worksheet</span><button class="nw-b dark" id="nwPrint" type="button">Print / PDF</button><button class="nw-b" id="nwDocx" type="button">Word</button></div><div class="nw-row"><span>Answer key</span><button class="nw-b dark" id="nwAns" type="button">Print / PDF</button><button class="nw-b" id="nwAnsDocx" type="button">Word</button></div></div>
   <div class="nw-paper nw-work">
     <div class="nw-top"><span>Name: ______________________</span><span>Date: ____________</span></div>
@@ -221,22 +236,18 @@ body.show-ans .nw-work { display:none; }
     <div class="nw-foot">Free Korean lessons · everykoreans.com · 치즈감자 CheesePotato</div>
   </div>
 </div>
-<div class="no-print">
-<h2>How to use it</h2>
-<ul>
-  <li>The worksheet explains the two number systems, which one goes with time, money and age, and the common counters (개 · 명 · 마리 · 권 · 장 · 잔 · 병 · 대 …). Fill in practice A–F, then check with the answer key.</li>
-  <li>The rule of thumb: <strong>hours and counting things use native numbers; minutes, money, dates, floors and numbers like phone numbers use Sino-Korean.</strong></li>
-  <li>Teachers: print the worksheet for students and keep the answer key for yourself.</li>
-</ul>
-<h2>한국어</h2>
-<p>한국어 수사는 한자어 수(일 · 이 · 삼)와 순우리말 수(하나 · 둘 · 셋)가 있어요. 시각은 「세 시 삼십 분」처럼 시는 순우리말, 분은 한자어로 읽고, 개 · 명 · 마리 · 권 · 장 · 잔 · 대 · 살은 순우리말, 원 · 층 · 년 · 월 · 일은 한자어로 읽어요. 연습 A~F를 풀고 정답지로 확인하세요.</p>
-<div class="next">
-  <h3>Practise numbers as a game</h3>
-  <p>The number-reading game in the app trains exactly this choice, one question at a time.</p>
-  <div class="btns">
-    <a class="btn main" href="/?utm_source=tool&amp;utm_medium=numbers_worksheet#learn/path/basic">Start learning — free →</a>
-    <a class="btn sub" href="/for-teachers.html">For teachers — free class tools</a>
-  </div>
+</div>
+<aside class="ws-side no-print">
+<div class="ws-sbox"><h3>How to use it <small>쓰는 법</small></h3><ol>
+  <li>Read sections 1–4: the two number systems and the counters.</li>
+  <li>Fill in practice A–F.</li>
+  <li>Print the answer key separately and check.</li>
+</ol></div>
+<div class="ws-sbox"><h3>Rule of thumb <small>한 줄 규칙</small></h3><p><b>Hours and counting things</b> use native numbers (세 시 · 두 개). <b>Minutes, money, dates and floors</b> use Sino-Korean (삼십 분 · 오천 원).</p><p class="ws-ko">시는 순우리말, 분은 한자어 — 「세 시 삼십 분」.</p></div>
+<div class="ws-sbox"><h3>For teachers <small>선생님께</small></h3><p>Print the worksheet for students and keep the answer key for yourself.</p><a class="ws-ln" href="/for-teachers.html">Free class tools →</a></div>
+<a class="ws-ln ws-ln2" href="/?utm_source=tool&amp;utm_medium=numbers_worksheet#num"><b>Practise numbers as a game</b><small>Number-reading game, one question at a time · 숫자 읽기</small></a>
+<a class="ws-ln ws-ln2" href="/worksheets/"><b>More worksheets</b><small>Free, with answer keys · 학습지 더 보기</small></a>
+</aside>
 </div>
 <p class="ft">Made by a Korean teacher · <a href="/about.html">About</a> · <a href="/hangul-worksheet/">Name tracing worksheet</a> · <a href="/worksheet/">Grammar worksheets</a> · <a href="/korean-name/">Your name in Korean</a></p>
 </div>
