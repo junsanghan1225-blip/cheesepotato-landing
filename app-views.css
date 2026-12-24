@@ -8421,3 +8421,53 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
 /* 갈래 처음 열 때 뜨는 안내 창의 단추 — 큰 주황 → 잉크(화면 틀 A · 주황은 진도 막대만) */
 .cg-go { background:var(--ink) !important; color:var(--bg) !important; border-radius:8px; height:44px; }
 .cg-go:hover { background:#000 !important; }
+
+/* ══ 문법 한 개 화면 — 번호 칸 · 차례(문법 리빌딩 2026-12-24, 시안 v0.1 운영자 「이 모양으로」) ══
+   PC 는 왼쪽에 차례가 따라오고, 폰은 위에 한 줄로 붙어 옆으로 넘긴다. 칸에는 주황을 쓰지 않는다 */
+.sb-rb { display:grid; grid-template-columns:168px minmax(0,1fr); gap:32px; align-items:start; }
+.sb-toc { position:sticky; top:72px; font-size:14px; }
+.sb-toc ol { list-style:none; margin:0; padding:0; border-left:1px solid var(--line); counter-reset:t; }
+.sb-toc li { counter-increment:t; }
+.sb-toc button { display:block; width:100%; text-align:left; background:none; border:0; padding:5px 0 5px 12px; font:inherit; color:var(--ink-3); cursor:pointer; }
+.sb-toc button::before { content:counter(t) ". "; font-weight:700; }
+.sb-toc button:hover { color:var(--ink); }
+.sb-step { border-top:1px solid var(--ink); padding:18px 0 22px; scroll-margin-top:72px; }
+.sb-step > h2 { display:flex; align-items:center; gap:10px; font-size:20px; margin:0 0 12px; }
+.sb-step > h2 .no { display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center; background:var(--ink); color:#fff; border-radius:5px; font-size:14px; flex:none; }
+.sb-step .gp-title { font-size:15px; }
+.sb-rule { font-weight:600; margin:0 0 10px; }
+.sb-form { border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+.sb-form td { padding:6px 14px 6px 12px; border-bottom:1px solid var(--line-2); font-size:15px; }
+.sb-form td.a { color:var(--ink-3); padding:6px 4px; }
+.sb-pair { margin-top:12px; border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:var(--surface); }
+.sb-pair p { margin:0 0 8px; }
+.sb-pair table { border-collapse:collapse; width:100%; margin-bottom:8px; }
+.sb-pair td { border-top:1px solid var(--line-2); padding:6px 8px 6px 0; font-size:15px; }
+.sb-pair td.k { font-weight:700; width:32%; }
+.sb-draft { display:inline-block; font-size:12px; font-weight:700; border:1px dashed var(--ink-3); padding:2px 8px; border-radius:5px; margin:0 0 10px; }
+.sb-nat { margin:0; padding-left:22px; }
+.sb-nat li { margin:0 0 14px; }
+.sb-nat-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.sb-nat-2 span { border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:var(--surface); }
+.sb-nat-2 .say { border-color:var(--ink); font-weight:600; }
+.sb-nat-2 i { display:block; font-style:normal; font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--ink-3); }
+.sb-nat p { margin:6px 0 0; font-size:14px; color:var(--ink-2); }
+.sb-tests { list-style:none; padding:0; margin:8px 0; border-top:1px solid var(--line); }
+.sb-tests a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 2px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; }
+.sb-tests small { display:block; color:var(--ink-3); font-size:13px; }
+.sb-tests em { font-style:normal; font-weight:700; font-size:14px; white-space:nowrap; }
+.sb-more { border-bottom:1px solid var(--line); padding:10px 0; }
+.sb-more > summary { font-weight:700; cursor:pointer; }
+.sb-more > summary small { color:var(--ink-3); font-weight:600; }
+.sb-more .gp-use > .gp-title, .sb-more .sb-board-t { display:none; }
+.sb-cat-test { display:grid; grid-template-columns:52px 1fr auto; gap:10px; align-items:baseline; padding:12px 10px; margin-top:6px; border:1px solid var(--ink); border-radius:8px; color:var(--ink); text-decoration:none; background:var(--surface); }
+.sb-cat-test small { color:var(--ink-3); margin-left:6px; }
+.sb-cat-test em { font-style:normal; font-weight:700; font-size:14px; }
+.sb-cat-test.off { border-color:var(--line); background:none; color:var(--ink-3); grid-template-columns:52px 1fr; }
+@media (max-width:900px) {
+  .sb-rb { display:block; }
+  .sb-toc { top:56px; z-index:5; background:var(--bg); margin:0 -16px; padding:6px 16px; border-bottom:1px solid var(--line); overflow-x:auto; }
+  .sb-toc ol { display:flex; gap:4px; border:0; white-space:nowrap; }
+  .sb-toc button { padding:6px 8px; }
+  .sb-nat-2 { grid-template-columns:1fr; }
+}

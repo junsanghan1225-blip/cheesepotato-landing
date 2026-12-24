@@ -165,10 +165,15 @@ let SB_CATS = [], SB_MORE = {}, SB_SEED = {}, SB_POINTS = [], sbDataP = null;
 /* 문법 「바꾸기」 문항(tools/build-grammar-drill.mjs 생성물). 표현 화면을 열 때 예문과 함께 받는다. */
 let GRAMMAR_DRILL = {}, GRAMMAR_USAGE = {}, GRAMMAR_WORDS = {}, GRAMMAR_PRACTICE = {}, GRAMMAR_TOPIK = {};   // GRAMMAR_TOPIK = TOPIK 스타일 예문(grammar-topik.js, 2026-10-18)
 let GRAMMAR_PAIRS = [], sbDataReady = false;   // 헷갈리는 문법 비교(grammar-pairs.js, 2026-10-06)
+let GRAMMAR_NATIVE = {};   // 「한국 사람은 이렇게 말해요」(grammar-native.js, 문법 리빌딩 2026-12-24)
+/* 시험지 목록(tools/build-tests.mjs 의 tests/list.json) — 문법 화면 「시험지로 확인」 · 목록 갈래 끝 줄. 문법 화면을 열 때 한 번 받는다 */
+let sbTestList = null, sbTestP = null;
+const sbTestNeed = () => (sbTestP ??= fetch('/tests/list.json').then((r) => r.json()).then((a) => { sbTestList = a; }).catch(() => { sbTestList = []; }));
+const sbOpenK = new Set(['words']);   // 문법 화면 「더 보기」에서 열어 둔 칸
 /* 쓰임 보기(tools/build-grammar-usage.mjs 생성물) — TOPIK 연습 · 읽기 지문 · 낱말 예문에서 그 문법이 쓰인 문장 */
 /* 같이 알면 좋은 단어(tools/build-grammar-words.mjs 생성물, 원본 docs/grammar-words.json) */
-const sbNeed = () => (sbDataP ??= Promise.all([import('./sentences.js?v=4ce345a6'), import('./grammar-drill.js?v=4ce345a6'), import('./grammar-use.js?v=4ce345a6'), import('./grammar-words.js?v=4ce345a6'), import('./grammar-pairs.js?v=4ce345a6'), import('./grammar-topik.js?v=4ce345a6')]).then(([m, d, u, w, gp, tp]) => {
-  GRAMMAR_TOPIK = tp.GRAMMAR_TOPIK || {};
+const sbNeed = () => (sbDataP ??= Promise.all([import('./sentences.js?v=4ce345a6'), import('./grammar-drill.js?v=4ce345a6'), import('./grammar-use.js?v=4ce345a6'), import('./grammar-words.js?v=4ce345a6'), import('./grammar-pairs.js?v=4ce345a6'), import('./grammar-topik.js?v=4ce345a6'), import('./grammar-native.js?v=4ce345a6')]).then(([m, d, u, w, gp, tp, nv]) => {
+  GRAMMAR_TOPIK = tp.GRAMMAR_TOPIK || {}; GRAMMAR_NATIVE = nv.GRAMMAR_NATIVE || {};
   GRAMMAR_PAIRS = gp.GRAMMAR_PAIRS || [];
   sbDataReady = true;
   GRAMMAR_DRILL = d.GRAMMAR_DRILL || {}; GRAMMAR_USAGE = u.GRAMMAR_USAGE || {}; GRAMMAR_WORDS = w.GRAMMAR_WORDS || {};
@@ -10460,9 +10465,11 @@ function sbDrawList() {
             '</button>';
           }).join('') +
         '</div>' +
+        (q ? '' : sbCatTestHtml(c)) +
       '</div>'
     );
   }).join('');
+  if (!sbTestList) sbTestNeed().then(() => { if (!sbPoint) sbDrawList(); });
 
   /* 비었을 때 이유가 둘이다. 찾는 말이 없는 것과, 그 단계를 아직 안 채운
      것은 다른 일인데 한 문장으로 뭉치면 학생이 제 검색어를 의심한다. */
@@ -10487,7 +10494,7 @@ function sbDrawDetail() {
   $('sbDetail').innerHTML =
     /* 뒤로 가기는 작은 글 링크 하나, 할 일 단추 둘은 뜻풀이 밑(운영자 2026-12-18 「버튼부터 정리」) */
     `<div class="sb-topbar"><button class="sb-backlink" id="sbBack" type="button">← ${t('문법 목록', 'All grammar points')}</button></div>` +
-    '<div class="sb-head" style="margin-top:8px;">' +
+    '<div class="sb-head" id="sbS1" style="margin-top:8px;">' +
       (p.cat.emoji ? `<div class="sb-head-emoji" aria-hidden="true">${p.cat.emoji}</div>` : '') +
       `<div class="sb-head-cat">${esc(isEn() ? window.cpTr(p.cat.en) : p.cat.ko)}</div>` +
       `<div class="sb-head-name">${esc(p.name)}</div>` +
@@ -10495,44 +10502,7 @@ function sbDrawDetail() {
     '</div>' +
     `<div class="sb-acts"><button class="wb-out" id="sbClassBtn" type="button" title="${esc(t('화면 공유용 — 한 장씩 크게, 정답은 숨김', 'For screen sharing: one big slide at a time, answers hidden'))}">${t('수업 모드', 'Class mode')}</button>` +
     `<button class="wb-out" id="sbWsBtn" type="button">${t('학습지 PDF', 'Worksheet PDF')}</button></div>` +
-    '<div class="sb-facts">' +
-      `<div class="sb-fact"><div class="sb-fact-k">${t('형태', 'Form')}</div><div class="sb-fact-v">${esc(gTx(p.id, 'form', more[0]))}</div></div>` +
-      `<div class="sb-fact"><div class="sb-fact-k">${t('자주 함께 쓰는 말', 'Often paired with')}</div><div class="sb-fact-v">${esc(more[1])}</div></div>` +
-      `<div class="sb-fact"><div class="sb-fact-k">${t('주의할 점', 'Watch out')}</div><div class="sb-fact-v">${esc(gTx(p.id, 'care', more[2]))}</div></div>` +
-    '</div>' +
-    '<div class="sb-exs">' +
-      `<div class="sb-ex">${sbMark(p, p.ex)}</div>` +
-      (more[3] ? `<div class="sb-ex">${sbMark(p, more[3])}</div>` : '') +
-    '</div>' +
-    /* 대화문. 단문 예문 하나로는 그 표현이 실제 대화에서 어떻게 오가는지
-       안 보인다. p.dlg 는 "A: …" / "B: …" 로 시작하는 2~3줄짜리 배열이고,
-       없는 표현(아직 대화문을 안 붙인 초급·중급)은 통째로 건너뛴다. */
-    (p.dlg && p.dlg.length ?
-      '<div class="sb-dlg">' +
-        `<div class="sb-dlg-h">${t('대화로 보기', 'In conversation')}</div>` +
-        '<div class="sb-dlg-body">' +
-          p.dlg.map((line) => {
-            /* 자료에는 A/B 로 적혀 있지만 화면에는 치즈와 감자가 선다.
-               남녀를 그리지 않아도 두 사람인 것이 보이고, 사이트의 두
-               캐릭터가 그대로 말하는 이가 된다. */
-            const m = /^([AB]):\s*(.+)$/.exec(line);
-            const who = m ? m[1] : 'A';
-            const txt = m ? m[2] : line;
-            return `<div class="sb-dlg-line ${who === 'A' ? 'a' : 'b'}">` +
-              `<span class="sb-dlg-who" aria-hidden="true">${who === 'A' ? '🧀' : '🥔'}</span>` +
-              `<span class="sb-dlg-bubble">${sbMark(p, txt)}</span>` +
-            '</div>';
-          }).join('') +
-        '</div>' +
-      '</div>'
-      : '') +
-
-    sbWordsHtml(p) +
-    sbUsageHtml(p) +
-    sbTopikStyleHtml(p) +
-    sbPracticeHtml(p) +
-    sbNavHtml(p) +
-
+    sbStepsHtml(p, more, posts.length) +
     '<div class="sb-board">' +
       '<div class="sb-board-h">' +
         `<span class="sb-board-t">${t('우리가 만든 예문', 'Sentences we wrote')} ${posts.length}</span>` +
@@ -10595,7 +10565,72 @@ function sbDrawDetail() {
         }).join('')
           : `<p class="sb-none">${t('아직 아무도 안 썼어요. 첫 예문을 올려 보세요.', 'Nobody has written one yet. Go first.')}</p>`) +
       '</div>' +
-    '</div>';
+    '</div></details></section>' + sbNavHtml(p) + '</div></div>';
+  /* 접어 둔 칸은 다시 그려도(좋아요 · 올리기 뒤) 열린 채로 */
+  $('sbDetail').querySelectorAll('details[data-k]').forEach((d) => {
+    d.open = sbOpenK.has(d.dataset.k);
+    d.addEventListener('toggle', () => { if (d.open) sbOpenK.add(d.dataset.k); else sbOpenK.delete(d.dataset.k); });
+  });
+  if (!sbTestList) sbTestNeed().then(() => { if (sbPoint === p.id) $('sbTests').innerHTML = sbTestsInner(p); });
+}
+
+/* ══ 문법 한 개 화면 — 배우기 → 보기 → 연습 → 확인, 한 흐름(문법 리빌딩 2026-12-24, 계획 docs/plans/grammar-rebuild.md · 운영자 「이 모양으로」) ══
+   예전에는 형태 · 예문 · 단어 · 쓰임 · TOPIK · 연습 · 게시판 9칸이 섞여 길게 이어졌다. 칸마다 번호를 달고, 옆(폰은 위)에 차례를 둔다.
+   차례 단추는 주소(#)를 바꾸지 않고 그 칸으로 굴린다 — 주소 끝 #는 앱 화면 길이라 건드리면 다른 화면으로 간다. */
+/* 문법 목록 — 갈래 끝 줄에 「갈래 시험」: 목록을 내려가면 문법 → 문법 → 시험으로 이어진다 */
+function sbCatTestHtml(c) {
+  if (!sbTestList) return '';
+  const ids = new Set(c.points.map((p) => p.id));
+  const x = sbTestList.find((x) => x.c === c.id) || sbTestList.find((x) => (x.p || []).some((id) => ids.has(id)));
+  const name = esc(isEn() ? window.cpTr(c.en) : c.ko);
+  return x ? `<a class="sb-cat-test" href="${esc(x.u)}"><b>${t('시험', 'Test')}</b><span>${esc(x.ko)} <small>${x.n}${t('문항', ' questions')}</small></span><em>${t('풀기', 'Open')} →</em></a>`
+    : `<div class="sb-cat-test off"><b>${t('시험', 'Test')}</b><span>${t(`갈래 시험 — ${name}`, `Unit test — ${name}`)} <small>${t('준비 중', 'Coming soon')}</small></span></div>`;
+}
+function sbTestsInner(p) {
+  if (!sbTestList) return `<p class="gp-sub">${t('불러오는 중…', 'Loading…')}</p>`;
+  const L = sbTestList.filter((x) => (x.p || []).includes(p.id) || x.c === p.cat.id);
+  return (L.length ? '<ul class="sb-tests">' + L.map((x) => `<li><a href="${esc(x.u)}"><span><b>${esc(x.ko)}</b><small>${esc(x.en)} · ${x.n}${t('문항', ' questions')}</small></span><em>${t('풀기', 'Open')} →</em></a></li>`).join('') + '</ul>'
+    : `<p class="gp-sub">${t('이 문법이 들어간 시험지는 아직 준비 중이에요.', 'A test with this grammar point is on the way.')}</p>`) +
+    `<p class="gp-sub"><a href="/tests/">${t('시험지 전체 보기', 'All tests')} →</a></p>`;
+}
+function sbStepsHtml(p, more, nPosts) {
+  const pairs = GRAMMAR_PAIRS.filter((x) => x.a === p.id || x.b === p.id);
+  const showDraft = /(^|[?&])draft\b/.test(location.search);
+  const nat = (GRAMMAR_NATIVE[p.id] || []).filter((x) => x.ok || showDraft);
+  const topik = sbUsageHtml(p) + sbTopikStyleHtml(p);
+  const drill = (GRAMMAR_DRILL[p.id]?.x || []).slice(0, 4);
+  const dlg = p.dlg?.length ? '<div class="sb-dlg"><div class="sb-dlg-body">' + p.dlg.map((line) => {
+    /* 자료에는 A/B 로 적혀 있지만 화면에는 치즈와 감자가 선다 */
+    const m = /^([AB]):\s*(.+)$/.exec(line), who = m ? m[1] : 'A';
+    return `<div class="sb-dlg-line ${who === 'A' ? 'a' : 'b'}"><span class="sb-dlg-who" aria-hidden="true">${who === 'A' ? '🧀' : '🥔'}</span><span class="sb-dlg-bubble">${sbMark(p, m ? m[2] : line)}</span></div>`;
+  }).join('') + '</div></div>' : '';
+  const steps = [
+    ['make', t('만들기', 'Form'), `<p class="sb-rule">${esc(gTx(p.id, 'form', more[0]))}</p>` +
+      (drill.length ? '<table class="sb-form">' + drill.map(([a, b]) => `<tr><td>${esc(a)}</td><td class="a">→</td><td><b>${esc(b)}</b></td></tr>`).join('') + '</table>' : '') +
+      (more[1] ? `<p class="gp-sub">${t('자주 같이 쓰는 말', 'Often paired with')} · ${esc(more[1])}</p>` : '')],
+    ['ex', t('예문 · 대화', 'Examples'), '<div class="sb-exs">' + `<div class="sb-ex">${sbMark(p, p.ex)}</div>` + (more[3] ? `<div class="sb-ex">${sbMark(p, more[3])}</div>` : '') + '</div>' + dlg],
+    ['care', t('조심', 'Watch out'), `<p>${esc(gTx(p.id, 'care', more[2]))}</p>` + pairs.map((x) => {
+      const o = sbFind(x.a === p.id ? x.b : x.a), me = x.a === p.id ? 'a' : 'b';
+      return `<div class="sb-pair"><p><b>${esc(p.name)} vs ${esc(o?.name || '')}</b> — ${esc(t(x.gist.ko, x.gist.en))}</p>` +
+        `<table><tr><td class="k">${esc(p.name)}</td><td>${esc(x.ex[me])}</td></tr><tr><td class="k">${esc(o?.name || '')}</td><td>${esc(x.ex[me === 'a' ? 'b' : 'a'])}</td></tr></table>` +
+        `<button type="button" class="gc-link" data-cmp="${esc(x.id)}">${t('둘 구별 퀴즈', 'Quiz: tell them apart')} →</button></div>`;
+    }).join('')],
+    nat.length && ['native', t('한국 사람은 이렇게 말해요', 'How Koreans actually say it'),
+      (nat.some((x) => !x.ok) ? `<p class="sb-draft">${t('초안 · 검사 전', 'Draft · not reviewed')}</p>` : '') +
+      '<ol class="sb-nat">' + nat.map((x) => `<li><div class="sb-nat-2"><span><i>${t('교과서', 'Textbook')}</i>${esc(x.book)}</span><span class="say"><i>${t('실제 말', 'Real talk')}</i>${esc(x.say)}</span></div><p>${esc(t(x.note, x.en))}</p></li>`).join('') + '</ol>'],
+    topik && ['topik', t('TOPIK 에서는', 'In TOPIK'), topik],
+    ['practice', t('연습', 'Practice'), sbPracticeHtml(p)],
+    ['test', t('시험지로 확인', 'Check with a test'), `<p>${t('이 문법이 들어간 시험지예요. 인쇄하거나 수업 모드로 풀어요.', 'Tests that include this grammar point — print them or use class mode.')}</p><div id="sbTests">${sbTestsInner(p)}</div>`],
+  ].filter(Boolean);
+  const more9 = t('더 보기', 'More');
+  const toc = [t('뜻', 'Meaning'), ...steps.map((x) => x[1]), more9];
+  return '<div class="sb-rb">' +
+    `<nav class="sb-toc" aria-label="${esc(t('차례', 'Contents'))}"><ol>${toc.map((x, i) => `<li><button type="button" data-sbgo="${i + 1}">${esc(x)}</button></li>`).join('')}</ol></nav><div class="sb-rb-main">` +
+    steps.map(([k, h, body], i) => `<section class="sb-step" id="sbS${i + 2}" data-step="${k}"><h2><span class="no">${i + 2}</span>${esc(h)}</h2>${body}</section>`).join('') +
+    `<section class="sb-step" id="sbS${steps.length + 2}" data-step="more"><h2><span class="no">${steps.length + 2}</span>${esc(more9)}</h2>` +
+    (GRAMMAR_WORDS[p.id]?.length ? `<details class="sb-more" data-k="words"><summary>${t('같이 알면 좋은 단어', 'Words that go with it')}</summary>${sbWordsHtml(p)}</details>` : '') +
+    `<details class="sb-more" data-k="write"><summary>${t('직접 써 보기 · 내 메모', 'Write your own · My note')}</summary>${sbWriteHtml(p)}</details>` +
+    `<details class="sb-more" data-k="board"><summary>${t('우리가 만든 예문', 'Sentences we wrote')} <small>${nPosts}</small></summary>`;
 }
 
 /* ══ 문법 연습 두 걸음 (운영자 요청 2026-10-01) ══════════════════════════════════════════════
@@ -11015,17 +11050,18 @@ function sbCmpDraw() {
 }
 
 function sbPracticeHtml(p) {
-  const fill = sbFillHtml(p);
-  const pairs = GRAMMAR_PAIRS.filter((x) => x.a === p.id || x.b === p.id);
+  /* 헷갈리는 짝은 「조심」 칸으로, 직접 써 보기 · 메모는 「더 보기」로 옮겼다(문법 리빌딩 2026-12-24) */
   return '<div class="gp">' +
-    (pairs.length ? `<div class="gc-links">${t('헷갈리기 쉬운 짝', 'Often confused with')}: ${pairs.map((x) => `<button type="button" class="gc-link" data-cmp="${esc(x.id)}">${esc(sbFind(x.a === p.id ? x.b : x.a)?.name || '')}</button>`).join(' ')}</div>` : '') +
-    (p.lv === 'beginner' ? `<div class="gc-links">${t('인쇄용 학습지', 'Printable worksheet')}: <a class="gc-link" href="/worksheet/${esc(p.id)}.html">${t('보기 · PDF · Word', 'Open · PDF · Word')}</a></div>` : '') +
-    `<div class="gp-title">${t('연습하기', 'Practice')}</div>` +
     sbBlkHtml(p) +
     sbDrHtml(p) +
-    fill +
+    sbFillHtml(p) +
+    (p.lv === 'beginner' ? `<div class="gc-links">${t('인쇄용 학습지', 'Printable worksheet')}: <a class="gc-link" href="/worksheet/${esc(p.id)}.html">${t('보기 · PDF · Word', 'Open · PDF · Word')}</a></div>` : '') +
+  '</div>';
+}
+function sbWriteHtml(p) {
+  return '<div class="gp">' +
     '<div class="gp-card">' +
-      `<div class="gp-h"><b>${'②③④⑤'[(GRAMMAR_DRILL[p.id] ? 1 : 0) + (fill ? 1 : 0)]} ${t('직접 써 보기', 'Write your own')}</b></div>` +
+      `<div class="gp-h"><b>${t('직접 써 보기', 'Write your own')}</b></div>` +
       `<p class="gp-sub">${t(`「${esc(p.name)}」로 내 문장을 쓰고 「검사」를 눌러 보세요. 맞춤법 · 띄어쓰기만 봐요 — 뜻이 맞는지는 보지 않아요.`,
                              `Write your own sentence with ${esc(p.name)} and press Check. It looks at spelling and spacing only — not whether the meaning fits.`)}</p>` +
       '<div class="sb-write">' +
@@ -11328,6 +11364,8 @@ $('sbCats').addEventListener('click', (ev) => {
    바깥 상자 하나에서 받는다. */
 $('sbDetail').addEventListener('click', (ev) => {
   if (ev.target.closest('#sbWsBtn')) { sbWsPrint(); return; }
+  const tocBtn = ev.target.closest('[data-sbgo]');   // 차례 — 주소는 그대로 두고 그 칸으로
+  if (tocBtn) { document.getElementById('sbS' + tocBtn.dataset.sbgo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (ev.target.closest('#sbClassBtn')) { if (sbPoint) sbClassOpen(sbPoint); return; }
   const ng = ev.target.closest('[data-ptgo]');
   if (ng) { sbShow(ng.dataset.ptgo); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
