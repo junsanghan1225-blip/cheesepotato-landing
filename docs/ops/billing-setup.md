@@ -75,7 +75,7 @@
 1. **sandbox.polar.sh** 에 들어가 시험용 조직을 만든다(진짜 Polar 와 따로 — 같은 구글 계정으로 들어가도 된다).
 2. 시험용 상품 두 개: 「Pro 월 구독(시험)」 $4.99 매달 · 「시험 패스(시험)」 $15 한 번. 각각 **결제 링크(Checkout Link)** 를 만든다. Success URL 은 `https://everykoreans.com/?pro=done&checkout_id={CHECKOUT_ID}`.
 3. sandbox → **Settings → Webhooks → Add Endpoint** — URL `https://tjgoevtvobvmlyefgxel.supabase.co/functions/v1/polar-webhook`, Format **Raw**, Events: `subscription.*` 전부 + `order.paid` · `order.refunded`. 나온 secret 을 복사한다(채팅에 붙이지 않는다).
-4. Supabase → **Edge Functions → Secrets** → `POLAR_SANDBOX_WEBHOOK_SECRET` = 3의 secret. (진짜 `POLAR_WEBHOOK_SECRET` 은 그대로 둔다.)
+4. Supabase → **Edge Functions → Secrets** → `POLAR_SANDBOX_WEBHOOK_SECRET` = 3의 secret. (진짜 `POLAR_WEBHOOK_SECRET` 은 그대로 둔다.) 시험 패스도 해 보려면 `POLAR_SANDBOX_PASS_PRODUCT` = sandbox 의 시험 패스 상품 id 도 넣는다(없으면 패스가 안 열린다).
 5. 시험에 쓸 **내 계정의 user id**: Supabase → **Authentication → Users** → 내 시험 계정 줄의 UID(진짜 구독이 없는 계정으로 — 결과가 그 줄에 적힌다).
 
 한 바퀴(체크하며)
@@ -84,7 +84,7 @@
 - [ ] ③ Pro 켜짐: Supabase → Table editor → `subscriptions` 에 그 UID 줄 `status = active`(패스면 `pass` · 끝 날짜 90일 뒤). 사이트에 그 계정으로 로그인 → 내 계정에 Pro · TOPIK 모의고사 2회차가 열린다.
 - [ ] ④ 같은 것 두 번: Deliveries 에서 그 이벤트를 **Redeliver** → 표가 그대로(패스면 끝 날짜가 90일 더 늘지 않는다).
 - [ ] ⑤ 환불 · 꺼짐: sandbox → Orders → 그 주문 → **Refund**. 구독이면 Subscriptions → 그 구독 → **Revoke(바로 끝내기)**. → 표 `status = canceled` · 끝 날짜가 지금 → 사이트 새로 고침 뒤 2회차가 다시 잠긴다.
-- [ ] ⑥ 정리: Supabase Secrets 에서 `POLAR_SANDBOX_WEBHOOK_SECRET` 을 **지운다**(다음 시험 때 다시 넣는다). 시험 계정의 `subscriptions` 줄은 canceled 로 남아 있어도 된다.
+- [ ] ⑥ 정리: Supabase Secrets 에서 `POLAR_SANDBOX_WEBHOOK_SECRET` · `POLAR_SANDBOX_PASS_PRODUCT` 를 **지운다**(다음 시험 때 다시 넣는다). 시험 계정의 `subscriptions` 줄은 canceled 로 남아 있어도 된다.
 
 결과(②~⑤ 중 다른 것)는 캡처와 함께 Claude 에게 「시험 결제 N번 이상해」.
 

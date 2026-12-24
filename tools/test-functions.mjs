@@ -146,15 +146,20 @@ async function offline() {
     r = await send(sub('subscription.revoked', { status: 'canceled', ended_at: '2026-12-20T00:00:00Z', modified_at: '2026-12-20T00:00:00Z' })); check(G, '접근 거둠(revoked) → canceled · 지금 닫힘', row()?.status === 'canceled' && row()?.current_period_end === '2026-12-20T00:00:00Z', row()?.current_period_end);
     r = await send(sub('subscription.created', { recurring_interval: 'year', modified_at: '2026-12-21T00:00:00Z' })); check(G, '연 구독 → yearly', row()?.plan === 'yearly', row()?.plan);
     /* 시험 패스(한 번 결제) */
-    const order = (type, o = {}) => ({ type, data: { id: 'ord_1', billing_reason: 'purchase', customer: { external_id: UID }, ...o } });
+    const order = (type, o = {}) => ({ type, data: { id: 'ord_1', billing_reason: 'purchase', product_id: '47e43939-85bc-4273-ab45-fb24aa8bfc07', customer: { external_id: UID }, ...o } });
     r = await send(order('order.paid')); check(G, '구독 중에 패스 결제 → 구독 그대로', r.text === 'has subscription' && row()?.plan === 'yearly', r.text);
     db.T.subscriptions = [];
     r = await send(order('order.paid', { billing_reason: 'subscription_cycle' })); check(G, '구독 갱신 주문 → 패스로 안 셈', r.text === 'not a pass' && !row(), r.text);
+    const BOOK = { id: 'ord_book', product_id: 'd2c0708f-e434-4136-a16c-33003e6043ac' };
+    r = await send(order('order.paid', BOOK)); check(G, '책 결제 → 패스 안 열림', r.text === 'not a pass' && !row(), r.text);
+    r = await send(order('order.paid', { product_id: undefined })); check(G, '상품을 모르는 결제 → 패스 안 열림', r.text === 'not a pass' && !row(), r.text);
     r = await send(order('order.paid')); const end1 = row()?.current_period_end;
     check(G, '패스 결제 → pass · 90일', row()?.status === 'pass' && Math.abs(Date.parse(end1) - Date.now() - 90 * 864e5) < 6e4, end1);
     r = await send(order('order.paid')); check(G, '같은 패스 주문 두 번 → 90일 한 번만(멱등)', row()?.current_period_end === end1, `${r.text} ${row()?.current_period_end}`);
     r = await send(order('order.paid', { id: 'ord_2' })); check(G, '패스 또 삼(다른 주문) → 끝에서 90일 이어 붙임', Math.abs(Date.parse(row()?.current_period_end) - Date.parse(end1) - 90 * 864e5) < 6e4, row()?.current_period_end);
+    r = await send(order('order.refunded', BOOK)); check(G, '책 환불 → 패스 그대로', r.text === 'not a pass' && row()?.status === 'pass', `${r.text} ${row()?.status}`);
     r = await send(order('order.refunded', { id: 'ord_2' })); check(G, '패스 환불 → canceled · 지금 닫힘', row()?.status === 'canceled' && Date.parse(row()?.current_period_end) <= Date.now() + 1000, row()?.status);
+    r = await send(order('order.paid', { id: 'ord_2' })); check(G, '환불 뒤 늦게 다시 온 결제 알림 → 다시 안 열림', r.text === 'dup' && row()?.status === 'canceled', `${r.text} ${row()?.status}`);
   }
 
   /* grade-writing — 로그인 · Pro · 한도 · AI 실패 */
