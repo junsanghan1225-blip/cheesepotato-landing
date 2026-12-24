@@ -111,12 +111,15 @@ Deno.serve(async (req) => {
 });
 
 /* 시험 패스(한 번 결제 · 3개월 · 자동 갱신 없음, 운영자 결정 2026-10-04). 구독 주문(billing_reason subscription_*)은
-   subscription.* 이 맡으므로 여기서는 한 번 결제(purchase)만 본다 — 우리의 한 번 결제 상품은 시험 패스뿐이다.
+   subscription.* 이 맡으므로 여기서는 한 번 결제(purchase)만 본다. 책 · 묶음도 한 번 결제라서 **상품 id 가 시험 패스일 때만** 연다
+   (2026-12-24 — 전에는 책을 사도 패스가 열리고, 책을 환불하면 패스가 닫힐 수 있었다).
    표에는 status 'pass' + 끝나는 날로 적는다(billing.js isPro · db is_pro 가 그 날까지 Pro 로 본다). 이미 패스가
    남아 있으면 그 끝에서 이어 붙인다(연장). 정기 구독 중인 사람은 건드리지 않는다 — 구독이 더 넓다. */
 const PASS_DAYS = 90;
+/* 시험 패스 상품 id(비밀 아님 — Polar → Products). 상품을 새로 만들면 여기를 바꾼다. 뒤의 것은 시험 모드(sandbox) 상품 — 시험할 때만 Secrets 에 넣는다. */
+const PASS_PRODUCTS = ['47e43939-85bc-4273-ab45-fb24aa8bfc07', Deno.env.get('POLAR_SANDBOX_PASS_PRODUCT')].filter(Boolean);
 async function passOrder(type: string, o: any): Promise<Response> {
-  if (String(o.billing_reason ?? '') !== 'purchase') return new Response('not a pass');
+  if (String(o.billing_reason ?? '') !== 'purchase' || !PASS_PRODUCTS.includes(o.product_id ?? o.product?.id)) return new Response('not a pass');
   const uid = o.customer?.external_id ?? o.metadata?.reference_id ?? o.checkout?.metadata?.reference_id;
   if (!UUID.test(String(uid ?? ''))) { console.warn('pass: no user id', o.id, type); return new Response('no user'); }
   const { data: old } = await admin.from('subscriptions').select('status, current_period_end, subscription_id').eq('user_id', uid).maybeSingle();
@@ -128,8 +131,8 @@ async function passOrder(type: string, o: any): Promise<Response> {
   } else {
     if (old && ['active', 'trialing', 'past_due'].includes(String(old.status))) return new Response('has subscription');
     /* 같은 주문이 두 번 오면(Polar 는 응답이 늦으면 같은 웹훅을 다시 보낸다) 90일을 두 번 더하지 않는다(2026-12-18 품질 점검).
-       패스 줄의 subscription_id 칸에 주문 id 를 적어 두고, 같은 id 면 그대로 둔다. 다른 주문(패스를 또 산 것)은 이어 붙인다. */
-    if (old?.status === 'pass' && o.id && old.subscription_id === o.id) return new Response('dup');
+       패스 줄의 subscription_id 칸에 주문 id 를 적어 두고, 같은 id 면 그대로 둔다(환불된 뒤 늦게 다시 온 것도). 다른 주문(패스를 또 산 것)은 이어 붙인다. */
+    if (o.id && old?.subscription_id === o.id) return new Response('dup');
     const from = old?.status === 'pass' && old.current_period_end && Date.parse(old.current_period_end) > now ? Date.parse(old.current_period_end) : now;
     row = {
       user_id: uid, provider: 'polar', customer_id: o.customer_id ?? o.customer?.id ?? null, subscription_id: o.id ?? null,   // 패스는 구독 id 가 없어 주문 id 를 적는다(같은 주문 두 번 막기)
