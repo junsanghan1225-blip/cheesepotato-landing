@@ -54,6 +54,8 @@ for (const t of tests) {
   if (!/^[a-z0-9-]+$/.test(t.id || '')) bad.push(`${at}: id 는 소문자 · 숫자 · - 만`);
   if (!LV[t.level]) bad.push(`${at}: level 은 beginner · intermediate · advanced`);
   for (const k of ['title', 'topic', 'target']) if (!t[k]?.ko || !t[k]?.en) bad.push(`${at}: ${k}.ko · en`);
+  /* points — 이 시험지에 들어간 문법 id(sentences.js). 문법 화면 「시험지로 확인」 칸이 이것으로 짝을 찾는다(문법 리빌딩 2026-12-24) */
+  if (t.points && (!Array.isArray(t.points) || t.points.some((id) => !/^\d+-\d+$/.test(id)))) bad.push(`${at}: points 는 문법 id 목록(「27-1」 꼴)`);
   if (!Array.isArray(t.sections) || !t.sections.length) { bad.push(`${at}: sections`); continue; }
   const n = count(t);
   if (n < 20 || n > 40) bad.push(`${at}: 문항은 20~40개(지금 ${n})`);
@@ -305,8 +307,8 @@ function testPage(t) {
 const kitTests = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'lesson-kit/list.json'), 'utf8')).filter((x) => x.t === 'test'); } catch (e) { return []; } })();
 export function testList() {
   return [
-    ...tests.map((t) => ({ u: `/tests/${t.id}/`, t: 'test', id: t.id, ko: t.title.ko, en: t.title.en, tp: t.topic.ko, l: t.level, n: count(t) })),
-    ...kitTests.map((x) => ({ u: x.u, t: 'kit', id: x.id, ko: x.ko, en: x.en, tp: '레슨 키트 갈래', l: x.l, n: 20 })),
+    ...tests.map((t) => ({ u: `/tests/${t.id}/`, t: 'test', id: t.id, ko: t.title.ko, en: t.title.en, tp: t.topic.ko, l: t.level, n: count(t), p: t.points || [] })),
+    ...kitTests.map((x) => ({ u: x.u, t: 'kit', id: x.id, ko: x.ko, en: x.en, tp: '레슨 키트 갈래', l: x.l, n: 20, c: +x.id.replace('test-', '') })),
   ];
 }
 function hubPage() {
