@@ -1,0 +1,333 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 19,
+     "sessionsWithMetricPercentage": 15.79,
+     "sessionsWithoutMetricPercentage": 84.21000000000001,
+     "pagesViews": 4,
+     "subTotal": 17
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 19,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 19,
+     "sessionsWithMetricPercentage": 5.26,
+     "sessionsWithoutMetricPercentage": 94.74,
+     "pagesViews": 1,
+     "subTotal": 3
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 19,
+     "sessionsWithMetricPercentage": 10.53,
+     "sessionsWithoutMetricPercentage": 89.47,
+     "pagesViews": 2,
+     "subTotal": 2
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 19,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 19,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 45.06
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 19,
+     "totalBotSessionCount": 22,
+     "distinctUserCount": 18,
+     "pagesPerSessionPercentage": 1.6842105263157894
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 214,
+     "activeTime": 139
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "Chrome",
+     "sessionsCount": 5
+    },
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 4
+    },
+    {
+     "name": "Other",
+     "sessionsCount": 3
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 3
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "Mobile",
+     "sessionsCount": 9
+    },
+    {
+     "name": "PC",
+     "sessionsCount": 9
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "Windows",
+     "sessionsCount": 8
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 6
+    },
+    {
+     "name": "IOS",
+     "sessionsCount": 4
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 10
+    },
+    {
+     "name": "United States",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Japan",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Mongolia",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Russian Federation",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Singapore",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Brazil",
+     "sessionsCount": 1
+    },
+    {
+     "name": "China",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 9
+    },
+    {
+     "name": "참기름 영어로 · 뜻 — \"sesame oil\" (chamgireum) meaning in Korean",
+     "sessionsCount": 3
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Download — CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Q51 · Recruiting & inviting 보너스 연습 · Bonus practice — Writing Practice 51–52 (for TOPIK II)",
+     "sessionsCount": 1
+    },
+    {
+     "name": "TOPIK 53번 연습 — 대학생 아르바이트 실태와 목적 | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "TOPIK I 읽기 31번 연습 — 날씨 | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "TOPIK Reading Practice: 2111 Questions with Answers (TOPIK I & II) | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Travel Korean Survival Guide: 43 Essential Phrases in 3 Tiers | CheesePotato Blog",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Writing Practice 53–54 (for TOPIK II) — Everykoreans | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 8
+    },
+    {
+     "name": "m.search.naver.com",
+     "sessionsCount": 3
+    },
+    {
+     "name": "www.bing.com",
+     "sessionsCount": 2
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "accounts.google.mn",
+     "sessionsCount": 1
+    },
+    {
+     "name": "cn.bing.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "search.yahoo.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.perplexity.ai",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 9
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%B0%B8%EA%B8%B0%EB%A6%84.html",
+     "visitsCount": 3
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/blog/travel-korean-survival-guide-english.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/bonus/topik2-writing-51-52/g51-recruit/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EB%85%B8%EB%A0%A5%ED%95%98%EB%8B%A4.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%88%98%EC%84%A0.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/dictionary/%EC%A7%91%ED%9A%8C.html",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/download/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/en/topik-reading/",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
