@@ -104,14 +104,15 @@ const shopFoot = `<div class="next">
 function bundlesHtml() {
   const on = (SHOP.bundles || []).filter((b) => b.status === 'on' && b.polar);
   if (!on.length) return '';
-  return `<h2 id="bundles">Book bundles · 책 묶음</h2>\n` + on.map((b) => {
+  /* 목록 맨 아래에 있어 첫 구매자가 못 봤다(2026-12-27) → 대표 책 바로 다음, 책 격자 위 */
+  return on.map((b, i) => {
     const ks = b.books.map((id) => SHOP.books.find((k) => k.id === id));
-    const sum = ks.reduce((a, k) => a + parseFloat(k.price), 0);
-    const off = Math.round((1 - parseFloat(b.price) / sum) * 100);
-    return `<div class="shop-card"><div class="shop-pk" style="width:auto;height:auto;flex:0 0 auto;align-self:center;flex-direction:row;gap:8px;padding:14px;background:var(--tint);border-radius:8px">${ks.map((k) => `<img src="${esc(k.coverImg)}" alt="" width="92" height="130" loading="lazy" style="width:92px;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 3px 8px rgba(0,0,0,.16)">`).join('')}</div>
-  <div class="shop-body"><h3>${esc(b.title.en)}</h3><p class="bk-ko">${esc(b.title.ko)}</p><p>${esc(b.sub.en)}</p>
-    <p class="shop-price">$${esc(b.price)} <small>· <s>$${sum.toFixed(2)}</s> · save ${off}% · ${ks.length} PDF downloads</small></p>
-    ${buy(b.polar, b.price, 'Buy the bundle')}</div></div>\n`;
+    const sum = bundleSum(b);
+    const se = (SHOP.series || []).find((g) => g.books.includes(b.books[0]));
+    return `<div class="bs-bun"${i ? '' : ' id="bundles"'} data-s="${esc(se?.id || '')}"><div class="bs-bcv">${ks.map((k) => `<a href="/shop/${k.id}/"><img src="${esc(k.coverImg)}" alt="${esc(k.title.ko)}" width="700" height="995" loading="lazy"></a>`).join('')}</div>
+  <div><span class="bs-k">Bundle · ${ks.length}권 묶음</span><h2>${esc(b.title.en)}</h2><p class="bs-ko">${esc(b.title.ko)}</p>
+    <p class="bs-fpx">$${esc(b.price)} <small><s>$${sum.toFixed(2)}</s> · save $${(sum - parseFloat(b.price)).toFixed(2)} · ${ks.length} PDFs</small></p>
+    <div class="bs-btns"><a class="bs-go" href="${esc(b.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="shop-bundle">Buy all ${ks.length} · 묶음 사기</a></div></div></div>\n`;
   }).join('');
 }
 function shopPage() {
@@ -139,7 +140,7 @@ function shopPage() {
   const feat = onBooks[0];
   const px = (k) => `<span data-px="${esc(k.price)}">$${esc(k.price)}</span>`;
   const tile = ({ k, g }) => `<a class="bs-item${feat && k === feat.k ? ' bs-dup' : ''}" data-s="${esc(g.id)}" href="/shop/${k.id}/"><span class="bs-cv">${k.coverImg ? `<img src="${esc(k.coverImg)}" alt="${esc(k.title.ko)} — ${esc(k.title.en)}" width="700" height="995" loading="lazy">` : cover(k)}</span><b>${esc(k.title.en)}</b><small>${esc(k.title.ko)}</small><span class="bs-px">${px(k)} · PDF</span></a>`;
-  const tabCss = groups.map(({ g }) => `#bs-${g.id}:checked~.bs-tabs label[for=bs-${g.id}]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}#bs-${g.id}:checked~.bs-lay .bs-item:not([data-s=${g.id}]){display:none}`).join('');
+  const tabCss = groups.map(({ g }) => `#bs-${g.id}:checked~.bs-tabs label[for=bs-${g.id}]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}#bs-${g.id}:checked~.bs-lay :is(.bs-item,.bs-bun):not([data-s=${g.id}]){display:none}`).join('');
   const featHtml = feat ? `<div class="bs-feat"><a class="bs-fcv" href="/shop/${feat.k.id}/"><img src="${esc(feat.k.coverImg)}" alt="${esc(feat.k.title.ko)}" width="700" height="995"></a><div class="bs-fb"><span class="bs-k">${esc(feat.g.title.en)}</span><h2>${esc(feat.k.title.en)}</h2><p class="bs-ko">${esc(feat.k.title.ko)}</p><p>${esc(feat.k.about?.en || '')}</p><p class="bs-fpx">${px(feat.k)} <small>PDF · ${esc(String(feat.k.sample?.pages || ''))}${feat.k.sample?.pages ? '-page free sample' : ''}</small></p><div class="bs-btns"><a class="bs-go" href="/shop/${feat.k.id}/" data-ev="책클릭" data-ev-from="상점-대표">See the book</a>${feat.k.sample ? `<a class="bs-sub" href="/shop/${feat.k.id}/#sample" data-ev="책클릭" data-ev-from="상점-대표샘플">Free sample</a>` : ''}</div></div></div>` : '';
   const IC = {
     gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg>',
@@ -156,7 +157,7 @@ ${groups.length > 1 ? `<input type="radio" name="bs" id="bs-all" class="bs-r" ch
 <div class="bs-tabs"><label for="bs-all">All <i>${onBooks.length}</i></label>${groups.map(({ g, n }) => `<label for="bs-${esc(g.id)}">${esc(g.title.en.replace(/ Series$/, ''))} <i>${n}</i></label>`).join('')}</div>` : ''}
 <div class="bs-lay"><div class="bs-main">
 ${featHtml}
-<div class="bs-grid">
+${bundlesHtml()}<div class="bs-grid">
 ${onBooks.map(tile).join('\n')}
 </div>
 </div>
@@ -174,6 +175,7 @@ ${tabCss}
 .bs-k{font-size:12.5px;font-weight:700;color:var(--ink-3)}.bs-fb h2{font-size:24px;line-height:1.25;margin:4px 0 2px;border:0;padding:0}.bs-ko{margin:0 0 8px;color:var(--ink-3)}.bs-fb p{margin:0 0 8px;font-size:14.5px;line-height:1.55}
 .bs-fpx{font-size:22px;font-weight:800}.bs-fpx small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:4px}
 .bs-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bs-go,.bs-sub{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none}.bs-go{background:var(--ink);color:var(--bg,#F2EEE4)}.bs-sub{border:2px solid var(--ink);border-bottom-width:4px;color:var(--ink);background:var(--surface,#fff)}
+.bs-bun{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);margin:0 0 22px}.bs-bun h2{font-size:19px;line-height:1.3;margin:4px 0 2px;border:0;padding:0}.bs-bun p{margin:0 0 6px}.bs-bcv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bs-bcv img{display:block;width:100%;height:auto;border-radius:5px;border:1px solid var(--line)}
 .bs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .bs-item{display:flex;flex-direction:column;padding:10px 10px 12px;border:2px solid var(--line);border-bottom-width:5px;border-radius:10px;background:var(--surface,#fff);color:var(--ink);text-decoration:none;transition:transform .08s}
 .bs-item:hover{border-color:var(--ink)}.bs-item:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
@@ -184,13 +186,13 @@ ${tabCss}
 .bs-ln{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.bs-ln:hover{border-color:var(--ink)}.bs-ln small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-3)}
 .bs-steps{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.7}.bs-steps.bs-steps li::marker{color:var(--ink-3);font-weight:700}.bs-sm{font-size:13px!important}.bs-sm a{color:var(--ink)}.bs-note{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-3)}
 @media(max-width:900px){.bs-lay{grid-template-columns:minmax(0,1fr)}.bs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.bs-hd h1{font-size:30px}.bs-feat{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}.bs-fb h2{font-size:18px}.bs-fb p:not(.bs-ko):not(.bs-fpx){display:none}.bs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bs-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.bs-tabs label{flex:none;padding:8px 11px;font-size:13.5px}}
+@media(max-width:600px){.bs-hd h1{font-size:30px}.bs-bun{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.bs-bcv{max-width:240px}.bs-feat{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}.bs-fb h2{font-size:18px}.bs-fb p:not(.bs-ko):not(.bs-fpx){display:none}.bs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bs-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.bs-tabs label{flex:none;padding:8px 11px;font-size:13.5px}}
 </style>
 `;
   return head(`${pub.en} — Korean Books & Worksheet Shop`, 'Korean workbooks, TOPIK practice books and printable worksheet PDFs with answer keys — made by a Korean teacher.', '/shop/', SHOP_CSS + BS_CSS) +
 `<div class="bs-hd" id="books"><h1>Books <small>책</small></h1><p>Korean workbooks and TOPIK practice books by a Korean teacher — PDF, with answer keys.</p></div>
 ${shopBody}
-${bundlesHtml()}${onPacks.length || anySingle ? `<details class="shop-later"><summary><span>Worksheet packs &amp; single sheets · 학습지 묶음 · 낱장</span></summary>
+${onPacks.length || anySingle ? `<details class="shop-later"><summary><span>Worksheet packs &amp; single sheets · 학습지 묶음 · 낱장</span></summary>
 ${onPacks.length ? `<h2 id="packs">Worksheet packs · 학습지 묶음</h2>
 <p>Every worksheet stays free to use on the site — the packs are clean print-ready PDFs you keep.</p>
 ${packs}` : ''}
@@ -204,6 +206,9 @@ ${singles}` : ''}
    위: 책 표지 색의 큰 띠(제목 · 한 줄 이득 · 별점 · 믿음 줄 · 구매 단추). 아래: 읽을 거리(왜 필요한가 · 3단계 · 특징 · 미리보기 · 샘플 · 이런 분께 · 비교 · 목차 · 지은이 · 정보 · 리뷰 · 질문) + 따라다니는 구매 카드(폰은 아래 고정 줄).
    글은 docs/shop-copy.json · 목차 · 미리보기 · 책 정보는 tools/make-book-page.mjs 가 만든 shop.json 의 page. 별점 · 리뷰는 reviews.js 가 Supabase(book_reviews, 승인된 것만)에서 읽는다 — 리뷰가 없으면 「No reviews yet」, 가짜 별점은 없다. */
 const heroColors = (k) => { try { const c = JSON.parse(fs.readFileSync(path.join(ROOT, `docs/books/${k.id}.json`), 'utf8')).coverLevel || {}; return [c.bg || k.color, c.bg2 || c.bg || k.color]; } catch { return [k.color || '#3B1F6E', k.color || '#2A1650']; } };
+/* 첫 구매자가 단어장 1~3권을 따로 사서 5.80달러를 더 냈다(2026-12-27) — 묶음이 폰의 책 쪽에는 아예 안 보였다 → 사기 단추 바로 아래로 */
+const bundleSum = (b) => b.books.reduce((a, id) => a + parseFloat(SHOP.books.find((k) => k.id === id).price), 0);
+const bundleLine = (k, b) => `<p class="pg2-bundle"><span><b>${b.books.length}권 묶음 $${esc(b.price)}</b> <s>$${bundleSum(b).toFixed(2)}</s><br><small>All ${b.books.length} books, save $${(bundleSum(b) - parseFloat(b.price)).toFixed(2)}</small></span><a class="btn sub" href="${esc(b.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-bundle">묶음 사기 · Buy all ${b.books.length}</a></p>`;
 const bundleOf = (k) => (SHOP.bundles || []).find((b) => b.status === 'on' && b.polar && b.books.includes(k.id));
 const stars0 = '<span class="stars">☆☆☆☆☆</span>';
 const BOOK_CSS = `<style>
@@ -248,7 +253,7 @@ main{max-width:none;padding:0 0 70px}.hd-in{max-width:1120px}.pg2 table{min-widt
 .pg2-rev{border:1px dashed var(--line);border-radius:8px;padding:20px;text-align:center}.rv-item{border-top:1px solid var(--line);padding:12px 0;text-align:left}.rv-item .who{font-size:13px;color:var(--ink-3)}.rv-sum{font-size:18px;margin-bottom:10px;color:var(--ink)}
 .pg2-faq details{border-top:1px solid var(--line);padding:10px 0}.pg2-faq summary{cursor:pointer;font-weight:700;color:var(--ink)}.pg2-faq p{margin:8px 0 0}
 .pg2-more{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.pg2-more a{text-decoration:none;color:var(--ink);font-size:13px}.pg2-more img{display:block;width:100%;height:auto;aspect-ratio:700/995;border-radius:2px 6px 6px 2px;box-shadow:0 6px 14px rgba(0,0,0,.18);margin-bottom:6px}
-.pg2-bundle{margin-top:14px;padding:12px;border-radius:8px;background:var(--tint);font-size:14px}.pg2-bar{display:none}
+.pg2-bundle{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:600px;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;text-align:left}.pg2-bundle small{color:var(--ink-3)}.pg2-bar{display:none}
 @media(max-width:900px){.pg2-hg{grid-template-columns:1fr}.pg2-hero .cv{max-width:180px;order:-1}.pg2-hero h1{font-size:29px}.pg2-lay{grid-template-columns:minmax(0,1fr);margin-top:-34px}.pg2-card{display:none}.pg2-main{padding:4px 16px 18px;border-radius:16px}.pg2-steps,.pg2-feat,.pg2-two{grid-template-columns:1fr}.pg2-pv,.pg2-more{grid-template-columns:repeat(2,1fr)}.pg2-prob .q{font-size:21px}.pg2 h2{font-size:21px}.pg2-spec th{width:110px}
 .pg2-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding:9px 14px;gap:10px;align-items:center}.pg2-bar b{font-size:20px;color:var(--ink)}.pg2-bar .btn{flex:1;padding:11px}
 /* 맨 위 구매 단추가 보일 때는 아래 고정 줄을 숨긴다(같은 단추가 둘 보이던 것) — 조금 내려가면 올라온다. 지원하지 않는 브라우저 · 모션 줄이기는 예전처럼 늘 보임 */
@@ -342,7 +347,7 @@ const proBox = (id, where) => `<div class="pg2-pro"><span class="ph">PRO · 연�
   <div><p class="pg2-ak">${esc(level)} · PDF${k.pages ? ` · ${esc(String(k.pages).replace(/\s*\(.*\)\s*$/, ''))}${/쪽|page/i.test(String(k.pages)) ? '' : '쪽'}` : ''} · 정답 포함${on ? '' : ' · 준비 중'}</p><h1>${esc(k.title.ko)}</h1><p class="pg2-aen">${esc(k.title.en)}</p>
   ${steps.length ? `<ol class="pg2-steps">${steps.map(([a, b]) => `<li><b>${esc(a)}</b>${b ? `<small lang="en">${esc(b)}</small>` : ''}</li>`).join('')}</ol>` : `<p class="pg2-lead">${esc(g.headline?.en || k.sub.en)}</p>`}
   <a class="rv-hero" href="#reviews" data-rv-hero hidden></a>
-  <div class="pg2-cta">${ctaMain}${ctaSub}</div><p class="pg2-one">바로 내려받기 · Instant download${on ? ' · Pro 연간이면 무료' : ''}</p></div></div>
+  <div class="pg2-cta">${ctaMain}${ctaSub}</div><p class="pg2-one">바로 내려받기 · Instant download${on ? ' · Pro 연간이면 무료' : ''}</p>${bundle ? bundleLine(k, bundle) : ''}</div></div>
   ${pvN ? `<div class="pg2-apv" id="preview"><h2>책 속 실제 쪽 <small>Look inside · 누르면 크게</small></h2><div class="pg2-pv">${pv}</div>${lb}</div>` : ''}
 </div></section>
 <div class="in"><div class="pg2-lay"><main class="pg2-main">
@@ -364,7 +369,6 @@ ${shopFoot}
   ${sampleA('card', `↓ Free sample · ${k.sample?.pages || ''} pages PDF`, 'btn sub')}
   <p class="pg2-one">Instant download · answer key included</p>
   ${on ? proBox(k.id, 'card') : ''}
-  ${bundle ? `<div class="pg2-bundle"><b>${esc(bundle.title.en)}</b><br>$${esc(bundle.price)} instead of $${bundle.books.reduce((a, id) => a + parseFloat(SHOP.books.find((b) => b.id === id).price), 0).toFixed(2)} · <a href="${esc(bundle.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-bundle">Buy the bundle →</a></div>` : ''}
 </aside></div></div>
 <div class="pg2-bar">${on ? `<b data-px="${esc(k.price)}">$${esc(k.price)}</b><a class="btn" href="${esc(k.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-bar" data-sale>Buy PDF</a>` : `<b>Soon</b><a class="btn" href="#notify">Notify me</a>`}${sampleA('bar', '↓ Sample', 'btn sub')}</div>
 </div>
