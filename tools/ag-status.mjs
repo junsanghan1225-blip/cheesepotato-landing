@@ -63,10 +63,10 @@ const SKIP = /(\.js|\.html|\.xml|\.txt)$|^(vi|ja|dictionary|sentence|course|less
 for (const b of branches) {
   let last;
   try { last = git('log', '-1', '--format=%cs %s', `origin/${b}`); } catch { console.log(`· ${b}: 브랜치 없음`); continue; }
-  let names; // 옛 브랜치는 main 과 갈라진 자리를 못 찾아 여기서 도구가 통째로 멈췄다 → 마지막 커밋이 바꾼 파일만 본다
-  try { names = git('diff', '--name-only', `origin/main...origin/${b}`); } catch { try { names = git('diff', '--name-only', `origin/${b}~1`, `origin/${b}`); } catch { console.log(`· ${b}: 견줄 수 없음(옛 브랜치)`); continue; } }
+  let names; // 얕게 받은 저장소에서는 옛 브랜치가 갈라진 자리를 못 찾는다 — 예전에는 여기서 도구가 통째로 멈췄다
+  try { names = git('diff', '--no-renames', '--name-only', `origin/main...origin/${b}`); } catch { console.log(`? ${b}: 자동으로 견줄 수 없음(옛 브랜치 — 직접 보기)  — ${last}`); continue; }
   const files = names.split('\n').filter((f) => f && !SKIP.test(f));
-  const all = new Set(git('diff', '--name-only', 'origin/main', `origin/${b}`).split('\n')); // 파일마다 따로 묻지 않고 한 번에
+  const all = new Set(git('diff', '--no-renames', '--name-only', 'origin/main', `origin/${b}`).split('\n')); // 파일마다 따로 묻지 않고 한 번에
   const differ = files.filter((f) => all.has(f));
   // 넣은 뒤 main 에서 더 고친 파일(오역 · 실제 회사 이름 고침 등)은 내용이 달라도 이미 넣은 것이다.
   // 그래서 브랜치 「마지막 커밋」이 바꾼 것을 main 의 그 파일에 거꾸로 되돌려 볼 수 있으면 → 그 변경은 main 에 있다.
