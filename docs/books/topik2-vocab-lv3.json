@@ -540,6 +540,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "촉촉하다",
+        "축축하다"
+       ],
+       "kind": "contrast",
+       "note": "촉촉하다 is pleasantly moist (촉촉한 피부 moist skin). 축축하다 is damp in an unpleasant way (축축한 양말 damp socks)."
+      },
+      {
+       "words": [
+        "치유",
+        "치료"
+       ],
+       "kind": "synonym",
+       "note": "치료 (治療) is the treatment you receive (병원에서 치료를 받다). 치유 (治癒) is the healing itself and also works for feelings (마음의 상처가 치유되다)."
+      },
+      {
+       "words": [
+        "증진",
+        "향상"
+       ],
+       "kind": "synonym",
+       "note": "증진 (增進) is building something up, often health or welfare (건강 증진). 향상 (向上) is a rise in level or quality (실력 향상)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -866,7 +900,7 @@
       {
        "ko": "과다",
        "pos": "noun",
-       "en": "extreme",
+       "en": "excess; too much",
        "ex": {
         "ko": "카페인 과다 섭취는 불면증을 부를 수 있어요.",
         "en": "Excess intake of caffeine can cause insomnia."
@@ -936,6 +970,40 @@
        "낙태"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "허파",
+        "폐"
+       ],
+       "kind": "synonym",
+       "note": "Both mean lungs. 허파 is the native word. 폐 (肺) is used in medicine and compounds: 폐암 (lung cancer), never 허파암."
+      },
+      {
+       "words": [
+        "내장",
+        "내장"
+       ],
+       "kind": "homonym",
+       "note": "內臟 internal organs (생선 내장 fish guts) vs 內藏 built in (카메라가 내장된 노트북 a laptop with a built-in camera)."
+      },
+      {
+       "words": [
+        "동맥",
+        "정맥"
+       ],
+       "kind": "contrast",
+       "note": "동맥 (動脈) carries blood away from the heart; 정맥 (靜脈) carries it back. A blood sample is usually taken from a 정맥."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -1338,6 +1406,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "고달프다",
+        "고단하다"
+       ],
+       "kind": "synonym",
+       "note": "고단하다 is being tired, usually for now (오늘은 고단해서 일찍 잤어요). 고달프다 is weary from a hard life or situation (고달픈 생활)."
+      },
+      {
+       "words": [
+        "굶주리다",
+        "굶다"
+       ],
+       "kind": "synonym",
+       "note": "굶다 is to go without a meal (아침을 굶다). 굶주리다 is to starve over a long time, or to crave something (사랑에 굶주리다)."
+      },
+      {
+       "words": [
+        "거북하다",
+        "거뜬하다"
+       ],
+       "kind": "contrast",
+       "note": "Near opposites that look alike. 거북하다 is uncomfortable (속이 거북하다). 거뜬하다 is light or easy to handle (이 정도 일은 거뜬하다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -1439,7 +1541,7 @@
       {
        "ko": "균",
        "pos": "noun",
-       "en": "virus",
+       "en": "germ; bacteria; fungus",
        "ex": {
         "ko": "상처에 나쁜 균이 들어가지 않게 소독해요.",
         "en": "Disinfect the wound so that harmful germs do not enter."
@@ -1693,7 +1795,7 @@
        "to become hot",
        "feeling bloated",
        "to permeate",
-       "virus",
+       "germ",
        "to fart"
       ],
       "answer": [
@@ -1736,6 +1838,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "까무러치다",
+        "기절"
+       ],
+       "kind": "synonym",
+       "note": "Both mean fainting. 기절하다 is the neutral word (더위에 기절하다). 까무러치다 is more vivid and is common in exaggeration (놀라서 까무러칠 뻔했다)."
+      },
+      {
+       "words": [
+        "급성",
+        "만성"
+       ],
+       "kind": "contrast",
+       "note": "급성 (急性) is acute: it starts suddenly (급성 위염). 만성 (慢性) is chronic: it lasts a long time (만성 피로)."
+      },
+      {
+       "words": [
+        "뒤섞이다",
+        "뒤엉키다"
+       ],
+       "kind": "contrast",
+       "note": "뒤섞이다 is to be mixed together (신발이 뒤섞이다). 뒤엉키다 is to be tangled so it is hard to separate (실이 뒤엉키다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -1745,7 +1881,7 @@
      "items": [
       {
        "q": "균 →",
-       "a": "virus"
+       "a": "germ; bacteria; fungus"
       },
       {
        "q": "까무러치다 →",
@@ -2136,6 +2272,40 @@
        "정적"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "정적",
+        "정적"
+       ],
+       "kind": "homonym",
+       "note": "靜寂 silence (정적이 흐르다 silence falls) vs 靜的 static, still (정적인 분위기 a still mood). The opposite of 靜的 is 동적."
+      },
+      {
+       "words": [
+        "배제",
+        "제외"
+       ],
+       "kind": "synonym",
+       "note": "제외 (除外) simply leaves something out (일요일 제외). 배제 (排除) shuts it out or rules it out (가능성을 배제할 수 없다)."
+      },
+      {
+       "words": [
+        "급기야",
+        "마침내"
+       ],
+       "kind": "synonym",
+       "note": "급기야 leads to a bad or extreme end (다투다가 급기야 헤어졌다). 마침내 is \"at last\" and suits good results (마침내 합격했다)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -2536,6 +2706,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "유독",
+        "유독"
+       ],
+       "kind": "homonym",
+       "note": "唯獨 only, unusually among others (유독 나만 늦었다) vs 有毒 poisonous (유독 가스 toxic gas)."
+      },
+      {
+       "words": [
+        "간주",
+        "간주"
+       ],
+       "kind": "homonym",
+       "note": "看做 to regard as (찬성으로 간주하다) vs 間奏 an instrumental break in a song (노래의 간주)."
+      },
+      {
+       "words": [
+        "댕기다",
+        "당기다"
+       ],
+       "kind": "contrast",
+       "note": "댕기다 is for fire catching or being lit (불을 댕기다). 당기다 is to pull (문을 당기다) or to move a date up (약속을 당기다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -2781,7 +2985,7 @@
       {
        "ko": "주체",
        "pos": "noun",
-       "en": "handling",
+       "en": "main agent; subject",
        "ex": {
         "ko": "내 인생의 주체는 바로 나 자신임을 잊지 마세요.",
         "en": "Don't forget that the subject of your life is yourself."
@@ -2938,6 +3142,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "주체",
+        "주체"
+       ],
+       "kind": "homonym",
+       "note": "主體 the main agent (역사의 주체) vs native 주체, handling something hard to control, mostly negative (눈물을 주체하지 못하다 cannot hold back tears)."
+      },
+      {
+       "words": [
+        "경지",
+        "경지"
+       ],
+       "kind": "homonym",
+       "note": "境地 a stage or level reached (최고의 경지에 오르다) vs 耕地 farmland (경지 면적 area of farmland)."
+      },
+      {
+       "words": [
+        "결핍",
+        "부족"
+       ],
+       "kind": "synonym",
+       "note": "부족 (不足) is any shortage (시간 부족). 결핍 (缺乏) is lacking something the body or mind needs (비타민 결핍, 애정 결핍)."
+      },
+      {
+       "words": [
+        "각기",
+        "각자"
+       ],
+       "kind": "synonym",
+       "note": "각자 (各自) is for people (각자 계산하다 pay separately). 각기 (各其) also works for things (모양이 각기 다르다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -2959,7 +3205,7 @@
       },
       {
        "q": "주체 →",
-       "a": "handling"
+       "a": "main agent; subject"
       },
       {
        "q": "가늠 →",
@@ -3337,6 +3583,40 @@
        "난데없이"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "극",
+        "극"
+       ],
+       "kind": "homonym",
+       "note": "極 an extreme or a pole (긴장이 극에 달하다) vs 劇 a play or drama (극 중 인물 a character in the play)."
+      },
+      {
+       "words": [
+        "난데없이",
+        "느닷없이"
+       ],
+       "kind": "synonym",
+       "note": "난데없이 stresses that nobody knows where it came from (난데없이 개가 나타났다). 느닷없이 stresses no warning (느닷없이 화를 내다)."
+      },
+      {
+       "words": [
+        "더디다",
+        "느리다"
+       ],
+       "kind": "contrast",
+       "note": "느리다 is slow in speed (걸음이 느리다). 더디다 is taking longer than it should (회복이 더디다)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -3735,6 +4015,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "전면",
+        "전면"
+       ],
+       "kind": "homonym",
+       "note": "全面 complete, all-out (전면 금지 a total ban) vs 前面 the front side (건물 전면 the front of the building)."
+      },
+      {
+       "words": [
+        "근",
+        "근"
+       ],
+       "kind": "homonym",
+       "note": "近 nearly, before a number (근 10년 nearly ten years) vs 斤 a traditional unit of weight, 600 g for meat (고기 한 근)."
+      },
+      {
+       "words": [
+        "잘다",
+        "작다"
+       ],
+       "kind": "contrast",
+       "note": "작다 is small in general (방이 작다). 잘다 is for pieces, grains or fruit that are small (감자가 잘다, 잘게 썰다 chop finely)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -4130,6 +4444,40 @@
        "규범"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "전파",
+        "전파"
+       ],
+       "kind": "homonym",
+       "note": "傳播 spreading (문화의 전파 the spread of culture) vs 電波 radio waves (전파를 타다 go on air)."
+      },
+      {
+       "words": [
+        "개관",
+        "개관"
+       ],
+       "kind": "homonym",
+       "note": "開館 opening of a library or museum (도서관 개관) vs 槪觀 a general overview (한국사 개관)."
+      },
+      {
+       "words": [
+        "규범",
+        "규칙"
+       ],
+       "kind": "synonym",
+       "note": "규칙 (規則) is a concrete rule (경기 규칙 rules of the game). 규범 (規範) is a standard a society follows (사회 규범 social norms)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -4534,6 +4882,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "관",
+        "관"
+       ],
+       "kind": "homonym",
+       "note": "冠 a crown worn on the head (관을 쓰다) vs 管 a pipe (수도관 water pipe) vs 棺 a coffin."
+      },
+      {
+       "words": [
+        "관례",
+        "관례"
+       ],
+       "kind": "homonym",
+       "note": "慣例 usual practice (관례에 따르다 follow the usual practice) vs 冠禮 the old coming-of-age ceremony, the 관 in 관혼상제."
+      },
+      {
+       "words": [
+        "계승",
+        "상속"
+       ],
+       "kind": "synonym",
+       "note": "계승 (繼承) is carrying on a tradition, spirit or throne (전통 계승). 상속 (相續) is inheriting property (재산 상속)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -4929,6 +5311,48 @@
        "고무신"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "대금",
+        "대금"
+       ],
+       "kind": "homonym",
+       "note": "代金 money paid for goods (대금을 치르다 pay the price) vs 大笒 a large bamboo flute (대금을 불다)."
+      },
+      {
+       "words": [
+        "깃",
+        "깃"
+       ],
+       "kind": "homonym",
+       "note": "The collar of clothes (깃을 세우다 turn up one's collar) vs a bird's feather, as in 깃털. Both are native Korean words."
+      },
+      {
+       "words": [
+        "손수",
+        "직접"
+       ],
+       "kind": "synonym",
+       "note": "직접 is directly or in person (직접 만나다). 손수 is only for doing something with your own hands, with a warm tone (할머니가 손수 만드신 음식)."
+      },
+      {
+       "words": [
+        "자산",
+        "재산"
+       ],
+       "kind": "synonym",
+       "note": "재산 (財産) is what a person owns (재산이 많다). 자산 (資産) is the economic term for assets, also used for companies (회사의 자산)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -5327,6 +5751,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "시늉",
+        "흉내"
+       ],
+       "kind": "contrast",
+       "note": "시늉 is pretending to do something (자는 시늉을 하다). 흉내 is copying how someone talks or acts (가수 흉내를 내다)."
+      },
+      {
+       "words": [
+        "점포",
+        "가게"
+       ],
+       "kind": "synonym",
+       "note": "Both mean shop. 가게 is the everyday word (빵 가게). 점포 (店鋪) is used in business and property (점포 임대 shop for rent)."
+      },
+      {
+       "words": [
+        "굴리다",
+        "뒹굴다"
+       ],
+       "kind": "contrast",
+       "note": "굴리다 is to roll something (공을 굴리다). 뒹굴다 is to roll around yourself, or to laze about (방에서 뒹굴다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -5723,6 +6181,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "갓",
+        "갓"
+       ],
+       "kind": "homonym",
+       "note": "Just now (갓 구운 빵 freshly baked bread) vs a traditional Korean hat (갓을 쓰다). Both are native Korean words."
+      },
+      {
+       "words": [
+        "경보",
+        "경보"
+       ],
+       "kind": "homonym",
+       "note": "警報 a warning or alarm (태풍 경보 typhoon warning) vs 競步 race walking (경보 선수 a race walker)."
+      },
+      {
+       "words": [
+        "단번에",
+        "단숨에"
+       ],
+       "kind": "synonym",
+       "note": "단번에 is in a single try (단번에 합격하다). 단숨에 is without stopping for breath (물을 단숨에 마시다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -6115,6 +6607,40 @@
        "덕목"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "자발적",
+        "자율적"
+       ],
+       "kind": "contrast",
+       "note": "자발적 (自發的) is doing it because you want to (자발적 참여). 자율적 (自律的) is managing yourself without outside control (자율적으로 공부하다)."
+      },
+      {
+       "words": [
+        "습성",
+        "습관"
+       ],
+       "kind": "synonym",
+       "note": "습관 (習慣) is a person's habit (일찍 일어나는 습관). 습성 (習性) is a natural or deeply set tendency, often of animals (고양이의 습성)."
+      },
+      {
+       "words": [
+        "도덕",
+        "윤리"
+       ],
+       "kind": "synonym",
+       "note": "도덕 (道德) is everyday morals (공중도덕 public manners). 윤리 (倫理) is a system of principles, often for a field (직업 윤리 work ethics)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -6519,6 +7045,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "감수",
+        "감수"
+       ],
+       "kind": "homonym",
+       "note": "甘受 putting up with something (위험을 감수하다 accept a risk) vs 監修 supervising the content of a book (전문가의 감수를 받다)."
+      },
+      {
+       "words": [
+        "회피",
+        "기피"
+       ],
+       "kind": "synonym",
+       "note": "회피 (回避) is dodging something you should face (책임 회피). 기피 (忌避) is avoiding what you dislike (기피 시설 facilities nobody wants nearby)."
+      },
+      {
+       "words": [
+        "교묘하다",
+        "교활하다"
+       ],
+       "kind": "contrast",
+       "note": "교묘하다 is skillful or crafty and describes methods (교묘한 방법). 교활하다 is cunning, describes people, and is always negative (교활한 사람)."
+      },
+      {
+       "words": [
+        "각박하다",
+        "각별하다"
+       ],
+       "kind": "contrast",
+       "note": "They look alike. 각박하다 is harsh and heartless (각박한 세상). 각별하다 is specially close or careful (각별한 사이)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -6921,6 +7489,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "냉정",
+        "냉정"
+       ],
+       "kind": "homonym",
+       "note": "冷靜 calmness (냉정을 되찾다 regain one's calm) vs 冷情 being cold to people (부탁을 냉정하게 거절하다)."
+      },
+      {
+       "words": [
+        "기어코",
+        "기필코"
+       ],
+       "kind": "synonym",
+       "note": "기필코 is a firm promise about the future (기필코 이기겠다). 기어코 can also describe what finally happened (기어코 사고가 났다)."
+      },
+      {
+       "words": [
+        "눈초리",
+        "눈총"
+       ],
+       "kind": "contrast",
+       "note": "눈초리 is the look in someone's eyes (매서운 눈초리). 눈총 is a disapproving glare that you give or get (사람들의 눈총을 받다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -7308,6 +7910,40 @@
        "당당히"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "후련하다",
+        "홀가분하다"
+       ],
+       "kind": "synonym",
+       "note": "후련하다 is relief after letting something out (다 말하고 나니 속이 후련하다). 홀가분하다 is feeling light without a burden (시험이 끝나 홀가분하다)."
+      },
+      {
+       "words": [
+        "단념",
+        "포기"
+       ],
+       "kind": "synonym",
+       "note": "포기 (抛棄) is giving up in general (경기를 포기하다). 단념 (斷念) is dropping a wish or plan from your mind, and is more formal (유학을 단념하다)."
+      },
+      {
+       "words": [
+        "꺼리다",
+        "피하다"
+       ],
+       "kind": "contrast",
+       "note": "꺼리다 is to be unwilling (말하기를 꺼리다 be reluctant to talk). 피하다 is to actually stay away (비를 피하다)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -7712,6 +8348,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "고조",
+        "고조"
+       ],
+       "kind": "homonym",
+       "note": "高潮 a rise to a peak (긴장이 고조되다 tension rises) vs 高祖 in 고조할아버지, a great-great-grandfather."
+      },
+      {
+       "words": [
+        "감명",
+        "감동"
+       ],
+       "kind": "synonym",
+       "note": "감동 (感動) is being moved (감동을 받다). 감명 (感銘) is an impression that stays with you (감명 깊게 읽은 책)."
+      },
+      {
+       "words": [
+        "고심",
+        "고충"
+       ],
+       "kind": "contrast",
+       "note": "고심 (苦心) is thinking hard to find an answer (고심 끝에 결정하다). 고충 (苦衷) is a difficulty you are living with (고충을 털어놓다)."
+      },
+      {
+       "words": [
+        "갈망",
+        "열망"
+       ],
+       "kind": "synonym",
+       "note": "갈망 (渴望) is a thirst for something you lack (자유를 갈망하다). 열망 (熱望) is a passionate wish (우승에 대한 열망)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -8114,6 +8792,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "교감",
+        "교감"
+       ],
+       "kind": "homonym",
+       "note": "交感 sharing feelings (동물과의 교감 bonding with animals) vs 校監 a vice principal (교감 선생님)."
+      },
+      {
+       "words": [
+        "곤경",
+        "곤욕"
+       ],
+       "kind": "contrast",
+       "note": "곤경 (困境) is a difficult situation: 곤경에 빠지다. 곤욕 (困辱) is a humiliating or painful ordeal: 곤욕을 치르다. Each has its own verb."
+      },
+      {
+       "words": [
+        "긍지",
+        "자존심"
+       ],
+       "kind": "synonym",
+       "note": "긍지 (矜持) is pride in something worthy (직업에 긍지를 느끼다). 자존심 (自尊心) is self-respect that can be hurt (자존심이 상하다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -8512,6 +9224,48 @@
        "당혹"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "동정",
+        "동정"
+       ],
+       "kind": "homonym",
+       "note": "同情 pity (동정을 받다) vs the white strip on the collar of a hanbok jacket (저고리의 동정), a native word."
+      },
+      {
+       "words": [
+        "거르다",
+        "거르다"
+       ],
+       "kind": "homonym",
+       "note": "To skip something regular (아침을 거르다 skip breakfast) vs to filter or strain (찌꺼기를 거르다 strain out the dregs)."
+      },
+      {
+       "words": [
+        "당혹",
+        "당황"
+       ],
+       "kind": "synonym",
+       "note": "당황하다 is the everyday word for being flustered (갑자기 질문을 받아 당황했다). 당혹 (當惑) is more formal, often 당혹스럽다 or 당혹감."
+      },
+      {
+       "words": [
+        "고다",
+        "끓이다"
+       ],
+       "kind": "contrast",
+       "note": "끓이다 is to boil (물을 끓이다). 고다 is to simmer for a long time until soft or thick (소뼈를 고다)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -8913,6 +9667,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "당",
+        "당"
+       ],
+       "kind": "homonym",
+       "note": "糖 sugar (혈당 blood sugar) vs 黨 a political party (여당 ruling party, 야당 opposition party)."
+      },
+      {
+       "words": [
+        "모서리",
+        "구석"
+       ],
+       "kind": "contrast",
+       "note": "모서리 is an edge or corner that sticks out (책상 모서리에 부딪히다). 구석 is the inside corner of a space (방 구석)."
+      },
+      {
+       "words": [
+        "견고하다",
+        "튼튼하다"
+       ],
+       "kind": "synonym",
+       "note": "튼튼하다 works for things and bodies (튼튼한 다리). 견고하다 (堅固) is formal and is for structures or positions, not bodies (견고한 성벽)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -9309,6 +10097,48 @@
        "임대료"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "공모",
+        "공모"
+       ],
+       "kind": "homonym",
+       "note": "公募 an open call (작품을 공모하다) vs 共謀 plotting a crime together (범행을 공모하다). The object tells you which one."
+      },
+      {
+       "words": [
+        "통풍",
+        "통풍"
+       ],
+       "kind": "homonym",
+       "note": "通風 airflow (통풍이 잘되는 방 an airy room) vs 痛風 gout, a painful joint disease (통풍 환자)."
+      },
+      {
+       "words": [
+        "임대료",
+        "월세"
+       ],
+       "kind": "synonym",
+       "note": "임대료 (賃貸料) is any rental fee and is formal (사무실 임대료). 월세 (月貰) is rent paid every month, usually for a home (월세를 내다)."
+      },
+      {
+       "words": [
+        "건립",
+        "건설"
+       ],
+       "kind": "synonym",
+       "note": "건립 (建立) is putting up a building, statue or institution (기념관 건립). 건설 (建設) is large-scale construction (도로 건설)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -9711,6 +10541,32 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "방어",
+        "방어"
+       ],
+       "kind": "homonym",
+       "note": "防禦 defense (공격과 방어) vs 魴魚 yellowtail, a fish popular in winter (방어회 raw yellowtail)."
+      },
+      {
+       "words": [
+        "겨루다",
+        "겨누다"
+       ],
+       "kind": "contrast",
+       "note": "One letter apart. 겨루다 is to compete (실력을 겨루다). 겨누다 is to aim (총을 겨누다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -10101,6 +10957,40 @@
        "단련"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "연료",
+        "원료"
+       ],
+       "kind": "contrast",
+       "note": "연료 (燃料) is fuel you burn (자동차 연료). 원료 (原料) is raw material you make things from (플라스틱의 원료)."
+      },
+      {
+       "words": [
+        "감축",
+        "감소"
+       ],
+       "kind": "synonym",
+       "note": "감소 (減少) is a decrease, for any reason (인구 감소). 감축 (減縮) is a planned cut (인원 감축, 온실가스 감축)."
+      },
+      {
+       "words": [
+        "철새",
+        "텃새"
+       ],
+       "kind": "contrast",
+       "note": "철새 moves with the seasons (겨울 철새). 텃새 lives in one area all year (참새는 텃새다)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -10495,6 +11385,40 @@
        "고갈"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "조성",
+        "조성"
+       ],
+       "kind": "homonym",
+       "note": "造成 creating a place or mood (공원 조성, 분위기 조성) vs 組成 what something is made up of (공기의 조성)."
+      },
+      {
+       "words": [
+        "인공적",
+        "인위적"
+       ],
+       "kind": "synonym",
+       "note": "인공적 (人工的) is made by people, not nature (인공적으로 만든 호수). 인위적 (人爲的) stresses forced human action (인위적인 가격 조정)."
+      },
+      {
+       "words": [
+        "하천",
+        "강"
+       ],
+       "kind": "synonym",
+       "note": "강 is the everyday word for a river (강을 건너다). 하천 (河川) is a formal word for rivers and streams of any size (하천 관리)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -10894,6 +11818,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "경사",
+        "경사"
+       ],
+       "kind": "homonym",
+       "note": "傾斜 a slope (경사가 급하다 the slope is steep) vs 慶事 a happy event such as a wedding (집안의 경사)."
+      },
+      {
+       "words": [
+        "경관",
+        "경관"
+       ],
+       "kind": "homonym",
+       "note": "景觀 scenery, a landscape (아름다운 경관) vs 警官 a police officer (경관이 출동하다)."
+      },
+      {
+       "words": [
+        "울창하다",
+        "무성하다"
+       ],
+       "kind": "synonym",
+       "note": "울창하다 is for thick trees and forests (울창한 숲). 무성하다 is for grass and leaves, and also for rumors (소문이 무성하다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -11291,6 +12249,40 @@
        "숙맥"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "동성",
+        "동성"
+       ],
+       "kind": "homonym",
+       "note": "同性 the same sex (동성 친구) vs 同姓 the same family name (동성동본 same surname and same clan origin)."
+      },
+      {
+       "words": [
+        "겸허",
+        "겸손"
+       ],
+       "kind": "synonym",
+       "note": "겸손 (謙遜) is modest behavior toward others (겸손한 태도). 겸허 (謙虛) is being open enough to accept (비판을 겸허히 받아들이다)."
+      },
+      {
+       "words": [
+        "강인하다",
+        "강직하다"
+       ],
+       "kind": "contrast",
+       "note": "강인하다 is tough and able to endure (강인한 정신력). 강직하다 is upright and does not bend to pressure (강직한 공무원)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -11695,6 +12687,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "부양",
+        "부양"
+       ],
+       "kind": "homonym",
+       "note": "扶養 supporting a family (가족을 부양하다) vs 浮揚 lifting something up, often the economy (경기 부양 정책)."
+      },
+      {
+       "words": [
+        "가출",
+        "외출"
+       ],
+       "kind": "contrast",
+       "note": "외출 (外出) is going out for a while (외출 준비). 가출 (家出) is running away from home (가출 청소년). Do not mix them up."
+      },
+      {
+       "words": [
+        "선조",
+        "후손"
+       ],
+       "kind": "contrast",
+       "note": "선조 (先祖) are ancestors who lived before us (선조의 지혜). 후손 (後孫) are the descendants who come after (후손에게 물려주다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -12092,6 +13118,40 @@
        "누이"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "어민",
+        "어부"
+       ],
+       "kind": "synonym",
+       "note": "어부 (漁夫) is one person who fishes for a living. 어민 (漁民) is fishing people as a group, common in news (어민들의 피해)."
+      },
+      {
+       "words": [
+        "고령",
+        "노령"
+       ],
+       "kind": "synonym",
+       "note": "Both mean old age. 고령 (高齡) is more common (고령 운전자, 고령화). 노령 (老齡) is mostly in set terms (노령 연금 old-age pension)."
+      },
+      {
+       "words": [
+        "건장하다",
+        "건강하다"
+       ],
+       "kind": "contrast",
+       "note": "건강하다 is healthy (할머니는 건강하세요). 건장하다 is having a big, strong build (건장한 청년)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -12492,6 +13552,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "양성",
+        "양성"
+       ],
+       "kind": "homonym",
+       "note": "養成 training people (전문가 양성) vs 陽性 a positive test result (양성 반응). The opposite of 陽性 is 음성."
+      },
+      {
+       "words": [
+        "깨우치다",
+        "깨치다"
+       ],
+       "kind": "contrast",
+       "note": "깨치다 is to come to know by yourself (한글을 깨치다). 깨우치다 is to make someone else realize (잘못을 깨우쳐 주다)."
+      },
+      {
+       "words": [
+        "귀납적",
+        "연역적"
+       ],
+       "kind": "contrast",
+       "note": "귀납적 (歸納的) goes from many examples to a rule. 연역적 (演繹的) goes from a rule to a single case."
+      },
+      {
+       "words": [
+        "등급",
+        "계급"
+       ],
+       "kind": "synonym",
+       "note": "등급 (等級) ranks quality or results (시험 등급). 계급 (階級) is military rank or social class (군대 계급)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -12787,7 +13889,7 @@
       {
        "ko": "투기",
        "pos": "noun",
-       "en": "dumping; speculation",
+       "en": "speculation",
        "ex": {
         "ko": "부동산 투기를 막기 위해 세금을 올려요.",
         "en": "Raise taxes to prevent real estate speculation."
@@ -12881,6 +13983,40 @@
        "당락"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "투기",
+        "투기"
+       ],
+       "kind": "homonym",
+       "note": "投機 speculation (부동산 투기 real estate speculation) vs 投棄 illegal dumping (쓰레기 투기)."
+      },
+      {
+       "words": [
+        "가계",
+        "가계"
+       ],
+       "kind": "homonym",
+       "note": "家計 household finances (가계 부채 household debt) vs 家系 a family line (가계도 a family tree)."
+      },
+      {
+       "words": [
+        "혁신",
+        "개혁"
+       ],
+       "kind": "synonym",
+       "note": "혁신 (革新) is doing things in a new way (기술 혁신). 개혁 (改革) is reforming a system or institution (교육 개혁)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -13056,7 +14192,7 @@
       {
        "ko": "유치",
        "pos": "noun",
-       "en": "milk tooth",
+       "en": "attracting; hosting",
        "ex": {
         "ko": "우리 시에서 세계 엑스포를 유치하려고 힘쓰고 있어요.",
         "en": "Our city is striving to host the World Expo."
@@ -13243,7 +14379,7 @@
        "reduce",
        "producer",
        "flow",
-       "milk tooth"
+       "attracting"
       ],
       "answer": [
        "b",
@@ -13283,6 +14419,40 @@
        "흑자"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "유치",
+        "유치"
+       ],
+       "kind": "homonym",
+       "note": "誘致 attracting (올림픽 유치, 관광객 유치) vs 乳齒 a milk tooth (유치가 빠지다) vs 幼稚 in 유치하다, to be childish."
+      },
+      {
+       "words": [
+        "고가",
+        "고가"
+       ],
+       "kind": "homonym",
+       "note": "高價 a high price (고가의 물건) vs 高架 raised above the ground (고가 도로 an overpass)."
+      },
+      {
+       "words": [
+        "흑자",
+        "적자"
+       ],
+       "kind": "contrast",
+       "note": "흑자 (黑字, black letters) is a surplus. 적자 (赤字, red letters) is a deficit. 무역 흑자 is a trade surplus."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -13327,7 +14497,7 @@
        "a": "과열"
       },
       {
-       "q": "milk tooth →",
+       "q": "attracting →",
        "a": "유치"
       },
       {
@@ -13683,6 +14853,40 @@
        "공산품"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "급등",
+        "급락"
+       ],
+       "kind": "contrast",
+       "note": "급등 (急騰) is a sharp rise (물가 급등). 급락 (急落) is a sharp fall (주가 급락). Look at the second syllable."
+      },
+      {
+       "words": [
+        "이주",
+        "이사"
+       ],
+       "kind": "synonym",
+       "note": "이사 (移徙) is moving house (옆 동네로 이사하다). 이주 (移住) is moving to another region or country to live (해외 이주)."
+      },
+      {
+       "words": [
+        "공략",
+        "공약"
+       ],
+       "kind": "contrast",
+       "note": "They sound close. 공략 (攻略) is attacking or targeting (해외 시장 공략). 공약 (公約) is a public promise by a politician (선거 공약)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -14073,6 +15277,48 @@
        "취약"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "실정",
+        "실정"
+       ],
+       "kind": "homonym",
+       "note": "實情 the actual situation (현지 실정에 맞다 fit local conditions) vs 失政 bad government (정부의 실정을 비판하다)."
+      },
+      {
+       "words": [
+        "빈곤",
+        "가난"
+       ],
+       "kind": "synonym",
+       "note": "가난 is the everyday word (가난한 집). 빈곤 (貧困) is formal, for social problems or abstract lack (빈곤 문제, 상상력의 빈곤)."
+      },
+      {
+       "words": [
+        "저항",
+        "반항"
+       ],
+       "kind": "synonym",
+       "note": "저항 (抵抗) is resisting force or pressure (저항 운동). 반항 (反抗) is defying a parent, teacher or boss (부모에게 반항하다)."
+      },
+      {
+       "words": [
+        "격차",
+        "차이"
+       ],
+       "kind": "synonym",
+       "note": "차이 (差異) is any difference (나이 차이). 격차 (隔差) is a gap in level or wealth (빈부 격차)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -14477,6 +15723,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "시정",
+        "시정"
+       ],
+       "kind": "homonym",
+       "note": "是正 correcting something wrong (잘못을 시정하다) vs 市政 city administration (서울시의 시정)."
+      },
+      {
+       "words": [
+        "국정",
+        "국정"
+       ],
+       "kind": "homonym",
+       "note": "國政 state affairs (국정 운영) vs 國定 set by the state (국정 교과서 a state-issued textbook)."
+      },
+      {
+       "words": [
+        "무력",
+        "무력"
+       ],
+       "kind": "homonym",
+       "note": "武力 military force (무력 충돌 an armed clash) vs 無力 powerlessness (무력감 a feeling of helplessness)."
+      },
+      {
+       "words": [
+        "주최",
+        "주관"
+       ],
+       "kind": "synonym",
+       "note": "주최 (主催) is the body that hosts an event and is responsible for it. 주관 (主管) is the body that actually runs it. Posters often list both."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -14877,6 +16165,40 @@
        "가세"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "가세",
+        "가세"
+       ],
+       "kind": "homonym",
+       "note": "加勢 joining in to help (시민들이 가세하다) vs 家勢 a family's fortunes (가세가 기울다 the family declines)."
+      },
+      {
+       "words": [
+        "경시",
+        "경시"
+       ],
+       "kind": "homonym",
+       "note": "輕視 taking something lightly (생명 경시) vs 競試 a contest by exam (수학 경시대회 a math competition)."
+      },
+      {
+       "words": [
+        "공헌",
+        "기여"
+       ],
+       "kind": "synonym",
+       "note": "Both mean contribution. 공헌 (貢獻) sounds grander (사회 공헌). 기여 (寄與) is used more widely (팀 승리에 기여하다)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -15281,6 +16603,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "구호",
+        "구호"
+       ],
+       "kind": "homonym",
+       "note": "口號 a slogan (구호를 외치다 shout a slogan) vs 救護 relief for people in need (구호 물품 relief supplies)."
+      },
+      {
+       "words": [
+        "구실",
+        "구실"
+       ],
+       "kind": "homonym",
+       "note": "Native 구실, a role or function (사람 구실을 하다) vs 口實, an excuse (구실을 대다 make an excuse)."
+      },
+      {
+       "words": [
+        "구출",
+        "구제"
+       ],
+       "kind": "contrast",
+       "note": "구출 (救出) is getting someone out of danger (인질 구출). 구제 (救濟) is helping people in difficulty (피해자 구제)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -15677,6 +17033,48 @@
        "남녀평등"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "공정",
+        "공정"
+       ],
+       "kind": "homonym",
+       "note": "公正 fairness (공정한 심사) vs 工程 a stage of production (제조 공정 the manufacturing process)."
+      },
+      {
+       "words": [
+        "개정",
+        "개정"
+       ],
+       "kind": "homonym",
+       "note": "改正 changing a law or rule (법 개정) vs 改訂 revising a book (개정판 a revised edition)."
+      },
+      {
+       "words": [
+        "대두",
+        "대두"
+       ],
+       "kind": "homonym",
+       "note": "擡頭 the rise of an issue or a force (새로운 문제가 대두되다) vs 大豆 soybeans (대두로 만든 두부)."
+      },
+      {
+       "words": [
+        "준수",
+        "준수"
+       ],
+       "kind": "homonym",
+       "note": "遵守 keeping rules (안전 수칙 준수) vs 俊秀 in 준수하다, to be good-looking (용모가 준수하다)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -16081,6 +17479,40 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "단서",
+        "단서"
+       ],
+       "kind": "homonym",
+       "note": "端緖 a clue (사건의 단서를 찾다) vs 但書 an added condition (단서를 달다 attach a condition)."
+      },
+      {
+       "words": [
+        "검거",
+        "체포"
+       ],
+       "kind": "synonym",
+       "note": "체포 (逮捕) is the act of arresting someone (체포 영장 an arrest warrant). 검거 (檢擧) is police catching a suspect, common in news (범인 검거)."
+      },
+      {
+       "words": [
+        "남용",
+        "오용"
+       ],
+       "kind": "contrast",
+       "note": "남용 (濫用) is using too much or abusing (약물 남용, 권력 남용). 오용 (誤用) is using something the wrong way (약의 오용)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -16472,6 +17904,40 @@
        "독재"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "비단",
+        "비단"
+       ],
+       "kind": "homonym",
+       "note": "非但 merely, always with a negative (비단 어제오늘의 일이 아니다 not just a recent problem) vs 緋緞 silk (비단옷)."
+      },
+      {
+       "words": [
+        "공방",
+        "공방"
+       ],
+       "kind": "homonym",
+       "note": "攻防 attack and defense, a heated dispute (치열한 공방) vs 工房 a craft workshop (도자기 공방)."
+      },
+      {
+       "words": [
+        "게재",
+        "기재"
+       ],
+       "kind": "contrast",
+       "note": "게재 (揭載) is publishing in a paper or journal (신문에 게재되다). 기재 (記載) is writing details on a form (이름을 기재하다)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -16876,6 +18342,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "강점",
+        "강점"
+       ],
+       "kind": "homonym",
+       "note": "强點 a strong point (나의 강점) vs 强占 taking by force (일제 강점기 the Japanese colonial period)."
+      },
+      {
+       "words": [
+        "걷잡다",
+        "겉잡다"
+       ],
+       "kind": "contrast",
+       "note": "걷잡다 is to bring under control, mostly in 걷잡을 수 없다 (불길이 걷잡을 수 없이 번지다). 겉잡다 is to make a rough guess (겉잡아 열흘)."
+      },
+      {
+       "words": [
+        "간과하다",
+        "묵과하다"
+       ],
+       "kind": "synonym",
+       "note": "간과하다 is to overlook something important without noticing or caring. 묵과하다 is to know about it and let it pass (잘못을 묵과하다)."
+      },
+      {
+       "words": [
+        "거시적",
+        "미시적"
+       ],
+       "kind": "contrast",
+       "note": "거시적 (巨視的) looks at the whole picture. 미시적 (微視的) looks at small details. 거시 경제 is macroeconomics."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -17276,6 +18784,40 @@
        "격세지감"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "고사하다",
+        "고사하다"
+       ],
+       "kind": "homonym",
+       "note": "姑捨, after 은/는: let alone (만 원은 고사하고 천 원도 없다) vs 固辭 to firmly decline (제의를 고사하다)."
+      },
+      {
+       "words": [
+        "고수",
+        "고수"
+       ],
+       "kind": "homonym",
+       "note": "固守 sticking to something (원칙을 고수하다) vs 高手 an expert (바둑의 고수)."
+      },
+      {
+       "words": [
+        "결점",
+        "단점"
+       ],
+       "kind": "synonym",
+       "note": "단점 (短點) is a weak point, the opposite of 장점. 결점 (缺點) is a flaw, something missing or faulty (결점이 없는 사람)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -17680,6 +19222,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "구어",
+        "문어"
+       ],
+       "kind": "contrast",
+       "note": "구어 (口語) is spoken language (그래 가지고). 문어 (文語) is written language (그리하여). In TOPIK writing, use 문어 style."
+      },
+      {
+       "words": [
+        "권고",
+        "권장"
+       ],
+       "kind": "synonym",
+       "note": "권고 (勸告) urges someone to act, often officially (의사의 권고). 권장 (勸奬) encourages something good (독서를 권장하다)."
+      },
+      {
+       "words": [
+        "납득",
+        "이해"
+       ],
+       "kind": "synonym",
+       "note": "이해 (理解) is understanding in general (수업을 이해하다). 납득 (納得) is accepting that a reason makes sense (납득할 수 없는 결정)."
+      },
+      {
+       "words": [
+        "구태여",
+        "굳이"
+       ],
+       "kind": "synonym",
+       "note": "Both mean \"there is no need to insist\". 굳이 is far more common in speech. 구태여 goes with negatives or questions (구태여 말할 필요가 없다)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -18068,6 +19652,40 @@
        "동시통역"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "구형",
+        "구형"
+       ],
+       "kind": "homonym",
+       "note": "舊型 an old model (구형 휴대폰) vs 求刑 the sentence a prosecutor asks for (징역 3년을 구형하다) vs 球形 a round shape."
+      },
+      {
+       "words": [
+        "구축",
+        "구축"
+       ],
+       "kind": "homonym",
+       "note": "構築 building a system (시스템 구축) vs 驅逐 driving out, as in 구축함 (a destroyer, the warship)."
+      },
+      {
+       "words": [
+        "정교하다",
+        "치밀하다"
+       ],
+       "kind": "synonym",
+       "note": "정교하다 is finely made (정교한 조각). 치밀하다 is careful in every detail and suits plans (치밀한 계획)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -18460,6 +20078,48 @@
        "관측"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "가설",
+        "가설"
+       ],
+       "kind": "homonym",
+       "note": "假說 a hypothesis (가설을 세우다) vs 架設 installing a bridge or a line (전선 가설)."
+      },
+      {
+       "words": [
+        "개량",
+        "개선"
+       ],
+       "kind": "synonym",
+       "note": "개량 (改良) improves products or breeds (품종 개량). 개선 (改善) improves conditions or systems (근무 환경 개선)."
+      },
+      {
+       "words": [
+        "관측",
+        "관찰"
+       ],
+       "kind": "synonym",
+       "note": "관찰 (觀察) is watching closely (식물을 관찰하다). 관측 (觀測) is measuring nature, often with instruments (기상 관측)."
+      },
+      {
+       "words": [
+        "물체",
+        "물질"
+       ],
+       "kind": "contrast",
+       "note": "물체 (物體) is an object with a shape (움직이는 물체). 물질 (物質) is the matter things are made of (해로운 물질)."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -18860,6 +20520,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "경로",
+        "경로"
+       ],
+       "kind": "homonym",
+       "note": "經路 a route (이동 경로) vs 敬老 respect for the elderly (경로석 priority seats for the elderly)."
+      },
+      {
+       "words": [
+        "경유",
+        "경유"
+       ],
+       "kind": "homonym",
+       "note": "經由 going through a place (홍콩을 경유하다) vs 輕油 diesel fuel (경유차 a diesel car)."
+      },
+      {
+       "words": [
+        "기행",
+        "기행"
+       ],
+       "kind": "homonym",
+       "note": "紀行 a record of a trip (기행문 a travel essay) vs 奇行 strange behavior (기행을 일삼다)."
+      },
+      {
+       "words": [
+        "운항",
+        "운행"
+       ],
+       "kind": "contrast",
+       "note": "운항 (運航) is for ships and planes (비행기 운항). 운행 (運行) is for vehicles on land (버스 운행)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -19248,6 +20950,40 @@
        "광부"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "원료",
+        "재료"
+       ],
+       "kind": "synonym",
+       "note": "원료 (原料) changes completely in the process (석유는 플라스틱의 원료다). 재료 (材料) is any material, including food (요리 재료)."
+      },
+      {
+       "words": [
+        "설비",
+        "시설"
+       ],
+       "kind": "synonym",
+       "note": "설비 (設備) is equipment that has been installed (난방 설비). 시설 (施設) is a whole facility (체육 시설)."
+      },
+      {
+       "words": [
+        "구인난",
+        "취업난"
+       ],
+       "kind": "contrast",
+       "note": "구인난 (求人難): companies cannot find workers. 취업난 (就業難): people cannot find jobs. Check who has the problem."
+      }
+     ]
     },
     {
      "type": "practice",
@@ -19649,6 +21385,48 @@
      }
     },
     {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "자문",
+        "자문"
+       ],
+       "kind": "homonym",
+       "note": "諮問 asking an expert for advice (전문가에게 자문하다) vs 自問 asking oneself (자문자답 answering one's own question)."
+      },
+      {
+       "words": [
+        "전직",
+        "전직"
+       ],
+       "kind": "homonym",
+       "note": "前職 a former job (전직 교사 a former teacher) vs 轉職 changing jobs (전직을 고민하다)."
+      },
+      {
+       "words": [
+        "운용",
+        "운영"
+       ],
+       "kind": "contrast",
+       "note": "운영 (運營) is running an organization or business (가게 운영). 운용 (運用) is putting money or a system to use (자금 운용)."
+      },
+      {
+       "words": [
+        "권한",
+        "권리"
+       ],
+       "kind": "contrast",
+       "note": "권한 (權限) is power that comes with a position (사장의 권한). 권리 (權利) is what a person is entitled to (투표할 권리)."
+      }
+     ]
+    },
+    {
      "type": "practice",
      "title": {
       "en": "Write the meaning",
@@ -20047,6 +21825,40 @@
        "간담회"
       ]
      }
+    },
+    {
+     "type": "compare",
+     "noIndex": true,
+     "title": {
+      "en": "Look-alike words",
+      "ko": "헷갈리는 낱말"
+     },
+     "items": [
+      {
+       "words": [
+        "국장",
+        "국장"
+       ],
+       "kind": "homonym",
+       "note": "局長 the head of a bureau (국장으로 승진하다) vs 國葬 a state funeral (국장을 치르다)."
+      },
+      {
+       "words": [
+        "공로",
+        "공로"
+       ],
+       "kind": "homonym",
+       "note": "功勞 a great service (공로를 인정받다) vs 空路 an air route (공로로 이동하다 travel by air)."
+      },
+      {
+       "words": [
+        "협상",
+        "교섭"
+       ],
+       "kind": "synonym",
+       "note": "Both are negotiation. 협상 (協商) is the more common word (가격 협상). 교섭 (交涉) is formal talks to reach a deal (단체 교섭 collective bargaining)."
+      }
+     ]
     },
     {
      "type": "practice",
