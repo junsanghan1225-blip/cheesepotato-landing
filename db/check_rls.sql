@@ -51,6 +51,10 @@ select * from (
   union all
   select 4, '저장소', b.id, '공개 ' || b.public, case when b.public then 'i 공개 버킷(링크 아는 누구나 파일 받음)' else 'ok' end
   from storage.buckets b
+  union all   -- 버킷 안 파일의 규칙(2026-12-27 더함 — 처음 판은 이것을 빠뜨렸다)
+  select 4, '저장소 규칙', policyname, cmd || ' · 대상 ' || array_to_string(roles, ',') || ' · 조건 ' || coalesce(qual, '') || ' · 넣을 때 ' || coalesce(with_check, ''),
+         case when coalesce(qual, '') || coalesce(with_check, '') !~ 'auth\.|is_admin' then '⚠ 본인 확인 없음 — 어느 버킷인지 보기' else 'ok' end
+  from pg_policies where schemaname = 'storage' and tablename = 'objects'
   union all
   select 5, '뷰', v.viewname, 'RLS 를 건너뛸 수 있음(security_invoker 꺼진 뷰)',
          case when coalesce((select c.reloptions::text from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relname = v.viewname), '') ~ 'security_invoker=(true|on)' then 'ok' else '⚠ 뷰가 표 규칙을 건너뜀 — 누가 읽는지 확인' end
