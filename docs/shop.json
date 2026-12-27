@@ -3066,8 +3066,8 @@
     "ko": "TOPIK II 6급 낱말 중 자주 나오는 1,000개 · 예문과 쓰기 연습"
    },
    "about": {
-    "en": "The 1,000 most frequent level 6 words in our TOPIK II practice material, grouped by topic, 20 per unit in 50 units. Each unit has 20 words with part of speech, English meaning and an example sentence, writing practice and a unit checkup. Levels 3–4 are in Book 1 and level 5 in Book 2.",
-    "ko": "우리 TOPIK II 연습 자료에서 자주 나오는 6급 낱말 1,000개를 주제별로 묶은 50단원. 단원마다 낱말 20개 · 품사 · 영어 뜻 · 예문 · 쓰기 연습 · 단원 점검. 3~4급은 1권, 5급은 2권에 있어요."
+    "en": "The 1,000 most frequent level 6 words in our TOPIK II practice material, grouped by topic, 20 per unit in 50 units. Each unit has 20 words with part of speech, English meaning and an example sentence, writing practice, a unit checkup and look-alike words. Levels 3–4 are in Book 1 and level 5 in Book 2.",
+    "ko": "우리 TOPIK II 연습 자료에서 자주 나오는 6급 낱말 1,000개를 주제별로 묶은 50단원. 단원마다 낱말 20개 · 품사 · 영어 뜻 · 예문 · 쓰기 연습 · 단원 점검 · 헷갈리는 낱말. 3~4급은 1권, 5급은 2권에 있어요."
    },
    "for": {
     "en": [
@@ -3156,12 +3156,12 @@
      {
       "ic": "📱",
       "t": {
-       "en": "A free match game",
-       "ko": "무료 짝 맞추기 게임"
+       "en": "Look-alikes and a free match game",
+       "ko": "헷갈리는 낱말 · 무료 짝 맞추기"
       },
       "d": {
-       "en": "A QR code opens a free match game for the same words.",
-       "ko": "QR 로 여는 무료 짝 맞추기 게임"
+       "en": "Synonyms and sound-alikes explained; a QR code opens a free match game.",
+       "ko": "비슷한 낱말 설명, QR 로 무료 짝 맞추기 게임"
       }
      }
     ],

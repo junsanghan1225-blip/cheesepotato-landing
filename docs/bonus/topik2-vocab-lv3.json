@@ -280,7 +280,7 @@
     },
     {
      "ko": "과다",
-     "en": "extreme (noun)"
+     "en": "excess; too much (noun)"
     }
    ],
    "quiz": [
@@ -310,7 +310,7 @@
      "q": "What does 허파 mean?",
      "opts": [
       "eyelid",
-      "extreme",
+      "excess",
       "inside the body",
       "lungs"
      ],
@@ -596,7 +596,7 @@
    "cards": [
     {
      "ko": "균",
-     "en": "virus (noun)"
+     "en": "germ; bacteria; fungus (noun)"
     },
     {
      "ko": "급성",
@@ -680,12 +680,12 @@
      "q": "What does 균 mean?",
      "opts": [
       "drowsy",
-      "virus",
+      "germ",
       "to permeate",
       "to be mixed up"
      ],
      "a": 1,
-     "why": "균 means virus. 손을 자주 씻어야 균 감염을 예방할 수 있다. (Washing hands frequently can prevent bacterial infection.)"
+     "why": "균 means germ; bacteria; fungus. 손을 자주 씻어야 균 감염을 예방할 수 있다. (Washing hands frequently can prevent bacterial infection.)"
     },
     {
      "q": "Which Korean word means \"faint\"?",
@@ -766,8 +766,8 @@
      ]
     },
     {
-     "q": "\"virus\" in Korean: ___",
-     "en": "virus",
+     "q": "\"germ\" in Korean: ___",
+     "en": "germ; bacteria; fungus",
      "a": [
       "균"
      ]
@@ -1232,7 +1232,7 @@
     },
     {
      "ko": "주체",
-     "en": "handling (noun)"
+     "en": "main agent; subject (noun)"
     },
     {
      "ko": "총체적",
@@ -1312,12 +1312,12 @@
      "q": "What does 주체 mean?",
      "opts": [
       "evenly",
-      "handling",
+      "main agent",
       "contradiction",
       "holistic"
      ],
      "a": 1,
-     "why": "주체 means handling. 민주주의 국가에서 모든 주권과 권력의 주체는 국민이다. (In democratic nations, the subject of all sovereignty and power is the citizens.)"
+     "why": "주체 means main agent; subject. 민주주의 국가에서 모든 주권과 권력의 주체는 국민이다. (In democratic nations, the subject of all sovereignty and power is the citizens.)"
     },
     {
      "q": "Which Korean word means \"barely\"?",
@@ -6152,7 +6152,7 @@
     },
     {
      "ko": "투기",
-     "en": "dumping; speculation (noun)"
+     "en": "speculation (noun)"
     },
     {
      "ko": "중소",
@@ -6304,7 +6304,7 @@
     },
     {
      "ko": "유치",
-     "en": "milk tooth (noun)"
+     "en": "attracting; hosting (noun)"
     },
     {
      "ko": "재원",
@@ -6363,7 +6363,7 @@
     {
      "q": "What does 흑자 mean?",
      "opts": [
-      "milk tooth",
+      "attracting",
       "surplus",
       "development",
       "strong trend"
@@ -6388,10 +6388,10 @@
       "declining trend",
       "economic feasibility",
       "producer",
-      "milk tooth"
+      "attracting"
      ],
      "a": 3,
-     "why": "유치 means milk tooth. 정부는 첨단 산업 단지에 외국인 투자를 유치했다. (The government attracted foreign investment to high-tech industrial parks.)"
+     "why": "유치 means attracting; hosting. 정부는 첨단 산업 단지에 외국인 투자를 유치했다. (The government attracted foreign investment to high-tech industrial parks.)"
     },
     {
      "q": "Which Korean word means \"strategic\"?",
