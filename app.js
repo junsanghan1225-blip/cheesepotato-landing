@@ -18,9 +18,9 @@
    자리로 돌아가서, 갈라 둔 뜻이 없어진다. 그래서 sheet 가 생겼는지 보고
    (이미 왔으면 바로) 아니면 load 를 기다린다. */
 (function () {
-  var el = document.getElementById('viewsCss');
+  var el = document.getElementById('viewsCss'), hub = document.getElementById('hubCss');
   if (!el) return;
-  var apply = function () { el.media = 'all'; };
+  var apply = function () { el.media = 'all'; if (hub) hub.media = 'all'; };
   if (el.sheet) apply();
   else {
     el.addEventListener('load', apply);
@@ -364,7 +364,7 @@ const PT = () => PT_SETS[ptLevel] || PT_SETS.normal;
    번역이 다 들어오기 전에는 메뉴에 안 보인다(빈 사전이면 영어만 나와 헷갈린다). 미리 보기는 주소 끝에 ?i18n=all. */
 const LANGS = [['ko', '한국어', 'KO', 1], ['en', 'English', 'EN', 1], ['vi', 'Tiếng Việt', 'VI', 1], ['ja', '日本語', '日', 1], ['zh', '中文（简体）', '中', 1], ['id', 'Bahasa Indonesia', 'ID', 1], ['ne', 'नेपाली', 'NE', 1], ['my', 'မြန်မာ', 'MY', 1], ['ru', 'Русский', 'RU', 1], ['mn', 'Монгол', 'MN', 1], ['pt', 'Português', 'PT', 1], ['uz', 'Oʻzbekcha', 'UZ', 1]];   // 0 = 번역이 끝나기 전에는 메뉴에 안 보인다(?i18n=all 로만)
 const langShown = () => LANGS.filter((x) => x[3] || /[?&]i18n=all/.test(location.search));
-const I18N_URL = { vi: './i18n-vi.js?v=c053745d', ja: './i18n-ja.js?v=c053745d', zh: './i18n-zh.js?v=c053745d', id: './i18n-id.js?v=c053745d', ne: './i18n-ne.js?v=c053745d', my: './i18n-my.js?v=c053745d', ru: './i18n-ru.js?v=c053745d', mn: './i18n-mn.js?v=c053745d', pt: './i18n-pt.js?v=c053745d', uz: './i18n-uz.js?v=c053745d' };
+const I18N_URL = { vi: './i18n-vi.js?v=20739d9b', ja: './i18n-ja.js?v=20739d9b', zh: './i18n-zh.js?v=20739d9b', id: './i18n-id.js?v=20739d9b', ne: './i18n-ne.js?v=20739d9b', my: './i18n-my.js?v=20739d9b', ru: './i18n-ru.js?v=20739d9b', mn: './i18n-mn.js?v=20739d9b', pt: './i18n-pt.js?v=20739d9b', uz: './i18n-uz.js?v=20739d9b' };
 const trMemo = new Map();
 window.cpTr = (en) => {
   const L = window.cpI18n, s = String(en ?? '');

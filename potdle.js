@@ -97,17 +97,27 @@ function pdlDraw() {
   const best = {};
   G.rows.forEach((g) => score(g, G.ans).forEach((s, i) => { const k = g[i], o = best[k]; if (s === 'g' || (s === 'y' && o !== 'g') || (s === 'x' && !o)) best[k] = s; }));
   const st = read(STATS_KEY, { played: 0, wins: 0, streak: 0, best: 0, dist: [0, 0, 0, 0, 0, 0] });
+  /* 판은 왼쪽, 규칙 · 내 기록 · 다른 게임은 오른쪽 곁칸(운영자 2026-12-28 「너무 빈다」). 폰은 아래로 */
+  const ex = (l) => l.map(([c, k]) => `<span class="pdl-c ${k}">${c}</span>`).join('');
   D.root.innerHTML = `
+    <div class="pdl-lay"><div class="pdl-play">
     <div class="pdl-head">
       <h2>${esc(G.practice ? t('오늘의 감자들 · 연습', 'Potato Wordle · practice') : t(`오늘의 감자들 #${G.day}`, `Potato Wordle #${G.day}`))}</h2>
       <p>${esc(t('두 글자 낱말을 자모 다섯 개로 맞혀요 · 6번 기회', 'Guess the 2-syllable word in 5 jamo · 6 tries'))}</p>
-      <p class="pdl-legend"><span class="pdl-c g">ㄱ</span>${esc(t('자리까지 맞음', 'right spot'))} <span class="pdl-c y">ㅏ</span>${esc(t('있지만 다른 자리', 'in the word'))} <span class="pdl-c x">ㅎ</span>${esc(t('없음', 'not in it'))}</p>
     </div>
     <div class="pdl-grid" id="pdlGrid">${rows.join('')}</div>
     <div class="pdl-mid">
       ${G.hint || G.done ? `<p class="pdl-hint">${esc(mean(G.w))}</p>` : `<button type="button" class="pdl-hbtn" data-pdl="hint">${esc(t('뜻 보기', 'Show meaning'))}</button>`}
     </div>
-    ${G.done ? pdlEnd(st) : `<div class="pdl-kb" id="pdlKb">${KEYS.map((row, ri) => `<div class="pdl-kr">${ri === 2 ? `<button type="button" class="pdl-k wide" data-pdl="enter">${esc(t('확인', 'Enter'))}</button>` : ''}${row.map((k) => `<button type="button" class="pdl-k ${best[k] || ''}" data-k="${k}">${k}</button>`).join('')}${ri === 2 ? `<button type="button" class="pdl-k wide" data-pdl="back" aria-label="${esc(t('지우기', 'Delete'))}">${esc(t('지우기', 'Del'))}</button>` : ''}</div>`).join('')}</div>`}`;
+    ${G.done ? pdlEnd(st) : `<div class="pdl-kb" id="pdlKb">${KEYS.map((row, ri) => `<div class="pdl-kr">${ri === 2 ? `<button type="button" class="pdl-k wide" data-pdl="enter">${esc(t('확인', 'Enter'))}</button>` : ''}${row.map((k) => `<button type="button" class="pdl-k ${best[k] || ''}" data-k="${k}">${k}</button>`).join('')}${ri === 2 ? `<button type="button" class="pdl-k wide" data-pdl="back" aria-label="${esc(t('지우기', 'Delete'))}">${esc(t('지우기', 'Del'))}</button>` : ''}</div>`).join('')}</div>`}
+    </div><aside class="pdl-side">
+      <section class="tq-box"><h3>${esc(t('이렇게 해요', 'How to play'))}</h3>
+        <p class="pdl-ex">${ex([['ㅅ', 'g'], ['ㅏ', 'y'], ['ㄴ', 'x'], ['ㅗ', 'g'], ['ㅇ', 'x']])}</p>
+        <ul class="pdl-key"><li><span class="pdl-c g">ㅅ</span>${esc(t('자리까지 맞음', 'right spot'))}</li><li><span class="pdl-c y">ㅏ</span>${esc(t('있지만 다른 자리', 'in the word, wrong spot'))}</li><li><span class="pdl-c x">ㄴ</span>${esc(t('없음', 'not in the word'))}</li></ul>
+        <p>${esc(t('낱말을 자모로 풀어요. 사과는 ㅅㅏㄱㅗㅏ, 다섯 칸이에요. 겹모음 ㅘ는 ㅗ와 ㅏ로 나눠 넣어요.', 'Break the word into letters: 사과 is ㅅㅏㄱㅗㅏ, five boxes. A double vowel like ㅘ goes in as ㅗ and ㅏ.'))}</p></section>
+      <section class="tq-box"><h3>${esc(t('내 기록', 'My record'))}</h3><dl class="pdl-rec"><div><dt>${esc(t('플레이', 'Played'))}</dt><dd>${st.played}</dd></div><div><dt>${esc(t('성공', 'Win %'))}</dt><dd>${st.played ? Math.round((st.wins / st.played) * 100) : 0}%</dd></div><div><dt>${esc(t('연속', 'Streak'))}</dt><dd>${st.streak}</dd></div><div><dt>${esc(t('최고 연속', 'Max'))}</dt><dd>${st.best}</dd></div></dl><p>${esc(t('새 낱말은 날마다 한국 시간 자정에 나와요.', 'A new word comes every day at midnight, Korea time.'))}</p></section>
+      <section class="tq-box"><h3>${esc(t('다른 게임', 'More games'))}</h3><ul class="tq-go"><li><a href="#chosung">${esc(t('초성 퀴즈', 'Initial consonants quiz'))}<span>→</span></a></li><li><a href="#blocks">${esc(t('단어 블록 쌓기', 'Word blocks'))}<span>→</span></a></li><li><a href="#num">${esc(t('숫자 읽기', 'Read the number'))}<span>→</span></a></li><li><a href="/ox/">${esc(t('OX 퀴즈', 'True or false quiz'))}<span>→</span></a></li></ul></section>
+    </aside></div>`;
 }
 
 function pdlEnd(st) {
@@ -121,8 +131,7 @@ function pdlEnd(st) {
       <button type="button" class="pt-next" data-pdl="share">${esc(t('결과 공유하기', 'Share result'))}</button>
       <button type="button" class="pt-next blk-ghost" data-pdl="save">${esc(t('단어장에 담기', 'Save word'))}</button>
     </div>
-    ${G.practice ? '' : `<div class="pdl-stats"><div><b>${st.played}</b><small>${esc(t('플레이', 'Played'))}</small></div><div><b>${st.played ? Math.round((st.wins / st.played) * 100) : 0}%</b><small>${esc(t('성공', 'Win %'))}</small></div><div><b>${st.streak}</b><small>${esc(t('연속', 'Streak'))}</small></div><div><b>${st.best}</b><small>${esc(t('최고 연속', 'Max'))}</small></div></div>
-    <div class="pdl-dist">${dist}</div>
+    ${G.practice ? '' : `    <div class="pdl-dist">${dist}</div>
     <p class="pdl-next">${esc(t('다음 감자는 한국 시간 자정에 나와요', 'A new potato drops at midnight Korea time'))}</p>`}
     <button type="button" class="pt-next blk-ghost" data-pdl="practice">${esc(t('연습 한 판(무작위 낱말)', 'Practice round (random word)'))}</button>
   </div>`;

@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { HK_HEAD, PAPER_LINK, PAPER_BASE, hkDoc, hkBtn, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { siteHeaderBlock, T } from './lib/site-header.mjs';
 import { siteFooterBlock } from './lib/site-footer.mjs';
@@ -103,22 +104,7 @@ if (bad.length) { console.error('레슨 키트 자료에 문제가 있다:\n  - 
    · 영어는 제목 옆 작은 한 마디로만 — 한 줄씩 따라붙지 않게 ── */
 const INK = '#1d1a17', MUTE = '#6d655c', FAINT = '#9a9288', RULE = '#d9d2c6', ORANGE = '#E8642C';
 const PAPER_CSS = `
-.lk-pg{background:#fff;color:${INK};border:1px solid ${RULE};border-radius:5px;max-width:210mm;margin:0 auto 18px;padding:14mm 17mm 18mm;box-sizing:border-box;font:400 10.4pt/1.6 Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;position:relative;text-align:left;word-break:keep-all}
-.lk-pg *{box-sizing:border-box}
-.lk-run{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:7.2pt;font-weight:600;letter-spacing:.12em;color:${FAINT};padding-bottom:3mm;border-bottom:.6px solid ${RULE}}
-.lk-run b{color:${INK};font-weight:700;letter-spacing:.04em}
-.lk-name{letter-spacing:.02em;font-weight:500}
-.lk-date{display:inline-block;min-width:22mm;border-bottom:.6px solid ${FAINT};text-align:center;color:${INK};letter-spacing:.04em}.lk-date:not(:empty){border-bottom:0;min-width:0}
-.lk-head{margin:6mm 0 0}
-.lk-eye{font-size:8pt;font-weight:700;letter-spacing:.08em;color:${MUTE}}
-.lk-h1{font-size:22pt;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:1.5mm 0 0}
-.lk-bar{display:block;width:12mm;height:1.2mm;background:${ORANGE};margin:2.6mm 0 2.6mm}
-.lk-lead{font-size:11pt;color:${INK};margin:0}
-.lk-lead small{display:block;font-size:8.6pt;color:${MUTE};margin-top:.5mm}
 .lk-sec{margin-top:5.6mm;break-inside:avoid}
-.lk-sec>h3{display:flex;align-items:center;gap:2.6mm;font-size:11.4pt;font-weight:800;margin:0 0 2.8mm;padding-bottom:1.8mm;border-bottom:1px solid ${INK}}
-.lk-sec>h3 .no{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:5px;background:${INK};color:#fff;font-size:8pt;font-weight:700;letter-spacing:0;flex:none}
-.lk-sec>h3 small{font-size:8pt;font-weight:500;color:${FAINT};letter-spacing:.02em;margin-left:auto}
 .lk-sec p{margin:0 0 1.4mm}
 .lk-mute{color:${MUTE}}
 .lk-pg table{min-width:0;border-collapse:collapse}
@@ -153,8 +139,6 @@ ol.lk-q>li>.n{font-weight:700}
 .lk-oxr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1mm 5mm}.lk-fix{display:inline-flex;align-items:flex-end;flex:1;min-width:48mm}.lk-fix .lk-ln{flex:1;min-width:0}
 .lk-box{border:.8px solid ${INK};border-radius:5px;padding:3.4mm 4mm 2.4mm;margin:3mm 0 4mm;position:relative}
 .lk-box>.t{position:absolute;top:-2.2mm;left:3.4mm;background:#fff;padding:0 1.6mm;font-size:8pt;font-weight:700;line-height:1.2}
-.lk-foot{display:flex;justify-content:space-between;font-size:7.4pt;letter-spacing:.06em;color:${FAINT};margin-top:8mm}
-.lk-foot b{color:${INK};font-weight:700}
 .lk-ans ol.lk-q>li{margin-bottom:1.6mm}
 /* 거꾸로 넣는 정답(2쪽 아래) — 옅은 바탕 상자 · 두 칸. 돌리면 위쪽 점선이 자르는 선처럼 보인다 */
 .lk-flip{transform:rotate(180deg);margin-top:9mm;background:#faf8f3;border:.6px solid ${RULE};border-radius:8px;padding:3.4mm 4.6mm 3.6mm;font-size:8.8pt;line-height:1.5;color:${INK}}
@@ -185,7 +169,7 @@ ol.lk-cols{columns:2;column-gap:10mm}ol.lk-cols>li{break-inside:avoid}
 .lk-wt td.no{width:6%;color:${FAINT};font-weight:700;font-size:8.6pt}
 .lk-chips{display:flex;flex-wrap:wrap;gap:1mm 7mm;font-weight:600}
 .lk-score{display:inline-block;margin-left:auto;font-size:9pt;color:${MUTE}}
-@media (max-width:600px){.lk-flip-c{grid-template-columns:1fr;gap:3mm}.lk-pg{padding:18px 16px 20px;font-size:14px}.lk-h1{font-size:26px}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
+@media (max-width:600px){.lk-flip-c{grid-template-columns:1fr;gap:3mm}.lk-cards{grid-template-columns:1fr}.lk-role{grid-template-columns:1fr}.lk-role>div+div{border-left:0;border-top:.8px dashed #bdb5a8}.lk-wt{table-layout:fixed}.lk-wt td.k{width:30%;font-size:14px;word-break:break-all}.lk-wt td.no{width:9%}.lk-opts{gap:2px 14px}}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
@@ -219,7 +203,7 @@ function meaningOf(k) {
 function homework(k, o = {}) {
   const p = POINT.get(k.id), [lk] = levelOf(k.id), m = meaningOf(k);
   const run = `LESSON KIT · ${esc(k.id)}`;
-  const page1 = `<section class="lk-pg">
+  const page1 = `<section class="pp lk-pg">
 ${runHead(`${run} · 정리`, o)}
 <div class="lk-head"><div class="lk-eye">${esc(lk)} · ${esc(p.cat.ko)}</div><h1 class="lk-h1">${esc(k.title.ko)}</h1><span class="lk-bar"></span>
 <p class="lk-lead">${esc(m.ko)}<small>${esc(m.en)}</small></p></div>
@@ -230,7 +214,7 @@ ${runHead(`${run} · 정리`, o)}
 ${k.pair ? `<div class="lk-sec">${H3(4, `헷갈리는 짝 · ${esc(POINT.get(k.pair.id).name)}`)}<div class="lk-pair"><p>${esc(k.pair.ko)}</p><div class="r"><i>${esc(POINT.get(k.pair.id).name)}</i><span>${esc(k.pair.a)}</span><i>${esc(k.title.ko)}</i><span>${esc(k.pair.b)}</span></div></div></div>` : ''}
 ${foot(1)}
 </section>`;
-  const page2 = `<section class="lk-pg">
+  const page2 = `<section class="pp lk-pg">
 ${runHead(`${run} · 연습`, o)}
 <div class="lk-sec" style="margin-top:6mm">${H3(1, '알맞은 것을 고르세요.', 'Choose')}
 <ol class="lk-q">${k.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${blankQ(q.q)}${opts(q)}</div></li>`).join('')}</ol></div>
@@ -247,14 +231,14 @@ ${foot(2)}
 /* ③ 말하기 카드 2쪽 */
 function cards(k, o = {}) {
   const run = `LESSON KIT · ${esc(k.id)}`;
-  return `<section class="lk-pg">
+  return `<section class="pp lk-pg">
 ${runHead(`${run} · 말하기 카드`, o)}
 <div class="lk-head"><div class="lk-eye">말하기 카드 · Speaking cards</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1>
 <p class="lk-mute" style="margin-top:2mm">대답할 때 「${esc(k.title.ko)}」를 한 번 넣어서 말해요. 점선을 따라 잘라 써요.</p></div>
 <div class="lk-cards">${k.speak.map((q, i) => `<div class="lk-card"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="q">${esc(q)}</span></div>`).join('')}</div>
 ${foot(1)}
 </section>
-<section class="lk-pg">
+<section class="pp lk-pg">
 ${runHead(`${run} · 역할극`, o)}
 <div class="lk-head"><div class="lk-eye">역할극 · Role-play</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
 ${k.roles.map((r, i) => `<div class="lk-role"><div><span class="who">역할극 ${i + 1} · A</span><h4>${esc(r.title.ko)}</h4><p>${esc(r.a)}</p></div><div><span class="who">역할극 ${i + 1} · B</span><h4>${esc(r.title.ko)}</h4><p>${esc(r.b)}</p></div></div>`).join('')}
@@ -273,7 +257,7 @@ function wordTest(k, o = {}) {
   const run = `LESSON KIT · ${esc(k.id)}`;
   const row = (w, i) => `<td class="no">${i + 1}</td><td class="k">${esc(w.ko)}</td><td></td>`;
   const rows = Array.from({ length: half }, (_, i) => `<tr>${row(k.words[i], i)}${k.words[i + half] ? row(k.words[i + half], i + half) : '<td></td><td></td><td></td>'}</tr>`).join('');
-  return { work: `<section class="lk-pg">
+  return { work: `<section class="pp lk-pg">
 ${runHead(`${run} · 단어 테스트`, o)}
 <div class="lk-head"><div class="lk-eye">단어 테스트 · Word test</div><h1 class="lk-h1" style="font-size:18pt">${esc(k.title.ko)}</h1></div>
 <div class="lk-sec">${H3(1, '뜻을 쓰세요.', 'Meaning')}<table class="lk-wt">${rows}</table></div>
@@ -291,22 +275,22 @@ function testSheet(t, o = {}) {
   const run = `UNIT TEST · ${esc(c.ko)}`;
   const nW = t.choose.length, first = t.choose.slice(0, 10), rest = t.choose.slice(10);
   const li = (q, n) => `<li><span class="n">${n}</span><div>${blankQ(q.q)}${opts(q)}</div></li>`;
-  return { work: `<section class="lk-pg">
+  return { work: `<section class="pp lk-pg">
 ${runHead(run, o)}
-<div class="lk-head"><div class="lk-eye">${esc(levelOf(t.points[0])[0])} · 갈래 시험 · 20문항</div><h1 class="lk-h1">${esc(c.ko)}</h1><span class="lk-bar"></span>
-<p class="lk-lead">${esc(names)}<small>고르기 ${nW} · 문장 쓰기 ${t.write.length} &nbsp;&nbsp;|&nbsp;&nbsp; 점수 ______ / 20</small></p></div>
+<div class="lk-head"><div class="lk-eye"><span>${esc(levelOf(t.points[0])[0])} · 갈래 시험 · 20문항</span><span class="sc">점수 Score <i></i> / 20</span></div><h1 class="lk-h1">${esc(c.ko)}</h1><span class="lk-bar"></span>
+<p class="lk-lead">${esc(names)}<small>고르기 ${nW} · 문장 쓰기 ${t.write.length}</small></p></div>
 <div class="lk-sec">${H3(1, '알맞은 것을 고르세요.', `1–${nW}`)}
 <ol class="lk-q">${first.map((q, i) => li(q, i + 1)).join('')}</ol></div>
 ${foot(1)}
 </section>
-<section class="lk-pg">
+<section class="pp lk-pg">
 ${runHead(run, o)}
 ${rest.length ? `<div class="lk-sec" style="margin-top:6mm">${H3(1, '알맞은 것을 고르세요.', `${first.length + 1}–${nW}`)}
 <ol class="lk-q">${rest.map((q, i) => li(q, i + 11)).join('')}</ol></div>` : ''}
 <div class="lk-sec">${H3(2, '주어진 문법으로 문장을 쓰세요.', `${nW + 1}–${nW + t.write.length}`)}
 <ol class="lk-q">${t.write.map((w, i) => `<li><span class="n">${i + nW + 1}</span><div><b>${esc(POINT.get(w.g).name)}</b> <span class="lk-mute">· ${esc(w.q)}</span><div class="lk-wl">${ln()}</div></div></li>`).join('')}</ol></div>
 ${foot(2)}
-</section>`, ans: `<section class="lk-pg lk-ans">
+</section>`, ans: `<section class="pp lk-pg lk-ans">
 ${runHead(`${run} · 정답`, o)}
 <div class="lk-head"><div class="lk-eye">정답 · Answer key</div><h1 class="lk-h1" style="font-size:18pt">${esc(c.ko)}</h1></div>
 <div class="lk-sec">${H3(1, '고르기', `1–${nW}`)}<ol class="lk-q lk-cols">${t.choose.map((q, i) => `<li><span class="n">${i + 1}</span><div>${CIRC[q.a]} ${esc(q.opts[q.a])}</div></li>`).join('')}</ol></div>
@@ -375,17 +359,15 @@ function slides(k) {
 /* ── 사이트 쪽 ── */
 const JS = 'lesson-kit.js';
 const jsV = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, JS))).digest('hex').slice(0, 8);
-const PAGE_CSS = `<style>
-.lk-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.lk-btns button,.lk-btns a{font:700 14px/1 Pretendard,sans-serif;border:1.5px solid var(--ink,#1B1512);background:var(--surface,#fff);color:var(--ink,#1B1512);border-radius:5px;padding:10px 13px;cursor:pointer;text-decoration:none}
-.lk-btns .dark{background:var(--ink,#1B1512);color:var(--bg,#fff)}
-.lk-docs h2{font-size:18px;margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink,#1B1512)}
+const PAGE_CSS = `${PAPER_LINK}
+<style>
+.lk-docs>h2{font-size:20px;margin:34px 0 14px;padding:0;border:0;scroll-margin-top:90px}.lk-docs>h2:first-child{margin-top:0}
 .lk-list{list-style:none;padding:0;margin:8px 0 0}.lk-list li{border-bottom:1px solid var(--line,#ddd)}
 .lk-list a{display:grid;grid-template-columns:70px 1fr;gap:4px 12px;padding:12px 4px;text-decoration:none;color:var(--ink,#1B1512)}
 .lk-list a:hover{background:rgba(0,0,0,.035)}.lk-list b{font-size:16px}.lk-list em{font-style:normal;color:var(--ink-3,#78674F);font-size:13px;display:block}
 .lk-list .id{font-weight:700;color:var(--ink-3,#78674F);font-size:13px;padding-top:2px}
 ${PAPER_CSS}
-@media print{body>*:not(main),main>*:not(.lk-docs),.lk-docs>h2,.lk-doc:not(.on){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}}
+@media print{body>*:not(main),main>*:not(.hk-lay),.hk-lay>*:not(.lk-docs),.lk-docs>h2,.lk-doc:not(.on){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}}
 </style>`;
 const head = (title, desc, url, extra = '') => `<!DOCTYPE html>
 <html lang="ko">
@@ -402,32 +384,30 @@ const head = (title, desc, url, extra = '') => `<!DOCTYPE html>
 <link rel="stylesheet" href="/vendor/pretendard.css">
 ${extra}</head>
 `;
-const pageTop = (title, desc, url) => head(title, desc, url, `<link rel="stylesheet" href="/page.css">\n<script src="/${JS}?v=${jsV}" defer></script>\n${PAGE_CSS}\n`) +
-  `<body>\n${siteHeaderBlock({ lang: 'en', active: 'sheets' })}\n<main${url === '/lesson-kit/' ? ' class="wide"' : ''}>\n`;
+const pageTop = (title, desc, url) => head(title, desc, url, `${HK_HEAD}\n<link rel="stylesheet" href="/page.css">\n<script src="/${JS}?v=${jsV}" defer></script>\n${PAGE_CSS}\n`) +
+  `<body>\n${siteHeaderBlock({ lang: 'en', active: 'sheets' })}\n<main class="wide">\n`;
 const pageEnd = `</main>\n${siteFooterBlock({ mode: 'en' })}\n</body>\n</html>\n`;
 
 function kitPage(k) {
   const p = POINT.get(k.id), [lk, le] = levelOf(k.id), m = meaningOf(k);
   const hw = homework(k), wt = wordTest(k);
   return pageTop(`${k.title.ko} lesson kit — homework, slides, speaking cards`, `Korean grammar ${k.title.ko} (${k.title.en}): printable homework with answer key, class slides, speaking cards and a word test. Free.`, `/lesson-kit/${k.id}/`) +
-`<p><a href="/lesson-kit/">${T('← 레슨 키트', '← Lesson kits')}</a></p>
-<h1>${esc(k.title.ko)} <small style="font-size:.55em;font-weight:500">${esc(k.title.en)}</small></h1>
-<p>${T(`${esc(lk)} · ${esc(p.cat.ko)} · ${esc(m.ko)}`, `${esc(le)} · ${esc(m.en)}`)}</p>
-<p>${T('수업 한 번에 쓰는 자료 네 가지예요. 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트. 문항은 모두 창작이에요.', 'Everything for one lesson: homework with a separate answer key, class slides, speaking cards and a word test. All questions are original.')}</p>
-<div class="lk-btns">
-  <a class="dark" href="/lesson-kit/${k.id}/class/">${T('수업 화면 열기', 'Class slides')}</a>
-  <button type="button" data-print="hw">${T('숙제지 인쇄', 'Homework')}</button>
-  <button type="button" data-print="cards">${T('말하기 카드', 'Speaking cards')}</button>
-  <button type="button" data-print="words">${T('단어 테스트', 'Word test')}</button>
-</div>
-<div class="lk-docs">
-<h2>${T('숙제지', 'Homework')}</h2>
+hkDoc({ crumb: [['/worksheets/', T('학습지', 'Worksheets')], ['/lesson-kit/', T('레슨 키트', 'Lesson kits')]], h1: `${esc(k.title.ko)} <small>${esc(k.title.en)}</small>`,
+  lead: T(`${esc(lk)} · ${esc(p.cat.ko)}. ${esc(m.ko)} 숙제지 · 수업 화면 · 말하기 카드 · 단어 테스트가 들어 있고, 문항은 모두 창작이에요.`, `${esc(le)}. ${esc(m.en)} Homework, class slides, speaking cards and a word test. All questions are original.`),
+  acts: `<a class="hk-b p" href="/lesson-kit/${k.id}/class/">${T('수업 화면 열기', 'Class slides')}</a>` + hkBtn('data-print="hw"', T('숙제지 인쇄', 'Homework')) + hkBtn('data-print="cards"', T('말하기 카드', 'Speaking cards')) + hkBtn('data-print="words"', T('단어 테스트', 'Word test')) }) + `<div class="hk-lay"><div class="lk-docs">
+<h2 id="hw">${T('숙제지', 'Homework')}</h2>
 <div class="lk-doc" data-doc="hw">${hw.work}</div>
-<h2>${T('말하기 카드', 'Speaking cards')}</h2>
+<h2 id="cards">${T('말하기 카드', 'Speaking cards')}</h2>
 <div class="lk-doc" data-doc="cards">${cards(k)}</div>
-<h2>${T('단어 테스트', 'Word test')}</h2>
+<h2 id="words">${T('단어 테스트', 'Word test')}</h2>
 <div class="lk-doc" data-doc="words">${wt.work}</div>
 </div>
+<aside class="hk-side">
+${hkBox(T('이 키트에 있는 것', 'In this kit'), hkLinks([[`/lesson-kit/${k.id}/class/`, T('수업 화면', 'Class slides')], ['#hw', T('숙제지', 'Homework'), T('2쪽', '2 pages')], ['#cards', T('말하기 카드 · 역할극', 'Speaking cards · role-play'), T('2쪽', '2 pages')], ['#words', T('단어 테스트', 'Word test'), T('1쪽', '1 page')]]))}
+${hkBox(T('이 문법 더 보기', 'More on this grammar'), hkLinks([[`/sentence/${k.id}.html`, T('뜻 · 예문', 'Meaning and examples')], [`/worksheet/${k.id}.html`, T('문법 학습지', 'Grammar worksheet')]]))}
+${hkBox(T('다른 자료', 'More kits and tests'), hkLinks(kitList().filter((x) => x.id !== k.id).slice(0, 5).map((x) => [x.u, x.t === 'test' ? T(esc(x.ko), esc(x.en)) : esc(x.ko), x.t === 'test' ? T('시험지', 'Test') : T('키트', 'Kit')])))}
+${hkBookBox('first-steps-workbook', 'kit_side')}
+</aside></div>
 ` + pageEnd;
 }
 function classPage(k) {
@@ -445,16 +425,19 @@ ${slides(k)}
 function testPage(t) {
   const c = CAT.get(t.cat), s = testSheet(t);
   return pageTop(`${t.title.ko} — 20-question test`, `Korean grammar unit test: ${c.en}. 20 questions with answer key. Free printable.`, `/lesson-kit/${t.id}/`) +
-`<p><a href="/lesson-kit/">${T('← 레슨 키트', '← Lesson kits')}</a></p>
-<h1>${T(esc(t.title.ko), esc(t.title.en))}</h1>
-<p>${T(esc(c.ko), esc(c.en))}: ${t.points.map((id) => esc(POINT.get(id).name)).join(' · ')}. ${T('20문항(고르기 15 · 문장 쓰기 5)과 정답. 창작 문항이에요.', '20 original questions (15 multiple choice, 5 writing) with an answer key.')}</p>
-<div class="lk-btns"><button class="dark" type="button" data-print="test">${T('시험지 인쇄', 'Print test')}</button><button type="button" data-print="test-ans">${T('정답', 'Answers')}</button></div>
-<div class="lk-docs">
+hkDoc({ crumb: [['/worksheets/', T('학습지', 'Worksheets')], ['/tests/', T('시험지', 'Tests')]], h1: T(esc(t.title.ko), esc(t.title.en)),
+  lead: T(`${esc(levelOf(t.points[0])[0])} 20문항 · 고르기 15, 문장 쓰기 5. 문항은 모두 창작이에요.`, `${esc(c.en)} · 20 original questions (15 multiple choice, 5 writing) with an answer key.`),
+  acts: hkBtn('data-print="test"', T('시험지 인쇄', 'Print test'), 1) + hkBtn('data-print="test-ans"', T('정답 인쇄', 'Print answers')) }) + `<div class="hk-lay"><div class="lk-docs">
 <h2>${T('시험지', 'Test')}</h2>
 <div class="lk-doc" data-doc="test">${s.work}</div>
 <h2>${T('정답', 'Answer key')}</h2>
 <div class="lk-doc" data-doc="test-ans">${s.ans}</div>
 </div>
+<aside class="hk-side">
+${hkBox(T('나오는 문법', 'Grammar covered'), hkLinks(t.points.map((id) => [`/sentence/${id}.html`, esc(POINT.get(id).name), T('설명', 'Review')])))}
+${hkBox(T('이 갈래 레슨 키트', 'Lesson kits for this unit'), hkLinks(kitList().filter((x) => x.t === 'kit').slice(0, 5).map((x) => [x.u, esc(x.ko)])))}
+${hkBookBox('first-steps-workbook', 'kit_side')}
+</aside></div>
 ` + pageEnd;
 }
 export function kitList() {
@@ -467,12 +450,18 @@ function hubPage() {
   const row = (x) => `<li><a href="${x.u}"><span class="id">${x.t === 'test' ? T(`${x.id.replace('test-', '')} 갈래`, `Unit ${x.id.replace('test-', '')}`) : esc(x.id)}</span><span><b>${x.t === 'test' ? T(esc(x.ko), esc(x.en)) : esc(x.ko)}</b><em>${x.t === 'test' ? '' : `${esc(x.en)} · `}${T(esc(LV[x.l][0]), esc(LV[x.l][1]))}</em></span></a></li>`;
   const L = kitList();
   return pageTop('Korean lesson kits — homework, slides, speaking cards, tests', 'Free Korean grammar lesson kits for teachers: printable homework with answer keys, class slides, speaking cards, word tests and unit tests.', '/lesson-kit/') +
-`<div class="wl-hd"><h1>${T('레슨 키트', 'Lesson kits')}</h1><p>${T('문법 하나로 수업 한 번. 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트가 한 묶음이에요. 지금은 견본이고 계속 늘려요.', 'One grammar point, one lesson: homework with answers, class slides, speaking cards and a word test. These are the first samples; more are coming.')}</p></div>
-<h2 id="kits">${T('문법', 'Grammar')} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.t === 'kit').length}</small></h2>
-<ul class="lk-list">${L.filter((x) => x.t === 'kit').map(row).join('')}</ul>
-<h2 id="tests">${T('갈래 시험지', 'Unit tests')} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.t === 'test').length}</small></h2>
-<ul class="lk-list">${L.filter((x) => x.t === 'test').map(row).join('')}</ul>
-<p style="margin-top:24px"><a href="/worksheets/">${T('← 학습지 모음', '← All worksheets')}</a></p>
+hkTop({ h1: T('레슨 키트', 'Lesson kits'), n: L.length, lead: T('문법 하나로 수업 한 번이에요. 숙제지 · 수업 화면 · 말하기 카드 · 단어 테스트가 한 묶음이라 준비할 것이 없어요. 계속 늘리고 있어요.', 'One grammar point, one lesson. Homework, class slides, speaking cards and a word test come together, so there is nothing to prepare. More are on the way.'),
+  btns: [[L.find((x) => x.t === 'kit').u, T('견본 키트 열기', 'Open a sample kit'), 1], [`${L.find((x) => x.t === 'kit').u}class/`, T('수업 화면 보기', 'See the class slides')]], fig: `<div class="hk-pp"><i class="wide"><img src="/assets/sheets/kit-${kits[0].id}-class.jpg" alt="" width="500" height="281"></i></div>`,
+  nums: [[4, T('자료 (키트 하나에)', 'materials in each kit')], ['A4', T('숙제지 · 카드 · 테스트 인쇄', 'homework, cards and test to print')], [T('전체 화면', 'Full screen'), T('화면 공유용 수업 슬라이드', 'slides for screen sharing')], [T('무료', 'Free'), T('선생님 누구나', 'for every teacher')]] }) +
+`<div id="kits">${L.filter((x) => x.t === 'kit').map((x) => hkH(esc(x.ko), `${esc(x.en)} · ${T(esc(LV[x.l][0]), esc(LV[x.l][1]))}`, `<a href="${x.u}">${T('키트 열기 →', 'Open the kit →')}</a>`) + hkPapers([
+    { u: x.u, img: `kit-${x.id}-hw`, b: T('숙제지', 'Homework'), s: T('문법 정리와 연습, 정답 따로', 'Grammar summary and practice, answers separate') },
+    { u: `${x.u}class/`, img: `kit-${x.id}-class`, b: T('수업 화면', 'Class slides'), s: T('방향키로 넘기고 스페이스로 정답', 'Arrow keys to move, space for answers') },
+    { u: x.u, img: `kit-${x.id}-cards`, b: T('말하기 카드', 'Speaking cards'), s: T('질문 카드와 역할극', 'Questions and role-play') },
+    { u: x.u, img: `kit-${x.id}-words`, b: T('단어 테스트', 'Word test'), s: T('수업 처음 5분에', 'For the first five minutes') }])).join('')}</div>
+${hkH(T('갈래 시험지', 'Unit tests'), T('한 갈래를 마친 뒤 20문항', '20 questions after each unit'), `<a href="/tests/">${T('시험지 모두 보기 →', 'All tests →')}</a>`, 'tests')}
+${hkPapers(L.filter((x) => x.t === 'test').map((x) => ({ u: x.u, img: `kit-${x.id}`, b: T(esc(x.ko), esc(x.en)), s: T('고르기 15 · 문장 쓰기 5', '15 multiple choice, 5 writing'), e: T(esc(LV[x.l][0]), esc(LV[x.l][1])) })))}
+${hkH(T('수업 한 번, 이렇게 써요', 'One lesson with a kit'))}
+${hkSteps([[T('단어 테스트', 'Word test'), T('지난 수업 낱말을 짧게 확인해요.', 'A quick check of last lesson’s words.')], [T('수업 화면', 'Class slides'), T('화면을 공유하고 뜻 · 꼴 · 예문을 한 장씩 봐요.', 'Share your screen and go through meaning, form and examples.')], [T('말하기 카드', 'Speaking cards'), T('배운 문법으로 서로 묻고 답해요.', 'Ask and answer with the new grammar.')], [T('숙제지', 'Homework'), T('PDF 로 보내고 다음 수업에 정답지로 맞춰요.', 'Send the PDF and check it with the answer key next time.')]])}
 ` + pageEnd;
 }
 
@@ -498,7 +487,7 @@ if (PDF) {
   const doc = (body, css) => `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><style>${FACE}</style><style>${css}</style></head><body>${body}</body></html>`;
   const name = (no, title, kind, ext = 'pdf') => `에브리코리안즈_레슨키트_${no}_${title}_${kind}${o.student ? `_${o.student.replace(/\s+/g, '')}` : ''}_v${VER}_${day}.${ext}`;
   const made = [];
-  async function toPdf(html, file, css = PAPER_CSS) {
+  async function toPdf(html, file, css = PAPER_BASE + PAPER_CSS) {
     const pg = await browser.newPage();
     cur = doc(html, css); await pg.goto(base + '__lk.html', { waitUntil: 'networkidle' }); await pg.evaluate(() => document.fonts.ready);
     await pg.emulateMedia({ media: 'print' });

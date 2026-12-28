@@ -15,7 +15,7 @@ await Promise.all([['ko', 'ko-KR', 1280], ['en', 'en-US', 1280], ['ko', 'ko-KR',
       over: document.documentElement.scrollWidth - innerWidth, lb: (document.querySelector('.sh-lb') || document.getElementById('langBtn')).innerText }));
     const at = `${l} ${width} ${p.url().replace(O, '')}`, t = v.nav.replace(/\s+/g, ' ').trim();
     if (width > 900 && !t.startsWith(WANT[want])) fail(at, '메뉴', t); if (v.lb.trim() !== want.toUpperCase()) fail(at, '말 단추', v.lb); if (v.over > 0) fail(at, '가로 넘침', v.over);
-    if (/\/(shop|worksheets)\/$/.test(p.url()) && v.h !== H1[want][p.url().includes('/shop/') ? 0 : 1]) fail(at, '제목', v.h);
+    if (/\/(shop|worksheets)\/$/.test(p.url()) && v.h.replace(/\s*\d+$/, '') !== H1[want][p.url().includes('/shop/') ? 0 : 1]) fail(at, '제목', v.h);
     if (dark !== undefined && (parseInt(v.bg.match(/\d+/)[0], 10) < 90) !== dark) fail(at, '밝기', v.bg); };
   const go = async (u) => { await p.goto('about:blank'); await p.goto(O + u, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(700); };
   for (const u of ['/', '/#learn/topik', '/#words', '/shop/', '/worksheets/', '/dictionary/', '/blog/', '/about.html', '/#words']) { await go(u); await nav(l, false); }   // 아무것도 안 고른 사람

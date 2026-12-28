@@ -103,6 +103,7 @@
   | `difficulty.js`(TOPIK 문항 난이도 1·2·3 — 안티가 매긴 값) | `docs/difficulty/<묶음>.json`(안티 · Claude 검토, 지시 `docs/antigravity/antigravity-difficulty-task.md`, 검사 `node tools/difficulty-list.mjs <묶음> --check`) → `node tools/build-difficulty.mjs` |
   | `bonus/`(책 QR 보너스 연습 — 단원마다 낱말 카드 · 퀴즈 · 빈칸 쪽, 책 QR 이 여는 곳) | `docs/bonus/<책 id>.json`(안티 · Claude 검토, 지시 `docs/antigravity/antigravity-bonus-task.md`, 검사 `check-bonus`) → `node tools/build-bonus.mjs` |
   | `assets/travel/korean-travel-pocket-guide-*.pdf`(여행 포켓 가이드 A4 PDF — 상황 7개 각각 + 전체 한 번에, 보통 · 3단계 비교) | `travel-data.js` · `travel-guide.html` → `node tools/build-travel-pdf.mjs` |
+  | `assets/sheets/*.jpg`(학습지 · 시험지 · 레슨 키트의 실제 종이 그림 — 목록 쪽 카드) | 만든 쪽을 그대로 찍는다 → `node tools/build-sheet-thumbs.mjs [이름]`(새 학습지 · 시험지를 만들면 한 번) |
   | `podcast-episodes.json`(팟캐스트 올리기 쪽 에피소드 목록) | `docs/podcast/ep*.md`(대본) → `node tools/build-podcast.mjs` |
   | `ox-questions.js`(OX 퀴즈 `/ox/` 문항 — 일곱 갈래) | `vocab-topik1.js` · `grammar-pairs.js` · `expressions.js` + 숫자 · 높임말 규칙 → `node tools/build-ox.mjs` |
   | `vocab-topik1.js` · `vocab-topik2.js` · `vocab-topik2-ex/`(TOPIK II 예문 조각, 500개씩) | `vocab/data/topik1.json` · `topik2.json`(B급 이상만) → `node tools/build-vocab.mjs` |
@@ -113,6 +114,8 @@
 - **리팩터링:** 코드를 옮기거나 지우는 일은 `docs/plans/web-refactor.md` 의 단계대로 한 번에 하나, 전 · 후로 `node tools/smoke.mjs`(주요 화면 오류 0) 를 돌린다.
 - **디자인 약속 — 「선생님의 워크북」**(운영자 2026-10-28 「AI 티가 강하다 · 우리 스타일로」): 종이 느낌 바탕 · 검정 잉크 글자 · 주황은 포인트 한 곳만 · 얇은 줄 · 작은 모서리(5·8·10·12px 네 값). **하지 않는 것**: 이모지를 아이콘으로 쓰기, 큰 그림자 · 그라데이션 배경 · 알약 모양 · 기울인 카드, 가운데 정렬 큰 제목 + 같은 크기 카드 3칸 격자, 「NEW」 알약 남발. 대신 번호 붙은 차례 목록 · 표 · 왼쪽 정렬 글 · 책 속 실제 쪽 그림. 글은 줄표(—)와 「A, B, C」 세 개 나열, 「smarter · seamless · journey」 같은 광고체를 피하고 선생님 말투로 구체적으로.
 - **책 쪽수는 모두 오른쪽 아래로**(운영자 2026-11-03 「왼쪽 오른쪽 정신이 없어 · 다음에 만들 때는 무조건 오른쪽으로 통일」): `tools/build-book.mjs` 의 왼쪽 쪽도 쪽 번호를 오른쪽 아래에 둔다. 새 책 틀 · 쪽 스타일을 만들 때도 왼쪽 아래에 쪽 번호를 두지 않는다.
+- **목록 쪽 부품은 한 벌**(운영자 2026-12-28 「완벽하게 통일」): 목록 · 소개 쪽을 새로 만들거나 고칠 때 `hub.css` 의 `hk-*` 와 `tools/lib/hub-kit.mjs` 함수로 그린다 — 쪽마다 새 카드 · 단추 모양을 만들지 않는다.
+- **종이(학습지 · 시험지 · 레슨 키트)와 블로그 표지도 한 벌**(운영자 2026-12-28): 종이는 `paper.css` 의 `.pp`(머리줄 · 제목 · 번호 붙은 칸 제목 · 얇은 줄), 쪽 머리는 `hub-kit.mjs` 의 `hkDoc`. 블로그 표지는 `tools/lib/blog-covers.mjs` — 새 글을 쓰면 표지 말을 한 줄 더한다. 글꼴은 Pretendard 하나.
 - **화면 확인:** 화면을 바꾸면 폭 390px(폰)과 1280px(PC)에서 가로 스크롤 · JS 오류가 없는지 본다.
 
 ## 5. 어디를 보나 (2026-10-10 운영자 「작업 구조 향상」 — 문서 3층)

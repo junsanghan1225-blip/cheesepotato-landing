@@ -39,8 +39,8 @@ export const BEGINNER_STAGE1_COURSES = [
 {
   id: 'bg-05',
   emoji: '🙋',
-  title: 'Am, Is, Are: 이에요 / 예요',
-  tagline: 'Say who you are and what something is.',
+  title: { ko: '소개하기: 이에요 / 예요', en: 'Am, Is, Are: 이에요 / 예요' },
+  tagline: { ko: '내가 누구인지, 이것이 무엇인지 말해요.', en: 'Say who you are and what something is.' },
   blurb: 'Korean has no separate word for “is”. You glue an ending onto the noun. Learn which ending goes where and you can already introduce yourself, name things, and say what something is not.',
   level: 'Beginner',
   needs: 'first-words',
@@ -48,7 +48,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-05-01',
-    title: 'Lesson 1. 저는 학생이에요',
+    title: { ko: '1강. 저는 학생이에요', en: 'Lesson 1. 저는 학생이에요' },
     minutes: 6,
     blocks: [
       { t:'text', md:'English needs a separate word: *I **am** a student*. Korean does not. The ending goes **onto the noun itself**.\n\n저는 학생**이에요**. / I am a student.' },
@@ -117,7 +117,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-05-02',
-    title: 'Lesson 2. 학생이 아니에요',
+    title: { ko: '2강. 학생이 아니에요', en: 'Lesson 2. 학생이 아니에요' },
     minutes: 6,
     blocks: [
       { t:'text', md:'To say something is **not** so, you do not negate 이에요. You swap in a different word entirely: **아니에요**.\n\n저는 학생이 **아니에요**. / I am not a student.' },
@@ -216,8 +216,8 @@ export const BEGINNER_STAGE1_COURSES = [
 {
   id: 'bg-06',
   emoji: '📍',
-  title: 'There Is, There Isn’t: 있어요 / 없어요',
-  tagline: 'Say what exists, what you have, and where it all is.',
+  title: { ko: '있고 없음: 있어요 / 없어요', en: 'There Is, There Isn’t: 있어요 / 없어요' },
+  tagline: { ko: '무엇이 있는지, 어디에 있는지 말해요.', en: 'Say what exists, what you have, and where it all is.' },
   blurb: 'Two words carry an enormous amount of everyday Korean: 있어요 and 없어요. They cover *there is*, *I have*, and *is located*. Along the way you meet 에 and 에서, the pair that English speakers get wrong the longest.',
   level: 'Beginner',
   needs: 'bg-05',
@@ -225,7 +225,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-06-01',
-    title: 'Lesson 1. 있어요 / 없어요',
+    title: { ko: '1강. 있어요 / 없어요', en: 'Lesson 1. 있어요 / 없어요' },
     minutes: 6,
     blocks: [
       { t:'text', md:'**있어요** = it exists / there is / I have.\n**없어요** = it does not exist / there is none / I don’t have.\n\nOne pair of words, three English translations. Korean does not separate *having* from *existing*.' },
@@ -281,7 +281,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-06-02',
-    title: 'Lesson 2. 에 or 에서? Look at the verb',
+    title: { ko: '2강. 에일까 에서일까? 동사를 보세요', en: 'Lesson 2. 에 or 에서? Look at the verb' },
     minutes: 7,
     blocks: [
       { t:'text', md:'English uses *at* for both of these:\n\nI am **at** home.  ·  I study **at** home.\n\nKorean does not. It uses **에** for the first and **에서** for the second, and the choice is decided by **the verb**, not by the place.' },
@@ -343,7 +343,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-06-03',
-    title: 'Lesson 3. 에 for time',
+    title: { ko: '3강. 시간에 붙는 에', en: 'Lesson 3. 에 for time' },
     minutes: 5,
     blocks: [
       { t:'text', md:'The same **에** also marks **when** something happens.\n\n세 시**에** 만나요. / Let’s meet at three.\n월요일**에** 가요. / I go on Monday.' },
@@ -419,8 +419,8 @@ export const BEGINNER_STAGE1_COURSES = [
 {
   id: 'bg-07',
   emoji: '🎵',
-  title: '하다 Verbs, and One Ending for Three Jobs',
-  tagline: 'The biggest verb family, and why 해요 is a statement, a question and an invitation.',
+  title: { ko: '하다 동사와 해요의 세 가지 쓰임', en: '하다 Verbs, and One Ending for Three Jobs' },
+  tagline: { ko: '가장 많이 쓰는 동사 묶음. 해요 하나로 말하고, 묻고, 권해요.', en: 'The biggest verb family, and why 해요 is a statement, a question and an invitation.' },
   blurb: 'Hundreds of Korean verbs are just a noun plus 하다, so learning one pattern unlocks all of them at once. Then comes the discovery that surprises everyone: the same 해요 does three different jobs, and only your voice tells them apart.',
   level: 'Beginner',
   needs: 'bg-d-01',
@@ -428,7 +428,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-07-01',
-    title: 'Lesson 1. 공부하다 → 공부해요',
+    title: { ko: '1강. 공부하다 → 공부해요', en: 'Lesson 1. 공부하다 → 공부해요' },
     minutes: 6,
     blocks: [
       { t:'text', md:'You already know 하다 → **해요**. The payoff is bigger than one verb: **a huge share of Korean verbs are just a noun with 하다 stuck on the end.**' },
@@ -490,7 +490,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-07-02',
-    title: 'Lesson 2. One form, three meanings',
+    title: { ko: '2강. 꼴 하나, 뜻 세 가지', en: 'Lesson 2. One form, three meanings' },
     minutes: 6,
     blocks: [
       { t:'text', md:'Here is something English speakers find hard to believe at first.\n\n커피 마셔요.\n\nThat one sentence can mean **three different things**, and nothing in the writing tells you which. Only the voice does.' },
@@ -587,8 +587,8 @@ export const BEGINNER_STAGE1_COURSES = [
 {
   id: 'bg-08',
   emoji: '🏷️',
-  title: 'Two Tags: 을/를 and 은/는',
-  tagline: 'Mark what you act on, and what you are talking about.',
+  title: { ko: '조사 두 가지: 을/를과 은/는', en: 'Two Tags: 을/를 and 은/는' },
+  tagline: { ko: '동작을 받는 것과 말하려는 것을 표시해요.', en: 'Mark what you act on, and what you are talking about.' },
   blurb: 'Korean word order can move around because little tags say what each noun is doing. Two of them get you through most sentences: 을/를 for the thing you act on, and 은/는 for the thing you are talking about.',
   level: 'Beginner',
   needs: 'bg-07',
@@ -596,7 +596,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-08-01',
-    title: 'Lesson 1. 을 / 를: the thing you act on',
+    title: { ko: '1강. 을 / 를: 동작을 받는 것', en: 'Lesson 1. 을 / 를: the thing you act on' },
     minutes: 6,
     blocks: [
       { t:'text', md:'When a verb acts **on** something, that something gets tagged with **을** or **를**.\n\n커피**를** 마셔요. / I drink coffee.\n밥**을** 먹어요. / I eat rice.' },
@@ -658,7 +658,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-08-02',
-    title: 'Lesson 2. 은 / 는: what you are talking about',
+    title: { ko: '2강. 은 / 는: 지금 말하려는 것', en: 'Lesson 2. 은 / 는: what you are talking about' },
     minutes: 6,
     blocks: [
       { t:'text', md:'You have been using this since your first sentence:\n\n**저는** 학생이에요.\n\n**은/는** puts a noun up front and says: *this is what I am talking about.* English often reaches for “as for…”.\n\n저**는** 커피를 마셔요. / **As for me**, I drink coffee.' },
@@ -752,8 +752,8 @@ export const BEGINNER_STAGE1_COURSES = [
 {
   id: 'bg-09',
   emoji: '🚫',
-  title: 'Saying No: 안 and 못',
-  tagline: 'Don’t, and can’t. Korean keeps them apart.',
+  title: { ko: '부정하기: 안과 못', en: 'Saying No: 안 and 못' },
+  tagline: { ko: '안 하는 것과 못 하는 것은 달라요.', en: 'Don’t, and can’t. Korean keeps them apart.' },
   blurb: 'English says “I don’t” for both choosing not to and being unable to. Korean does not. 안 is about will, 못 is about ability, and picking the wrong one changes what you are telling people about yourself.',
   level: 'Beginner',
   needs: 'bg-08',
@@ -761,7 +761,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-09-01',
-    title: 'Lesson 1. 안: I don’t',
+    title: { ko: '1강. 안: 하지 않아요', en: 'Lesson 1. 안: I don’t' },
     minutes: 5,
     blocks: [
       { t:'text', md:'Put **안** directly in front of the verb.\n\n저는 커피를 **안** 마셔요. / I don’t drink coffee.' },
@@ -814,7 +814,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-09-02',
-    title: 'Lesson 2. 못: I can’t',
+    title: { ko: '2강. 못: 할 수 없어요', en: 'Lesson 2. 못: I can’t' },
     minutes: 5,
     blocks: [
       { t:'text', md:'**못** goes in the same slot as 안, but means something different: **I am unable to.**\n\n저는 수영을 **못** 해요. / I can’t swim.\n\nNot a choice. A limit, no skill, no time, no permission, something in the way.' },
@@ -867,7 +867,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-09-03',
-    title: 'Lesson 3. 안 or 못: will, or ability',
+    title: { ko: '3강. 안과 못: 마음인가 능력인가', en: 'Lesson 3. 안 or 못: will, or ability' },
     minutes: 6,
     blocks: [
       { t:'text', md:'Now put them side by side. Same sentence, one word different, and you have said two very different things about yourself.\n\n술을 **안** 마셔요. / I don’t drink. *(my choice)*\n술을 **못** 마셔요. / I can’t drink. *(my body won’t let me)*' },
@@ -946,8 +946,8 @@ export const BEGINNER_STAGE1_COURSES = [
 {
   id: 'bg-irr-01',
   emoji: '🔀',
-  title: 'Verbs That Change Shape ①',
-  tagline: 'ㅡ and ㅂ: the two you meet in your first month.',
+  title: { ko: '모양이 바뀌는 동사 ①', en: 'Verbs That Change Shape ①' },
+  tagline: { ko: '첫 달에 만나는 ㅡ와 ㅂ.', en: 'ㅡ and ㅂ: the two you meet in your first month.' },
   blurb: 'Most textbooks park irregular verbs at the very end. That is too late: 아프다, 바쁘다, 덥다 and 맵다 are first-month words, and you will need them the week after you learn -아/어요. Here are the two patterns that cover them.',
   level: 'Beginner',
   needs: 'bg-d-01',
@@ -955,7 +955,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-irr-01-01',
-    title: 'Lesson 1. ㅡ drops out',
+    title: { ko: '1강. ㅡ가 없어져요', en: 'Lesson 1. ㅡ drops out' },
     minutes: 6,
     blocks: [
       { t:'text', md:'Some stems end in **ㅡ**, a vowel so weak it simply gets out of the way.\n\n아프다 → 아프 + 아요 → **아파요**\n\nThe ㅡ vanishes, and the ending attaches to what is left.' },
@@ -1019,7 +1019,7 @@ export const BEGINNER_STAGE1_COURSES = [
 
   {
     id: 'bg-irr-01-02',
-    title: 'Lesson 2. ㅂ turns into 우',
+    title: { ko: '2강. ㅂ이 우로 바뀌어요', en: 'Lesson 2. ㅂ turns into 우' },
     minutes: 6,
     blocks: [
       { t:'text', md:'A batch of adjectives end in **ㅂ**. Before a vowel ending, that ㅂ becomes **우**.\n\n덥다 → 더 + **우** + 어요 → **더워요**\n\nThese are weather-and-taste words, which is exactly what beginners talk about.' },

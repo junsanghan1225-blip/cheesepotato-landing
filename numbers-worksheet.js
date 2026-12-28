@@ -2,6 +2,9 @@
    인쇄는 브라우저 인쇄(PDF 로 저장). 「정답지」를 누르면 정답 쪽만 인쇄한다. CSP 때문에 인라인 스크립트 대신 이 파일. */
 (function () {
   const body = document.body;
+  /* 종이 머리의 날짜 칸 — 인쇄하는 날 날짜(시험지 · 레슨 키트와 같이) */
+  const stampDate = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); document.querySelectorAll('.lk-date').forEach((e) => { e.textContent = `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`; }); };
+  stampDate(); addEventListener('beforeprint', stampDate);
   /* 파일 이름(운영자 2026-10-15 「받을 때 깔끔하게 · 정렬해서」): Cheesepotato_<단계>_<제목>_<Worksheet | Answers>
      학습지 쪽의 <meta name="ws-file"> 에서 앞부분을 읽는다. .docx 도, 「PDF 로 저장」의 기본 이름(= 문서 제목)도 같은 이름으로. */
   const fileBase = () => document.querySelector('meta[name="ws-file"]')?.content || (location.pathname.replace(/\/+$/, '').split('/').pop() || 'worksheet').replace(/\.html$/, '');
@@ -26,7 +29,7 @@
     Object.assign(btn.style, { marginTop: '8px', padding: '7px 12px', border: '1px solid #2a2218', borderRadius: '6px', background: '#fff', font: 'inherit', cursor: 'pointer' });
     btn.addEventListener('click', () => { try { navigator.clipboard.writeText(location.href).then(() => { btn.textContent = 'Copied · 복사했어요'; }); } catch (e) { btn.textContent = location.href; } });
     box.append(en, ko, btn);
-    const bar = document.querySelector('.nw-bar') || document.querySelector('.ws-bar') || document.body.firstElementChild;
+    const bar = document.querySelector('.hk-doc') || document.body.firstElementChild;
     (bar && bar.parentNode ? bar.parentNode : document.body).insertBefore(box, bar ? bar.nextSibling : document.body.firstChild);
   };
   const printAs = (kind) => { inAppNote('print'); trk('worksheet_action', { what: kind === 'Answers' ? 'answer_print' : 'print', worksheet: fileBase(), in_app: inApp ? 1 : 0 }); document.title = fname(kind); window.print(); };
@@ -81,6 +84,8 @@
     return `<w:tbl><w:tblPr><w:tblW w:w="10200" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${'<w:gridCol w:w="' + w + '"/>'.repeat(n)}</w:tblGrid>` +
       rows.map((r, ri) => `<w:tr>${[...r.cells].map((c) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${ri === 0 && !t.classList.contains('ws-w') ? '<w:shd w:val="clear" w:color="auto" w:fill="EFE7DA"/>' : ''}</w:tcPr>${para(txt(c), { sz: 18, b: (ri === 0 && !t.classList.contains('ws-w')) || c.classList.contains('k'), after: 20 })}</w:tc>`).join('')}</w:tr>`).join('') + '</w:tbl>' + para('', { after: 60 });
   };
+  /* 칸 제목 — 번호 · 한국어 · 작은 영어를 「1. 제목 · English」 한 줄로 */
+  const hd = (c) => { const n = c.querySelector('.no'), e = c.querySelector('small'), k = c.cloneNode(true); k.querySelectorAll('.no,small').forEach((x) => x.remove()); return (n ? n.textContent + '. ' : '') + txt(k) + (e ? ' · ' + txt(e) : ''); };
   function body1(paper, brk) {
     let out = '', first = true;
     const P = (t, o = {}) => { out += para(t, { ...o, brk: first && brk }); first = false; };
@@ -89,8 +94,9 @@
         const k = c.classList;
         if (c.matches('table')) { out += tbl(c); first = false; }
         else if (k.contains('nw-tw')) walk(c);
-        else if (k.contains('nw-h') || c.matches('h1')) P(txt(c), { sz: 32, b: 1, after: 60 });
-        else if (c.matches('h2')) P(txt(c), { sz: 22, b: 1, before: 180, after: 80 });
+        else if (k.contains('nw-h') || c.matches('h1')) P(hd(c), { sz: 32, b: 1, after: 60 });
+        else if (k.contains('lk-lead')) { const e = c.querySelector('small'), m = c.cloneNode(true); m.querySelector('small')?.remove(); P(txt(m), { sz: 22, after: 20 }); if (e) P(txt(e), { sz: 17, color: '777777', after: 80 }); }
+        else if (c.matches('h2')) P(hd(c), { sz: 22, b: 1, before: 180, after: 80 });
         else if (k.contains('ws-kicker')) P(txt(c), { sz: 18, b: 1, color: '666666', before: 120, after: 40 });
         else if (k.contains('ws-top')) P([...c.children].map(txt).join('        '), { sz: 18, color: '555555', after: 120 });
         else if (k.contains('ws-wl')) { out += wline(); first = false; }
@@ -101,7 +107,7 @@
           if (sm) P(txt(sm), { sz: 17, color: '777777', after: 80 });
           const nl = li.querySelectorAll('.ws-wl').length; if (nl) { out += wline(nl); first = false; }
         });
-        else if (k.contains('nw-h3')) P(txt(c), { sz: 22, b: 1, before: 180, after: 80 });
+        else if (k.contains('nw-h3')) P(hd(c), { sz: 22, b: 1, before: 180, after: 80 });
         else if (k.contains('nw-g')) P(txt(c), { sz: 20, b: 1, before: 100, after: 40 });
         else if (k.contains('nw-top')) P([...c.children].map(txt).join('        '), { sz: 18, color: '555555', after: 120 });
         else if (k.contains('nw-foot')) P(txt(c), { sz: 16, color: '888888', jc: 'center', before: 200 });
