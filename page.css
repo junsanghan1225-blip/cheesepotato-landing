@@ -38,6 +38,7 @@ main.wide > p, main.wide > .lead { max-width:720px; }
 main.read, main.sheet { max-width:1200px; padding-left:40px; padding-right:40px; }
 main.read > * { max-width:720px; }
 main.sheet > * { max-width:900px; }
+.nw-t { min-width:0; } .nw-t th, .nw-t td { white-space:normal; word-break:keep-all; overflow-wrap:anywhere; }   /* 학습지 표가 종이 밖으로 잘리지 않게 */
 main.sheet > h1 + p { max-width:720px; }
 @media (max-width:600px) { main.wide, main.read, main.sheet { padding-left:20px; padding-right:20px; } }
 

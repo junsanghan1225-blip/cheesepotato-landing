@@ -94,7 +94,7 @@ ${siteFooterBlock({ mode: 'en' })}
 </html>
 `;
 // 폰에서 표가 옆으로 밀릴 때 키보드로도 스크롤하게(주간 점검 #701)
-const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-label="${esc(s.title?.en || s.cols.join(' · '))}"><table class="nw-t${s.cols.length === 4 ? ' nw-c' : ''}"><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>` +
+const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-label="${esc(s.title?.en || s.cols.join(' · '))}"><table class="nw-t"><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>` +
   s.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i === 0 ? 'k' : 'l'}">${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></div>\n';
 function sheetPage(w) {
   const ad = bookAd(w);
@@ -215,7 +215,7 @@ function hubPage() {
 ${all.map((x) => `<a class="wl-card" data-lv="${x.lv}" href="${x.u}"><b>${T(esc(x.ko), esc(x.en))}</b><em>${T(esc(x.en), esc(x.ko))}</em><span>${lvT(LVN[x.lv] || x.lv)}</span></a>`).join('\n')}
 </div></div>`;
   const side = `<aside class="wl-side">
-<div class="wl-box"><h3>${ic('print')}${T('인쇄하는 법', 'How to print')}</h3><ol><li>${T('학습지를 열고 <b>Print / PDF</b> 를 눌러요.', 'Open a worksheet and press <b>Print / PDF</b>.')}</li><li>${T('정답지는 <b>Answer key</b> 에서 따로 뽑아요.', 'Print the answers from <b>Answer key</b>.')}</li><li>${T('Word 로 받아 고쳐 써도 돼요.', 'You can also download Word and edit it.')}</li></ol></div>
+<div class="wl-box"><h3>${ic('print')}${T('인쇄하는 법', 'How to print')}</h3><ol><li>${T('학습지를 열고 <b>인쇄 · PDF</b> 를 눌러요.', 'Open a worksheet and press <b>Print / PDF</b>.')}</li><li>${T('정답지는 <b>정답지</b> 에서 따로 뽑아요.', 'Print the answers from <b>Answer key</b>.')}</li><li>${T('Word 로 받아 고쳐 써도 돼요.', 'You can also download Word and edit it.')}</li></ol></div>
 <div class="wl-box"><h3>${ic('teach')}${T('선생님께', 'For teachers')}</h3><p>${T('없는 주제가 있으면 알려 주세요. 새 학습지를 계속 더하고 있어요.', 'Missing a topic? Tell us. We keep adding new worksheets.')}</p><a class="wl-ln" href="/for-teachers.html">${T('교사용 무료 수업 도구 →', 'Free teaching tools →')}</a></div>
 </aside>`;
   const WL2_CSS = `<style>

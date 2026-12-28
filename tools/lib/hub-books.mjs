@@ -10,7 +10,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SHOP = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/shop.json'), 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export const HUB_BOOKS_CSS = '.hb{margin:18px 0 22px;padding:14px 16px;border:1px solid var(--line,#e2d9c8);border-radius:8px;background:var(--card,#fff)}' +
+export const HUB_BOOKS_CSS = '.hb{margin:18px 0 22px;padding:14px 16px;border:1px solid var(--line,#e2d9c8);border-radius:8px;background:var(--card,var(--surface,#fff))}' +
   '.hb h2{margin:0 0 4px!important;font-size:15px!important;border:0!important;padding:0!important}.hb p{margin:0 0 10px;font-size:13.5px;color:var(--dim,#6b5d4f);line-height:1.5}' +
   '.hb-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}' +
   '.hb-b{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line,#e2d9c8);border-radius:5px;color:inherit;text-decoration:none}.hb-b:hover{border-color:var(--ink,#1c1915)}' +
