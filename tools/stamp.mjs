@@ -26,6 +26,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /* 자국을 찍을 파일. 브라우저가 주소로 받아 가는 것만 넣는다. */
 const ASSETS = [
+  'hub.css',      /* 목록 쪽 부품 한 벌 — 앱 화면(길 · EPS · 코스)도 같이 쓴다. 만든 쪽은 hub-kit 이 내용 해시를 따로 찍는다 */
   'download.js',   /* 낱말 · 문법 내려받기 문(/download/) */
   'tw-list.js',    /* TOPIK 쓰기 쪽(/topik-writing/) 문항 고르기 — 번호 탭 · 찾기 · 정렬 */
   'bookflip.js',  /* 책 쪽 표지 → 미리보기 쪽 넘기기 */

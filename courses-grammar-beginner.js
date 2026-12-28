@@ -20,8 +20,8 @@ export const BEGINNER_GRAMMAR_COURSES = [
 {
   id: 'bg-04',
   emoji: '🏷️',
-  title: '초급 세밀: 이/가 와 은/는 가려 쓰기',
-  tagline: '새로 본 것에는 이/가, 주제와 대조에는 은/는',
+  title: { ko: '초급 세밀: 이/가 와 은/는 가려 쓰기', en: "Choosing Between 이/가 and 은/는" },
+  tagline: { ko: '새로 본 것에는 이/가, 주제와 대조에는 은/는', en: "이/가 for something new, 은/는 for topics and contrast." },
   blurb: '한국어를 꽤 하는 사람도 끝까지 헷갈리는 자리다. 규칙을 외우는 대신 "지금 새로 말하는 것인가, 이미 얘기하던 것인가" 를 묻는 연습을 한다.',
   level: 'Beginner',
   needs: 'bg-27',

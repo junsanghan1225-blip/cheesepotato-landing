@@ -400,7 +400,7 @@ function pointPage(cat, p, prev, next) {
   const app = `/#learn/sentence/${esc(p.id)}`;
   const factHtml = facts.length ? '<dl class="g-facts">' + facts.map(([k, v, e]) =>
     `<dt>${esc(k.split(' / ')[0].replace('형태', '꼴').replace('자주 함께 쓰는 말', '함께 쓰는 말'))}</dt><dd><p class="g-v${/주의/.test(k) ? ' g-c' : ''}">${esc(v)}</p>${e ? `<p class="g-e" lang="en">${esc(e)}</p>` : ''}</dd>`).join('') + '</dl>' : '';
-  const dlgHtml = dlg.length ? '<ul class="g-dlg">' + dlg.map(([w, t]) => `<li><b>${w === 'A' ? '치즈' : '감자'}</b><p class="dx-xs">${dxPlay(t)}<span class="ex">${esc(t)}</span></p></li>`).join('') + '</ul>' : '';
+  const dlgHtml = dlg.length ? '<ul class="g-dlg">' + dlg.map(([w, t]) => `<li><b>${w === 'A' ? TT('치즈', 'Cheese') : TT('감자', 'Potato')}</b><p class="dx-xs">${dxPlay(t)}<span class="ex">${esc(t)}</span></p></li>`).join('') + '</ul>' : '';
   /* 채우는 것(2026-12-28, Bunpro 문법 쪽 참고): 꼴 · 정보 칸을 맨 위에, 바꾸기 표, 옮김이 있는 예문, 바로 한 문제, TOPIK 문장, 같이 쓰는 낱말 — 모두 검토 끝난 자료 */
   let gre = null; try { gre = grammarMarkRe(p.name); } catch (e) { gre = null; }
   const mk = (t) => { if (!gre) return esc(t); const g = new RegExp(gre.source, gre.flags.replace('g', '')), m = g.exec(t); return m && m[0] ? `${esc(t.slice(0, m.index))}<mark>${esc(m[0])}</mark>${esc(t.slice(m.index + m[0].length))}` : esc(t); };
@@ -424,12 +424,12 @@ function pointPage(cat, p, prev, next) {
     `<nav class="dx-tabs" aria-label="바로가기">${tabs.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('')}</nav>`,
     dxRow('뜻 <small>Meaning</small>', `<p class="g-mean">${esc(p.desc)}</p>` + (addEn(p.desc, en?.desc) ? `<p class="g-en" lang="en">${esc(en.desc)}</p>` : ''), 'g-mean'),
     dxRow('꼴 · 주의 <small>Form</small>', factHtml, 'g-form'),
-    drillHtml ? dxRow('바꾸기 <small>Conjugation</small>', drillHtml, 'g-drl') : '',
+    drillHtml ? dxRow(TT('바꾸기', 'Conjugation'), drillHtml, 'g-drl') : '',
     dxRow('예문 <small>Examples</small>', lis([...exs.map((t) => [t, '']), ...(prac.length >= 16 ? prac.slice(10, 16) : prac.slice(-6))]), 'g-exs'),
     tryL.length ? `<div id="g-try" class="g-tryw">${hkTry(TT('무슨 뜻일까요?', 'What does it mean?'), tryL)}</div>` : '',
     pr.length ? dxRow('헷갈리는 문법 <small>Easily confused</small>', pr.map((x) => { const o = x.a === p.id ? x.b : x.a; return `<div class="g-pr"><b><a href="/sentence/${esc(o)}.html">${esc(x.title.ko)}</a></b><p>${TT(esc(x.gist.ko), esc(x.gist.en))}</p><ul>${x.diff.slice(0, 2).map((d) => `<li>${TT(esc(d.ko), esc(d.en))}</li>`).join('')}</ul></div>`; }).join(''), 'g-pair') : '',
     dxRow('대화 <small>Dialogue</small>', dlgHtml, 'g-dlg'),
-    tpk.length ? dxRow('TOPIK 문장 <small>TOPIK style</small>', lis(tpk) + `<p class="note">${TT('TOPIK 읽기 문체로 새로 쓴 문장이에요. 기출이 아니에요.', 'Newly written in the style of TOPIK reading. Not from past papers.')}</p>`, 'g-tpk') : '',
+    tpk.length ? dxRow(TT('TOPIK 문장', 'TOPIK style'), lis(tpk) + `<p class="note">${TT('TOPIK 읽기 문체로 새로 쓴 문장이에요. 기출이 아니에요.', 'Newly written in the style of TOPIK reading. Not from past papers.')}</p>`, 'g-tpk') : '',
     gw.length ? dxRow('같이 쓰는 낱말 <small>Words</small>', `<ul class="hk-cards two">${gw.map(([w, x, e, u]) => `<li><a class="hk-c" href="${esc(u || dictHref(w))}"><b>${esc(w)}</b><span lang="en">${esc(e)}</span><span class="x">${esc(x)}</span></a></li>`).join('')}</ul>`, 'g-wd') : '',
     (prev || next) ? '<div class="near">' +
       (prev ? `<a href="/sentence/${esc(prev.id)}.html"><b>← 앞 표현</b>${esc(prev.name)}</a>` : '<span></span>') +
@@ -541,9 +541,9 @@ function hubPage(cats, total) {
   }).filter(Boolean).join('\n');
 
   const body = [
-    '<nav class="crumb"><a href="/">치즈감자</a> › 문법 표현</nav>',
+    `<nav class="crumb"><a href="/">${TT('치즈감자', 'CheesePotato')}</a> › ${TT('문법 표현', 'Grammar')}</nav>`,
     /* 문법 목록은 한 · 영을 같이 보이는 예전 모양 그대로 둔다(운영자 2026-12-28 「문법 목록 전 상태 유지」) — page() 의 KEEP 도 같이 */
-    hkTop({ h1: `한국어 문법 표현 ${total}개`,
+    hkTop({ h1: TT(`한국어 문법 표현 ${total}개`, `${total} Korean grammar points`),
       lead: `초급부터 고급까지, 표현마다 뜻풀이 · 형태 · 주의할 점 · 예문과 대화문을 붙였습니다.<br><span lang="en">${total} Korean grammar points from beginner to advanced, each with meaning, form, examples and a short dialogue.</span>`,
       btns: [['/#learn/sentence', TT('예문 만들기', 'Build sentences'), 1], ['/compare/', TT('비슷한 문법 비교', 'Compare similar grammar')], ['/worksheet/', TT('인쇄용 학습지', 'Printable worksheets')]],
       fig: hkTry(TT('이 문장에 쓴 문법은?', 'Which grammar is used here?'), pairQs(GRAMMAR_PAIRS.slice(0, 12))) }),
@@ -3326,7 +3326,7 @@ const NB_CSS = [
   '.nb-pg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:14px 0;font-size:14px}.nb-pg a{color:var(--dim);text-decoration:none}.nb-pg a.on{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:4px}',
   '.nb-all{display:block;padding:12px 0;font-size:13.5px;color:var(--dim);text-decoration:none}.nb-all:hover{color:var(--ink)}',
   '.nb-cvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;margin:0 0 40px;padding:0;list-style:none}.nb-cvs li{margin:0;padding:0}.nb-cv{display:block;color:var(--ink);text-decoration:none}.nb-cv i{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-style:normal;box-sizing:border-box}.nb-cv i span{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere}.nb-cv i.c1{background:var(--tint)}.nb-cv i.c2{background:var(--ink-bg,#1B1512)}.nb-cv i.c2 span{color:#F2EAE0}.nb-cv i.c3{background:var(--soft)}.nb-cv:hover i{border-color:var(--ink)}',
-  '.nb-cv small{display:block;margin:10px 0 2px;font-size:13px;color:var(--dim)}.nb-cv b{display:block;font-size:16.5px;line-height:1.42;word-break:keep-all}.nb-cv:hover b{text-decoration:underline}.nb-cv p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}@media(max-width:1000px){.nb-cvs{grid-template-columns:1fr 1fr}}@media(max-width:600px){.nb-cvs{gap:22px 12px}.nb-cv i span{font-size:20px}.nb-cv b{font-size:15px}.nb-cv p{display:none}}',
+  '.nb-cv small{display:block;margin:10px 0 2px;font-size:13px;color:var(--dim)}.nb-cv b{display:block;font-size:16.5px;line-height:1.42;word-break:keep-all}.nb-cv:hover b{text-decoration:underline}.nb-cv p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}@media(max-width:900px){.nb-cvs{grid-template-columns:1fr 1fr}}@media(max-width:600px){.nb-cvs{gap:22px 12px}.nb-cv i span{font-size:20px}.nb-cv b{font-size:15px}.nb-cv p{display:none}}',
   '.nb-latest{margin-top:36px}.nb-latest>h2{font-size:13px;color:var(--dim);margin:0 0 4px}',
   '.nb-post{padding:22px 0;border-bottom:1px solid var(--line)}.nb-post .c{font-size:13px;color:var(--orange-deep,#AE4710);font-weight:700;text-decoration:none}',
   '.nb-post .t{display:block;margin:4px 0 6px;font-size:21px;font-weight:800;color:var(--ink);text-decoration:none;line-height:1.35}.nb-post .t:hover{text-decoration:underline}',
@@ -3437,6 +3437,7 @@ const nbWord = (p) => {
   if (g && g.length <= 26 && /[가-힣]/.test(g)) return g;
   const q = t.match(/(?:TOPIK[^—:]*?)?(5[1-4])(?:번|–|-|~|\b)(?:(5[1-4]))?/); if (q && /쓰기|Writing|TOPIK/.test(t)) return `쓰기 ${q[1]}${q[2] ? `~${q[2]}` : ''}번`;
   if (/TOPIK/.test(t)) { const k = [['듣기|Listening', '듣기'], ['읽기|Reading', '읽기'], ['쓰기|Writing', '쓰기'], ['단어|낱말|Vocab', '낱말'], ['문법|Grammar', '문법'], ['시험장|교실', '시험장']].find(([re]) => new RegExp(re, 'i').test(t)); return `TOPIK${k ? ` ${k[1]}` : ''}`; }
+  if (/예스24/.test(t)) return '책 고르기';
   const e = one(/-[^\s,—:]*[가-힣][^\s,—:]*/) || one(/[가-힣]{2,}(?: [가-힣]{1,4}(?=[ ,.!?]|$))?/); return e && e.length > 1 ? e : catOfPost(p).ko;
 };
 const nbCov = (p) => { const c = catOfPost(p); return `<li><a class="nb-cv" href="/blog/${esc(p.id)}.html"><i class="c${BLOG_CATS.indexOf(c)}" translate="no"><span>${esc(nbWord(p))}</span></i><small>${TT(esc(c.ko), esc(BI_WORDS[c.ko] || c.ko))} · ${ymd(p.date)}</small><b>${esc(p.title)}</b><p>${esc(clip(p.excerpt || '', 78))}</p></a></li>`; };
