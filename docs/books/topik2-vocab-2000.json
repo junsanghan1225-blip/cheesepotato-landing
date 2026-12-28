@@ -223,6 +223,7 @@
   }
  ],
  "noGuide": true,
+ "noArrow": true,
  "inline": {
   "tw-01": {
    "id": "tw-01",
@@ -494,7 +495,7 @@
        "to blink (an eye)",
        "nodding off",
        "to exhale",
-       "heavy drinking",
+       "to toss and turn",
        "to be smooth"
       ],
       "answer": [
@@ -1328,9 +1329,9 @@
        "꼬르륵"
       ],
       "options": [
-       "circulation",
+       "to pull up",
        "spinning (dizzily)",
-       "relieve oneself (urinate or defecate)",
+       "relieve oneself",
        "disappear",
        "be shut-eyed",
        "rumbling (stomach sound)"
@@ -1729,7 +1730,7 @@
        "to be vivid",
        "to rise up",
        "to be fragrant",
-       "weakening",
+       "rapid",
        "to be based on"
       ],
       "answer": [
@@ -2139,7 +2140,7 @@
       "options": [
        "completely",
        "excessive",
-       "considerable number",
+       "to be less",
        "to be abundant",
        "to be excessive",
        "to be intense"
@@ -2230,7 +2231,7 @@
        "a": "모조리"
       },
       {
-       "q": "one after another; in a row; in succession →",
+       "q": "one after another; in a row; in succession [줄○○] →",
        "a": "줄줄이"
       },
       {
@@ -3753,12 +3754,12 @@
        "농악"
       ],
       "options": [
-       "Dangun (legendary founding father of Gojoseon)",
+       "Dangun",
        "to be radiant",
        "simple",
        "to be crumpled",
        "to sag",
-       "nongak (traditional Korean farmers' music)"
+       "nongak"
       ],
       "answer": [
        "b",
@@ -4597,7 +4598,7 @@
       "options": [
        "thoroughly",
        "neatly",
-       "shine",
+       "all kinds of",
        "to limp",
        "chop",
        "twist"
@@ -5063,7 +5064,7 @@
        "a": "때우다"
       },
       {
-       "q": "rush out; leap out →",
+       "q": "rush out; leap out [뛰○○○○] →",
        "a": "뛰쳐나가다"
       }
      ]
@@ -5750,7 +5751,7 @@
       "options": [
        "urgent",
        "to approach",
-       "future",
+       "be rare",
        "now and then",
        "brief period",
        "entirely"
@@ -5859,7 +5860,7 @@
        "a": "겨를"
       },
       {
-       "q": "day by day; progressively; every day →",
+       "q": "day by day; progressively; every day [나○○] →",
        "a": "나날이"
       },
       {
@@ -6166,7 +6167,7 @@
        "뒤덮다"
       ],
       "options": [
-       "strong wind",
+       "stinging",
        "to be fierce",
        "be frozen",
        "frozen hard",
@@ -6564,7 +6565,7 @@
        "to be sensitive",
        "to be energetic",
        "pessimistic",
-       "spirit",
+       "valuable",
        "extreme"
       ],
       "answer": [
@@ -7508,7 +7509,7 @@
        "a": "감격"
       },
       {
-       "q": "emotional; passionate →",
+       "q": "emotional; passionate [감○○] →",
        "a": "감정적"
       }
      ]
@@ -7813,7 +7814,7 @@
        "to fear",
        "cheerful",
        "breathtaking",
-       "daydream",
+       "terrible",
        "stuffy"
       ],
       "answer": [
@@ -7832,11 +7833,6 @@
         "a": "걱정거리"
        },
        {
-        "q": "그 문제는 해결하기가 무척 까다로워 모두의 ___를 썩였다.",
-        "en": "That problem was so tricky to solve that it troubled everyone's head.",
-        "a": "골치"
-       },
-       {
         "q": "새 정책이 성공하려면 국민들의 폭넓은 ___가 필수적이다.",
         "en": "For the new policy to succeed, broad consensus among citizens is essential.",
         "a": "공감대"
@@ -7845,13 +7841,18 @@
         "q": "갑작스러운 지진으로 시민들은 극심한 ___에 휩싸였다.",
         "en": "Due to the sudden earthquake, citizens were enveloped in extreme terror.",
         "a": "공포감"
+       },
+       {
+        "q": "과학자들은 우주의 기원에 대한 오랜 ___을 풀기 위해 연구를 거듭했다.",
+        "en": "Scientists repeated research to solve long-held curiosity about cosmic origin.",
+        "a": "궁금증"
        }
       ],
       "bank": [
-       "공포감",
+       "궁금증",
        "걱정거리",
-       "골치",
-       "공감대"
+       "공감대",
+       "공포감"
       ]
      }
     },
@@ -8205,7 +8206,7 @@
       "options": [
        "to be tough",
        "to salt",
-       "counter for pizza and games",
+       "smack one's lips",
        "to repent",
        "proud",
        "to throb"
@@ -8629,7 +8630,7 @@
        "떫다"
       ],
       "options": [
-       "agricultural and livestock products",
+       "as well as",
        "to bring out",
        "to stimulate",
        "stimulating",
@@ -9138,7 +9139,7 @@
        "a": "소유자"
       },
       {
-       "q": "residential area; dwelling →",
+       "q": "residential area; dwelling [주○○] →",
        "a": "주거지"
       }
      ]
@@ -11903,7 +11904,7 @@
       "options": [
        "elegant",
        "generous",
-       "participant",
+       "cheerful",
        "to be awkward",
        "open-minded",
        "rash"
@@ -12319,7 +12320,7 @@
        "가부장적"
       ],
       "options": [
-       "person",
+       "generation after generation",
        "independent",
        "to stand out",
        "slow",
@@ -12709,19 +12710,19 @@
      },
      "match": {
       "words": [
-       "철학자",
        "건축가",
        "경영자",
        "교원",
-       "교직"
+       "교직",
+       "도우미"
       ],
       "options": [
-       "architect",
        "manager",
        "teacher",
        "teaching profession",
        "helper",
-       "philosopher"
+       "deterioration",
+       "architect"
       ],
       "answer": [
        "f",
@@ -12739,11 +12740,6 @@
         "a": "봉사자"
        },
        {
-        "q": "재난 현장에서 ___들이 온 힘을 다해 이재민을 도왔다.",
-        "en": "At the disaster site, volunteers helped victims with all their might.",
-        "a": "자원봉사자"
-       },
-       {
         "q": "학원 ___은 신학기 강의 계획을 직접 발표했다.",
         "en": "The academy director directly announced the new semester lecture plan.",
         "a": "원장"
@@ -12752,13 +12748,18 @@
         "q": "경기 침체와 물가 상승의 여파로 골목 상권 ___들의 시름이 깊어지고 있다.",
         "en": "Under the aftermath of recession and inflation, worries of alley business owners are deepening.",
         "a": "자영업자"
+       },
+       {
+        "q": "___들은 인간 존재의 근본적 의미와 가치를 끊임없이 탐구해 왔다.",
+        "en": "Great philosophers ceaselessly explored fundamental meanings and ethical values of human existence.",
+        "a": "철학자"
        }
       ],
       "bank": [
-       "자영업자",
+       "철학자",
        "봉사자",
-       "자원봉사자",
-       "원장"
+       "원장",
+       "자영업자"
       ]
      }
     },
@@ -16802,7 +16803,7 @@
       "options": [
        "original",
        "visual",
-       "fault",
+       "strongly",
        "to circulate",
        "to be obvious",
        "systematic"
@@ -17220,7 +17221,7 @@
        "차근차근"
       ],
       "options": [
-       "granting",
+       "concise",
        "decisive",
        "repeat a question",
        "inadvertently",
@@ -19693,7 +19694,7 @@
        "제조"
       ],
       "options": [
-       "processing",
+       "crop",
        "plan",
        "completion of construction",
        "construction industry",

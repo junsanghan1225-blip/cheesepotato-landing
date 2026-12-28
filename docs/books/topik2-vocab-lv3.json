@@ -223,6 +223,7 @@
   }
  ],
  "noGuide": true,
+ "noArrow": true,
  "inline": {
   "tx-01": {
    "id": "tx-01",
@@ -497,7 +498,7 @@
        "to be solid",
        "crawl",
        "pinch",
-       "side glance",
+       "to lie down",
        "to inhale"
       ],
       "answer": [
@@ -1359,7 +1360,7 @@
        "거뜬하다"
       ],
       "options": [
-       "rhinitis",
+       "uncomfortable",
        "fatal",
        "support",
        "out of breath",
@@ -1795,7 +1796,7 @@
        "to become hot",
        "feeling bloated",
        "to permeate",
-       "germ",
+       "to soar",
        "to fart"
       ],
       "answer": [
@@ -2229,7 +2230,7 @@
       "options": [
        "without a trace",
        "in the end",
-       "connection",
+       "get tangled",
        "come from",
        "circle",
        "pattingly"
@@ -3099,7 +3100,7 @@
        "complex",
        "holistic",
        "limit",
-       "large quantity",
+       "barely",
        "completely"
       ],
       "answer": [
@@ -3540,7 +3541,7 @@
       "options": [
        "in detail",
        "all of a sudden",
-       "extreme",
+       "largely",
        "wide-ranging",
        "ultimate",
        "firmly"
@@ -3968,7 +3969,7 @@
        "잘다"
       ],
       "options": [
-       "back side",
+       "to be faint",
        "almost",
        "toweringly",
        "spatial",
@@ -4403,7 +4404,7 @@
        "round",
        "being ethical",
        "to be crude",
-       "morality",
+       "to be sacred",
        "loose"
       ],
       "answer": [
@@ -6136,7 +6137,7 @@
       "options": [
        "for the first time in one's life",
        "once again",
-       "doing things simultaneously",
+       "to spout out",
        "just",
        "in a single breath",
        "distant"
@@ -7002,7 +7003,7 @@
        "harsh",
        "special",
        "bad",
-       "bearing",
+       "to prick up",
        "dependent"
       ],
       "answer": [
@@ -7444,7 +7445,7 @@
       "options": [
        "to cast out",
        "cold",
-       "violence",
+       "to covet",
        "wrong",
        "busy",
        "peek into"
@@ -7565,7 +7566,7 @@
        "a": "급급하다"
       },
       {
-       "q": "by all means; inevitably; at any cost →",
+       "q": "by all means; inevitably; at any cost [기○○] →",
        "a": "기어이"
       },
       {
@@ -7860,17 +7861,17 @@
       "words": [
        "단호하다",
        "덤벼들다",
-       "덤비다",
        "돌아다보다",
-       "통쾌하다"
+       "통쾌하다",
+       "홀가분하다"
       ],
       "options": [
-       "to feel relieved",
+       "to retain",
        "firm",
        "to pounce on",
-       "to rush at",
        "to look around",
-       "to be delightful"
+       "to be delightful",
+       "to feel relieved"
       ],
       "answer": [
        "b",
@@ -8305,7 +8306,7 @@
        "bitterish",
        "deeply moving",
        "pitiful",
-       "pang",
+       "to grate on",
        "to linger"
       ],
       "answer": [
@@ -8741,13 +8742,13 @@
        "공허하다",
        "그지없다",
        "기묘하다",
-       "기이하다",
-       "깃들다"
+       "깃들다",
+       "꺼림칙하다"
       ],
       "options": [
-       "bizarre",
        "dwell",
-       "bridle",
+       "uncomfortable",
+       "embarrassed",
        "empty",
        "limitless",
        "strange"
@@ -8773,21 +8774,21 @@
         "a": "곤욕"
        },
        {
-        "q": "정부는 청년 실업 문제를 해결하느라 ___를 앓았다.",
-        "en": "The government racked its brains trying to solve the youth unemployment problem.",
-        "a": "골머리"
-       },
-       {
         "q": "예술가는 작품을 통해 관객과 깊이 ___한다.",
         "en": "Artists communicate and empathize deeply with the audience through their works.",
         "a": "교감"
+       },
+       {
+        "q": "그는 관습이라는 무거운 ___를 과감히 벗어던졌다.",
+        "en": "He boldly cast off the heavy yoke of convention.",
+        "a": "굴레"
        }
       ],
       "bank": [
        "곤경",
        "곤욕",
-       "골머리",
-       "교감"
+       "교감",
+       "굴레"
       ]
      }
     },
@@ -9179,7 +9180,7 @@
        "곁들이다"
       ],
       "options": [
-       "fellow feeling",
+       "to boil up",
        "to get angry",
        "tearful",
        "calm",
@@ -9624,7 +9625,7 @@
        "besides",
        "to rip off",
        "neatly",
-       "egg yolk",
+       "spread",
        "profound"
       ],
       "answer": [
@@ -11342,7 +11343,7 @@
       "options": [
        "to raid",
        "floating gently",
-       "pollution-free",
+       "to hang down",
        "to emit",
        "artificial",
        "to melt down"
@@ -11768,15 +11769,15 @@
        "광활하다",
        "울창하다",
        "맺히다",
-       "무성하다"
+       "트다"
       ],
       "options": [
-       "valley",
+       "to rebel against",
        "geographical",
        "vast",
        "to be heavily forested",
        "to form",
-       "to be overgrown"
+       "be chapped"
       ],
       "answer": [
        "b",
@@ -12208,7 +12209,7 @@
        "tough",
        "upright",
        "arrogant",
-       "shameless person",
+       "well-matched",
        "impatient"
       ],
       "answer": [
@@ -12642,7 +12643,7 @@
       "options": [
        "good at",
        "bold",
-       "wit",
+       "to be careless",
        "tenacious",
        "weak",
        "cold-hearted"
@@ -13200,7 +13201,7 @@
        "a": "어민"
       },
       {
-       "q": "old age; advanced age →",
+       "q": "old age; advanced age [고○] →",
        "a": "고령"
       },
       {
@@ -16679,7 +16680,7 @@
        "a": "관행"
       },
       {
-       "q": "relief; aid; remedy →",
+       "q": "relief; aid; remedy [구○] →",
        "a": "구제"
       },
       {
@@ -17861,7 +17862,7 @@
       "options": [
        "detailed",
        "worthless",
-       "commentary",
+       "not only",
        "to chase after",
        "to sense",
        "artificial"
@@ -18295,7 +18296,7 @@
        "간략하다"
       ],
       "options": [
-       "taking into account",
+       "general",
        "being intentional",
        "skeptical",
        "idiomatic",
@@ -19177,7 +19178,7 @@
       "options": [
        "to discuss",
        "to watch closely",
-       "recommendation",
+       "direct",
        "go wrong",
        "inquisitively",
        "low"
@@ -20475,7 +20476,7 @@
       "options": [
        "to cross freely",
        "to look back",
-       "everywhere",
+       "to crisscross",
        "to be steep",
        "to wind",
        "to be dragged"
@@ -21782,7 +21783,7 @@
       "options": [
        "to take full charge of",
        "firmly",
-       "reduction of personnel",
+       "meeting",
        "pick out",
        "to neglect",
        "hard"
@@ -21803,11 +21804,6 @@
         "a": "협상"
        },
        {
-        "q": "주민들의 고충을 직접 듣기 위해 ___를 개최했다.",
-        "en": "They hosted an informal discussion to hear residents' grievances directly.",
-        "a": "간담회"
-       },
-       {
         "q": "대표는 주요 ___들을 소집하여 비상 회의를 열었다.",
         "en": "The CEO summoned key executives and convened an emergency meeting.",
         "a": "간부"
@@ -21816,13 +21812,18 @@
         "q": "경기가 침체되면서 늘어난 부채를 ___하기 어려워졌다.",
         "en": "As the economy stagnated, it became difficult to handle increased debt.",
         "a": "감당"
+       },
+       {
+        "q": "기업은 구조조정을 통해 대규모 ___을 단행했다.",
+        "en": "The corporation executed large-scale downsizing through restructuring.",
+        "a": "감원"
        }
       ],
       "bank": [
-       "간부",
        "감당",
+       "감원",
        "협상",
-       "간담회"
+       "간부"
       ]
      }
     },
@@ -21907,7 +21908,7 @@
        "a": "게을리하다"
       },
       {
-       "q": "negotiation; bargaining →",
+       "q": "negotiation; bargaining [교○] →",
        "a": "교섭"
       },
       {

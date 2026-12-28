@@ -34,6 +34,11 @@ const fq = (f) => (f <= 0 ? 0 : f >= 30 ? 5 : f >= 12 ? 4 : f >= 6 ? 3 : f >= 3 
 /* 안티가 교사 눈으로 판단한 빈출도(docs/vocab-judge/topik2.json, 「최다 빈출」(감자 5)은 우리 자료에서 실제로 많이 나온 낱말만 — 판단값은 4까지, 지시 antigravity-vocab-judge-task.md) — 우리 자료에서 나온 횟수가 거의 없는 낱말(감자 1개 이하)만 이 값으로 채운다. */
 const JUDGE = fs.existsSync(path.join(ROOT, 'docs/vocab-judge/topik2.json')) ? rd('docs/vocab-judge/topik2.json') : {};
 const fqOf = (w) => { const n = fq(w.freq); return n <= 1 && JUDGE[w.head] ? Math.max(n, Math.min(4, JUDGE[w.head].fq)) : n; };
+const glosses = (w) => String(w.en).split(';').map((x) => x.trim());
+const bare = (w) => glosses(w).map((x) => x.replace(/\s*\(.*\)/, ''));   // 괄호 설명을 뺀 뜻 — 만약 · 만일, 세계 · 세상처럼 빈칸에 둘 다 맞는 낱말을 가려낸다
+const key = (w) => (['수사', '관형사'].includes(w.pos) ? glosses(w) : bare(w));   // 숫자는 괄호(native · Sino)가 있어야 갈린다
+const syn = (a, b) => (a.rel?.syn || []).includes(b.head) || (b.rel?.syn || []).includes(a.head);
+const same = (a, b, f) => syn(a, b) || f(a).some((g) => f(b).includes(g));   // 뜻이 겹치거나 비슷한 말로 적힌 짝 — 한 문제에 같이 넣으면 답이 둘
 const first = (en) => String(en).split(';')[0].trim();
 const pick = (arr, f) => arr.filter((_, i) => f(i));
 const LV_KO = { 3: '3급', 4: '4급', 5: '5급', 6: '6급' };
@@ -96,10 +101,12 @@ for (let u = 0; u < N_WORDS / PER; u++) {
   secs.push({ type: 'vocab', title: { en: 'Words', ko: '낱말' }, from: (CFG.offset || 0) + u * PER, entries: ws.map((w) => ({ ko: w.head, pos: POS[w.pos] || w.pos, en: w.en, ex: exOf(w), lv: w.level, fq: fqOf(w), ...(JUDGE[w.head]?.d ? { d: JUDGE[w.head].d } : {}) })) });
   const firsts = ws.map((w) => first(w.en));
   /* 단원 점검(Checkup): 짝짓기 5 + 빈칸 4(낱말 상자). 빈칸 문장은 책에 실린 첫 예문이 아니라 둘째 예문 */
-  const clozeW = ws.filter((w) => ['명사', '부사'].includes(w.pos) && w.head.length >= 2 && w.examples[1] && w.examples[1].ko.split(w.head).length === 2).slice(0, 4);
+  const clozeW = ws.filter((w) => ['명사', '부사'].includes(w.pos) && w.head.length >= 2 && w.examples[1] && w.examples[1].ko.split(w.head).length === 2)
+    .filter((w, i, a) => !a.slice(0, i).some((x) => same(x, w, bare))).slice(0, 4);   // 뜻이 같은 낱말(그럼 · 그러면)이 낱말 상자에 같이 들어가면 답이 둘 — 하나만(검수 2026-12-28)
   const rest = ws.filter((w) => !clozeW.includes(w) && firsts.filter((x) => x === first(w.en)).length === 1);
-  const matchW = [...rest.filter((w) => w.pos !== '명사'), ...rest.filter((w) => w.pos === '명사')].slice(0, 5);
-  const decoy = rest.find((w) => !matchW.includes(w)) || ws.find((w) => !matchW.includes(w) && !clozeW.includes(w));
+  const mCand = [...rest.filter((w) => w.pos !== '명사'), ...rest.filter((w) => w.pos === '명사')].filter((w, i, a) => !a.slice(0, i).some((x) => same(x, w, key)));   // 뜻이 하나라도 같으면(건너다 · 건너가다) 짝짓기에 같이 넣지 않는다
+  const matchW = mCand.slice(0, 5);
+  const decoy = mCand[5] || rest.find((w) => !matchW.includes(w)) || ws.find((w) => !matchW.includes(w) && !clozeW.includes(w));
   const mean = (w) => { const f = first(w.en); return f.length > 32 ? f.replace(/\s*\([^)]*\)/g, '') : f; };   // 긴 괄호 설명은 짝짓기 보기에서 두 줄로 넘쳐 다음 줄과 겹친다(검수 2026-12-28)
   const rot = (arr, k) => arr.map((_, i) => arr[(i + k) % arr.length]);
   const mOpts = rot([...matchW, decoy], (u * 2 + 1) % 6);
@@ -110,7 +117,7 @@ for (let u = 0; u < N_WORDS / PER; u++) {
   if (Array.isArray(NOTES[id]) && NOTES[id].length) secs.push({ type: 'compare', noIndex: true, title: { en: 'Look-alike words', ko: '헷갈리는 낱말' }, items: NOTES[id] });
   const uniq = (i) => firsts.filter((x) => x === firsts[i]).length === 1;
   secs.push({ type: 'practice', title: { en: 'Write the meaning', ko: '뜻 쓰기' }, hint: 'Cover the word list first, then write the English meaning.', items: pick(ws, (i) => i % 4 === 0).map((w) => ({ q: `${w.head} →`, a: w.en })) });
-  secs.push({ type: 'practice', title: { en: 'Write the Korean', ko: '한국어 쓰기' }, hint: 'Cover the word list first, then write the Korean word.', items: ws.map((w, i) => ({ w, i })).filter(({ i }) => i % 4 === 2).map(({ w, i }) => ({ q: `${uniq(i) ? firsts[i] : w.en} →`, a: w.head })) });
+  secs.push({ type: 'practice', title: { en: 'Write the Korean', ko: '한국어 쓰기' }, hint: 'Cover the word list first, then write the Korean word.', items: ws.map((w, i) => ({ w, i })).filter(({ i }) => i % 4 === 2).map(({ w, i }) => ({ q: `${uniq(i) ? firsts[i] : `${w.en} [${w.head.length > 1 ? `${w.head[0]}${'○'.repeat(w.head.length - 1)}` : 'one syllable'}]`} →`, a: w.head })) });   // 같은 단원에 뜻이 같은 낱말이 있으면 첫 글자 힌트 — 답이 하나뿐이게(검수 2026-12-28)
   const OK = ws.filter((w) => !AVOID.has(w.head));   // 「내 문장 쓰기」에 어울리지 않는 낱말은 건너뛴다
   const mine = [OK[3], OK[12]].filter(Boolean);
   secs.push({ type: 'practice', title: { en: 'Your turn', ko: '내 문장 쓰기' }, hint: 'Use each word in a true sentence about your own life. Say it aloud.', items: mine.map((w) => ({ q: `Write a sentence with ${w.head}. →`, a: '(Your own sentence · 내 문장)' })) });
@@ -149,7 +156,7 @@ const book = {
   },
   bonusUnits: unitsOf.map((x) => x.id),
   back: { items: [[`${N_WORDS / PER} units · ${N_WORDS / PER}개 단원`, `The ${N_WORDS.toLocaleString('en-US')} most frequent ${CFG.nameEn} words · ${CFG.name} 낱말 중 자주 나오는 ${N_WORDS.toLocaleString('en-US')}개`], ['Example, checkup &amp; look-alike words · 예문 · 단원 점검 · 헷갈리는 낱말', 'Cheese = level, potato = frequency · 치즈는 급수, 감자는 빈출도'], ['Scan the QR for a match game · QR 로 짝 맞추기 게임', 'Practice the same 20 words on your phone · 같은 낱말 20개를 폰으로']], for: `For TOPIK II learners, ${CFG.nameEn} · TOPIK II ${CFG.name} 준비에`, price: '정가 6.9달러' },
-  parts, noGuide: true, inline, blocks: {}, unitCount: N_WORDS / PER,
+  parts, noGuide: true, noArrow: true, inline, blocks: {}, unitCount: N_WORDS / PER,
   coverAccent: '단어장',
   coverLevel: { code: CFG.name, name: 'TOPIK II 대비', bg: CFG.bg, bg2: CFG.bg2, mascot: CFG.mascot, title: ['중급', '단어장', `워크북 ${VOL}`], sub: `${CFG.name} 자주 나오는 낱말 1,000개` },
   reviewer: base.reviewer, authorBio: base.authorBio,

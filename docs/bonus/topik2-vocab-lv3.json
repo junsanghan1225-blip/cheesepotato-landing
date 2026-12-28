@@ -3881,10 +3881,10 @@
    ],
    "fill": [
     {
-     "q": "그는 관습이라는 무거운 ___를 과감히 벗어던졌다.",
-     "en": "He boldly cast off the heavy yoke of convention.",
+     "q": "정부는 청년 실업 문제를 해결하느라 ___를 앓았다.",
+     "en": "The government racked its brains trying to solve the youth unemployment problem.",
      "a": [
-      "굴레"
+      "골머리"
      ]
     },
     {
@@ -3916,10 +3916,10 @@
      ]
     },
     {
-     "q": "\"head\" in Korean: ___",
-     "en": "head; headache; trouble",
+     "q": "\"empty\" in Korean: ___",
+     "en": "empty; hollow; vacant",
      "a": [
-      "골머리"
+      "공허하다"
      ]
     }
    ]
@@ -9761,10 +9761,10 @@
    ],
    "fill": [
     {
-     "q": "기업은 구조조정을 통해 대규모 ___을 단행했다.",
-     "en": "The corporation executed large-scale downsizing through restructuring.",
+     "q": "주민들의 고충을 직접 듣기 위해 ___를 개최했다.",
+     "en": "They hosted an informal discussion to hear residents' grievances directly.",
      "a": [
-      "감원"
+      "간담회"
      ]
     },
     {
@@ -9789,17 +9789,17 @@
      ]
     },
     {
-     "q": "\"meeting\" in Korean: ___",
-     "en": "meeting; talk; discussion",
-     "a": [
-      "간담회"
-     ]
-    },
-    {
      "q": "\"executive\" in Korean: ___",
      "en": "executive; manager; leader; cadre",
      "a": [
       "간부"
+     ]
+    },
+    {
+     "q": "\"coping with\" in Korean: ___",
+     "en": "coping with; bearing; handling",
+     "a": [
+      "감당"
      ]
     }
    ]
