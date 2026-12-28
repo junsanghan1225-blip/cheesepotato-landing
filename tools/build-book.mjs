@@ -393,7 +393,7 @@ const krForms = (stem) => {
   const out = [];
   if (cho === 18 && jung === 0) out.push(pre + mk(18, 1), pre + mk(18, 1, 20));
   else if (jung === 20) out.push(pre + mk(cho, 6), pre + mk(cho, 6, 20));
-  else if (jung === 11) out.push(pre + mk(cho, 10), pre + mk(cho, 10, 20));
+  else if (jung === 11) out.push(pre + mk(cho, 10), pre + mk(cho, 10, 20), pre + mk(cho, 11, 4));   // 그릇되다 → 그릇된
   else if (jung === 8) out.push(pre + mk(cho, 9), pre + mk(cho, 9, 20));
   else if (jung === 13) out.push(pre + mk(cho, 14), pre + mk(cho, 14, 20));
   else if (jung === 18) { const pv = c.length ? c[c.length - 1].charCodeAt(0) - 0xAC00 : -1, pj = pv >= 0 ? Math.floor((pv % 588) / 28) : -1, ju = cho !== 10 && (pj === 0 || pj === 8) ? 0 : 4;   // 쓰다 붙은 말은 늘 써(받아써요)
