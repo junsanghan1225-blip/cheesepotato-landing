@@ -25,11 +25,7 @@ alter table book_codes enable row level security;
 alter table book_redemptions enable row level security;
 -- 정책을 하나도 만들지 않는다 = 브라우저에서는 읽지도 쓰지도 못하고, 아래 함수(security definer)만 한다.
 
-insert into book_codes (code, book) values
-  ('CP-TW-ZSSGZW', 'topik2-writing-51-52'),
-  ('CP-FS-342TXN', 'first-steps-workbook'),
-  ('CP-PW-5XD5QK', 'particles-workbook')
-on conflict (code) do nothing;
+-- 코드 줄은 여기에 적지 않는다(2026-12-27) — 공개 저장소라 누구나 본다. 코드를 넣는 SQL 은 운영자에게 파일로만 보낸다.
 
 -- 코드 입력. 결과: { ok, why?, days? }  why: login · badcode · expired · full · already
 create or replace function redeem_book_code(p_code text) returns jsonb

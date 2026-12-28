@@ -18,6 +18,7 @@ const ba = JSON.parse(fs.readFileSync(P('docs/bonus/topik1-vocab-1.json'), 'utf8
 const bb = JSON.parse(fs.readFileSync(P('docs/bonus/topik1-vocab-2.json'), 'utf8'));
 const inline = { ...a.inline, ...b.inline };
 const ids = [...Object.keys(a.inline), ...Object.keys(b.inline)];
+ids.forEach((id, i) => { const t = inline[id].title; t.en = t.en.replace(/^Words \d+/, `Words ${i + 1}`); t.ko = t.ko.replace(/^낱말 \d+/, `낱말 ${i + 1}`); });   // 49단원이 다시 「낱말 1」로 시작하지 않게 책 단원 번호로(검수 2026-12-28)
 const lvOf = (id) => Number(inline[id].sections[0].entries[0].lv);
 /* 한 부 = 한 급 안에서 단원 15개 안팎 — 부 표지에 단원 목록이 다 들어가야 한다(운영자 2026-10-31 「나누자」: 1급 43단원을 한 부로 했더니 목록이 표지 밖으로 넘쳤다) */
 const wc = (id) => inline[id].sections[0].entries.length, startOf = {}; { let n = 0; for (const id of ids) { startOf[id] = n + 1; n += wc(id); } }

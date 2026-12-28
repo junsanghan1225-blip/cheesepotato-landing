@@ -19,6 +19,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { needFont } from './lib/need-font.mjs';
+import { conjugate } from './ko-conj.mjs';
 needFont();   // 글꼴 없으면 멈춤(다른 글꼴로 조용히 찍히는 것 막기)
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,6 +54,16 @@ if (!bookId) { console.error('사용: node tools/build-book.mjs <책 id> [--out 
 
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, `docs/books/${bookId}.json`), 'utf8'));
 if (YES24 && !USD) { B.isbnPrice = `${KRW}원`; if (B.back) B.back.price = `정가 ${KRW}원`; }   // 예스24판 — 정가를 원화로
+/* 구매자 코드(Pro 를 여는 열쇠)는 공개 저장소에 두지 않는다 — books-out/book-codes.json({"<책 id>": "CP-XX-XXXXXX"}, 저장소 밖). 없으면 파는 판은 멈춘다.
+   파일을 잃어버렸으면: 운영자가 가진 「책코드」 파일이나 Polar 에 올라간 PDF 의 메모 첫 쪽에 같은 코드가 있다. */
+if (B.bonus && !KDP) {
+  const cf = path.join(ROOT, 'books-out/book-codes.json');
+  B.bonus.code = fs.existsSync(cf) ? JSON.parse(fs.readFileSync(cf, 'utf8'))[bookId] : '';
+  if (!/^CP-[A-Z]{2}-[A-Z0-9]{6}$/.test(B.bonus.code || '')) {
+    if (!(REVIEW || STUDENT || PERUNIT)) { console.error(`멈춤: ${bookId} 의 구매자 코드가 없다 — books-out/book-codes.json 에 넣고 다시(이 파일은 저장소에 올리지 않는다)`); process.exit(1); }
+    B.bonus.code = 'CP-XX-XXXXXX';
+  }
+}
 if (KDP) {
   if (!B.kdp) throw new Error(`${bookId}: 책 틀에 kdp 칸이 없다(제목 · 부제 · 머리말 · 쓰는 법 · 저자의 말 — KDP 판 글)`);
   if (B.kdp.coverLevel) B.coverLevel = { ...B.coverLevel, ...B.kdp.coverLevel };
@@ -273,10 +284,10 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 .how li:before{content:counter(h);width:7mm;height:7mm;border-radius:50%;background:${ACC};color:#fff;font-weight:800;font-size:9pt;display:flex;align-items:center;justify-content:center}
 .how li b{display:block;font-weight:600}.how li span{display:block;color:#6d655c;font-size:8.8pt}
 /* 목차 */
-.toc h2{font-size:20pt;margin-bottom:4mm}.toc .pt{margin:3.6mm 0 1mm;font-size:9pt;font-weight:800;color:${ACC};letter-spacing:.06em;display:flex;gap:2mm}
+.toc h2{font-size:20pt;margin-bottom:4mm}.toc .pt{break-after:avoid;margin:3.6mm 0 1mm;font-size:9pt;font-weight:800;color:${ACC};letter-spacing:.06em;display:flex;gap:2mm}
 .toc .ln{display:flex;align-items:baseline;gap:2mm;padding:.45mm 0;font-size:9.3pt;line-height:1.35}.toc .ln .n{width:7mm;font-weight:800;color:#9a9288}.toc .ln .t{flex:0 1 auto}.toc .ln .t small{color:#8a8278;margin-left:2mm}
 .toc .ln .d{flex:1;border-bottom:.35mm dotted #b9b0a3;transform:translateY(-1mm)}.toc .ln .p{font-weight:700;font-variant-numeric:tabular-nums}
-.toc .ex{margin-top:2mm}
+.toc .ex{margin-top:2mm}.toc.tight .ln{padding:.25mm 0}
 /* 부 표지 */
 .pd{page:part;height:${H}mm;width:${W}mm;background:${ACC};color:#fff;position:relative;overflow:hidden;padding:60mm 22mm 0}
 .pd:before{content:'';position:absolute;right:-40mm;bottom:-40mm;width:150mm;height:150mm;border-radius:50%;background:rgba(255,255,255,.12)}
@@ -360,17 +371,33 @@ const posAb = (p) => POS_AB[String(p).toLowerCase()] || p;
 const posCls = (p) => ({ noun: 'p1', verb: 'p2', adjective: 'p3', adverb: 'p4', determiner: 'p5' }[String(p).toLowerCase()] || 'p6');
 /* 난이도 · 빈출도 그림은 웹사이트의 치즈 · 감자 캐릭터(levels.js)를 쓴다 — 채움 = 진하게, 빔 = 흐리게(운영자 2026-10-31 「웹사이트 일러스트로 통일」) */
 /* 한글 어간의 줄어든 꼴(해 · 해요 · 했 · 져 · 졌 · 돼 · 됐 · 와 · 워 · 써 …) — 예문에서 낱말을 찾을 때 */
+/* 예문에서 낱말이 있는 자리 [처음, 끝). 불규칙(가벼워 · 달라 · 걸어)은 ko-conj 꼴로 찾고, 다른 말 속(시원「한」 · 「가」족)이 아니라 어절 첫머리를 먼저 고른다(검수 2026-12-28).
+   명사 · 부사는 홀로 선 자리 → 어절 첫머리 → 아무 데나, 동사 · 형용사는 문장 끝 쪽(서술어)부터 */
+const hlSpan = (ko, w, pos) => {
+  const verb = w.endsWith('다') && (!pos || pos === 'verb' || pos === 'adjective');
+  const kp = pos === 'adjective' ? '형용사' : '동사', stem = verb ? w.slice(0, -1) : w;
+  const cj = verb ? (conjugate(w, kp) || []).map(([, f]) => f.replace(/(요|어요| 거예요)$/, '')) : [];
+  const forms = [...new Set([w, ...cj, ...(verb ? krForms(stem) : []), stem, ...(/..하다$/.test(w) ? [w.slice(0, -2)] : [])])].filter(Boolean).sort((a, b) => b.length - a.length);
+  const at = (f, ok) => { const out = []; for (let i = ko.indexOf(f); i >= 0; i = ko.indexOf(f, i + 1)) if (ok(i, f)) out.push(i); return verb ? out.pop() : out[0]; };
+  const han = (c) => !!c && /[가-힣]/.test(c), start = (i) => !han(ko[i - 1]), alone = (i, f) => start(i) && !han(ko[i + f.length]);
+  for (const ok of verb ? [start, () => true] : [alone, (i, f) => start(i) && /^(을|를|이|가|은|는|에|의|와|과|도|로|으로|만|부터|까지|예요|이에요)/.test(ko.slice(i + f.length)), start, () => true]) for (const f of forms) { const i = at(f, ok); if (i !== undefined) return [i, i + f.length]; }
+  return [0, 0];
+};
 const krForms = (stem) => {
   const c = [...stem], L = c.pop(), code = (L || '').charCodeAt(0) - 0xAC00;
-  if (!(code >= 0 && code < 11172) || code % 28) return [];
+  if (!(code >= 0 && code < 11172)) return [];
+  if (code % 28) { const open = code - code % 28, ch = (n) => c.join('') + String.fromCharCode(0xAC00 + n), j = code % 28;   // 받침이 바뀌는 말: 드러눕다 → 드러누웠 · 내젓다 → 내저었 · 되묻다 → 되물었 · 가엾다 → 가여워
+    if (!c.length) return [];
+    return j === 7 ? [ch(open + 8)] : j === 17 || j === 18 ? [ch(open) + '웠', ch(open) + '워', ch(open)] : j === 19 ? [ch(open) + '었', ch(open) + '어', ch(open)] : []; }
   const cho = Math.floor(code / 588), jung = Math.floor((code % 588) / 28), mk = (ch, ju, jo = 0) => String.fromCharCode(0xAC00 + ch * 588 + ju * 28 + jo), pre = c.join('');
   const out = [];
   if (cho === 18 && jung === 0) out.push(pre + mk(18, 1), pre + mk(18, 1, 20));
   else if (jung === 20) out.push(pre + mk(cho, 6), pre + mk(cho, 6, 20));
-  else if (jung === 11) out.push(pre + mk(cho, 10), pre + mk(cho, 10, 20));
+  else if (jung === 11) out.push(pre + mk(cho, 10), pre + mk(cho, 10, 20), pre + mk(cho, 11, 4));   // 그릇되다 → 그릇된
   else if (jung === 8) out.push(pre + mk(cho, 9), pre + mk(cho, 9, 20));
   else if (jung === 13) out.push(pre + mk(cho, 14), pre + mk(cho, 14, 20));
-  else if (jung === 18) { const pv = c.length ? c[c.length - 1].charCodeAt(0) - 0xAC00 : -1, pj = pv >= 0 ? Math.floor((pv % 588) / 28) : -1, ju = pj === 0 || pj === 8 ? 0 : 4; out.push(pre + mk(cho, ju), pre + mk(cho, ju, 20)); }
+  else if (jung === 18) { const pv = c.length ? c[c.length - 1].charCodeAt(0) - 0xAC00 : -1, pj = pv >= 0 ? Math.floor((pv % 588) / 28) : -1, ju = cho !== 10 && (pj === 0 || pj === 8) ? 0 : 4;   // 쓰다 붙은 말은 늘 써(받아써요)
+    out.push(pre + mk(cho, ju), pre + mk(cho, ju, 20)); }
   return out;
 };
 const cheeseIc = (on) => `<span class="ic2 ic2c${on ? '' : ' off'}">${cheeseLevel(2).icon.replace('viewBox="0 0 96 96"', 'viewBox="15 27 66 48" preserveAspectRatio="xMidYMid meet"')}</span>`;   // 그림 둘레 빈 칸을 잘라 크게
@@ -397,7 +424,7 @@ const choiceLine = (q) => { const c = choiceParse(q); if (!c) return null; const
   return `<span class="q chq"><span class="ko">${body}</span>${c.en ? `<span class="en">${esc(c.en)}</span>` : ''}<span class="chs">${c.opts.map((o, i) => `<span class="ch"><i>${'abcd'[i]}</i>${esc(o)}</span>`).join('')}</span></span>${blank ? '' : '<span class="tl"></span>'}`; };
 const qLine = (q, forceOpen = false) => {
   { const cl = choiceLine(q); if (cl) return cl; }
-  if (isRewrite(q)) return `<span class="q">${esc(q)}</span><span class="tl"></span>`;
+  if (isRewrite(q)) return `<span class="q">${esc(B.noArrow ? q.replace(/\s*→\s*$/, '') : q)}</span><span class="tl"></span>`;
   if (isOpen(q) || (forceOpen && !/_{3}/.test(q))) return `<span class="q">${esc(q.replace(/\s*→\s*$/, ''))}</span><span class="tl"></span>`;
   const m = EN_TAIL.exec(q), ko = m ? m[1] : q;
   const body = dlg(ko.includes('___') ? esc(ko.replace(/\s*→\s*$/, '')).replace(/_{3,}/g, '<span class="bl"></span>') : esc(ko));
@@ -413,7 +440,7 @@ const qLine = (q, forceOpen = false) => {
 const liCls = (q) => [isOpen(q) || isRewrite(q) || isChoice(q) || choiceParse(q) ? 'open' : '', /_{3}/.test(q) ? 'fill' : '', EN_TAIL.test(q) ? 'two' : ''].filter(Boolean).join(' ');
 
 function titlePage() {
-  return `<div class="blk plain"><div class="tp"><span class="ser">${esc(B.series.en)}</span><h1>${esc(B.title.ko)}</h1><h2>${esc(B.title.en)}</h2><div class="rule"></div><span class="by">${esc(B.author.ko)} · ${esc(B.author.en)}</span><span class="pub">${logoSvg({ fg: '#14264A', one: true, height: '5mm' })}</span></div></div>`;
+  return `<div class="blk plain"><div class="tp"><span class="ser">${esc(B.series.en)}</span><h1>${esc(B.title.ko).replace(/\([^()]*\)$/, '<span style="white-space:nowrap">$&</span>')}</h1><h2>${esc(B.title.en)}</h2><div class="rule"></div><span class="by">${esc(B.author.ko)} · ${esc(B.author.en)}</span><span class="pub">${logoSvg({ fg: '#14264A', one: true, height: '5mm' })}</span></div></div>`;
 }
 /* 출판사 신고(2026-10-20, 경기도 수원시 영통구청 — 운영자 「출판사 신고확인증」). 주소는 판권면에 적지 않는다(신고 주소가 집 주소라서 공개하지 않는다) */
 /* ISBN 이 승인된 책(책 틀 isbn · isbnPrice): 한국서지표준센터가 준 바코드(ISBN · 부가기호 · 값이 들어 있다)를 뒤표지에 넣는다 — assets/books/<책 id>/isbn-barcode.png */
@@ -523,7 +550,7 @@ function guidePage() {
 <p style="margin-top:2.4mm;font-size:8.2pt;color:#2a3550;line-height:1.5"><b>번호 읽는 법 · Numbering</b>: 「핵심 정리 5-2」 = 5단원의 두 번째 칸. “Key Points 5-2” is the second block of Unit 5. ${STUDENT ? '찾아보기는 책 뒤쪽에 있습니다 · The Index is at the back.' : '정답과 찾아보기는 책 뒤쪽에 있습니다 · The Answer Key and Index are at the back.'}</p></div>`;
 }
 function tocPage(starts) {
-  let h = `<div class="blk plain"><div class="toc"><h2>Contents · 목차</h2>`;
+  let h = `<div class="blk plain"><div class="toc${units.length > 90 ? ' tight' : ''}"><h2>Contents · 목차</h2>`;
   const ln = (n, en, ko, p) => `<div class="ln"><span class="n">${n}</span><span class="t">${esc(en)}<small>${esc(ko)}</small></span><span class="d"></span><span class="p">${p ?? '··'}</span></div>`;
   h += ln('', B.authorBio ? 'Preface · About the author · How to use this book' : 'Preface · How to use this book', B.authorBio ? '머리말 · 저자 소개 · 쓰는 법' : '머리말 · 쓰는 법', starts?.preface);
   if (!B.noGuide) h += ln('', 'How this book is organized', '이 책의 구성 · 블록 읽는 법', starts?.guide);
@@ -679,7 +706,7 @@ const FRONT_LIST = B.front ? [['fm1', 'Exam overview', '시험 소개', fmExam],
 function partPage(p) {
   const many = p.sheets.length > 16;   // 단어장처럼 단원이 많으면 짧게 쓰고 두 줄로 나눠 부 표지 밖으로 넘치지 않게
   const list = p.sheets.map((s) => { const u = units.find((x) => x.id === s.id); return `Unit ${String(u.no).padStart(2, '0')} &nbsp; ${esc(many ? s.title.en.split(' · ')[0] : s.title.en)}`; }).join('<br>');
-  const lvRows = p.sheets.length <= 16 ? p.sheets.map((s) => { const u = units.find((x) => x.id === s.id); const [nm, lv] = s.title.en.split(' · '); return `<div class="ur"><b>${String(u.no).padStart(2, '0')}</b><span>${esc(s.title.ko.split(' · ')[0])}</span><em>${esc((lv || '').replace(/^Level\s*/i, 'Lv '))}</em></div>`; }).join('') : '';
+  const lvRows = p.sheets.length <= 16 ? p.sheets.map((s) => { const u = units.find((x) => x.id === s.id); const [nm, lv] = s.title.en.split(' · '); return `<div class="ur"><b>${String(u.no).padStart(2, '0')}</b><span>${esc(s.title.ko.split(' · ')[0])}</span><em>${esc((lv || '').replace(/Level\s*/gi, 'Lv '))}</em></div>`; }).join('') : '';
   /* 코드 편집기 모양 부 표지(운영자 2026-11-12 「우리 표지와 안 맞는다 · 코드 스타일로 예쁘게」) — 표지의 편집기 창과 같은 짙은 남색 · 세 점 · 줄 번호 */
   if (B.splitSections && LV && lvRows) { const nn = String(p.no).padStart(2, '0'); const rows = [];
     const L = (cls, h) => { rows.push(`<div class="cl ${cls}"><i>${rows.length + 1}</i><span>${h}</span></div>`); };
@@ -852,13 +879,13 @@ function unitBlock(u) {
     if (s.type === 'vocab') {
       const ic = (kind, n, max) => Array.from({ length: max }, (_, i) => (kind === 'c' ? cheeseIc(i < n) : potatoIc(i < n))).join('');
       /* 예문 속 낱말 굵게: 사전형(w) · 어간 · 줄어든 꼴(하→해/했 · 지→져/졌 · 되→돼/됐 · 오→와 · 우→워 · ㅡ 빠짐)까지 찾는다(운영자 2026-10-31 「취하다 · 사라지다가 마킹이 안 돼 있어」) */
-      const bold = (ko, w) => { const h = esc(ko); const stem = w.endsWith('다') ? w.slice(0, -1) : w; const forms = [w, ...(w.endsWith('다') ? krForms(stem) : []), stem].filter((f, n, a) => f && a.indexOf(f) === n); const k = forms.find((f) => ko.includes(f)) || ''; return k ? h.replace(esc(k), `<b>${esc(k)}</b>`) : h; };
+      const bold = (ko, w, pos) => { const [a, z] = hlSpan(ko, w, pos); return z > a ? `${esc(ko.slice(0, a))}<b>${esc(ko.slice(a, z))}</b>${esc(ko.slice(z))}` : esc(ko); };
       const hasFq = s.entries.some((e) => e.fq != null);   // 표현 책(관용구 · 속담 · 사자성어)은 빈출도 감자가 없다
       /* 단어 쪽 맨 위: 범례(한 줄) + 진행률 막대(쪽을 넘길수록 채워진다) — 운영자 2026-10-31 「진행률 · 몇 번 복습했는지 체크」 */
       const vTotal = units.flatMap((uu) => uu.sections).filter((x) => x.type === 'vocab').reduce((a, x) => a + x.entries.length, 0), vBase = Math.min(...units.flatMap((uu) => uu.sections).filter((x) => x.type === 'vocab').map((x) => x.from || 0)), vFrom = (s.from || 0) - vBase + 1, vTo = (s.from || 0) - vBase + s.entries.length, vPct = Math.round(vTo / vTotal * 100);   // 2권은 낱말 번호가 1001부터라 책 안 순서로 센다
       const legend = `<div class="vlg"><span>${ic('c', 1, 1)} <b>Difficulty · 난이도</b>: more cheese = harder</span>${hasFq ? `<span>${ic('p', 1, 1)} <b>Frequency · 빈출도</b>: more potato = more common</span>` : ''}${hasFq ? '<span><b class="vmust">꼭 외우기</b> must know (4 potatoes) · <b class="vtop">최다 빈출</b> most frequent (5 potatoes) · both boxed</span>' : ''}${s.entries.some((e) => e.d) ? '<span><b>●●○</b> Difficulty within the level: ●○○ easy · ●●● hard</span>' : ''}<span class="vab"><b>adj.</b> adjective · <b>adv.</b> adverb · <b>det.</b> determiner · <b>num.</b> numeral · <b>pron.</b> pronoun · <b>bound n.</b> bound noun · <b>interj.</b> interjection · <b>part.</b> particle</span></div><div class="vprog"><span>${vFrom}–${vTo} / ${vTotal}</span><div class="vbar"><i style="width:${vPct}%"></i></div><b>${vPct}%</b></div>`;
-      const exH = (x, w) => `<div class="vx">${bold(x.ko, w)}<small>${esc(x.en)}</small></div>`;
-      return `<div class="sec vsec">${sr(si)}${secLabel(s)}${legend}${s.entries.map((e, k) => `<div class="vw${e.fq >= 4 ? ' imp' : ''}"${s.rowH ? ` style="height:${s.rowH}mm"` : ''}><div class="vn">${(s.from || 0) + k + 1}</div><div class="vb"><div class="vh"><span class="vk0"><b>${esc(e.ko)}</b>${e.hanja ? `<span class="vhj">${esc(e.hanja)}</span>` : ''}</span><span class="vp ${posCls(e.pos)}">${esc(posAb(e.pos))}</span>${e.fq === 5 ? '<span class="vtop">최다 빈출</span>' : e.fq === 4 ? '<span class="vmust">꼭 외우기</span>' : ''}${e.d ? `<span class="vd">${'●'.repeat(e.d)}${'○'.repeat(3 - e.d)}</span>` : ''}<span class="vi">${ic('c', e.lv - (B.cheeseBase ?? 2), B.cheeseMax ?? 4)}${e.fq != null ? `<em></em>${ic('p', e.fq, 5)}` : ''}</span></div><div class="ve">${esc(e.en)}</div>${e.km ? `<div class="vl vk">뜻 · ${esc(e.km)}</div>` : ''}${e.lit || e.eq ? `<div class="vl">${e.lit ? `<span>Literally · 직역: ${esc(e.lit)}</span>` : ''}${e.eq ? `<span>Like: ${esc(e.eq)}</span>` : ''}</div>` : ''}${exH(e.ex, e.ko)}${e.ex2 ? exH(e.ex2, e.ko) : ''}</div></div>`).join('')}</div>`;
+      const exH = (x, w, pos) => `<div class="vx">${bold(x.ko, w, pos)}<small>${esc(x.en)}</small></div>`;
+      return `<div class="sec vsec">${sr(si)}${secLabel(s)}${legend}${s.entries.map((e, k) => `<div class="vw${e.fq >= 4 ? ' imp' : ''}"${s.rowH ? ` style="height:${s.rowH}mm"` : ''}><div class="vn">${(s.from || 0) + k + 1}</div><div class="vb"><div class="vh"><span class="vk0"><b>${esc(e.ko)}</b>${e.hanja ? `<span class="vhj">${esc(e.hanja)}</span>` : ''}</span><span class="vp ${posCls(e.pos)}">${esc(posAb(e.pos))}</span>${e.fq === 5 ? '<span class="vtop">최다 빈출</span>' : e.fq === 4 ? '<span class="vmust">꼭 외우기</span>' : ''}${e.d ? `<span class="vd">${'●'.repeat(e.d)}${'○'.repeat(3 - e.d)}</span>` : ''}<span class="vi">${ic('c', e.lv - (B.cheeseBase ?? 2), B.cheeseMax ?? 4)}${e.fq != null ? `<em></em>${ic('p', e.fq, 5)}` : ''}</span></div><div class="ve">${esc(e.en)}</div>${e.km ? `<div class="vl vk">뜻 · ${esc(e.km)}</div>` : ''}${e.lit || e.eq ? `<div class="vl">${e.lit ? `<span>Literally · 직역: ${esc(e.lit)}</span>` : ''}${e.eq ? `<span>Like: ${esc(e.eq)}</span>` : ''}</div>` : ''}${exH(e.ex, e.ko, e.pos)}${e.ex2 ? exH(e.ex2, e.ko, e.pos) : ''}</div></div>`).join('')}</div>`;
     }
     /* 단원 점검(운영자 2026-10-25 「체크업도 이런 느낌」): 뜻 짝짓기 + 낱말 상자 빈칸. 정답은 뒤쪽 정답 쪽에 */
     if (s.type === 'checkup') {
@@ -1015,7 +1042,7 @@ Object.assign(P, {
     if (s.type === 'selfcheck') return `<div class="sec slf${s.compact ? ' sckc' : ''}${!s.compact && s.key ? ' sckk' : ''}">${sr(si)}${s.compact ? '' : secLabel(s)}${selfHtml(s)}</div>`;
     if (s.type === 'omr') return `<div class="sec omr">${sr(si)}${secLabel(s)}${omrHtml(s)}</div>`;
     if (s.type === 'writing') return `<div class="sec wq${s.raw._ref ? ' wqref' : ''}">${sr(si)}${secLabel(s)}${writingHtml(s.raw)}</div>`;
-    return `<div class="sec"${s.items.length <= 8 && !B.splitSections ? ' style="break-inside:avoid"' : ''}>${sr(si)}${secLabel(s)}${KDP ? `<div class="hint">${s.items.every((x) => openAns(x.a)) ? 'Say your own sentences aloud. · 내 문장을 소리 내어 말해 보세요.' : 'Cover the answer below each question, say it aloud or work it out in your head, then check. · 문제 아래 정답을 가리고 소리 내어 말하거나 머릿속으로 풀어 본 뒤 확인하세요.'}</div>` : s.hint ? `<div class="hint">${esc(YES24 && !STUDENT && !s.think && !s.items.every((x) => openAns(x.a)) ? s.hint.replace(/\s*Model answers are in the Answer Key\.\s*/, '') : s.hint)}${YES24 && !STUDENT && !s.think && !s.items.every((x) => openAns(x.a)) ? ' Answers are in the small upside-down box below. · 정답은 아래 작은 거꾸로 상자에 있어요.' : ''}</div>` : ''}${s.think && !KDP && B.splitSections ? s.items.map((x, k) => thinkBlock(x.q, k)).join('') : s.think && !KDP ? `<ol class="pr th">${s.items.map((x) => `<li><span class="q">${esc(x.q).replace(/_{3,}/g, '<span class="bl"></span>')}</span><span class="tl"></span><span class="tl"></span></li>`).join('')}</ol>` : `<ol class="pr${KDP ? ' kdp' : ''}${B.airy && s.items.length >= 10 && s.items.every((x) => /_{3}/.test(x.q)) ? ' dn' : ''}" style="--qw:${qw(s.items)}">${s.items.map((x) => KDP ? `<li class="kq"><span class="q">${esc(x.q.replace(/\s*→\s*$/, '').replace(/^Write\b/, 'Say')).replace(/_{3,}/g, '<span class="bl"></span>')}</span>${openAns(x.a) ? '' : `<span class="kans">→ ${esc(x.a)}</span>`}</li>` : `<li${(() => { let c = liCls(x.q); if (s.items.some((y) => isOpen(y.q)) && !/\bopen\b|\bfill\b/.test(c)) c = ('open ' + c).trim(); return c ? ` class="${c}"` : ''; })()}>${qLine(x.q, s.items.some((y) => isOpen(y.q)))}</li>`).join('')}</ol>`}${YES24 && !STUDENT && !s.think && !s.items.every((x) => openAns(x.a)) ? `<div class="yrev"><span>${s.items.map((x, i) => (openAns(x.a) ? '' : `${i + 1}) ${esc(x.a)}`)).filter(Boolean).join(' &nbsp;·&nbsp; ')}</span></div>` : ''}</div>`;
+    return `<div class="sec"${s.items.length <= 8 && !B.splitSections ? ' style="break-inside:avoid"' : ''}>${sr(si)}${secLabel(s)}${KDP ? `<div class="hint">${s.items.every((x) => openAns(x.a)) ? 'Say your own sentences aloud. · 내 문장을 소리 내어 말해 보세요.' : 'Cover the answer below each question, say it aloud or work it out in your head, then check. · 문제 아래 정답을 가리고 소리 내어 말하거나 머릿속으로 풀어 본 뒤 확인하세요.'}</div>` : s.hint ? `<div class="hint">${esc(YES24 && !STUDENT && !s.think && !s.items.every((x) => openAns(x.a)) ? s.hint.replace(/\s*Model answers are in the Answer Key\.\s*/, '') : s.hint)}${YES24 && !STUDENT && !s.think && !s.items.every((x) => openAns(x.a)) ? ' Answers are in the small upside-down box below.<br>정답은 아래 작은 거꾸로 상자에 있어요.' : ''}</div>` : ''}${s.think && !KDP && B.splitSections ? s.items.map((x, k) => thinkBlock(x.q, k)).join('') : s.think && !KDP ? `<ol class="pr th">${s.items.map((x) => `<li><span class="q">${esc(x.q).replace(/_{3,}/g, '<span class="bl"></span>')}</span><span class="tl"></span><span class="tl"></span></li>`).join('')}</ol>` : `<ol class="pr${KDP ? ' kdp' : ''}${B.airy && s.items.length >= 10 && s.items.every((x) => /_{3}/.test(x.q)) ? ' dn' : ''}" style="--qw:${qw(s.items)}">${s.items.map((x) => KDP ? `<li class="kq"><span class="q">${esc(x.q.replace(/\s*→\s*$/, '').replace(/^Write\b/, 'Say')).replace(/_{3,}/g, '<span class="bl"></span>')}</span>${openAns(x.a) ? '' : `<span class="kans">→ ${esc(x.a)}</span>`}</li>` : `<li${(() => { let c = liCls(x.q); if (s.items.some((y) => isOpen(y.q)) && !/\bopen\b|\bfill\b/.test(c)) c = ('open ' + c).trim(); return c ? ` class="${c}"` : ''; })()}>${qLine(x.q, s.items.some((y) => isOpen(y.q)))}</li>`).join('')}</ol>`}${YES24 && !STUDENT && !s.think && !s.items.every((x) => openAns(x.a)) ? `<div class="yrev"><span>${s.items.map((x, i) => (openAns(x.a) ? '' : `${i + 1}) ${esc(x.a)}`)).filter(Boolean).join(' &nbsp;·&nbsp; ')}</span></div>` : ''}</div>`;
   });
   const body = airyBody(body0, secs, u);
   if (CLASSIC) return dialogueOpener(u) + `<div class="blk ${unitCss(u)}" style="page:${unitCss(u)}${UMIN[u.id] ? `;display:flex;flex-direction:column;min-height:${UMIN[u.id]}mm` : ''}">${u._head}${walkHtml(u.id).a ? '' : unitQr(u)}${B.flow ? '' : appCheck(u)}${walkHtml(u.id).a ? walkHtml(u.id).a + '</div>' + walkHtml(u.id).b.replace(/<\/div>$/, unitQr(u) + '</div>') + `<div class="blk ${unitCss(u)}" style="page:${unitCss(u)}">` : ''}${body}${lookalike(u)}${selfCheck(u)}${B.flow ? appCheck(u) : ''}</div>`;
@@ -1122,7 +1149,7 @@ function indexBlock(entries) {
   return h + '</div></div>';
 }
 const reviewSheet = () => `<div class="blk plain rv"><h2>Review checklist · 검수 체크표</h2><div class="k">한 단원씩 훑고 ○ / ✕ 를 적으세요. 고칠 곳은 빨간 출처(예: greetings-self-introduction · §2)와 번호로 알려 주시면 됩니다.</div><table><thead><tr><th>Unit</th><th>사실 Facts</th><th>오타 Typos</th><th>번역 English</th><th>난이도 Level</th><th>정답 Answers</th><th>메모 Notes</th></tr></thead><tbody>${units.map((u) => `<tr><td>${String(u.no).padStart(2, '0')} ${esc(u.title.en)}</td><td class="c">☐</td><td class="c">☐</td><td class="c">☐</td><td class="c">☐</td><td class="c">☐</td><td></td></tr>`).join('')}</tbody></table></div>`;
-/* 책 구매자 혜택 — docs/books/<id>.json 의 bonus {code, days}. 메모 첫 쪽 맨 위에 QR + 코드 + 눌러지는 주소 */
+/* 책 구매자 혜택 — docs/books/<id>.json 의 bonus {days} + 코드(위 CODES). 메모 첫 쪽 맨 위에 QR + 코드 + 눌러지는 주소 */
 const bonusBox = () => {
   if (KDP || !B.bonus) return '';
   const url = `${SITE_URL}/?bk=${B.bonus.code}&utm_source=book&utm_medium=bonus&utm_campaign=${encodeURIComponent(B.id)}`;
@@ -1196,7 +1223,7 @@ tbody tr:nth-child(even) td,tr:nth-child(even) td{background:transparent}td{bord
 .mtp2 .mexs{background:#fff;border:.3mm solid ${ACC};border-radius:2mm;padding:3mm 4mm;margin:3mm 0}.mtp2 .mexs>b{display:block;font-size:10pt;color:${ACC};margin-bottom:2mm}.mtp2 .mexs ol{list-style:none;margin:0;padding:0;counter-reset:st}.mtp2 .mexs li{counter-increment:st;display:flex;flex-wrap:wrap;gap:0 3mm;font-size:9.4pt;line-height:1.42;margin:0 0 1.8mm;padding-left:9mm;position:relative}.mtp2 .mexs li:before{content:counter(st);position:absolute;left:0;top:.3mm;width:6.4mm;height:6.4mm;border-radius:50%;background:${ACC};color:#fff;text-align:center;font:800 9.4pt/6.4mm 'Pretendard Variable'}.mtp2 .mexs li small{display:block;width:100%;font-size:7.8pt}
 .mtp2 .mexa{font-size:10.6pt;padding:2.6mm 3.6mm;border-left:1.2mm solid ${ACC}}.mtp2 .mext{font-size:9.8pt;padding:2.2mm 3.6mm;margin-top:3.4mm}
 .cku{break-inside:avoid}.cku .cki{font-size:8.6pt;font-weight:700;color:${ACC};margin:2.2mm 0 1.6mm}.cku .cki small{font-weight:500;color:#6b6458;margin-left:1.6mm}.cku .lt{display:inline-flex;align-items:center;justify-content:center;width:4.4mm;height:4.4mm;border:.3mm solid ${ACC};border-radius:50%;font-size:7pt;font-weight:800;color:${ACC};margin-right:1.8mm}.cku .ckm{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.cku ol,.cku ul{list-style:none;margin:0;padding:0}.cku .ckm li{display:flex;align-items:baseline;gap:2.4mm;padding:1.1mm 0;font-size:10pt;height:7.4mm;box-sizing:border-box}.cku .ckm ol li b{font-size:8pt;color:${ACC};width:5mm}.cku .ckm ol li span{min-width:22mm;font-weight:700}.cku .ckl{flex:1;border-bottom:.3mm solid ${ACC}99;height:4.4mm;max-width:14mm}.cku .ckm ul li{font-size:9pt}.cku .ckc li{display:flex;gap:2.4mm;padding:1.2mm 0;min-height:11mm;font-size:9.6pt;line-height:1.5}.cku .ckc li b{font-size:8pt;color:${ACC};width:5mm;padding-top:.6mm}.cku .ckc u{display:inline-block;width:22mm;border-bottom:.2mm solid ${ACC};text-decoration:none;margin:0 .6mm}.cku .ckc small{display:block;font-size:7.4pt;color:#6b6458}.cku .ckb{margin-top:2mm;border:.35mm solid ${ACC};border-radius:1.6mm;padding:2.4mm 3mm;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0;font-size:10pt;font-weight:700;background:${TINT}}.cku .ckb>span{display:flex;align-items:center;justify-content:center;padding:0 1mm;border-left:.25mm solid ${ACC}55;white-space:nowrap}.cku .ckb>span:first-child{border-left:0}
-.cmp .ci{break-inside:avoid;display:grid;grid-template-columns:30mm 1fr;gap:3mm;padding:1.5mm 0;border-top:.25mm solid #e1dbe9}.cmp .ci:first-of-type{border-top:0}.cmp .cw b{display:block;font-size:11pt;color:#1d1a17;line-height:1.3}.cmp .cw b i{font-style:normal;color:#9a93a6;font-weight:400}.cmp .cp{display:inline-block;margin-top:.8mm;font-size:6.8pt;font-weight:800;padding:.3mm 1.8mm;border-radius:99px}.cmp .cp small{font-weight:500;margin-left:1.2mm;opacity:.85}.cmp .ci p{margin:0;font-size:7.9pt;line-height:1.42;color:#2a2620}
+.sec.cmp{border:0;border-radius:0;overflow:visible}.cmp .ci{break-inside:avoid;display:grid;grid-template-columns:30mm 1fr;gap:3mm;padding:1.5mm 0;border-top:.25mm solid #e1dbe9}.cmp .ci:first-of-type{border-top:0}.cmp .cw b{display:block;font-size:11pt;color:#1d1a17;line-height:1.3}.cmp .cw b i{font-style:normal;color:#9a93a6;font-weight:400}.cmp .cp{display:inline-block;margin-top:.8mm;font-size:6.8pt;font-weight:800;padding:.3mm 1.8mm;border-radius:99px}.cmp .cp small{font-weight:500;margin-left:1.2mm;opacity:.85}.cmp .ci p{margin:0;font-size:7.9pt;line-height:1.42;color:#2a2620}
 .plan{break-inside:avoid}.plan .plg{display:grid;grid-template-columns:1fr 1fr;gap:3.2mm 7mm;margin-top:1mm}.plan .plk b{font-size:8.6pt;color:${ACC}}.plan .plk small{font-size:7.6pt;color:#6b6458;margin-left:1.6mm}.plan .pll{border-bottom:.3mm solid ${ACC}99;height:7.2mm}.plan .pld{margin-top:3.6mm}.plan .pldc{display:flex;gap:2.2mm;margin-top:1.8mm}.plan .pldc i{width:12.5mm;height:12.5mm;border:.35mm solid ${ACC};border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;line-height:1.1}.plan .pldc i b{font-size:9.4pt;color:${ACC}}.plan .pldc i small{font-size:6.2pt;color:#6b6458}.plan .plgl{margin-top:4mm;background:${TINT};border-radius:2mm;padding:2.6mm 3.4mm}
 .flow{display:flex;align-items:stretch;gap:1.2mm;margin-top:2mm}.flow .fs{flex:1;border:.3mm solid ${ACC};border-radius:1.6mm;padding:2.4mm 1.8mm;text-align:center;background:#fff;display:flex;flex-direction:column;gap:.8mm;justify-content:center}.flow .fs b{font-size:8.8pt;color:${ACC}}.flow .fs span{font-size:7pt;color:#5a6780;line-height:1.3}.flow .fs.bl{background:${TINT};border-style:dashed}.flow .ar{align-self:center;color:${ACC};font-style:normal;font-weight:800;font-size:10pt}
 .gd .chips{display:flex;gap:2mm;margin:1mm 0 3mm}.gd .chip{display:inline-flex;align-items:baseline;gap:1.6mm;border:.3mm solid ${ACC};border-radius:5mm;padding:.9mm 3.2mm;font-size:7.6pt;color:#5a6780}.gd .chip b{font-size:9.4pt;color:${ACC}}
@@ -1430,7 +1457,7 @@ if (B.splitSections && !B.airy) {
 }
 for (const [k, html] of blocks) { counts[k] = countPages(await pdf(html)); if (process.env.BOOK_DEBUG) { console.log("  블록", k, counts[k]); if (k === "unit1") fs.writeFileSync("/tmp/blk-unit1.pdf", await pdf(html)); } }
 let total = Object.values(counts).reduce((a, b) => a + b, 0);
-const memoPages = (total + 1) % 2 === 0 ? 1 : 2;   // 메모 쪽은 1~2쪽 — 총 쪽수는 짝수(인쇄 · 제본)
+const memoPages = Math.max((total + 1) % 2 === 0 ? 1 : 2, (B.padTo || 0) - total);   // 메모 쪽은 1~2쪽 — 총 쪽수는 짝수(인쇄 · 제본). padTo: 판매처에 등록한 쪽수보다 줄면 메모 쪽으로 채워 개정판 등록을 피한다
 if (!B.compact) { blocks.push(['memo', memoBlock(memoPages)]); counts.memo = memoPages; total += memoPages; }
 /* 시작 쪽 = 앞 블록 쪽수의 합 + 1 */
 let at = 1; const start = {};

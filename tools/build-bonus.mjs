@@ -27,6 +27,7 @@ main{max-width:760px;margin:0 auto;padding:22px 20px 80px}
 .bcard .b{display:none;font-size:14px;color:var(--ink-2);line-height:1.45}.bcard .f{font-size:18px;font-weight:800}
 .bcard.flip{background:#FFF7E3;border-color:#F0C24B}.bcard.flip .f{display:none}.bcard.flip .b{display:block}
 .bq,.bf{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0}
+.bqf{display:flex;flex-wrap:wrap;gap:8px}.bqf input{flex:1 1 170px;min-width:0;height:44px;padding:0 12px;border:1px solid var(--ink-3);border-radius:8px;font:inherit;font-size:16px;text-transform:uppercase}
 .bqq{font-weight:700;margin:0 0 8px;line-height:1.5}.bqq i{font-style:normal;color:var(--ink-3);font-weight:500;margin-right:6px}
 .bo{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .bo li{min-height:44px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;cursor:pointer;background:#FBF8F1}
@@ -146,7 +147,7 @@ ${d.game ? `<h2 class="bk-h">🎮 짝 맞추기 게임 <small>Match game</small>
 <div class="bcta" style="margin-top:10px">${appBtn}</div>
 <div class="htools"><a class="htool" href="/bonus/${id}/notebook/"><b>틀린 문제 노트 · Mistake notebook</b><span class="hmiss"></span></a>${chalParts.map((x) => `<a class="htool" href="/bonus/${id}/part-${x.p}/" data-chal="${x.p}"><b>${x.p}부 챌린지 · Part ${x.p} challenge</b><span>${esc(x.pt.title.ko)} · 섞어서 10문제 <i class="hcb" style="font-style:normal"></i></span></a>`).join('')}</div>
 ${book.parts.map((pt) => { const li = unitsLi(pt); return li ? `<h2 class="hpart">${esc(pt.title.ko)} <small>${esc(pt.title.en)}</small></h2><ul class="hunits">${li}</ul>` : ''; }).join('')}
-${book.bonus ? `<h2 class="hpart">구매자 혜택 · Reader bonus</h2><div class="bq"><p class="bqq">책 맨 끝 「구매자 혜택」 쪽의 코드로 Pro ${book.bonus.days}일이 열려요. 한 계정에 한 번이에요.</p><a class="btn main" href="/?bk=${esc(book.bonus.code)}&utm_source=book&utm_medium=hub&utm_campaign=${esc(id)}">Pro ${book.bonus.days}일 받기 · Get Pro</a></div>` : ''}
+${book.bonus ? `<h2 class="hpart">구매자 혜택 · Reader bonus</h2><div class="bq"><p class="bqq">책 맨 끝 「구매자 혜택」 쪽의 코드로 Pro ${book.bonus.days}일이 열려요. 한 계정에 한 번이에요.</p><form class="bqf" action="/" method="get"><input name="bk" required maxlength="14" pattern="[Cc][Pp]-[A-Za-z]{2}-[A-Za-z0-9]{6}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CP-XX-XXXXXX" title="CP-XX-XXXXXX" aria-label="책 코드 · Book code"><input type="hidden" name="utm_source" value="book"><input type="hidden" name="utm_medium" value="hub"><input type="hidden" name="utm_campaign" value="${esc(id)}"><button class="btn main">Pro ${book.bonus.days}일 받기 · Get Pro</button></form></div>` : ''}
 </div>
 ` + foot;
   const sub = (name, title, body, extra = '') => {

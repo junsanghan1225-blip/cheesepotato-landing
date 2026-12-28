@@ -17,7 +17,12 @@ try { git('fetch', '-q', 'origin'); } catch { console.log('(fetch 실패 — 마
 
 const table = readFileSync(new URL('../docs/antigravity/STATUS.md', import.meta.url), 'utf8').split('## 끝난 것')[0];
 const fromTable = [...table.matchAll(/^\|[^|]+\|[^|]+\|\s*`([^`]+)`/gm)].map((m) => m[1]);
-const branches = process.argv.slice(2).length ? process.argv.slice(2) : fromTable;
+/* 표에는 「ag/이름-N」(묶음 번호 자리)으로 적는다 — 실제로 올라온 번호들로 펼친다(2026-12-27, 못 펼쳐서 grammar-points-1 을 엿새 놓쳤다) */
+const remote = git('for-each-ref', '--format=%(refname:lstrip=3)', 'refs/remotes/origin/ag').split('\n');
+/* 이미 넣은 수(표의 「넣음」 칸)만큼만 올라와 있으면 볼 것이 없다 — 옛 묶음이 거짓 🆕 로 뜨지 않게 그대로 둔다 */
+const put = (b) => Number(table.split('\n').find((l) => l.includes('`' + b + '`'))?.split('|')[6]?.match(/\d+/)?.[0] || 0);
+const expand = (b) => { if (!b.endsWith('-N')) return [b]; const hit = remote.filter((r) => r.startsWith(b.slice(0, -1)) && /^\d+$/.test(r.slice(b.length - 1))); return hit.length > put(b) ? hit : hit.length ? [] : [b]; };
+const branches = process.argv.slice(2).length ? process.argv.slice(2) : [...new Set(fromTable.flatMap(expand))];
 /* 자료(json)는 줄이 아니라 낱개로 견준다 — 넣은 뒤 몇 줄 고쳐도(오역 등) 「넣음」으로 보이게.
    브랜치 마지막 커밋이 더하거나 바꾼 낱개(배열이면 id, 객체면 열쇠)가 main 에 90% 이상 있으면 넣은 것.
    배열 낱개는 브랜치 쪽의 칸(예: tr)을 main 쪽도 다 가졌을 때만 「있다」 — 새 칸을 더하는 묶음을 놓치지 않게. */
@@ -58,10 +63,11 @@ const SKIP = /(\.js|\.html|\.xml|\.txt)$|^(vi|ja|dictionary|sentence|course|less
 for (const b of branches) {
   let last;
   try { last = git('log', '-1', '--format=%cs %s', `origin/${b}`); } catch { console.log(`· ${b}: 브랜치 없음`); continue; }
-  const files = git('diff', '--name-only', `origin/main...origin/${b}`).split('\n').filter((f) => f && !SKIP.test(f));
-  const differ = files.filter((f) => {
-    try { execFileSync('git', ['diff', '--quiet', 'origin/main', `origin/${b}`, '--', f]); return false; } catch { return true; }
-  });
+  let names; // 얕게 받은 저장소에서는 옛 브랜치가 갈라진 자리를 못 찾는다 — 예전에는 여기서 도구가 통째로 멈췄다
+  try { names = git('diff', '--no-renames', '--name-only', `origin/main...origin/${b}`); } catch { console.log(`? ${b}: 자동으로 견줄 수 없음(옛 브랜치 — 직접 보기)  — ${last}`); continue; }
+  const files = names.split('\n').filter((f) => f && !SKIP.test(f));
+  const all = new Set(git('diff', '--no-renames', '--name-only', 'origin/main', `origin/${b}`).split('\n')); // 파일마다 따로 묻지 않고 한 번에
+  const differ = files.filter((f) => all.has(f));
   // 넣은 뒤 main 에서 더 고친 파일(오역 · 실제 회사 이름 고침 등)은 내용이 달라도 이미 넣은 것이다.
   // 그래서 브랜치 「마지막 커밋」이 바꾼 것을 main 의 그 파일에 거꾸로 되돌려 볼 수 있으면 → 그 변경은 main 에 있다.
   // 되돌릴 수 없으면 → main 에 없는 새 것(날짜로 견주면 main 이 다른 일로 고쳐진 날 틀린다).

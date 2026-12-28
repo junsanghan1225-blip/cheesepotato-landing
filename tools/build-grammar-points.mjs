@@ -39,7 +39,7 @@ for (const [id, g] of Object.entries(D)) {
     if (pt.k === 'limit' && !pt.ex?.some((e) => e[2] === 'x')) bad.push(`${pa}: 제약(limit)은 틀린 예(x) 하나는 있어야`);
     if (!Array.isArray(pt.q) || !pt.q.length || pt.q.some((q) => !String(q.q || '').trim() || !Array.isArray(q.c) || q.c.length < 2 || q.c.length > 3 || !q.c.includes(q.a) || new Set(q.c).size !== q.c.length)) bad.push(`${pa}: q 는 [{q, c(보기 2~3, 겹침 없음), a(보기 중 하나), why}] 하나 이상`);
     np++;
-    return { k: pt.k, ko: pt.ko.trim(), en: pt.en.trim(), ex: pt.ex.map((e) => [e[0].trim(), String(e[1] || '').trim(), e[2]]), q: pt.q.map((q) => ({ q: q.q.trim(), c: q.c, a: q.a, why: String(q.why || '').trim() })) };
+    return { k: pt.k, ko: pt.ko.trim(), en: pt.en.trim(), ex: pt.ex.map((e) => [e[0].trim(), String(e[1] || '').trim(), e[2]]), q: pt.q.map((q) => ({ q: q.q.trim(), c: [...q.c].sort() /* 자료는 정답이 늘 첫 번째라 답이 보였다 → 가나다순 */, a: q.a, why: String(q.why || '').trim() })) };
   }) };
 }
 const js = `/* 문법 「짚을 점」 — 생성물. 손으로 고치지 말 것.

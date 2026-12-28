@@ -1270,7 +1270,7 @@ const trGradeTx = (exam, g) => (exam === 'I'
    검색으로 들어온 학생이 먼저 풀어 보게 정답은 <details> 안에 — 글은 그대로 쪽에 있어 검색에도 읽힌다. */
 const ONUM = ['①', '②', '③', '④', '⑤'];
 function optsAndAnswer(options, answer, whyKo, whyEn) {
-  return `<ul class="opts" data-ans="${answer}">` + options.map((o, i) => `<li tabindex="0" role="button"><span class="onum">${ONUM[i] || i + 1}</span>${esc(o)}</li>`).join('') + '</ul>' +
+  return `<ul class="opts" role="none" data-ans="${answer}">` + options.map((o, i) => `<li tabindex="0" role="button"><span class="onum">${ONUM[i] || i + 1}</span>${esc(o)}</li>`).join('') + '</ul>' +
     '<details class="ans-box"><summary>정답과 해설 보기 <small>Show answer</small></summary>' +
     `<p class="ans-right"><b>정답 ${ONUM[answer] || answer + 1}</b> ${esc(options[answer])}</p>` +
     `<div class="ex">${esc(whyKo)}</div>` + (whyEn ? `<div class="ex" lang="en">${esc(whyEn)}</div>` : '') + '</details>';
@@ -1675,7 +1675,7 @@ function epsPage(it) {
     it.passage ? `<div class="ex">${ulMark(it.passage, it.mark)}</div>` : '',
     `<p class="desc"${it.sec === 'listening' ? ' style="margin-top:20px"' : ''}>${esc(it.question)}</p>`,
     /* 정답 · 해설은 접어 둔다(읽기 · 듣기 쪽과 같은 까닭 — optsAndAnswer). 그림 보기의 정답 그림도 그 안에. */
-    `<ul class="opts" data-ans="${it.answer}">` + it.options.map((o, i) => `<li tabindex="0" role="button"><span class="onum">${ONUM[i] || i + 1}</span>${esc(o)}</li>`).join('') + '</ul>' +
+    `<ul class="opts" role="none" data-ans="${it.answer}">` + it.options.map((o, i) => `<li tabindex="0" role="button"><span class="onum">${ONUM[i] || i + 1}</span>${esc(o)}</li>`).join('') + '</ul>' +
     '<details class="ans-box"><summary>정답과 해설 보기 <small>Show answer</small></summary>' +
     `<p class="ans-right"><b>정답 ${ONUM[it.answer] || it.answer + 1}</b> ${esc(it.options[it.answer])}</p>` + (picAns || '') +
     `<div class="ex">${esc(it.why)}${it.why_en ? `<br><span lang="en" style="color:var(--dim)">${esc(it.why_en)}</span>` : ''}</div></details>`,
@@ -2253,6 +2253,7 @@ const EW_MAX = 1000;
 const ewKey = (x) => String(x).toLowerCase().replace(/\(.*?\)/g, '').replace(/^(to be |to |be |a |an |the )/, '')
   .replace(/[^a-z' -]/g, '').replace(/\s+/g, ' ').trim();
 const ewSlug = (k) => k.replace(/'/g, '').replace(/[\s]+/g, '-');
+const EW_KEEP = { 'hang': '걸다', 'protect': '지키다', 'prevent from': '못하다', 'moment ago': '아까', 'fall': '떨어지다', 'jeju-do province': '제주도', 'volume': '권', 'rubbish': '쓰레기', 'move house': '이사하다', 'tell': '이야기하다', 'ask for': '부탁하다', 'disease': '병', 'dry up': '마르다', 'also': '또 역시', 'complicated': '복잡하다', 'request': '부탁하다 부탁', 'immediately': '곧', 'guk': '국', 'broadcasting': '방송', 'chapter': '장', 'proceed': '진행하다', 'set': '벌', 'frequently': '자주', 'ordinary times': '평소', 'make bloom': '피우다', 'bank account book': '통장', 'tobacco': '담배', 'noodle': '국수', 'clamor': '떠들다', 'stick to': '붙다', 'dish wash': '설거지', 'letter of notice': '안내문', 'sincerely yours': '올림', 'authentic': '진짜', 'watch': '시계 구경하다', 'purchase in advance': '예매하다', 'communication': '연락', 'washing': '빨래 세탁', 'investigate': '알아보다', 'foreign exchange': '환전', 'pardon': '용서하다', 'simpleness': '단순', 'couple': '부부', 'take the trouble': '수고하다', 'household': '식구', 'if so': '그러면' };
 const EW = (() => {
   const map = new Map();
   VOCAB.forEach((w, i) => {
@@ -2265,6 +2266,8 @@ const EW = (() => {
     const slug = ewSlug(k);
     if (!bySlug.has(slug) && bySlug.size < EW_MAX) bySlug.set(slug, { key: k, words: list.map((i) => VOCAB[i]) });
   }
+  /* 뜻을 고쳐(초급 단어장 검수 2026-12-28) 첫 뜻이 달라진 낱말의 옛 주소 — 검색에 이미 나온 쪽이라 없애지 않고 그대로 둔다 */
+  for (const [k, h] of Object.entries(EW_KEEP)) if (!bySlug.has(ewSlug(k))) bySlug.set(ewSlug(k), { key: k, words: h.split(' ').map((x) => VOCAB.find((w) => w.h === x)).filter(Boolean) });
   return bySlug;
 })();
 /* 「○○ in Korean」 쪽끼리 이어 준다(검색 실적 2026-10-16 — 이 갈래는 노출이 많은데 순위가 8~10위): 같은 주제의 이웃 쪽 6개.
