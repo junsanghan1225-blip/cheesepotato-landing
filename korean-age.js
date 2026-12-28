@@ -20,13 +20,14 @@
     const z = ZOD[(((y - 4) % 12) + 12) % 12];
     $('agBig').textContent = `만 ${man}세`;
     const nv = native(man);
-    $('agSay').textContent = man >= 1 ? `Say it: ${nv ? nv + ' 살' : man + '살'} · formal: ${man}세${sino(man) ? ' (' + sino(man) + ' 세)' : ''}` : 'Under 1 year old';
+    $('agSay').innerHTML = man >= 1 ? `<span class="l-ko">이렇게 말해요</span><span class="l-en">Say it</span>: ${nv ? nv + ' 살' : man + '살'} · <span class="l-ko">글에서는</span><span class="l-en">formal</span>: ${man}세${sino(man) ? ' (' + sino(man) + ' 세)' : ''}` : 'Under 1 year old';
+    const two = (k, e) => `<span class="l-ko">${k}</span><span class="l-en">${e}</span>`;
     $('agRows').innerHTML = [
-      ['만 나이 · International age', `${man}`, 'Law and official documents since 2023-06-28'],
-      ['연 나이 · Year age', `${year}`, `${ty} − ${y}`],
-      ['세는 나이 · Counting age', `${count}`, 'Traditional: 1 at birth, +1 every New Year'],
-      ['띠 · Zodiac', `${z[0]}띠 · ${z[1]}`, 'By birth year — if born before Lunar New Year, it may be the year before'],
-    ].map((r) => `<tr><th>${esc(r[0])}</th><td><b>${esc(r[1])}</b><br><span class="note">${esc(r[2])}</span></td></tr>`).join('');
+      [two('만 나이', 'International age (만 나이)'), `${man}`, two('2023년 6월 28일부터 법과 행정에서 써요', 'Law and official documents since 2023-06-28')],
+      [two('연 나이', 'Year age (연 나이)'), `${year}`, `${ty} − ${y}`],
+      [two('세는 나이', 'Counting age (세는 나이)'), `${count}`, two('태어나면 한 살, 새해마다 한 살씩', 'Traditional: 1 at birth, +1 every New Year')],
+      [two('띠', 'Zodiac'), `${z[0]}띠 · ${z[1]}`, two('태어난 해로 정해요. 음력 설 전에 태어났으면 앞 해의 띠일 수 있어요', 'By birth year. If born before Lunar New Year, it may be the year before')],
+    ].map((r) => `<tr><th>${r[0]}</th><td><b>${esc(r[1])}</b><br><span class="note">${r[2]}</span></td></tr>`).join('');
     out.hidden = false;
   }
   inp.max = new Date().toISOString().slice(0, 10);

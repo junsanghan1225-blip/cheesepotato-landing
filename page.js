@@ -22,6 +22,7 @@
       speechSynthesis.speak(u);
     } catch (e) { /* 소리를 못 내는 기기 — 조용히 넘어간다 */ }
   }
+  const two = (k, e) => `<span class="l-ko">${k}</span><span class="l-en">${e}</span>`;   // 고른 말만 보인다(site-hd.js)
   const NUM = ['①', '②', '③', '④', '⑤'];
   function pick(li) {
     const ul = li.closest('.opts[data-ans]');
@@ -33,7 +34,7 @@
     if (!ok) li.classList.add('wrong');
     const msg = document.createElement('p');
     msg.className = 'pick-msg ' + (ok ? 'ok' : 'no');
-    msg.textContent = ok ? '⭕ 정답이에요! · Correct!' : `❌ 아쉬워요 — 정답은 ${NUM[ans] || ans + 1} · The answer is ${NUM[ans] || ans + 1}`;
+    msg.innerHTML = ok ? two('O 정답이에요!', 'Correct!') : two(`X 정답은 ${NUM[ans] || ans + 1}`, `Not quite. The answer is ${NUM[ans] || ans + 1}`);
     ul.after(msg);
     const box = ul.parentNode.querySelector('details.ans-box');
     if (box) box.open = true;
@@ -74,18 +75,18 @@
         if (!k) return;
         c.classList.add(k === ids.length ? 'done' : 'on');
         c.querySelector('.cg-bar i').style.width = Math.round((k / ids.length) * 100) + '%';
-        c.querySelector('.cg-n').textContent = k + ' / ' + ids.length + '강';
+        c.querySelector('.cg-n').innerHTML = k + ' / ' + ids.length + two('강', '');
       });
       allN += n; allT += tot;
       if (!n) return;
       lv.querySelector('.cg-l .cg-bar i').style.width = Math.round((n / tot) * 100) + '%';
-      lv.querySelector('.cg-m').textContent = n + '강 끝냄 · ' + Math.round((n / tot) * 100) + '%';
+      lv.querySelector('.cg-m').innerHTML = two(n + '강 끝냄', n + ' done') + ' · ' + Math.round((n / tot) * 100) + '%';
       if (!next) { const first = [...lv.querySelectorAll('.cg-u[data-cg-ids]')].map((c) => c.dataset.cgIds.split(' ')).flat().find((id) => !done.has(id)); next = first || ''; }
       const go = lv.querySelector('.cg-go');
-      if (next && go) { go.href = '/lesson/' + next + '.html'; go.textContent = '이어서 하기 →'; }
+      if (next && go) { go.href = '/lesson/' + next + '.html'; go.innerHTML = two('이어서 하기 →', 'Continue →'); }
     });
     const me = document.getElementById('cgMe');
-    if (allN && me) me.querySelector('span').innerHTML = '지금까지 <b>' + allN + '강</b> 끝냈어요 · 전체 ' + allT + '강 중 ' + Math.round((allN / allT) * 100) + '% <small>(이 기기 기록)</small>';
+    if (allN && me) me.querySelector('span').innerHTML = two('지금까지 <b>' + allN + '강</b> 끝냈어요 · 전체 ' + allT + '강 중 ' + Math.round((allN / allT) * 100) + '% <small>(이 기기 기록)</small>', '<b>' + allN + '</b> of ' + allT + ' lessons done · ' + Math.round((allN / allT) * 100) + '% <small>(on this device)</small>');
   }
   /* 레슨 쪽 「이 코스 길」 — 끝낸 레슨에 채운 점(같은 기록) */
   const steps = document.querySelectorAll('.lx-ol li[data-lid]');

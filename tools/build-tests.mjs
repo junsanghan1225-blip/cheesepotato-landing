@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { siteHeaderBlock } from './lib/site-header.mjs';
+import { siteHeaderBlock, T } from './lib/site-header.mjs';
 import { siteFooterBlock } from './lib/site-footer.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -286,19 +286,19 @@ function testPage(t) {
   const kinds = t.sections.map((s) => `${(s.title || SEC[s.type]).ko} ${s.items.length}`).join(' · ');
   const dk = JSON.stringify(deck(t)).replace(/</g, '\\u003c');
   return head(`${t.title.en} — ${t.title.ko} (${N} questions, printable)`, `Printable Korean ${t.topic.en.toLowerCase()} test for ${le.toLowerCase()} learners: ${N} questions (${t.target.en}) with an answer key. Free A4 PDF for teachers.`, `/tests/${t.id}/`) +
-`<p><a href="/tests/">← 시험지 Tests</a></p>
-<h1>${esc(t.title.ko)} <small style="font-size:.55em;font-weight:500">${esc(t.title.en)}</small></h1>
-<p>${esc(lk)} ${esc(le)} · ${esc(t.topic.ko)} · ${N}문항(${esc(kinds)}) — ${esc(t.target.ko)}. 모든 문항은 창작이에요(기출 아님). <span style="color:var(--ink-3)">All questions are original.</span></p>
+`<p><a href="/tests/">${T('← 시험지', '← Tests')}</a></p>
+<h1>${T(esc(t.title.ko), esc(t.title.en))}</h1>
+<p>${T(`${esc(lk)} · ${N}문항(${esc(kinds)}). ${esc(t.target.ko)}. 문항은 모두 창작이에요.`, `${esc(le)} · ${N} original questions on ${esc(t.target.en)}, with an answer key.`)}</p>
 <div class="ts-btns">
-  <button class="dark" type="button" data-print="test">시험지 인쇄 · Print test</button>
-  <button type="button" data-print="ans">정답 인쇄 · Print answers</button>
-  <button type="button" id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing">수업 모드 · Class mode</button>
+  <button class="dark" type="button" data-print="test">${T('시험지 인쇄', 'Print test')}</button>
+  <button type="button" data-print="ans">${T('정답 인쇄', 'Print answers')}</button>
+  <button type="button" id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing">${T('수업 모드', 'Class mode')}</button>
 </div>
 <div class="lk-docs">
 <div class="lk-doc" data-doc="test">${paper(t)}</div>
 <div class="lk-doc" data-doc="ans">${answers(t)}</div>
 </div>
-<details class="ts-show"><summary>정답 보기 · Show answers</summary>${answers(t)}</details>
+<details class="ts-show"><summary>${T('정답 보기', 'Show answers')}</summary>${answers(t)}</details>
 <script type="application/json" id="cmDeck">${dk}</script>
 ` + end;
 }
@@ -307,22 +307,20 @@ function testPage(t) {
 const kitTests = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'lesson-kit/list.json'), 'utf8')).filter((x) => x.t === 'test'); } catch (e) { return []; } })();
 export function testList() {
   return [
-    ...tests.map((t) => ({ u: `/tests/${t.id}/`, t: 'test', id: t.id, ko: t.title.ko, en: t.title.en, tp: t.topic.ko, l: t.level, n: count(t), p: t.points || [] })),
-    ...kitTests.map((x) => ({ u: x.u, t: 'kit', id: x.id, ko: x.ko, en: x.en, tp: '레슨 키트 갈래', l: x.l, n: 20, c: +x.id.replace('test-', '') })),
+    ...tests.map((t) => ({ u: `/tests/${t.id}/`, t: 'test', id: t.id, ko: t.title.ko, en: t.title.en, tp: t.topic.ko, te: t.topic.en, l: t.level, n: count(t), p: t.points || [] })),
+    ...kitTests.map((x) => ({ u: x.u, t: 'kit', id: x.id, ko: x.ko, en: x.en, tp: '레슨 키트 갈래', te: 'Lesson kit unit', l: x.l, n: 20, c: +x.id.replace('test-', '') })),
   ];
 }
 function hubPage() {
   const L = testList();
-  const row = (x) => `<li><a href="${x.u}"><span class="tp">${esc(x.tp)}</span><span><b>${esc(x.ko)}</b><em>${esc(x.en)}</em></span><span class="c">${x.n}문항</span></a></li>`;
+  const row = (x) => `<li><a href="${x.u}"><span class="tp">${T(esc(x.tp), esc(x.te))}</span><span><b>${T(esc(x.ko), esc(x.en))}</b></span><span class="c">${T(`${x.n}문항`, `${x.n} questions`)}</span></a></li>`;
   const lv = Object.keys(LV).filter((l) => L.some((x) => x.l === l));
   return head('Korean grammar tests — printable, with answer keys', 'Free printable Korean grammar tests for teachers and learners: beginner, intermediate and advanced, 20–40 questions each, answer key on the last page.', '/tests/') +
-`<h1>시험지 <small style="font-size:.55em;font-weight:500">Tests</small></h1>
-<p>수업 끝에 보는 문법 시험지 · ${L.length}편 — 고르기 · O/X 고치기 · 빈칸 · 문장 만들기, A4 1~2쪽, 정답은 따로 인쇄해요. 화면 공유용 「수업 모드」도 있어요. 모든 문항은 창작이에요(기출 아님).</p>
-<p style="color:var(--ink-3)">Printable Korean grammar tests · ${L.length} — answer key printed separately, class mode for screen sharing.</p>
-<nav class="ts-jump" aria-label="급별 바로가기">${lv.map((l) => `<a href="#${l}">${LV[l][0]} ${L.filter((x) => x.l === l).length}</a>`).join('')}<a href="/worksheets/">학습지 모음 Worksheets →</a></nav>
-${lv.map((l) => `<h2 id="${l}">${LV[l][0]} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${LV[l][1]} · ${L.filter((x) => x.l === l).length}편</small></h2>
+`<div class="wl-hd"><h1>${T('시험지', 'Tests')} <small>${L.length}</small></h1><p>${T('수업 끝에 보는 문법 시험지예요. A4 1~2쪽이고 정답은 따로 인쇄해요. 화면 공유용 「수업 모드」도 있어요. 문항은 모두 창작이에요.', 'Printable grammar tests for the end of a lesson: one or two A4 pages, answers printed separately, and a class mode for screen sharing. All questions are original.')}</p></div>
+<nav class="ts-jump" aria-label="급별 바로가기">${lv.map((l) => `<a href="#${l}">${T(LV[l][0], LV[l][1])} ${L.filter((x) => x.l === l).length}</a>`).join('')}<a href="/worksheets/">${T('학습지 모음 →', 'All worksheets →')}</a></nav>
+${lv.map((l) => `<h2 id="${l}">${T(LV[l][0], LV[l][1])} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.l === l).length}</small></h2>
 <ul class="ts-list">${L.filter((x) => x.l === l && x.t === 'test').concat(L.filter((x) => x.l === l && x.t === 'kit')).map(row).join('')}</ul>`).join('\n')}
-<p style="margin-top:24px"><a href="/lesson-kit/">레슨 키트 Lesson kits →</a></p>
+<p style="margin-top:24px"><a href="/lesson-kit/">${T('레슨 키트 →', 'Lesson kits →')}</a></p>
 ` + end;
 }
 

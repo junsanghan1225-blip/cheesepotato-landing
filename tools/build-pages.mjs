@@ -21,6 +21,8 @@
  */
 import { siteHeaderBlock, activeOf } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
 import { tokensCss } from './lib/tokens.mjs';   // 색 이름 하나(기본 틀 5번)
+import { T as TT } from './lib/site-header.mjs';
+import { bi, words as BI_WORDS } from './lib/bi.mjs';   // 목록 쪽 화면 말을 두 말로
 import { siteFooterBlock } from './lib/site-footer.mjs';   // 공통 꼬리말(기본 틀 6번)
 import { writeFileSync, mkdirSync, rmSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -232,6 +234,8 @@ h2 small{font-weight:500;font-size:12.5px;margin-left:4px;opacity:.8}
 const FRAME_H1 = (sel = 'h1') => `${sel}{font-size:44px;line-height:1.15;letter-spacing:-.02em;font-weight:800;color:var(--ink)}` +
   `@media(max-width:900px){${sel}{font-size:36px}}@media(max-width:600px){${sel}{font-size:30px}}`;
 const FRAME_WIDE = '@media(min-width:601px){.wrap{max-width:1200px;padding-left:40px;padding-right:40px}}';
+/* 목록 쪽은 모두 같은 틀: 넓은 폭 · 제목 44/36/30 · 제목 옆 작은 개수 · 소개 글 폭 720(2026-12-28) */
+const HUB_FRAME = FRAME_WIDE + FRAME_H1('.wrap h1') + '.wrap h1 small{font-size:20px;font-weight:600;color:var(--dim);margin-left:8px;letter-spacing:0;font-variant-numeric:tabular-nums}.wrap .lead{max-width:720px}';
 const FRAME_BTN = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;box-shadow:none;box-sizing:border-box';
 const FRAME_BTN2 = 'border:1px solid rgba(var(--ink-rgb),.14);background:rgba(var(--ink-rgb),.06);color:var(--ink);font-weight:600';
 
@@ -330,12 +334,12 @@ function page({ url, title, desc, body, kind = 'article', jsonld, extraCss = '',
 <link rel="stylesheet" href="/vendor/pretendard.css">
 <link rel="stylesheet" href="/vendor/ibm-plex-kr.css">
 <script src="${PAGE_JS}" defer></script>${body.includes('data-lead=') ? `<script src="${SUB_JS}" defer></script>` : ''}${extraHead}${[].concat(jsonld ?? []).map(ld).join('')}
-<style>${CSS}${extraCss}</style>
+<style>${CSS}${extraCss}${kind === 'website' ? HUB_FRAME : ''}</style>
 </head>
 <body>
 ${HEADER(en || lang === 'vi' || lang === 'ja', url)}
 <div class="wrap">
-${tidy(body)}
+${bi(tidy(body).replaceAll('<a href="/">치즈감자</a>', `<a href="/">${TT('치즈감자', 'CheesePotato')}</a>`), kind !== 'website' && (/^\/(dictionary|topik[12]-words|korean-word-for)\//.test(url) ? 'word' : true))}
 </div>
 ${siteFooterBlock({ mode: en || lang === 'vi' || lang === 'ja' ? 'en' : 'ko' })}
 </body>
@@ -495,7 +499,7 @@ function hubPage(cats, total) {
     if (!inLv.length) return '';
     const n = inLv.reduce((a, x) => a + x.points.length, 0);
     /* 문법 첫 쪽 시안 A(운영자 2026-11-22 「②A」): 급마다 접기(초급만 펼침) · 갈래 이름 왼쪽 · 표현은 글자 목록(알약 · 이모지 없음) */
-    return `<details class="gl-lv"${lv === 'beginner' ? ' open' : ''}><summary><span>${LV_KO[lv]} · ${LV_EN[lv]}<small>${n}개</small></span></summary>` +
+    return `<details class="gl-lv"${lv === 'beginner' ? ' open' : ''}><summary><span>${LV_KO[lv]} <small>${n}</small></span></summary>` +
       inLv.map(({ cat, points }, i) =>
         `<div class="gl-r"${i ? '' : ` id="${lv}"`}><h3>${esc(cat.ko)}<small lang="en">${esc(cat.en)}</small></h3><ul>` +
         points.map((p) => `<li><a href="/sentence/${esc(p.id)}.html">${esc(p.name)}</a></li>`).join('') +
@@ -504,9 +508,8 @@ function hubPage(cats, total) {
 
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › 문법 표현</nav>',
-    `<h1>한국어 문법 표현 ${total}개</h1>`,
-    '<p class="lead">초급부터 고급까지, 표현마다 뜻풀이 · 형태 · 주의할 점 · 예문과 대화문을 붙였습니다.<br>' +
-    `${total} Korean grammar points from beginner to advanced — each with meaning, form, examples and a short dialogue.</p>`,
+    `<h1>${TT('문법', 'Grammar')} <small>${total}</small></h1>`,
+    `<p class="lead">${TT('초급부터 고급까지, 표현마다 뜻 · 형태 · 주의할 점 · 예문 · 대화를 붙였어요.', 'Beginner to advanced. Each point has its meaning, form, examples and a short dialogue.')}</p>`,
     `<nav class="gl-j" aria-label="급 바로가기">${order.map((lv) => { const n = cats.reduce((a, c) => a + c.points.filter((p) => tier(p) === lv).length, 0); return n ? `<a href="#${lv}">${LV_KO[lv]} ${n}</a>` : ''; }).join('')}<a class="gl-app" href="/#learn/sentence">예문 만들기 →</a></nav>`,
     sections,
   ].join('\n');
@@ -655,17 +658,15 @@ function compareHub(cats) {
     const inLv = cats.filter((c) => tier(c.points[0]) === lv);
     if (!inLv.length) return '';
     /* 갈래마다 한 줄 표(견주기 쪽과 같은 얇은 줄) — 전에는 갈래마다 카드라 73갈래가 PC 10,000px 이었다 */
-    return `<h2 id="${lv}" class="kh-h">${LV_KO[lv]} <small>${LV_EN[lv]} · ${inLv.length}갈래</small></h2><table class="kb kh"><tbody>` +
-      inLv.map((c) => `<tr><td><a href="/compare/${esc(c.id)}.html">${esc(c.ko)}</a></td><td>${esc(c.points.map((p) => p.name).join(' · '))}</td><td>${c.points.length}개</td></tr>`).join('') + '</tbody></table>';
+    return `<h2 id="${lv}" class="kh-h">${LV_KO[lv]} <small>${inLv.length}</small></h2><table class="kb kh"><tbody>` +
+      inLv.map((c) => `<tr><td><a href="/compare/${esc(c.id)}.html">${TT(esc(c.ko), esc(c.en))}</a></td><td>${esc(c.points.map((p) => p.name).join(' · '))}</td><td>${c.points.length}개</td></tr>`).join('') + '</tbody></table>';
   }).filter(Boolean).join('\n');
 
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › 갈래별 비교</nav>',
-    `<h1>비슷한 한국어 표현 견주어 보기 — ${cats.length}갈래</h1>`,
-    '<p class="lead">뜻이 비슷한 표현끼리 묶어 뜻·형태·주의할 점을 나란히 놓았습니다. ' +
-    '「-아/어서와 -(으)니까는 어떻게 다른가」 같은 물음이 여기서 풀립니다.<br>' +
-    `${cats.length} sets of similar Korean expressions, compared side by side.</p>`,
-    `<a class="cta" href="/sentence/">문법 표현 전체 보기<span>All grammar points</span></a>`,
+    `<h1>${TT('비슷한 문법 비교', 'Similar grammar, compared')} <small>${cats.length}</small></h1>`,
+    `<p class="lead">${TT('뜻이 비슷한 표현끼리 묶어 뜻 · 형태 · 주의할 점을 나란히 놓았어요. 「-아/어서와 -(으)니까는 어떻게 다른가」 같은 물음이 여기서 풀려요.', 'Expressions that mean nearly the same, side by side: meaning, form and what to watch for.')}</p>`,
+    `<a class="cta" href="/sentence/">문법 표현 전체 보기</a>`,
     sections,
   ].join('\n');
 
@@ -880,10 +881,11 @@ function coursePage(course) {
 function courseHub(courses) {
   const order = ['beginner', 'intermediate', 'advanced'];
   const lvs = order.map((lv) => ({ lv, cs: courses.filter((c) => LV_OF(c) === lv) })).filter((x) => x.cs.length);
+  const two = (x) => (x?.en ? TT(esc(x.ko), esc(x.en)) : esc(tx(x)));
   const card = (c, i) => `<a class="cg-u" href="/course/${esc(c.id)}.html" data-cg-ids="${c.lessons.map((l) => esc(l.id)).join(' ')}">` +
-    `<small>코스 ${i + 1} · <span class="cg-n">${c.lessons.length}강</span></small><b>${esc(tx(c.title))}</b>` +
-    (tx(c.tagline) ? `<p>${esc(tx(c.tagline))}</p>` : '') +
-    `<ol>${c.lessons.slice(0, 3).map((l) => `<li>${esc(tx(l.title).replace(/^\d+강\.\s*/, ''))}</li>`).join('')}</ol>` +
+    `<small>코스 ${i + 1} · <span class="cg-n">${c.lessons.length}강</span></small><b>${two(c.title)}</b>` +
+    (tx(c.tagline) ? `<p>${two(c.tagline)}</p>` : '') +
+    `<ol>${c.lessons.slice(0, 3).map((l) => `<li>${l.title?.en ? TT(esc(l.title.ko.replace(/^\d+강\.\s*/, '')), esc(l.title.en.replace(/^(Lesson )?\d+[.:]\s*/, ''))) : esc(tx(l.title).replace(/^\d+강\.\s*/, ''))}</li>`).join('')}</ol>` +
     (c.lessons.length > 3 ? `<em>+ ${c.lessons.length - 3}강 더</em>` : '') + '<span class="cg-bar" aria-hidden="true"><i></i></span></a>';
   const SHOW = 6;
   const sections = lvs.map(({ lv, cs }) => {
@@ -899,8 +901,7 @@ function courseHub(courses) {
   const nC = courses.length, nL = courses.reduce((a, c) => a + c.lessons.length, 0);
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › 코스</nav>',
-    `<header class="cg-top"><h1>한국어 코스</h1><p>한글 읽기부터 고급 문장까지 — 코스 ${nC}개 · ${nL}강. 레슨마다 읽는 설명과 푸는 문제가 있어요.<br>` +
-      `<span lang="en">${nC} Korean courses (${nL} lessons), from reading Hangul to advanced sentences.</span></p></header>`,
+    `<header class="cg-top"><h1>${TT('코스', 'Courses')} <small>${nC}</small></h1><p>${TT(`한글 읽기부터 고급 문장까지 ${nL}강. 레슨마다 읽는 설명과 푸는 문제가 있어요.`, `${nL} lessons, from reading Hangul to advanced sentences. Each one has a short explanation and practice.`)}</p></header>`,
     '<div class="cg-me" id="cgMe"><span>처음이면 — <a href="/?lt=1">3분 레벨 테스트</a>로 시작할 곳을 찾아요. 앱에서 레슨을 끝내면 여기에 진도가 보여요.</span><a class="cg-app" href="/#learn/courses">앱에서 코스 열기 →</a></div>',
     `<nav class="cg-j" aria-label="레벨">${lvs.map(({ lv, cs }) => `<a href="#${lv}">${LV_KO[lv]} <small>${cs.length}</small></a>`).join('')}</nav>`,
     sections,
@@ -918,7 +919,7 @@ function courseHub(courses) {
 }
 const CG_CSS = [
   '@media(min-width:601px){.wrap{max-width:1200px;padding-left:40px;padding-right:40px}}',
-  '.cg-top h1{margin:0 0 8px;font-size:36px;letter-spacing:-.02em}.cg-top p{margin:0;color:var(--dim);font-size:15px;line-height:1.6}',
+  '.cg-top h1{margin:0 0 8px}.cg-top p{margin:0;color:var(--dim);font-size:15px;line-height:1.6}',
   '.cg-me{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14.5px}',
   '.cg-me a{color:var(--ink);font-weight:700}.cg-me b{font-size:17px}.cg-app{flex:none;text-decoration:none}',
   '.cg-j{display:flex;gap:22px;margin:22px 0 0;padding:0 0 12px;border-bottom:2px solid var(--ink);font-size:15px;font-weight:700}.cg-j a{color:var(--ink);text-decoration:none}.cg-j small{color:var(--dim);font-weight:500;margin-left:3px}',
@@ -1028,28 +1029,30 @@ const hubCtas = (main, alt) => `<div class="ctas"><a class="cta" href="${main[0]
 const chipList = (list, li, n = 8) => `<ul class="pts">${list.slice(0, n).map(li).join('')}</ul>` +
   (list.length > n ? `<details class="more"><summary>＋ 나머지 ${list.length - n}개 모두 보기 · See all ${list.length}</summary><ul class="pts">${list.slice(n).map(li).join('')}</ul></details>` : '');
 const hubNext = (skip, n = 6) => '<h2>치즈감자에서 함께 · Also free here</h2><div class="next">' + [
-  ['/topik-writing/', 'TOPIK 쓰기', 'Writing 51–54 · AI scores'], ['/topik-reading/', 'TOPIK 읽기', 'Reading by question type'],
-  ['/topik-listening/', 'TOPIK 듣기', 'Listening with transcripts'], ['/?lt=1&utm_source=hub', '3분 레벨테스트', '3-min level test → your path'],
-  ['/#words', '단어 1만 개', '10,000 words · daily review'], ['/#games', '단어 게임', 'Word Potatoes · Korean Wordle'],
+  ['/topik-writing/', TT('TOPIK 쓰기', 'TOPIK writing'), TT('51~54번 · AI 채점', 'Q51–54 · AI scoring')], ['/topik-reading/', TT('TOPIK 읽기', 'TOPIK reading'), TT('유형별 연습', 'Practice by question type')],
+  ['/topik-listening/', TT('TOPIK 듣기', 'TOPIK listening'), TT('소리 · 대본', 'Audio and scripts')], ['/?lt=1&utm_source=hub', TT('3분 레벨테스트', '3-minute level test'), TT('내 수준에 맞는 길 찾기', 'Find where to start')],
+  ['/#words', TT('단어 1만 개', '10,000 words'), TT('매일 조금씩 복습', 'A little every day')], ['/#games', TT('단어 게임', 'Word games'), TT('단어 감자 · 오늘의 감자들', 'Word Potatoes · Korean Wordle')],
 ].filter(([h]) => h !== skip).slice(0, n).map(([h, b, s]) => `<a href="${h}"><b>${b}</b>${s}</a>`).join('') + '</div>';
 
 /* 글 쪽 아래 「다음 걸음」 책 안내(운영자 2026-10-28 「글 쪽에 다음 걸음 넣어줘」 — 글 쪽은 평균 11~48초만 머물고 책 · 앱으로 이어지지 않았다). 책 이름 · 가격은 docs/shop.json 에서 가져와 어긋나지 않게 한다. */
 const SHOPJ = JSON.parse(readFileSync(join(ROOT, 'docs/shop.json'), 'utf8'));
+SHOPJ.books.forEach((b) => { BI_WORDS[b.title.ko] ??= b.title.en; });   // 목록 · 곁칸에 나오는 이름을 고른 말로(lib/bi.mjs)
+SB_CATS.forEach((c) => { BI_WORDS[c.ko] ??= c.en; BI_WORDS['› ' + c.ko] ??= '› ' + c.en; });
 const bookSteps = (ids, head, from = '') => `<h2>${head}</h2>` + ids.map((id) => {
   const b = SHOPJ.books.find((x) => x.id === id);
   if (!b) throw new Error('shop.json 에 없는 책: ' + id);
-  return `<a class="bkbox" href="/shop/${id}/?utm_source=hub&amp;utm_medium=page${from ? `&amp;utm_content=${from}` : ''}"><span><b>${esc(b.title.en)}</b><small>${esc(b.sub.en)} · PDF $${esc(b.price)}<br>${esc(b.sub.ko || '')}</small><em>책 보기 · See the book →</em></span></a>`;
+  return `<a class="bkbox" href="/shop/${id}/?utm_source=hub&amp;utm_medium=page${from ? `&amp;utm_content=${from}` : ''}"><span><b>${TT(esc(b.title.ko), esc(b.title.en))}</b><small>${TT(esc(b.sub.ko || b.sub.en), esc(b.sub.en))} · PDF $${esc(b.price)}</small><em>${TT('책 보기 →', 'See the book →')}</em></span></a>`;
 }).join('');
 /* 검색으로 들어온 사람에게 — 이메일을 내면 email_leads 에 한 줄(subscribe.js), 이메일 없이도 샘플을 바로 받는다(운영자 2026-11-05 「C 먼저」). 책 쪽 sampleBox 와 같은 모양. from = 어느 쪽에서(source) */
 const leadSample = (id, from) => {
   const b = SHOPJ.books.find((x) => x.id === id);
   if (!b || !b.sample) throw new Error('shop.json 에 샘플 없는 책: ' + id);
   const f = `/assets/books/${id}/sample.pdf`;
-  return `<div class="lead-box"><b>무료 샘플 받기 · Get a free sample</b>` +
-    `<p>${esc(b.title.en)}의 표지 · 차례 · 첫 단원(${b.sample.pages}쪽 PDF)을 먼저 볼 수 있어요. 이메일을 남기면 새 무료 샘플 소식도 가끔 보내요.<br>The cover, contents and first units (${b.sample.pages} pages). Leave your email and we will tell you about new free samples now and then.</p>` +
-    `<form data-lead="page-${esc(from)}-${esc(id)}" novalidate><div class="lead-row"><input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="lead-hp"><button class="lead-go" type="submit">샘플 받기 · Get it</button></div>` +
-    `<label class="lead-tips"><input type="checkbox" name="tips" checked> <span>새 무료 샘플 · 학습 소식 받기(언제든 그만 받기) · Study news (stop any time)</span></label><p class="lead-msg" role="status" aria-live="polite"></p></form>` +
-    `<a class="lead-dl" href="${f}" download data-ev="샘플받기" data-ev-from="${esc(from)}">↓ 이메일 없이 바로 받기 · Download now, no email needed</a></div>`;
+  return `<div class="lead-box"><b>${TT('무료 샘플 받기', 'Get a free sample')}</b>` +
+    `<p>${TT(`「${esc(b.title.ko)}」의 표지 · 차례 · 첫 단원(${b.sample.pages}쪽 PDF)을 먼저 볼 수 있어요. 이메일을 남기면 새 무료 샘플 소식도 가끔 보내요.`, `The cover, contents and first units of ${esc(b.title.en)} (${b.sample.pages} pages). Leave your email and we will tell you about new free samples now and then.`)}</p>` +
+    `<form data-lead="page-${esc(from)}-${esc(id)}" novalidate><div class="lead-row"><input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="lead-hp"><button class="lead-go" type="submit">${TT('샘플 받기', 'Get it')}</button></div>` +
+    `<label class="lead-tips"><input type="checkbox" name="tips" checked> <span>${TT('새 무료 샘플 · 학습 소식 받기(언제든 그만 받기)', 'Study news (stop any time)')}</span></label><p class="lead-msg" role="status" aria-live="polite"></p></form>` +
+    `<a class="lead-dl" href="${f}" download data-ev="샘플받기" data-ev-from="${esc(from)}">${TT('↓ 이메일 없이 바로 받기', '↓ Download now, no email needed')}</a></div>`;
 };
 /* 쓰기 모음 쪽에서 쓰기 안내 글로 — 「토픽 쓰기 연습」 검색(2026-10-29 구글 노출이 반으로 줄었다)에서 들어온 사람이 번호마다 어떻게 쓰는지 바로 읽고, 글들 사이의 안쪽 연결도 생긴다. 글 제목 · 요약은 blog.js 에서 가져와 어긋나지 않는다. */
 const TW_GUIDES = ['topik-writing-score-tips', 'topik-writing-51-52-english', 'topik-writing-53-template', 'topik-writing-53-english', 'topik-writing-54-structure', 'topik-writing-54-structure-english', 'topik-mistakes-to-avoid-english'];
@@ -1150,6 +1153,8 @@ const HUB_MODERN_CSS = '.wrap{max-width:1200px;padding-left:40px;padding-right:4
   '.tw-st.ty{color:var(--dim)}' +
   '.tw-rows.np li{grid-template-columns:64px minmax(0,1fr) 200px 104px}';
 
+/* 「한국어 · English」 · 「한국어. English.」 를 둘로 — 마지막 한글 뒤 첫 영어 문장에서 가른다 */
+const faqT = (x, sep) => { const m = x.match(sep === ' ' ? /^([\s\S]*[가-힣][.)]?[.]?(?:\([^)]*\)\.)?) ((?:[A-Z\d][^가-힣]*(?:-다 style)?[^가-힣]*))$/ : /^(.*[가-힣][^·]*) · ([A-Z].*)$/); if (!m) throw new Error('두 말로 못 가른 글: ' + x); return TT(esc(m[1]), esc(m[2])); };
 function twHub(items) {
 
   /* 영역 2 · TOPIK 쓰기 쪽(운영자 2026-11-21 「2번 ㄱㄱ」 — 따로 만든 쪽 중 1위, 4주 163명): 폰에서 번호 고르는 칸이 1,400px 아래였다.
@@ -1160,7 +1165,7 @@ function twHub(items) {
   const qpick = '<div class="tw-pick">' + TW_QS.map((g) =>
     `<a class="tw-q" href="/?utm_source=hub#learn/topik/II/writing/${esc(first(g.q))}"><b>${g.q}</b><span>${esc(g.ko.replace(/^\d+번 · /, ''))}</span>` +
     `<small>${esc(g.en.replace(/^\d+ · /, ''))} · ${cnt(g.q)}문항 · ${g.pt}점${g.q >= 53 ? ' · AI 채점' : ''}</small><em>쓰기 시작</em></a>`).join('') + '</div>';
-  const bookLine = '<p class="tw-books">책으로 풀기 · Workbooks: ' + ['topik2-writing-51-52', 'topik2-writing-53-54'].map((id) => {
+  const bookLine = '<p class="tw-books">' + TT('책으로 풀기', 'Workbooks') + ': ' + ['topik2-writing-51-52', 'topik2-writing-53-54'].map((id) => {
     const b = SHOPJ.books.find((x) => x.id === id);
     return `<a href="/shop/${id}/?utm_source=hub&amp;utm_medium=page&amp;utm_content=tw_top">${esc(id.endsWith('51-52') ? '51~52번' : '53~54번')} <span data-px="${esc(b.price)}">$${esc(b.price)}</span></a>`;
   }).join(' · ') + '</p>';
@@ -1181,8 +1186,8 @@ function twHub(items) {
     const b = SHOPJ.books.find((x) => x.id === id); if (!b) throw new Error('shop.json 에 없는 책: ' + id);
     const u = `/shop/${id}/?utm_source=hub&amp;utm_medium=page&amp;utm_content=tw_books`;
     return `<div class="tw-bk"><a class="tw-bk-cv" href="${u}"><img src="${esc(b.coverImg)}" alt="${esc(b.title.ko)}" width="700" height="995" loading="lazy"></a><div class="tw-bk-t">` +
-      `<b>${qs}</b><h3><a href="${u}">${esc(b.title.ko)}</a></h3><p>${esc(b.page?.lead?.ko || b.sub.ko)}</p>` +
-      `<small>PDF · ${esc(String(b.pages).replace(/\s*\(PDF\)/, ''))} · <span data-px="${esc(b.price)}">$${esc(b.price)}</span></small>` +
+      `<b>${qs}</b><h3><a href="${u}">${TT(esc(b.title.ko), esc(b.title.en))}</a></h3><p>${TT(esc(b.page?.lead?.ko || b.sub.ko), esc(b.page?.lead?.en || b.sub.en))}</p>` +
+      `<small>PDF · ${TT(esc(String(b.pages).replace(/\s*\(PDF\)/, '')), esc(String(b.pages).replace(/\s*\(PDF\)/, '').replace(/쪽/, ' pages')))} · <span data-px="${esc(b.price)}">$${esc(b.price)}</span></small>` +
       `<div class="tw-bk-go"><a class="tw-bk-buy" href="${u}">책 보기</a>${b.sample ? `<a class="tw-bk-smp" href="/assets/books/${id}/sample.pdf" download data-ev="샘플받기" data-ev-from="tw_books">무료 샘플 ${b.sample.pages}쪽</a>` : ''}</div></div></div>`;
   }).join('') + '</div>';
   /* 문항 고르기(운영자 2026-11-21 「C+D 좋아 · 문제가 많아서 정렬 방식을 고민해야」 → 시안 「이거 좋다」):
@@ -1204,7 +1209,7 @@ function twHub(items) {
     }).join('') + '</ol>' +
     '<div class="tw-more" id="twMore" hidden><span id="twCount"></span><button type="button" id="twMoreBtn">더 보기 ↓</button></div>' +
     '<p class="tw-empty" id="twEmpty" hidden>맞는 문항이 없어요. 다른 낱말로 찾아보세요.</p>' +
-    '<p class="tw-note">「본 것」은 이 기기(브라우저)에 저장돼요 · Seen marks stay on this device.</p>';
+    '<p class="tw-note">' + TT('「본 것」은 이 기기(브라우저)에 저장돼요.', 'Seen marks stay on this device.') + '</p>';
   /* 자주 묻는 질문(2026-11-25 쓰기 집중 2단계 — ChatGPT · Bing 손님이 쓰기 쪽에 가장 오래 머문다. AI 답변이 그대로 옮기기 좋게 질문 · 짧은 답).
      시험 형식은 공개된 TOPIK II 쓰기 형식(문항 넷 · 배점 51·52 10점 · 53 30점 · 54 50점, 53 200~300자 · 54 600~700자, 쓰기 시간 50분)만 — 다른 사실은 적지 않는다.
      화면 글과 FAQPage JSON-LD 가 같은 글(TW_FAQ 하나에서) */
@@ -1215,11 +1220,11 @@ function twHub(items) {
     ['51번 · 52번은 어떻게 쓰나요? · How do I answer Q51 and Q52?', '빈칸 ㉠ · ㉡ 에 알맞은 문장을 한 문장씩 써요. 51번은 실용문(안내 · 문자)이라 말투(-습니다 · -(으)세요)를 앞뒤에 맞추고, 52번은 설명문이라 「-다」 체로 써요. Write one sentence per blank, matching the style around it.'],
     ['치즈감자에서는 어떻게 연습하나요? · How can I practise here?', `창작 연습 문항 ${items.length}개(번호별 50개)가 있고, 문항 쪽에서 바로 쓰면 글자 수를 세 줘요. 모범답안 · 채점 포인트는 모두 무료, 53 · 54번 AI 채점은 Pro 기능이에요. 기출 문제가 아니에요. ${items.length} original practice tasks, free model answers, AI scoring for Q53–54 with Pro.`],
   ];
-  const twFaq = '<h2 class="tw-how-h">자주 묻는 질문 · FAQ</h2><div class="tw-faq">' + TW_FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('') + '</div>';
+  const twFaq = '<h2 class="tw-how-h">자주 묻는 질문 · FAQ</h2><div class="tw-faq">' + TW_FAQ.map(([q, a]) => `<details><summary>${faqT(q, ' · ')}</summary><p>${faqT(a, ' ')}</p></details>`).join('') + '</div>';
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › TOPIK 쓰기</nav>',
-    `<h1>TOPIK II 쓰기 연습 ${items.length}문항</h1>`,
-    `<p class="lead">번호를 고르면 바로 써요. 모범답안은 모두 무료, 53 · 54번 AI 채점은 Pro. <small>기출이 아닌 창작 문항입니다. · Pick a question type and start writing. Model answers are free.</small></p>`,
+    `<h1>${TT('TOPIK 쓰기', 'TOPIK writing')} <small>${items.length}</small></h1>`,
+    `<p class="lead">${TT('번호를 고르면 바로 써요. 모범답안은 모두 무료, 53 · 54번 AI 채점은 Pro. 기출이 아닌 창작 문항이에요.', 'Pick a question and start writing. Model answers are free; AI scoring for Q53–54 is Pro. All tasks are original, not past papers.')}</p>`,
     qpick,
     bookLine,
     howTo,
@@ -1228,7 +1233,7 @@ function twHub(items) {
     twGuides(),
     twFaq,
     leadSample('topik2-writing-51-52', 'tw'),
-    '<p class="hub-note">레벨이 궁금하면 <a href="/?lt=1&utm_source=hub">3분 레벨테스트 →</a> · Not sure of your level? Take the 3-min test.</p>',
+    '<p class="hub-note"><a href="/?lt=1&utm_source=hub">' + TT('레벨이 궁금하면 3분 레벨테스트 →', 'Not sure of your level? Take the 3-minute test →') + '</a></p>',
     hubNext('/topik-writing/', 3),
   ].join('\n');
 
@@ -1410,7 +1415,7 @@ function trSections() {
    푸는 법은 시험 형식을 지어내지 않는 일반적인 요령만 적는다. 문항은 모두 창작(기출 아님). */
 const hubPick = (cards) => '<div class="tw-pick two">' + cards.map((c) =>
   `<a class="tw-q ex" href="${c.href}"><b>${esc(c.tag)}</b><span>${esc(c.title)}</span><small>${esc(c.sub)}</small><em>${esc(c.go)}</em></a>`).join('') + '</div>';
-const hubBookLine = (books, from) => '<p class="tw-books">책으로 풀기 · Workbooks: ' + books.map(([id, label]) => {
+const hubBookLine = (books, from) => '<p class="tw-books">' + TT('책으로 풀기', 'Workbooks') + ': ' + books.map(([id, label]) => {
   const b = SHOPJ.books.find((x) => x.id === id); if (!b) throw new Error('shop.json 에 없는 책: ' + id);
   return `<a href="/shop/${id}/?utm_source=hub&amp;utm_medium=page&amp;utm_content=${from}_top">${esc(label)} <span data-px="${esc(b.price)}">$${esc(b.price)}</span></a>`;
 }).join(' · ') + '</p>';
@@ -1422,8 +1427,8 @@ const hubBookCards = (books, from) => '<h2 class="tw-how-h">책으로 더 연습
   const b = SHOPJ.books.find((x) => x.id === id); if (!b) throw new Error('shop.json 에 없는 책: ' + id);
   const u = `/shop/${id}/?utm_source=hub&amp;utm_medium=page&amp;utm_content=${from}_books`;
   return `<div class="tw-bk"><a class="tw-bk-cv" href="${u}"><img src="${esc(b.coverImg)}" alt="${esc(b.title.ko)}" width="700" height="995" loading="lazy"></a><div class="tw-bk-t">` +
-    `<b>${esc(tag)}</b><h3><a href="${u}">${esc(b.title.ko)}</a></h3><p>${esc(b.page?.lead?.ko || b.sub.ko)}</p>` +
-    `<small>PDF · ${esc(String(b.pages).replace(/\s*\(PDF\)/, ''))} · <span data-px="${esc(b.price)}">$${esc(b.price)}</span></small>` +
+    `<b>${esc(tag)}</b><h3><a href="${u}">${TT(esc(b.title.ko), esc(b.title.en))}</a></h3><p>${TT(esc(b.page?.lead?.ko || b.sub.ko), esc(b.page?.lead?.en || b.sub.en))}</p>` +
+    `<small>PDF · ${TT(esc(String(b.pages).replace(/\s*\(PDF\)/, '')), esc(String(b.pages).replace(/\s*\(PDF\)/, '').replace(/쪽/, ' pages')))} · <span data-px="${esc(b.price)}">$${esc(b.price)}</span></small>` +
     `<div class="tw-bk-go"><a class="tw-bk-buy" href="${u}">책 보기</a>${b.sample ? `<a class="tw-bk-smp" href="/assets/books/${id}/sample.pdf" download data-ev="샘플받기" data-ev-from="${from}_books">무료 샘플 ${b.sample.pages}쪽</a>` : ''}</div></div></div>`;
 }).join('') + '</div>';
 /* 문항 고르기 — exams: [{ q:'I', label, sub, types:[[type, ko, n]] }], rows: [{ q, t, id, n, ti, pv, ty, s, page, go }] */
@@ -1474,14 +1479,14 @@ function trHub() {
   }));
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › TOPIK 읽기</nav>',
-    `<h1>TOPIK 읽기 연습 ${total}문항</h1>`,
-    `<p class="lead">시험을 고르면 바로 풀어요. 문항마다 정답과 해설이 있어요. <small>기출이 아닌 창작 문항입니다. · ${total} original TOPIK I/II reading questions, each with the answer explained.</small></p>`,
+    `<h1>${TT('TOPIK 읽기', 'TOPIK reading')} <small>${total.toLocaleString('en-US')}</small></h1>`,
+    `<p class="lead">${TT('시험을 고르면 바로 풀어요. 문항마다 정답과 해설이 있어요. 기출이 아닌 창작 문항이에요.', 'Pick a test and start. Every question has its answer explained. All questions are original, not past papers.')}</p>`,
     pick,
     hubBookLine(books, 'tr'),
     how,
     hubRows({ exams, rows, ph: '주제로 찾기 (예: 날씨, 회사, 환경)', goTxt: '풀기', goTpl: '/?utm_source=hub#learn/topik/{q}/reading/{id}', lite: true }),
     hubBookCards(books, 'tr'),
-    '<p class="hub-note">레벨이 궁금하면 <a href="/?lt=1&utm_source=hub">3분 레벨테스트 →</a> · Not sure of your level? Take the 3-min test.</p>',
+    '<p class="hub-note"><a href="/?lt=1&utm_source=hub">' + TT('레벨이 궁금하면 3분 레벨테스트 →', 'Not sure of your level? Take the 3-minute test →') + '</a></p>',
     hubNext('/topik-reading/', 3),
   ].join('\n');
 
@@ -1607,14 +1612,14 @@ function tlHub() {
   });
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › TOPIK 듣기</nav>',
-    `<h1>TOPIK 듣기 연습 ${total}문항</h1>`,
-    `<p class="lead">시험을 고르면 소리를 듣고 바로 풀어요. 대본과 해설은 고른 뒤에 열려요. <small>기출이 아닌 창작 문항입니다. · ${total} original TOPIK I/II listening questions with audio, transcripts and answers.</small></p>`,
+    `<h1>${TT('TOPIK 듣기', 'TOPIK listening')} <small>${total}</small></h1>`,
+    `<p class="lead">${TT('시험을 고르면 소리를 듣고 바로 풀어요. 대본과 해설은 고른 뒤에 열려요. 기출이 아닌 창작 문항이에요.', 'Pick a test, listen and answer. The script and explanation open after you choose. All questions are original, not past papers.')}</p>`,
     pick,
     hubBookLine(books, 'tl'),
     how,
     hubRows({ exams, rows, ph: '대본 낱말로 찾기 (예: 병원, 회의, 주문)', goTxt: '듣기' }),
     hubBookCards(books, 'tl'),
-    '<p class="hub-note">레벨이 궁금하면 <a href="/?lt=1&utm_source=hub">3분 레벨테스트 →</a> · Not sure of your level? Take the 3-min test.</p>',
+    '<p class="hub-note"><a href="/?lt=1&utm_source=hub">' + TT('레벨이 궁금하면 3분 레벨테스트 →', 'Not sure of your level? Take the 3-minute test →') + '</a></p>',
     hubNext('/topik-listening/', 3),
   ].join('\n');
 
@@ -1710,24 +1715,20 @@ function epsHub() {
       const list = items.filter((x) => x.type === type);
       if (!list.length) return '';
       const tx = EPS_TYPES[secId][type];
-      return `<div class="cat"><h3>${esc(tx.ko)}</h3><p>${esc(tx.en)}</p><ul class="pts">` +
+      return `<div class="cat"><h3>${TT(esc(tx.ko), esc(tx.en))}</h3><ul class="pts">` +
         list.map((it) => {
           const g = String(it.sec === 'listening' ? it.script[0].replace(/^(남|여|안내)\s*:\s*/, '') : (it.passage || it.options[it.answer])).replace(/\s+/g, ' ');
           return `<li><a href="/eps-topik/${esc(it.id)}.html">${epsNo(it)} · ${esc(g.length > 22 ? g.slice(0, 22) + '…' : g)}</a></li>`;
         }).join('') + '</ul></div>';
     }).join('\n');
-    return `<h2>${EPS_SEC[secId].ko} · ${EPS_SEC[secId].en} — ${items.length}문항</h2>${typeSections}`;
+    return `<h2>${TT(EPS_SEC[secId].ko, EPS_SEC[secId].en)} <small>${items.length}</small></h2>${typeSections}`;
   }).join('\n');
 
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › EPS-TOPIK</nav>',
-    `<h1>EPS-TOPIK 연습 문제 ${total}개 · 무료 모의고사</h1>`,
-    '<p class="lead">고용허가제 한국어능력시험(EPS-TOPIK)을 실제와 같은 구성으로 연습합니다. ' +
-      '읽기 25 + 듣기 25 = 50문항 · 200점 · 70분. 일상 · 직장 생활 · 산업 안전 · 한국 문화를 묻고, 문항마다 정답과 해설(한국어 · 영어)이 있습니다.<br>' +
-      '<b>기출문제가 아니라 같은 형식으로 새로 쓴 창작 문항이며, 한국산업인력공단과 관계가 없습니다.</b><br>' +
-      `Free EPS-TOPIK practice for people preparing to work in Korea: ${total} original reading and listening questions ` +
-      'with answers explained in Korean and English, plus 70-minute mock tests (25 reading + 25 listening, 200 points) you can take in the browser — no sign-up.</p>',
-    '<a class="cta" href="/#learn/eps">EPS-TOPIK 모의고사 보기<span>Take a free 70-minute mock test — reading 25, listening 25</span></a>',
+    `<h1>EPS-TOPIK <small>${total}</small></h1>`,
+    `<p class="lead">${TT('고용허가제 한국어능력시험을 실제와 같은 구성으로 연습해요. 읽기 25 · 듣기 25, 200점, 70분. 문항마다 정답과 해설이 있어요.', 'Practice for people preparing to work in Korea, in the same layout as the real test: 25 reading, 25 listening, 200 points, 70 minutes. Every answer is explained.')}<br><small>${TT('기출이 아니라 새로 쓴 창작 문항이고, 한국산업인력공단과 관계가 없어요.', 'Original questions, not past papers. Not affiliated with HRD Korea.')}</small></p>`,
+    '<a class="cta" href="/#learn/eps">' + TT('70분 모의고사 시작 →', 'Start the 70-minute mock test →') + '</a>',
     sections,
   ].join('\n');
 
@@ -1736,7 +1737,7 @@ function epsHub() {
     title: `EPS-TOPIK 연습 문제 ${total}개 · 무료 모의고사 — Free EPS-TOPIK practice test | CheesePotato`,
     desc: clip(`EPS-TOPIK 읽기 · 듣기 연습 문제 ${total}개와 70분 모의고사. 해설은 한국어 · 영어. ` +
       'Free EPS-TOPIK practice test with answers explained in English.'),
-    body,
+    body, extraCss: FRAME_WIDE,
     jsonld: [crumbLd([['치즈감자', '/'], ['EPS-TOPIK', '/eps-topik/']])],
   });
 }
@@ -2220,19 +2221,18 @@ function vocabListHub(vs) {
   const topics = VOCAB_TOPICS.filter((x) => vs.by.get(x.id)?.length);
   const main = [
     `<nav class="crumb"><a href="/">치즈감자</a> › ${vs.name} 낱말</nav>`,
-    `<h1>${vs.name} 필수 낱말 <small>${all.toLocaleString('ko-KR')}개 · 주제별</small></h1>`,
-    `<p class="lead">TOPIK ${vs.num} vocabulary list: ${all.toLocaleString('en-US')} essential Korean words for ${vs.name}, grouped by topic, with romanization, English meanings and example sentences. ` +
-      (vs.key === 'topik1' ? '국립국어원 표준 교육과정 1 · 2급 낱말에 우리 자료에 자주 나오는 말을 더했어요.</p>'
-        : '국립국어원 표준 교육과정 3 ~ 6급 낱말을 우리 TOPIK II 문항에 자주 나오는 차례로 — 채우는 대로 늘어나요.</p>'),
+    `<h1>${vs.name} ${TT('낱말', 'words')} <small>${all.toLocaleString('en-US')}</small></h1>`,
+    `<p class="lead">${TT(vs.key === 'topik1' ? '국립국어원 표준 교육과정 1 · 2급 낱말에 우리 자료에 자주 나오는 말을 더해 주제별로 묶었어요. 로마자 · 뜻 · 예문이 있어요.' : '국립국어원 표준 교육과정 3 ~ 6급 낱말을 우리 TOPIK II 문항에 자주 나오는 차례로 주제별로 묶었어요.',
+      `${all.toLocaleString('en-US')} essential Korean words for ${vs.name}, grouped by topic, with romanization, English meanings and example sentences.`)}</p>`,
     `<a class="tq-app" href="/#words/topic/all/${vs.key}">하루 10개씩 무료로 외우기 →</a>`,
     '<table class="vh"><tbody>' + topics.map((x) =>
-      `<tr><td><a href="${vs.dir}${x.id}.html">${esc(x.ko)}</a><small>${esc(x.en)}</small></td><td>${esc(vs.by.get(x.id).slice(0, 8).map((w) => w.h).join(' · '))} …</td><td>${vs.by.get(x.id).length}개</td></tr>`).join('') + '</tbody></table>',
-    '<p class="note">어휘 급수: 국립국어원 「국제 통용 한국어 표준 교육과정」(공공누리 1유형) · 뜻 · 예문: 치즈감자</p>',
+      `<tr><td><a href="${vs.dir}${x.id}.html">${TT(esc(x.ko), esc(x.en))}</a></td><td>${esc(vs.by.get(x.id).slice(0, 8).map((w) => w.h).join(' · '))} …</td><td>${vs.by.get(x.id).length}개</td></tr>`).join('') + '</tbody></table>',
+    '<p class="note">' + TT('어휘 급수: 국립국어원 「국제 통용 한국어 표준 교육과정」(공공누리 1유형) · 뜻 · 예문: 치즈감자', 'Levels: National Institute of Korean Language, Standard Curriculum (KOGL Type 1) · meanings and examples: CheesePotato') + '</p>',
   ].join('\n');
   const side = '<aside class="dx-side tq-side">' +
     '<section class="tq-box"><h3>목록 더 보기</h3><ul class="tq-go">' +
       (other.list.length ? `<li><a href="${other.dir}">${other.name} 낱말 ${other.list.length.toLocaleString('ko-KR')}개<span>→</span></a></li>` : '') +
-      '<li><a href="/korean-word-for/">영어로 찾기 · Korean word for…<span>→</span></a></li>' +
+      '<li><a href="/korean-word-for/">' + TT('영어로 찾기', 'Find by English word') + '<span>→</span></a></li>' +
       '<li><a href="/topik-vocabulary-list/">CSV · Anki 로 내려받기<span>→</span></a></li>' +
       '<li><a href="/topik-grammar-list/">TOPIK 문법 목록<span>→</span></a></li></ul></section>' +
     vlBookBox(vs, `vlhub_${vs.key}`) + '</aside>';
@@ -2360,8 +2360,8 @@ function engHub() {
   /* A~Z 바로가기 + 글자마다 여러 단 목록(전에는 글자마다 칩 상자 — PC 9,500px · 폰 17,500px) */
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › Korean word for…</nav>',
-    `<h1 lang="en">Korean word for… <small style="font-size:16px;color:var(--dim);font-weight:500">${EW.size.toLocaleString('en-US')} everyday English words</small></h1>`,
-    '<p class="lead" lang="en">Look up how to say an English word in Korean. Each page gives the Korean word, romanization, an example sentence, and — when Korean has more than one word — how they differ.</p>',
+    `<h1>${TT('영어로 찾기', 'Korean word for…')} <small>${EW.size.toLocaleString('en-US')}</small></h1>`,
+    `<p class="lead">${TT('영어 낱말을 고르면 한국어로 어떻게 말하는지 보여 줘요. 로마자 · 예문이 있고, 한국어가 여럿이면 어떻게 다른지도 알려 줘요.', 'Pick an English word to see how to say it in Korean, with romanization, an example, and how the choices differ when Korean has more than one.')}</p>`,
     `<nav class="ewj" aria-label="A–Z">${[...groups.keys()].map((c) => `<a href="#ew-${c}">${esc(c)}</a>`).join('')}</nav>`,
     [...groups.entries()].map(([c, items]) => `<section class="ewg" id="ew-${c}"><h2>${esc(c)}</h2><ul>` +
       items.map(([slug, v]) => `<li><a href="/korean-word-for/${slug}.html">${esc(v.key)}</a></li>`).join('') + '</ul></section>').join('\n'),
@@ -2405,8 +2405,8 @@ function wordHub(heads) {
     '<p class="dh-src">뜻풀이 · 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR)</p></aside>';
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › 사전</nav>',
-    `<h1>사전 <small>Dictionary · 낱말 ${n}개</small></h1>`,
-    `<p class="lead">낱말마다 뜻풀이 · 예문 · 발음 · 관련어 — ${n} Korean words with meanings and examples.</p>`,
+    `<h1>${TT('사전', 'Dictionary')} <small>${n}</small></h1>`,
+    `<p class="lead">${TT('낱말마다 뜻풀이 · 예문 · 발음 · 관련어가 있어요.', 'Korean words with meanings, examples, sound and related words.')}</p>`,
     '<div class="dh-lay"><div class="dh-main">',
     DX_FIND,   // 「사전 열기」 큰 단추 대신 바로 찾는 칸(2026-11-22 참고 사전)
     jump,
@@ -3210,9 +3210,9 @@ const nbAround = (list, id, n) => { const i = Math.max(0, list.findIndex((p) => 
 function nbSide(all, on = '') {
   const cnt = (c) => all.filter((p) => catOfPost(p) === c).length;
   const li = (key, href, name, n, sub = false, extra = '') => `<li class="${sub ? 'sub' : ''}${key === on ? ' on' : ''}"><a href="${href}"${extra}>${name}${n != null ? ` <small>${n}</small>` : ''}</a></li>`;
-  return '<aside class="nb-side">' +
+  return bi('<aside class="nb-side">' +
     '<div class="nb-pf"><img src="/logo-256.png" alt="" width="64" height="64"><div><b>치즈감자</b>' +
-      '<span>한국어 선생님이 문법 · TOPIK · 한국 생활을 씁니다. 광고 없음, 연습 문항은 모두 창작(기출 아님).</span>' +
+      '<span>' + TT('한국어 선생님이 문법 · TOPIK · 한국 생활을 씁니다. 광고 없음, 연습 문항은 모두 창작(기출 아님).', 'A Korean teacher writes about grammar, TOPIK and life in Korea. No ads. All practice questions are original.') + '</span>' +
       '<a class="nb-rss" href="/blog/rss.xml">새 글 받기 · RSS</a></div></div>' +
     '<nav class="nb-cat" aria-label="카테고리 · Categories"><h3>카테고리</h3><ul>' +
       li('all', '/blog/', '전체 보기', all.length) +
@@ -3220,7 +3220,7 @@ function nbSide(all, on = '') {
       li('qna', '/blog/#qna', '묻고 답하기', null, true, ' data-rb-tab="qna"') + '</ul>' +
       '<h3>말 · Language</h3><ul>' +
       li('ko', '/blog/cat/ko.html', '한국어 글', all.filter((p) => p.lang !== 'en').length) +
-      li('en', '/blog/tag/english.html', 'English', all.filter((p) => p.lang === 'en').length) + '</ul></nav></aside>';
+      li('en', '/blog/tag/english.html', 'English', all.filter((p) => p.lang === 'en').length) + '</ul></nav></aside>');
 }
 const nbHead = (h1, sub) => `<header class="nb-hd"><h1>${h1}</h1><p>${sub}</p></header>`;
 const nbCard = (p) => { const c = catOfPost(p);
@@ -3365,7 +3365,7 @@ function blogHub(posts, k = 1) {
   ].filter(Boolean).join('\n');
   const body = [
     `<nav class="crumb"><a href="/">치즈감자</a> › ${k === 1 ? '블로그' : `<a href="/blog/">블로그</a> › ${k}쪽`}</nav>`,
-    nbHead('치즈감자 블로그', '한국어 선생님의 공부 노트 — 문법 · TOPIK · 한국 생활 · Notes on learning Korean'),
+    nbHead(TT('블로그', 'Blog') + ` <small>${posts.length}</small>`, TT('한국어 선생님의 공부 노트. 문법 · TOPIK · 한국 생활', 'Notes from a Korean teacher on grammar, TOPIK and life in Korea')),
     `<div class="nb-lay">${nbSide(posts, 'all')}<div class="nb-main">${main}</div></div>`,
     `<script src="${QNA_JS}" defer></script>`,
   ].join('\n');

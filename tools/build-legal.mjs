@@ -1,13 +1,13 @@
 /* 가격 · 이용약관 · 환불 규정 쪽을 만든다 — pricing.html · terms.html · refund.html
      node tools/build-legal.mjs
    결제 판매 대행사(지금 Polar — 2026-10-03 Paddle 에서 옮김)의 심사가 이 세 쪽을 본다(가격이 보이는 쪽, 약관, 환불 규정).
-   모양은 privacy.html 을 그대로 따른다 — 머리(<style>)를 거기서 떼어 온다.
+   모양은 다른 쪽과 같은 page.css.
    가격을 바꾸면 billing.js 의 BILLING.show 와 여기 PRICE 를 같이 고친다.
 
    ※ 사업자 정보(SELLER)는 사업자등록을 마치면 채운다. 한국에서 파는 쪽은
      전자상거래법상 상호·대표자·사업자등록번호·통신판매업 신고번호·주소를
      보여야 한다. 비어 있는 칸은 쪽에 안 나온다. */
-import { siteHeaderBlock, activeOf } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
+import { siteHeaderBlock, activeOf, T } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
 import { siteFooterBlock, SELLER } from './lib/site-footer.mjs';   // 공통 꼬리말(기본 틀 6번)
 import fs from 'fs';
 import path from 'path';
@@ -19,12 +19,11 @@ const EMAIL = 'cheesepotato@everykoreans.com';
 const UPDATED = '2026-10-27';
 /* 판매자 정보는 꼬리말과 한 곳에서(tools/lib/site-footer.mjs SELLER) — 주소는 비워 둔다(신고서 소재지가 집 주소, 공개 여부는 운영자가 정함) */
 
-const priv = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
-const style = priv.slice(priv.indexOf('<style>'), priv.indexOf('</style>') + 8);
+const style = '<link rel="stylesheet" href="page.css">';   // 다른 쪽과 같은 모양 · 어두운 화면(2026-12-28 — 전에는 privacy.html 의 <style> 을 떼어 왔다)
 
 /* 가격 쪽에만 GA(운영자 결정 2026-10-06 — 「가격을 보고 → 결제」 흐름을 재려고). 약관 · 환불 쪽은 스크립트 없이 그대로.
    허용 주소는 index.html 의 CSP 와 같은 것(analytics.js 가 GTM · Clarity 를 부른다). */
-const CSP_PLAIN = "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'";
+const CSP_PLAIN = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'";
 const CSP_GA = "default-src 'self'; script-src 'self' https://www.clarity.ms https://*.clarity.ms https://www.googletagmanager.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; " +
   "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://*.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.kr; " +
   "connect-src 'self' https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com; " +
@@ -37,14 +36,13 @@ const page = (file, title, desc, body, ga = false) => `<!DOCTYPE html>
 <title>${title} — 치즈감자</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="https://everykoreans.com/${file}">
-<!-- tools/build-legal.mjs 가 만든다. 손으로 고치지 말 것. ${ga ? '스크립트는 방문 세기(gtm.js · analytics.js)뿐.' : '스크립트가 한 줄도 없다.'} -->
+<!-- tools/build-legal.mjs 가 만든다. 손으로 고치지 말 것. ${ga ? '스크립트는 방문 세기(gtm.js · analytics.js)뿐.' : '스크립트는 말 · 밝기 단추(site-hd.js)뿐.'} -->
 <meta http-equiv="Content-Security-Policy" content="${ga ? CSP_GA : CSP_PLAIN}">${ga ? '\n<script src="/gtm.js" async></script>\n<script src="/analytics.js" defer></script>' : ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="vendor/pretendard.css">
 <link rel="stylesheet" href="vendor/ibm-plex-kr.css">
 ${style}
 <style>
-main.read { max-width:760px; }   /* 읽는 쪽 720(2026-11-21 본문 폭 두 가지 — privacy.html 의 스타일을 빌려 와서 여기서 덮는다) */
 .trust { font-size:13.5px; color:var(--ink-3); margin:6px 0 14px; }
 .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:22px 0; }
 .plan { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:22px; }
@@ -54,7 +52,7 @@ main.read { max-width:760px; }   /* 읽는 쪽 720(2026-11-21 본문 폭 두 가
 .plan.best { border:2px solid #C4551C; }
 .plan .tag { position:absolute; top:-11px; left:18px; background:#C4551C; color:#fff; font-size:12px; font-weight:700; padding:2px 10px; border-radius:8px; }
 .buy { margin:6px 0 10px; }
-.promise { font-size:14px; color:#1D7A55; margin:12px 0 0; line-height:1.7; }
+.promise { font-size:14.5px; color:var(--ink-2); margin:14px 0 0; padding-left:18px; line-height:1.7; }
 .promise span { color:var(--ink-3); font-size:13px; }
 .cmp { width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:14.5px; background:var(--surface); border-radius:8px; overflow:hidden; border:1px solid var(--line); }
 @media (max-width:600px) { .cmp { table-layout:fixed; width:100%; min-width:0; } .cmp th, .cmp td { overflow-wrap:anywhere; word-break:normal; padding:9px 7px; } }
@@ -76,13 +74,13 @@ ${siteHeaderBlock({ lang: 'ko' })}
 <main class="read">
 ${body}
 <div class="seller">
-${[['판매자 · Seller', SELLER.name], ['대표자', SELLER.owner], ['사업자등록번호', SELLER.bizNo],
-   ['통신판매업 신고번호', SELLER.mailOrder], ['주소', SELLER.address], ['문의 · Contact', EMAIL]]
+${[[T('판매자', 'Seller'), SELLER.name], [T('대표자', 'Representative'), SELLER.owner], [T('사업자등록번호', 'Business registration no.'), SELLER.bizNo],
+   [T('통신판매업 신고번호', 'Mail-order business no.'), SELLER.mailOrder], [T('주소', 'Address'), SELLER.address], [T('문의', 'Contact'), EMAIL]]
   .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('<br>')}<br>
-결제·세금 처리 · Merchant of Record: Polar (polar.sh)
+${T('결제 · 세금 처리', 'Merchant of Record')}: Polar (polar.sh)
 </div>
-<p class="seller" style="border:0;margin-top:8px;padding-top:0"><a href="/pricing.html">가격 · Pricing</a> · <a href="/terms.html">이용약관 · Terms</a> · <a href="/refund.html">환불 규정 · Refunds</a> · <a href="/privacy.html">개인정보처리방침 · Privacy</a></p>
-<a class="back" href="/">← 홈으로</a>
+<p class="seller" style="border:0;margin-top:8px;padding-top:0"><a href="/pricing.html">${T('가격', 'Pricing')}</a> · <a href="/terms.html">${T('이용약관', 'Terms')}</a> · <a href="/refund.html">${T('환불 규정', 'Refunds')}</a> · <a href="/privacy.html">${T('개인정보처리방침', 'Privacy')}</a></p>
+<a class="back" href="/">${T('← 홈으로', '← Home')}</a>
 </main>
 ${siteFooterBlock({ mode: 'ko' })}
 </body>
@@ -106,7 +104,7 @@ const ROWS = [
   ['우리 책 PDF 전체 — 구독하는 동안 내려받기(연간 요금제)', 'All our PDF workbooks to download while you subscribe (Yearly plan)', '따로 구매', '<b>연간 구독에 포함</b>'],
   ['앞으로 나올 Pro 기능', 'Every Pro feature we add next', '—', '✓'],
 ];
-const EN_CELL = { '1회차': 'Round 1', 'Pro 전용': 'Pro only', '하루 20번 (로그인)': '20 a day (signed in)', '가장 약한 유형 하나': 'Your weakest type', '<b>전체 리포트 + 계획표</b>': '<b>Full report + plan</b>', '<b>하루 100번</b>': '<b>100 a day</b>',
+const EN_CELL = { '처음 1번 무료 (로그인)': 'First one free (signed in)', '1회차': 'Round 1', 'Pro 전용': 'Pro only', '하루 20번 (로그인)': '20 a day (signed in)', '가장 약한 유형 하나': 'Your weakest type', '<b>전체 리포트 + 계획표</b>': '<b>Full report + plan</b>', '<b>하루 100번</b>': '<b>100 a day</b>',
   '<b>전 회차 + 회차별 성적 추이</b>': '<b>Every round + score history</b>', '<b>하루 30번</b>': '<b>30 a day</b>',
   '<b>하루 더 많이</b>': '<b>More each day</b>', '제1 · 2회': 'Rounds 1–2', '<b>전 회차</b>': '<b>Every round</b>', '따로 구매': 'Sold separately', '<b>연간 구독에 포함</b>': '<b>Included with Yearly</b>' };
 const table = (en) => `<table class="cmp"><thead><tr><th></th><th>${en ? 'Free' : '무료'}</th><th class="pro">Pro</th></tr></thead><tbody>` +
@@ -114,26 +112,29 @@ const table = (en) => `<table class="cmp"><thead><tr><th></th><th>${en ? 'Free' 
   '</tbody></table>';
 
 const pricing = page('pricing.html', '가격 · Pricing', '치즈감자 Pro 구독 가격 — 무료와 Pro 비교. Pricing for CheesePotato Pro: free vs Pro.', `
-<h1>가격 · Pricing</h1>
-<p class="trust">한국어 선생님이 직접 만들었어요 · 1:1 수업 1,700회+ · TOPIK 창작 문항 2,476 · <a href="/about.html">만든 사람 · 원칙</a></p>
-<p>치즈감자는 <strong>대부분 무료</strong>입니다. 시험 준비를 끝까지 하고 싶을 때 <strong>치즈감자 Pro</strong> 를 더하세요.</p>
+<h1>${T('가격', 'Pricing')}</h1>
+<div class="l-ko"><p class="trust">한국어 선생님이 직접 만들었어요 · 1:1 수업 1,700회+ · TOPIK 창작 문항 2,476 · <a href="/about.html">만든 사람 · 원칙</a></p>
+<p>치즈감자는 <strong>대부분 무료</strong>입니다. 시험 준비를 끝까지 하고 싶을 때 <strong>치즈감자 Pro</strong> 를 더하세요.</p></div>
+<div class="l-en"><p class="trust">Made by a Korean teacher · 1,700+ one-to-one lessons · 2,476 original TOPIK questions · <a href="/about.html">About us</a></p>
+<p>Most of CheesePotato is <strong>free</strong>. Add <strong>CheesePotato Pro</strong> when you want to prepare all the way to the exam.</p></div>
 <div class="plans">
-  <div class="plan best"><span class="tag">추천 · Best value</span>1년 · Yearly<b>${PRICE.yearly}</b>한 달 $3.25꼴 · 35% 싸요 · 📘 책 PDF 전체 포함<br><small>매년 자동 갱신 · billed yearly</small></div>
-  <div class="plan">한 달 · Monthly<b>${PRICE.monthly}</b>부담 없이 한 달부터<br><small>매달 자동 갱신 · billed monthly</small></div>
-  <div class="plan">시험 패스 · Exam Pass<b>${PRICE.pass}</b>${PRICE.passMonths}개월 동안 Pro · 한 번 결제<br><small>자동 갱신 없음 · one-time, no renewal</small></div>
+  <div class="plan best"><span class="tag">${T('추천', 'Best value')}</span>${T('1년', 'Yearly')}<b>${PRICE.yearly}</b>${T('한 달 $3.25꼴 · 35% 싸요 · 책 PDF 전체 포함', 'About $3.25 a month, 35% less · all our PDF books included')}<br><small>${T('매년 자동 갱신', 'Renews every year')}</small></div>
+  <div class="plan">${T('한 달', 'Monthly')}<b>${PRICE.monthly}</b>${T('부담 없이 한 달부터', 'Try it one month at a time')}<br><small>${T('매달 자동 갱신', 'Renews every month')}</small></div>
+  <div class="plan">${T('시험 패스', 'Exam Pass')}<b>${PRICE.pass}</b>${T(`${PRICE.passMonths}개월 동안 Pro · 한 번 결제`, `Pro for ${PRICE.passMonths} months · pay once`)}<br><small>${T('자동 갱신 없음', 'No renewal')}</small></div>
 </div>
-<p class="promise">✓ 한 달 · 1년 구독은 <strong>${PRICE.trialDays}일 무료 체험</strong>으로 시작해요 — 체험이 끝나기 전에 해지하면 돈이 나가지 않습니다.<br>
-<span>Monthly and yearly plans start with a ${PRICE.trialDays}-day free trial — cancel before it ends and you pay nothing.</span></p>
 <div class="buy">
-  <a class="cta" href="/?pro=1">Pro 구독하기 · Subscribe</a>
-  <p class="promise">✓ 처음 결제한 뒤 <strong>14일 안에는 이유를 묻지 않고 전액 환불</strong> · ✓ 언제든 해지, 낸 기간 끝까지 사용<br>
-  <span>Full refund within 14 days, no questions asked · Cancel anytime</span></p>
+  <a class="cta" href="/?pro=1">${T('Pro 구독하기', 'Subscribe to Pro')}</a>
+  <ul class="promise">
+  <li>${T(`한 달 · 1년 구독은 <strong>${PRICE.trialDays}일 무료 체험</strong>으로 시작해요. 끝나기 전에 해지하면 돈이 나가지 않아요.`, `Monthly and yearly plans start with a <strong>${PRICE.trialDays}-day free trial</strong>. Cancel before it ends and you pay nothing.`)}</li>
+  <li>${T('처음 결제한 뒤 <strong>14일 안에는 이유를 묻지 않고 전액 환불</strong>해 드려요.', '<strong>Full refund within 14 days</strong> of your first payment, no questions asked.')}</li>
+  <li>${T('언제든 해지할 수 있고, 낸 기간 끝까지 써요.', 'Cancel anytime and keep Pro until the end of the period you paid for.')}</li>
+  </ul>
 </div>
 
-<h2>무료와 Pro · Free vs Pro</h2>
-${table(false)}
+<h2>${T('무료와 Pro', 'Free and Pro')}</h2>
+<div class="l-ko">${table(false)}</div><div class="l-en">${table(true)}</div>
 
-<h2>자주 묻는 것</h2>
+<div class="l-ko"><h2>자주 묻는 것</h2>
 <h3>해지는 어떻게 하나요?</h3>
 <p>내 계정 → 구독 정보 → 「구독 관리 · 해지」에서 바로 할 수 있습니다. 해지해도 이미 낸 기간이 끝날 때까지 Pro 를 씁니다.</p>
 <h3>환불은요?</h3>
@@ -143,21 +144,24 @@ ${table(false)}
 <h3>어떻게 결제하나요?</h3>
 <p>결제 · 세금 · 영수증은 판매 대행사 Polar 가 처리합니다. 카드로 낼 수 있고, 나라에 따라 다른 결제 수단이 함께 보일 수 있습니다. 표시 가격은 미국 달러 기준이며 나라에 따라 부가세가 더해질 수 있습니다.</p>
 <h3>무료 기능이 줄어들 수도 있나요?</h3>
-<p>아니요. 위 표에서 무료로 적힌 것은 Pro 가 생겨도 그대로 무료입니다.</p>
-
-<hr>
-<h2>English</h2>
-<p class="trust">Made by a Korean teacher · 1,700+ one-to-one lessons · 2,476 original TOPIK questions · <a href="/about.html">About us</a></p>
-<p>Most of CheesePotato is <strong>free</strong>. Add <strong>CheesePotato Pro</strong> when you want to prepare all the way to the exam:
-<strong>${PRICE.yearly} / year</strong> (about $3.25 a month, save 35%) or <strong>${PRICE.monthly} / month</strong>, renewing automatically, each starting with a ${PRICE.trialDays}-day free trial — or the <strong>Exam Pass</strong>: ${PRICE.pass} once for ${PRICE.passMonths} months, no renewal.</p>
-${table(true)}
-<p>Cancel anytime from your account and keep Pro until the end of the period you paid for. <strong>Full refund within 14 days of your first payment, no questions asked</strong> (<a href="/refund.html">refund policy</a>). Payments, tax and receipts are handled by our reseller Polar; prices are in US dollars and VAT or sales tax may be added depending on your country. Everything marked free above stays free.</p>
-<a class="cta" href="/?pro=1">Subscribe to Pro</a>
-<p class="seller" style="border:0;margin-top:18px;padding-top:0">최종 수정 · Last updated: ${UPDATED}</p>
+<p>아니요. 위 표에서 무료로 적힌 것은 Pro 가 생겨도 그대로 무료입니다.</p></div>
+<div class="l-en"><h2>Questions</h2>
+<h3>How do I cancel?</h3>
+<p>Account → Subscription → Manage or cancel. You keep Pro until the end of the period you paid for.</p>
+<h3>What about refunds?</h3>
+<p>Within 14 days of your first payment we refund everything, no questions asked, Exam Pass included. If a yearly plan renews, tell us within 14 days for a full refund of the renewal (<a href="/refund.html">refund policy</a>).</p>
+<h3>How is the Exam Pass different?</h3>
+<p>You pay once and use Pro for ${PRICE.passMonths} months. It never renews, so your card is not charged again. Buy another before it ends and the time is added on.</p>
+<h3>How do I pay?</h3>
+<p>Our reseller Polar handles payment, tax and receipts. You can pay by card, and other methods may appear depending on your country. Prices are in US dollars; VAT or sales tax may be added.</p>
+<h3>Could free features be taken away?</h3>
+<p>No. Everything marked free in the table stays free.</p></div>
+<p class="seller" style="border:0;margin-top:18px;padding-top:0">${T('최종 수정', 'Last updated')}: ${UPDATED}</p>
 `, true);   // 가격 쪽만 GA
 
 const terms = page('terms.html', '이용약관 · Terms of Service', '치즈감자 이용약관입니다. Terms of Service for CheesePotato.', `
-<h1>이용약관 · Terms of Service</h1>
+<div class="l-ko">
+<h1>이용약관</h1>
 <p>최종 수정일: ${UPDATED}</p>
 <h2>1. 서비스</h2>
 <p>치즈감자(everykoreans.com, 이하 「서비스」)는 한국어 학습 웹사이트입니다. 대부분의 기능은 무료이며, 일부 기능은 유료 구독 「치즈감자 Pro」로 제공합니다.</p>
@@ -182,8 +186,10 @@ const terms = page('terms.html', '이용약관 · Terms of Service', '치즈감�
 <p>약관을 바꾸면 이 쪽에 알립니다. 중요한 변경은 적용 7일 전에 알립니다.</p>
 <h2>8. 문의</h2>
 <p><code>${EMAIL}</code></p>
-<hr>
-<h1>English</h1>
+</div>
+<div class="l-en">
+<h1>Terms of Service</h1>
+<p>Last updated: ${UPDATED}</p>
 <h2>1. Service</h2>
 <p>CheesePotato (everykoreans.com, "the Service") is a Korean-learning website. Most features are free; some are offered through a paid subscription, "CheesePotato Pro".</p>
 <h2>2. Accounts</h2>
@@ -207,10 +213,12 @@ const terms = page('terms.html', '이용약관 · Terms of Service', '치즈감�
 <p>We will post changes to these terms on this page, with 7 days' notice for material changes.</p>
 <h2>8. Contact</h2>
 <p><code>${EMAIL}</code></p>
+</div>
 `);
 
 const refund = page('refund.html', '환불 규정 · Refund Policy', '치즈감자 Pro 환불 규정입니다. Refund policy for CheesePotato Pro.', `
-<h1>환불 규정 · Refund Policy</h1>
+<div class="l-ko">
+<h1>환불 규정</h1>
 <p>최종 수정일: ${UPDATED}</p>
 <ul>
 <li><strong>처음 결제한 뒤 14일 안에는 이유를 묻지 않고 전액 환불합니다.</strong> 월 구독 · 연 구독 · 시험 패스 모두 같습니다. (무료 체험 기간에는 결제가 없으니 해지만 하면 됩니다.)</li>
@@ -221,8 +229,10 @@ const refund = page('refund.html', '환불 규정 · Refund Policy', '치즈감�
 </ul>
 <h2>환불 요청</h2>
 <p>결제 영수증 이메일(Polar 가 보냄)에 답장하거나, <code>${EMAIL}</code> 로 결제에 쓴 이메일 주소를 적어 보내 주세요. 환불은 Polar 가 처리하며, 원래 결제 수단으로 5~10 영업일 안에 들어갑니다.</p>
-<hr>
-<h1>English</h1>
+</div>
+<div class="l-en">
+<h1>Refund Policy</h1>
+<p>Last updated: ${UPDATED}</p>
 <ul>
 <li><strong>Full refund within 14 days of your first payment, no questions asked</strong> — monthly, yearly and the Exam Pass alike. (Nothing is charged during the free trial — just cancel.)</li>
 <li>After 14 days we do not give partial refunds for the remaining period. You can cancel anytime and keep Pro until the end of the period you paid for.</li>
@@ -232,6 +242,7 @@ const refund = page('refund.html', '환불 규정 · Refund Policy', '치즈감�
 </ul>
 <h2>How to request a refund</h2>
 <p>Reply to your receipt email from Polar, or write to <code>${EMAIL}</code> with the email address you paid with. Refunds are processed by Polar to your original payment method, usually within 5–10 business days.</p>
+</div>
 `);
 
 fs.writeFileSync(path.join(ROOT, 'pricing.html'), pricing);

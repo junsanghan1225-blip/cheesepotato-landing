@@ -3,6 +3,7 @@
    목록은 build-pages.mjs 가 HTML 로 다 그려 두고, 여기서는 보이고 숨기는 것만 한다(JS 가 없으면 전부 보인다).
    「본 것」은 목록에 data-seen(localStorage 열쇠)이 있을 때만 — 쓰기는 앱이 문항을 열 때 적는 cp-tw-seen(app.module.js twSeenAdd). */
 (function () {
+  function two(k, e) { return '<span class="l-ko">' + k + '</span><span class="l-en">' + e + '</span>'; }
   var rows = document.getElementById('twRows');
   if (!rows) return;
   var lis = Array.prototype.slice.call(rows.children);
@@ -21,12 +22,12 @@
   /* 짧게 그린 줄(읽기): 유형 글자 · 「풀기」 단추를 채운다 — 유형 이름은 칩 글자에서 */
   var goTpl = rows.getAttribute('data-go'), goTxt = rows.getAttribute('data-go-txt') || '';
   var tyName = {};
-  chipSets.forEach(function (c) { Array.prototype.forEach.call(c.querySelectorAll('button[data-t]'), function (b) { var k = b.getAttribute('data-t'); if (k) tyName[c.getAttribute('data-q') + ':' + k] = b.firstChild.nodeValue; }); });
+  chipSets.forEach(function (c) { Array.prototype.forEach.call(c.querySelectorAll('button[data-t]'), function (b) { var k = b.getAttribute('data-t'); if (k) tyName[c.getAttribute('data-q') + ':' + k] = b.innerHTML.replace(/<small>.*$/, ''); }); });
   lis.forEach(function (li) {
     if (!goTpl || li.querySelector('.tw-go')) return;
     var q0 = li.getAttribute('data-q'), ty = document.createElement('span'), go = document.createElement('a');
-    ty.className = 'tw-st ty'; ty.textContent = tyName[q0 + ':' + li.getAttribute('data-t')] || '';
-    go.className = 'tw-go'; go.textContent = goTxt; go.href = goTpl.replace('{q}', q0).replace('{id}', li.getAttribute('data-id'));
+    ty.className = 'tw-st ty'; ty.innerHTML = tyName[q0 + ':' + li.getAttribute('data-t')] || '';
+    go.className = 'tw-go'; go.innerHTML = goTxt === '풀기' ? two('풀기', 'Solve') : goTxt; go.href = goTpl.replace('{q}', q0).replace('{id}', li.getAttribute('data-id'));
     li.appendChild(ty); li.appendChild(go);
   });
 
@@ -36,8 +37,8 @@
     try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]'); if (!Array.isArray(seen)) seen = []; } catch (e) { seen = []; }
     lis.forEach(function (li) {
       if (seen.indexOf(li.getAttribute('data-id')) >= 0) {
-        li.classList.add('seen'); li.querySelector('.tw-st').textContent = '✓ 본 문항';
-        var go = li.querySelector('.tw-go'); go.textContent = '다시 ' + go.textContent;
+        li.classList.add('seen'); li.querySelector('.tw-st').innerHTML = two('✓ 본 문항', '✓ Seen');
+        var go = li.querySelector('.tw-go'); go.insertAdjacentHTML('afterbegin', two('다시 ', ''));
       }
     });
   }
@@ -65,7 +66,7 @@
     empty.hidden = m.length > 0;
     rows.hidden = m.length === 0;
     more.hidden = m.length === 0;
-    count.textContent = m.length + '문항 중 ' + (m.length ? '1~' + Math.min(shown, m.length) : '0');
+    var to = m.length ? '1–' + Math.min(shown, m.length) : '0'; count.innerHTML = two(m.length + '문항 중 ' + to, to + ' of ' + m.length);
     moreBtn.hidden = shown >= m.length;
     tabs.forEach(function (b) { var on = b.getAttribute('data-q') === q; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     chipSets.forEach(function (c) {

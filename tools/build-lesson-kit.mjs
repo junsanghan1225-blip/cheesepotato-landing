@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { siteHeaderBlock } from './lib/site-header.mjs';
+import { siteHeaderBlock, T } from './lib/site-header.mjs';
 import { siteFooterBlock } from './lib/site-footer.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -403,29 +403,29 @@ const head = (title, desc, url, extra = '') => `<!DOCTYPE html>
 ${extra}</head>
 `;
 const pageTop = (title, desc, url) => head(title, desc, url, `<link rel="stylesheet" href="/page.css">\n<script src="/${JS}?v=${jsV}" defer></script>\n${PAGE_CSS}\n`) +
-  `<body>\n${siteHeaderBlock({ lang: 'en', active: 'sheets' })}\n<main>\n`;
+  `<body>\n${siteHeaderBlock({ lang: 'en', active: 'sheets' })}\n<main${url === '/lesson-kit/' ? ' class="wide"' : ''}>\n`;
 const pageEnd = `</main>\n${siteFooterBlock({ mode: 'en' })}\n</body>\n</html>\n`;
 
 function kitPage(k) {
   const p = POINT.get(k.id), [lk, le] = levelOf(k.id), m = meaningOf(k);
   const hw = homework(k), wt = wordTest(k);
   return pageTop(`${k.title.ko} lesson kit — homework, slides, speaking cards`, `Korean grammar ${k.title.ko} (${k.title.en}): printable homework with answer key, class slides, speaking cards and a word test. Free.`, `/lesson-kit/${k.id}/`) +
-`<p><a href="/lesson-kit/">← 레슨 키트 Lesson kits</a></p>
+`<p><a href="/lesson-kit/">${T('← 레슨 키트', '← Lesson kits')}</a></p>
 <h1>${esc(k.title.ko)} <small style="font-size:.55em;font-weight:500">${esc(k.title.en)}</small></h1>
-<p>${esc(lk)} ${esc(le)} · ${esc(p.cat.ko)} · ${esc(m.ko)} <span style="color:var(--ink-3)">${esc(m.en)}</span></p>
-<p>수업 한 번에 쓰는 자료 네 가지 — 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트. 모든 문항은 창작이에요(기출 아님).</p>
+<p>${T(`${esc(lk)} · ${esc(p.cat.ko)} · ${esc(m.ko)}`, `${esc(le)} · ${esc(m.en)}`)}</p>
+<p>${T('수업 한 번에 쓰는 자료 네 가지예요. 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트. 문항은 모두 창작이에요.', 'Everything for one lesson: homework with a separate answer key, class slides, speaking cards and a word test. All questions are original.')}</p>
 <div class="lk-btns">
-  <a class="dark" href="/lesson-kit/${k.id}/class/">수업 화면 열기 · Class slides</a>
-  <button type="button" data-print="hw">숙제지 인쇄 · Homework</button>
-  <button type="button" data-print="cards">말하기 카드 · Speaking cards</button>
-  <button type="button" data-print="words">단어 테스트 · Word test</button>
+  <a class="dark" href="/lesson-kit/${k.id}/class/">${T('수업 화면 열기', 'Class slides')}</a>
+  <button type="button" data-print="hw">${T('숙제지 인쇄', 'Homework')}</button>
+  <button type="button" data-print="cards">${T('말하기 카드', 'Speaking cards')}</button>
+  <button type="button" data-print="words">${T('단어 테스트', 'Word test')}</button>
 </div>
 <div class="lk-docs">
-<h2>① 숙제지 Homework</h2>
+<h2>${T('숙제지', 'Homework')}</h2>
 <div class="lk-doc" data-doc="hw">${hw.work}</div>
-<h2>③ 말하기 카드 Speaking cards</h2>
+<h2>${T('말하기 카드', 'Speaking cards')}</h2>
 <div class="lk-doc" data-doc="cards">${cards(k)}</div>
-<h2>④ 단어 테스트 Word test</h2>
+<h2>${T('단어 테스트', 'Word test')}</h2>
 <div class="lk-doc" data-doc="words">${wt.work}</div>
 </div>
 ` + pageEnd;
@@ -445,14 +445,14 @@ ${slides(k)}
 function testPage(t) {
   const c = CAT.get(t.cat), s = testSheet(t);
   return pageTop(`${t.title.ko} — 20-question test`, `Korean grammar unit test: ${c.en}. 20 questions with answer key. Free printable.`, `/lesson-kit/${t.id}/`) +
-`<p><a href="/lesson-kit/">← 레슨 키트 Lesson kits</a></p>
-<h1>${esc(t.title.ko)}</h1>
-<p>${esc(c.ko)} · ${esc(c.en)} — ${t.points.map((id) => esc(POINT.get(id).name)).join(' · ')}. 20문항(고르기 15 · 문장 쓰기 5) + 정답. 창작 문항(기출 아님).</p>
-<div class="lk-btns"><button class="dark" type="button" data-print="test">시험지 인쇄 · Print test</button><button type="button" data-print="test-ans">정답 · Answers</button></div>
+`<p><a href="/lesson-kit/">${T('← 레슨 키트', '← Lesson kits')}</a></p>
+<h1>${T(esc(t.title.ko), esc(t.title.en))}</h1>
+<p>${T(esc(c.ko), esc(c.en))}: ${t.points.map((id) => esc(POINT.get(id).name)).join(' · ')}. ${T('20문항(고르기 15 · 문장 쓰기 5)과 정답. 창작 문항이에요.', '20 original questions (15 multiple choice, 5 writing) with an answer key.')}</p>
+<div class="lk-btns"><button class="dark" type="button" data-print="test">${T('시험지 인쇄', 'Print test')}</button><button type="button" data-print="test-ans">${T('정답', 'Answers')}</button></div>
 <div class="lk-docs">
-<h2>시험지 Test</h2>
+<h2>${T('시험지', 'Test')}</h2>
 <div class="lk-doc" data-doc="test">${s.work}</div>
-<h2>정답 Answer key</h2>
+<h2>${T('정답', 'Answer key')}</h2>
 <div class="lk-doc" data-doc="test-ans">${s.ans}</div>
 </div>
 ` + pageEnd;
@@ -464,16 +464,15 @@ export function kitList() {
   ];
 }
 function hubPage() {
-  const row = (x) => `<li><a href="${x.u}"><span class="id">${esc(x.t === 'test' ? `${x.id.replace('test-', '')} 갈래` : x.id)}</span><span><b>${esc(x.ko)}</b><em>${esc(x.en)} · ${esc(LV[x.l][0])}</em></span></a></li>`;
+  const row = (x) => `<li><a href="${x.u}"><span class="id">${x.t === 'test' ? T(`${x.id.replace('test-', '')} 갈래`, `Unit ${x.id.replace('test-', '')}`) : esc(x.id)}</span><span><b>${x.t === 'test' ? T(esc(x.ko), esc(x.en)) : esc(x.ko)}</b><em>${x.t === 'test' ? '' : `${esc(x.en)} · `}${T(esc(LV[x.l][0]), esc(LV[x.l][1]))}</em></span></a></li>`;
   const L = kitList();
   return pageTop('Korean lesson kits — homework, slides, speaking cards, tests', 'Free Korean grammar lesson kits for teachers: printable homework with answer keys, class slides, speaking cards, word tests and unit tests.', '/lesson-kit/') +
-`<h1>레슨 키트 <small style="font-size:.55em;font-weight:500">Lesson kits</small></h1>
-<p>문법 하나에 키트 하나 — 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트. 갈래가 끝나면 시험지 한 장. 선생님 수업 · 혼자 복습 모두에 쓸 수 있어요. 지금은 견본이고, 계속 늘려요.</p>
-<h2 id="kits">레슨 키트 <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.t === 'kit').length}개</small></h2>
+`<div class="wl-hd"><h1>${T('레슨 키트', 'Lesson kits')}</h1><p>${T('문법 하나로 수업 한 번. 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트가 한 묶음이에요. 지금은 견본이고 계속 늘려요.', 'One grammar point, one lesson: homework with answers, class slides, speaking cards and a word test. These are the first samples; more are coming.')}</p></div>
+<h2 id="kits">${T('문법', 'Grammar')} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.t === 'kit').length}</small></h2>
 <ul class="lk-list">${L.filter((x) => x.t === 'kit').map(row).join('')}</ul>
-<h2 id="tests">시험지 <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.t === 'test').length}장</small></h2>
+<h2 id="tests">${T('갈래 시험지', 'Unit tests')} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.t === 'test').length}</small></h2>
 <ul class="lk-list">${L.filter((x) => x.t === 'test').map(row).join('')}</ul>
-<p style="margin-top:24px"><a href="/worksheets/">← 학습지 모음 Worksheets</a></p>
+<p style="margin-top:24px"><a href="/worksheets/">${T('← 학습지 모음', '← All worksheets')}</a></p>
 ` + pageEnd;
 }
 

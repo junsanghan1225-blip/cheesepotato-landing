@@ -3,7 +3,7 @@
    자료는 전부 우리 것: sentences.js(이름 · 뜻 · 예문 · 대화 · more) · grammar-en.js · grammar-usage.js(연습 문장 GRAMMAR_PRACTICE) ·
    grammar-drill.js(바꾸기 표) · grammar-pairs.js(비교) · grammar-mark.js(문장 속 그 문법 자리 찾기 — 빈칸을 만든다).
    모든 문제는 창작 자료로 만든 것 — 기출 아님. build-pages.mjs 가 끝에 부른다. 생성물은 손으로 고치지 않는다. */
-import { siteHeaderBlock, activeOf } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
+import { siteHeaderBlock, activeOf, T } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
 import { siteFooterBlock } from './lib/site-footer.mjs';   // 공통 꼬리말(기본 틀 6번)
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -309,14 +309,13 @@ const LV_ORDER = ['beginner', 'intermediate', 'advanced'];
 const list = (pro) => LV_ORDER.map((lv) => {
   const groups = [...byCat.values()].filter((g) => g.lv === lv);
   if (!groups.length) return '';
-  return `<h2 class="ws-lv" id="${lv}">${LV[lv][0]} · ${LV[lv][1]} <small>${nByLv[lv]}개</small></h2>` + groups.map(({ cat, items }) => `<h3 class="ws-cat">${esc(cat.ko)} <small>${esc(cat.en || '')} · ${items.length}</small></h3><ul class="ws-tb">${items.map(({ p, free }) => `<li><a href="/worksheet/${pro && !free ? 'pro/' : ''}${p.id}.html"><b>${esc(p.name)}</b><span>${esc(String(p.desc || '').split(/[.。]/)[0])}</span>${pro ? '' : free ? '<em class="f">무료</em>' : '<em>Pro</em>'}</a></li>`).join('')}</ul>`).join('\n');
+  return `<h2 class="ws-lv" id="${lv}">${T(LV[lv][0], LV[lv][1])} <small>${nByLv[lv]}</small></h2>` + groups.map(({ cat, items }) => `<h3 class="ws-cat">${cat.en ? T(esc(cat.ko), esc(cat.en)) : esc(cat.ko)} <small>${items.length}</small></h3><ul class="ws-tb">${items.map(({ p, free }) => `<li><a href="/worksheet/${pro && !free ? 'pro/' : ''}${p.id}.html"><b>${esc(p.name)}</b><span>${GRAMMAR_EN[p.id]?.desc ? T(esc(String(p.desc || '').split(/[.。]/)[0]), esc(String(GRAMMAR_EN[p.id].desc).replace(/<[^>]+>/g, '').split(/\.(?:\s|$)/)[0])) : esc(String(p.desc || '').split(/[.。]/)[0])}</span>${pro ? '' : free ? '<em class="f">' + T('무료', 'Free') + '</em>' : '<em>Pro</em>'}</a></li>`).join('')}</ul>`).join('\n');
 }).join('\n');
 writeFileSync(join(OUT, 'index.html'), head(`Free Korean Grammar Worksheets (Printable PDF) — Beginner to Advanced | CheesePotato`,
   `${nFree} free printable Korean grammar worksheets, plus ${n - nFree} more with Pro, from beginner to advanced: explanation, examples, fill-in-the-blank, writing practice and an answer key.`, '/worksheet/') + `
-<h1>문법 학습지 · Grammar worksheets</h1>
-<p>Korean grammar from beginner to advanced, one printable worksheet each: explanation, examples, practice and an answer key. <b>${nFree} are completely free</b>; the other ${n - nFree} show the explanation for free, and the practice and answer key come with <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a> (free for class students). All practice is original — not from past exams. 초급 문법 학습지예요. ${nFree}개는 모두 무료, 나머지 ${n - nFree}개는 설명만 무료이고 연습 · 정답은 Pro 에서 열려요.</p>
-<style>${HUB_BOOKS_CSS}</style>${hubBooks(['particles-workbook', 'first-steps-workbook'], 'grammar-worksheets-hub', '초급 문법을 책 한 권으로 차례대로 익히고 싶다면: 조사 · 첫걸음 워크북(PDF, 정답 포함). <small>Prefer one book in order? Two beginner workbooks with answer keys.</small>')}
-<nav class="ws-hub-nav" aria-label="단계">${LV_ORDER.filter((lv) => nByLv[lv]).map((lv) => `<a href="#${lv}">${LV[lv][0]} ${nByLv[lv]}</a>`).join('')}</nav>
+<div class="wl-hd"><h1>${T('문법 학습지', 'Grammar worksheets')} <small>${n}</small></h1><p>${T(`문법 하나에 한 장씩, 설명 · 예문 · 연습 · 정답지가 있어요. ${nFree}장은 모두 무료이고, 나머지는 설명만 무료예요. 연습 · 정답은 <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a>(반 학생은 무료)에서 열려요. 문항은 모두 창작이에요.`, `One sheet per grammar point: explanation, examples, practice and an answer key. ${nFree} are completely free; the rest show the explanation, and the practice and answers come with <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a> (free for class students). All practice is original.`)}</p></div>
+<style>${HUB_BOOKS_CSS}</style>${hubBooks(['particles-workbook', 'first-steps-workbook'], 'grammar-worksheets-hub', T('초급 문법을 책 한 권으로 차례대로 익히고 싶다면: 조사 · 첫걸음 워크북(PDF, 정답 포함).', 'Prefer one book in order? Two beginner workbooks with answer keys.'))}
+<nav class="ws-hub-nav" aria-label="단계">${LV_ORDER.filter((lv) => nByLv[lv]).map((lv) => `<a href="#${lv}">${T(LV[lv][0], LV[lv][1])} ${nByLv[lv]}</a>`).join('')}</nav>
 ${list(false)}
 ` + foot);
 writeFileSync(join(OUT, 'pro', 'index.html'), head('Grammar worksheets (Pro) | CheesePotato', 'Pro grammar worksheets.', '/worksheet/pro/').replace('<meta name="referrer"', '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer"') + `

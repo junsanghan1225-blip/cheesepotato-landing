@@ -23,7 +23,7 @@
     $('zdBig').textContent = `${ko}띠`;
     $('zdSub').textContent = `${K.roman(ko)}-tti · Year of the ${en}`;
     $('zdSay').innerHTML = `<b>저는 ${ko}띠예요.</b><span>jeoneun ${K.roman(ko)}-tti-yeyo · “I was born in the Year of the ${en}.”</span>`;
-    $('zdYears').textContent = `${en} years: ${years(i).filter((x) => x <= now + 1).slice(-8).join(' · ')}`;
+    $('zdYears').innerHTML = `<span class="l-ko">${ko}띠 해</span><span class="l-en">${en} years</span>: ${years(i).filter((x) => x <= now + 1).slice(-8).join(' · ')}`;
     $('zdOut').hidden = false; $('zdAfter').hidden = true;
     document.querySelectorAll('#zdGrid button').forEach((b, k) => b.classList.toggle('on', k === i));
     draw(i, y);
