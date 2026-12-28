@@ -460,11 +460,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B0%80%EC%9D%84%EC%B2%A0.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EA%B0%80%EC%9E%85.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -1021,11 +1016,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EA%B0%90%EA%B8%B0%EC%95%BD.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B0%90%EB%82%98%EB%AC%B4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3961,11 +3951,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EA%B3%A0%ED%86%B5%EC%8A%A4%EB%9F%BD%EB%8B%A4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B3%A0%ED%92%88%EC%A7%88.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -7050,11 +7035,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B8%88%EC%A0%84%EC%A0%81.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EA%B8%88%EC%A7%80.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -7316,11 +7296,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B8%B0%EB%8B%A4%EB%A6%BC.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -8891,11 +8866,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EB%82%98%EB%A6%84.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EB%82%98%EB%A7%8C.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -15010,11 +14980,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EB%95%94%EA%B0%90.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EB%96%A0%EB%82%98%EA%B0%80%EB%8B%A4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -18640,11 +18605,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EB%AF%B8%EB%8B%B4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EB%AF%B8%EB%8D%95.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -20231,11 +20191,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EB%B0%A9%EC%9D%8C.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EB%B0%A9%EC%9D%8C%EB%B2%BD.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -22645,6 +22600,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/dictionary/%EB%B6%84%EC%94%A9.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/dictionary/%EB%B6%84%EC%95%BC.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -22666,11 +22626,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EB%B6%84%EC%9C%A0.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EB%B6%84%EC%9E%90.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -28080,11 +28035,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%88%98%EA%B0%95%EB%A3%8C.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%88%98%EA%B0%95%EC%83%9D.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -29441,11 +29391,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%8B%9C%EA%B3%A8.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%8B%9C%EA%B3%A8%EC%A7%91.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -33526,6 +33471,11 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%97%84%EA%B2%A9.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/dictionary/%EC%97%84%EA%B2%A9%ED%95%98%EB%8B%A4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -41295,11 +41245,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%9E%A0%EC%9E%AC%EC%A0%81.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%9E%A0%EC%A0%95.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -41496,11 +41441,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%9E%A5%EB%A1%80%EC%8B%9D.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%9E%A5%EB%A1%B1.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -47476,11 +47416,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%B1%85%EA%B0%80%EB%B0%A9.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%B1%85%EA%BD%82%EC%9D%B4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -55216,11 +55151,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%ED%99%94%EB%AC%BC%EC%84%A0.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%ED%99%94%EB%AC%BC%EC%B0%A8.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
