@@ -34,14 +34,15 @@ const fq = (f) => (f <= 0 ? 0 : f >= 30 ? 5 : f >= 12 ? 4 : f >= 6 ? 3 : f >= 3 
 /* 안티가 교사 눈으로 판단한 빈출도(docs/vocab-judge/topik2.json, 「최다 빈출」(감자 5)은 우리 자료에서 실제로 많이 나온 낱말만 — 판단값은 4까지, 지시 antigravity-vocab-judge-task.md) — 우리 자료에서 나온 횟수가 거의 없는 낱말(감자 1개 이하)만 이 값으로 채운다. */
 const JUDGE = fs.existsSync(path.join(ROOT, 'docs/vocab-judge/topik2.json')) ? rd('docs/vocab-judge/topik2.json') : {};
 const fqOf = (w) => { const n = fq(w.freq); return n <= 1 && JUDGE[w.head] ? Math.max(n, Math.min(4, JUDGE[w.head].fq)) : n; };
-const first = (en) => String(en).split(';')[0].trim();
+/* 문제 · 보기에 쓰는 첫 뜻. 괄호 속에 그 낱말이 들어 있으면(to snore (코를 골다)) 답이 보이므로 괄호를 뺀다(검수 2026-12-28) */
+const first = (en, head = '') => { const f = String(en).split(';')[0].trim(), st = head.replace(/다$/, ''); return st ? f.replace(/\s*\([^)]*\)\s*/g, (m) => (m.includes(st) ? ' ' : m)).trim() : f; };
 const pick = (arr, f) => arr.filter((_, i) => f(i));
 const LV_KO = { 3: '3급', 4: '4급', 5: '5급', 6: '6급' };
 
 const bonusUnits = {};
 /* QR 보너스(게임) 자료: 낱말 카드 20 · 퀴즈 6 · 빈칸 6. 빈칸 문장은 책에 안 실린 둘째 예문, 나머지는 뜻 → 한국어 쓰기 */
 function bonusFor(ws, id, usedInBook) {
-  const fst = (w) => first(w.en);
+  const fst = (w) => first(w.en, w.head);
   const quiz = [];
   const others = (w) => ws.filter((x) => x !== w && fst(x) !== fst(w));
   [0, 3, 6, 9, 12, 15].forEach((k, n) => {
@@ -94,13 +95,13 @@ for (let u = 0; u < N_WORDS / PER; u++) {
   const exOf = (w) => (w.examples && w.examples[0]) || null;
   const secs = [];
   secs.push({ type: 'vocab', title: { en: 'Words', ko: '낱말' }, from: (CFG.offset || 0) + u * PER, entries: ws.map((w) => ({ ko: w.head, pos: POS[w.pos] || w.pos, en: w.en, ex: exOf(w), lv: w.level, fq: fqOf(w), ...(JUDGE[w.head]?.d ? { d: JUDGE[w.head].d } : {}) })) });
-  const firsts = ws.map((w) => first(w.en));
+  const firsts = ws.map((w) => first(w.en, w.head));
   /* 단원 점검(Checkup): 짝짓기 5 + 빈칸 4(낱말 상자). 빈칸 문장은 책에 실린 첫 예문이 아니라 둘째 예문 */
   const clozeW = ws.filter((w) => ['명사', '부사'].includes(w.pos) && w.head.length >= 2 && w.examples[1] && w.examples[1].ko.split(w.head).length === 2).slice(0, 4);
-  const rest = ws.filter((w) => !clozeW.includes(w) && firsts.filter((x) => x === first(w.en)).length === 1);
+  const rest = ws.filter((w) => !clozeW.includes(w) && firsts.filter((x) => x === first(w.en, w.head)).length === 1);
   const matchW = [...rest.filter((w) => w.pos !== '명사'), ...rest.filter((w) => w.pos === '명사')].slice(0, 5);
   const decoy = rest.find((w) => !matchW.includes(w)) || ws.find((w) => !matchW.includes(w) && !clozeW.includes(w));
-  const mean = (w) => first(w.en);
+  const mean = (w) => { const f = first(w.en, w.head); return f.length > 32 ? f.replace(/\s*\([^)]*\)/g, '') : f; };   // 긴 괄호 설명은 짝짓기 보기에서 두 줄로 넘쳐 다음 줄과 겹친다(검수 2026-12-28)
   const rot = (arr, k) => arr.map((_, i) => arr[(i + k) % arr.length]);
   const mOpts = rot([...matchW, decoy], (u * 2 + 1) % 6);
   const cBank = rot(clozeW, (u + 1) % Math.max(clozeW.length, 1));
