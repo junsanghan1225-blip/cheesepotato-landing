@@ -207,8 +207,8 @@
      "en": "short-sightedness; lack of foresight (noun)"
     },
     {
-     "ko": "낙태",
-     "en": "abortion (noun)"
+     "ko": "마취",
+     "en": "anesthesia (noun)"
     },
     {
      "ko": "뇌사",
@@ -381,10 +381,10 @@
      ]
     },
     {
-     "q": "\"abortion\" in Korean: ___",
-     "en": "abortion",
+     "q": "\"anesthesia\" in Korean: ___",
+     "en": "anesthesia",
      "a": [
-      "낙태"
+      "마취"
      ]
     },
     {
@@ -7667,8 +7667,8 @@
      "en": "confinement; locking up (noun)"
     },
     {
-     "ko": "강간",
-     "en": "rape (noun)"
+     "ko": "만장일치",
+     "en": "unanimity; unanimous agreement (noun)"
     },
     {
      "ko": "강압",
@@ -7759,7 +7759,7 @@
      "opts": [
       "basis",
       "toward North Korea",
-      "rape",
+      "unanimity",
       "forced"
      ],
      "a": 3,
@@ -7801,10 +7801,10 @@
    ],
    "fill": [
     {
-     "q": "법원은 ___ 사건의 범인에게 중형을 내렸다.",
-     "en": "The court gave a heavy sentence to the man in the rape case.",
+     "q": "그 계획은 회의에서 ___로 통과되었다.",
+     "en": "The plan was passed unanimously at the meeting.",
      "a": [
-      "강간"
+      "만장일치"
      ]
     },
     {
