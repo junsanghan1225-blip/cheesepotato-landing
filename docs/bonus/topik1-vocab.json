@@ -20,7 +20,7 @@
     },
     {
      "ko": "병",
-     "en": "disease (noun)"
+     "en": "illness; disease (noun)"
     },
     {
      "ko": "건강하다",
@@ -100,7 +100,7 @@
      "why": "건강 means health. 건강을 위해 매일 아침 운동을 해요. (I exercise every morning for my health.)"
     },
     {
-     "q": "Which Korean word means \"disease\"?",
+     "q": "Which Korean word means \"illness\"?",
      "opts": [
       "약국",
       "눈",
@@ -108,7 +108,7 @@
       "팔"
      ],
      "a": 2,
-     "why": "병 means disease. 감기라는 병에 걸렸어요. (I caught an illness called a cold.)"
+     "why": "병 means illness; disease. 감기라는 병에 걸렸어요. (I caught an illness called a cold.)"
     },
     {
      "q": "What does 동물병원 mean?",
@@ -119,7 +119,7 @@
       "animal hospital"
      ],
      "a": 3,
-     "why": "동물병원 means animal hospital; veterinary clinic. 집 근처 동물병원에서 주사를 맞혀요. (I get vaccine shots at the vet clinic near my house.)"
+     "why": "동물병원 means animal hospital; veterinary clinic. 집 근처 동물병원에서 강아지가 주사를 맞았어요. (My puppy got a shot at the vet clinic near my house.)"
     },
     {
      "q": "Which Korean word means \"body\"?",
@@ -152,27 +152,27 @@
       "입"
      ],
      "a": 2,
-     "why": "팔 means arm. 행운의 숫자 팔을 아주 좋아해요. (I really like the lucky number eight.)"
+     "why": "팔 means arm. 넘어져서 팔을 다쳤어요. (I fell and hurt my arm.)"
     }
    ],
    "fill": [
     {
-     "q": "집 근처 ___에서 주사를 맞혀요.",
-     "en": "I get vaccine shots at the vet clinic near my house.",
+     "q": "집 근처 ___에서 강아지가 주사를 맞았어요.",
+     "en": "My puppy got a shot at the vet clinic near my house.",
      "a": [
       "동물병원"
      ]
     },
     {
-     "q": "날씨가 더워서 미용실에 가서 ___를 짧게 잘랐어요.",
-     "en": "Because the weather is hot, I went to the salon and cut my hair short.",
+     "q": "어제 잠을 못 자서 ___가 아파요.",
+     "en": "I couldn't sleep last night, so my head hurts.",
      "a": [
       "머리"
      ]
     },
     {
-     "q": "한강 ___를 건너서 학교에 가요.",
-     "en": "I cross the Han River bridge to go to school.",
+     "q": "___를 다쳐서 빨리 걸을 수 없어요.",
+     "en": "I hurt my leg, so I can't walk fast.",
      "a": [
       "다리"
      ]
@@ -216,7 +216,7 @@
     },
     {
      "ko": "피곤하다",
-     "en": "tired; exhausted; fatigued (adjective)"
+     "en": "to be tired; to be exhausted (adjective)"
     },
     {
      "ko": "피곤",
@@ -224,7 +224,7 @@
     },
     {
      "ko": "고프다",
-     "en": "hungry (adjective)"
+     "en": "to be hungry (adjective)"
     },
     {
      "ko": "되다",
@@ -232,7 +232,7 @@
     },
     {
      "ko": "같다",
-     "en": "same; identical; equal (adjective)"
+     "en": "to be the same; to be equal (adjective)"
     },
     {
      "ko": "시작하다",
@@ -240,7 +240,7 @@
     },
     {
      "ko": "나다",
-     "en": "happen; break out; come out (verb)"
+     "en": "to come out; to happen; to break out (verb)"
     },
     {
      "ko": "크다",
@@ -296,7 +296,7 @@
      "why": "코 means nose. 높은 코가 아주 매력적이에요. (The high bridge of the nose is very attractive.)"
     },
     {
-     "q": "Which Korean word means \"tired\"?",
+     "q": "Which Korean word means \"to be tired\"?",
      "opts": [
       "고프다",
       "크다",
@@ -304,21 +304,21 @@
       "빨리"
      ],
      "a": 2,
-     "why": "피곤하다 means tired; exhausted; fatigued. 피곤할 때는 일찍 잠자리에 들어요. (When tired, I go to bed early.)"
+     "why": "피곤하다 means to be tired; to be exhausted. 피곤할 때는 일찍 잠자리에 들어요. (When tired, I go to bed early.)"
     },
     {
      "q": "What does 되다 mean?",
      "opts": [
-      "happen",
+      "to come out",
       "to be fast",
       "thumping",
       "to become"
      ],
      "a": 3,
-     "why": "되다 means to become. 열심히 공부해서 훌륭한 선생님이 돼요. (I study hard to become a great teacher.)"
+     "why": "되다 means to become. 제 친구는 의사가 되었어요. (My friend became a doctor.)"
     },
     {
-     "q": "Which Korean word means \"happen\"?",
+     "q": "Which Korean word means \"to come out\"?",
      "opts": [
       "나다",
       "맞다",
@@ -326,7 +326,7 @@
       "피곤하다"
      ],
      "a": 0,
-     "why": "나다 means happen; break out; come out. 길에서 갑자기 큰 소리가 났어요. (A loud noise suddenly occurred on the street.)"
+     "why": "나다 means to come out; to happen; to break out. 봄이 되니까 새싹이 나요. (It is spring, so new sprouts are coming out.)"
     },
     {
      "q": "What does 끝나다 mean?",
@@ -334,7 +334,7 @@
       "to be quiet",
       "to end",
       "a cold (illness)",
-      "same"
+      "to be the same"
      ],
      "a": 1,
      "why": "끝나다 means to end; to finish. 시험이 끝나면 친구들과 신나게 놀 거예요. (When the exam ends, I will have fun with friends.)"
@@ -348,7 +348,7 @@
       "작다"
      ],
      "a": 2,
-     "why": "빨리 means quickly; fast. 수업 시간에 늦지 않으려고 학교로 빨리 걸어갔어요. (In order not to be late for class, I walked quickly to school.)"
+     "why": "빨리 means quickly; fast. 수업 시간에 늦지 않으려고 학교로 빨리 걸어갔어요. (I walked quickly to school so I would not be late for class.)"
     }
    ],
    "fill": [
@@ -374,8 +374,8 @@
      ]
     },
     {
-     "q": "\"tired\" in Korean: ___",
-     "en": "tired; exhausted; fatigued",
+     "q": "\"to be tired\" in Korean: ___",
+     "en": "to be tired; to be exhausted",
      "a": [
       "피곤하다"
      ]
@@ -388,8 +388,8 @@
      ]
     },
     {
-     "q": "\"hungry\" in Korean: ___",
-     "en": "hungry",
+     "q": "\"to be hungry\" in Korean: ___",
+     "en": "to be hungry",
      "a": [
       "고프다"
      ]
@@ -468,7 +468,7 @@
     },
     {
      "ko": "좀",
-     "en": "a little (adverb)"
+     "en": "a little; please (softens a request) (adverb)"
     },
     {
      "ko": "길다",
@@ -511,7 +511,7 @@
       "more"
      ],
      "a": 3,
-     "why": "더 means more. 날씨가 점점 더 따뜻해지고 있어요. (The weather is getting increasingly warmer.)"
+     "why": "더 means more. 날씨가 점점 더 따뜻해지고 있어요. (The weather is getting warmer and warmer.)"
     },
     {
      "q": "Which Korean word means \"often\"?",
@@ -533,7 +533,7 @@
       "all"
      ],
      "a": 1,
-     "why": "다시 means again. 틀린 문제를 복습하기 위해 단어를 다시 외워요. (To review wrong problems, I memorize the words again.)"
+     "why": "다시 means again. 틀린 문제를 복습하기 위해 단어를 다시 외워요. (I memorize the words again to review the problems I got wrong.)"
     },
     {
      "q": "Which Korean word means \"most\"?",
@@ -564,7 +564,7 @@
     },
     {
      "q": "틀린 문제를 복습하기 위해 단어를 ___ 외워요.",
-     "en": "To review wrong problems, I memorize the words again.",
+     "en": "I memorize the words again to review the problems I got wrong.",
      "a": [
       "다시"
      ]
@@ -604,7 +604,7 @@
     },
     {
      "ko": "낮다",
-     "en": "low (adjective)"
+     "en": "to be low (adjective)"
     },
     {
      "ko": "높다",
@@ -620,7 +620,7 @@
     },
     {
      "ko": "제일",
-     "en": "most; best; number one (adverb)"
+     "en": "most; best (adverb)"
     },
     {
      "ko": "특별하다",
@@ -632,7 +632,7 @@
     },
     {
      "ko": "두",
-     "en": "two (determiner)"
+     "en": "two (before a counter) (determiner)"
     },
     {
      "ko": "한",
@@ -640,11 +640,11 @@
     },
     {
      "ko": "네",
-     "en": "four; yes (determiner)"
+     "en": "four (before a counter); yes (determiner)"
     },
     {
      "ko": "만",
-     "en": "ten thousand; 10,000 (noun)"
+     "en": "ten thousand (10,000) (numeral)"
     },
     {
      "ko": "몇",
@@ -652,7 +652,7 @@
     },
     {
      "ko": "천",
-     "en": "thousand; 1,000 (numeral)"
+     "en": "one thousand (1,000) (numeral)"
     },
     {
      "ko": "가지",
@@ -660,19 +660,19 @@
     },
     {
      "ko": "사",
-     "en": "four; 4 (numeral)"
+     "en": "four (Sino-Korean); 4 (numeral)"
     },
     {
      "ko": "번",
-     "en": "time(s); number (noun)"
+     "en": "time(s); number (bound noun)"
     },
     {
      "ko": "하나",
-     "en": "one (noun)"
+     "en": "one (native Korean) (numeral)"
     },
     {
      "ko": "둘",
-     "en": "two (numeral)"
+     "en": "two (native Korean) (numeral)"
     }
    ],
    "quiz": [
@@ -682,7 +682,7 @@
       "sufficiently",
       "to be heavy",
       "most",
-      "four"
+      "four (before a counter)"
      ],
      "a": 1,
      "why": "무겁다 means to be heavy. 이 상자는 너무 무겁습니다. (This box is too heavy.)"
@@ -701,35 +701,35 @@
     {
      "q": "What does 제일 mean?",
      "opts": [
-      "two",
-      "thousand",
-      "to be few",
+      "two (before a counter)",
+      "one thousand (1,000)",
+      "two (native Korean)",
       "most"
      ],
      "a": 3,
-     "why": "제일 means most; best; number one. 반에서 키가 제일 커요. (He is the tallest in the class.)"
+     "why": "제일 means most; best. 언니가 우리 반에서 키가 제일 커요. (My older sister is the tallest in our class.)"
     },
     {
-     "q": "Which Korean word means \"two\"?",
+     "q": "Which Korean word means \"two (before a counter)\"?",
      "opts": [
       "두",
       "몇",
       "하나",
-      "얼마나"
+      "높다"
      ],
      "a": 0,
-     "why": "두 means two. 사과 두 개를 깨끗이 씻어서 먹어요. (I wash two apples cleanly and eat them.)"
+     "why": "두 means two (before a counter). 사과 두 개를 깨끗이 씻어서 먹어요. (I wash two apples and eat them.)"
     },
     {
      "q": "What does 만 mean?",
      "opts": [
       "time(s)",
-      "ten thousand",
-      "low",
+      "ten thousand (10,000)",
+      "to be low",
       "to be special"
      ],
      "a": 1,
-     "why": "만 means ten thousand; 10,000. 이 신발의 가격은 오만 원이에요. (The price of these shoes is fifty thousand won.)"
+     "why": "만 means ten thousand (10,000). 이 신발은 만 원이에요. (These shoes are ten thousand won.)"
     },
     {
      "q": "Which Korean word means \"kind\"?",
@@ -745,13 +745,6 @@
    ],
    "fill": [
     {
-     "q": "가방 속에 넣을 책 한 권과 공책 ___를 골라요.",
-     "en": "I pick one book and one notebook to put in my bag.",
-     "a": [
-      "하나"
-     ]
-    },
-    {
      "q": "\"to be heavy\" in Korean: ___",
      "en": "to be heavy",
      "a": [
@@ -766,8 +759,8 @@
      ]
     },
     {
-     "q": "\"low\" in Korean: ___",
-     "en": "low",
+     "q": "\"to be low\" in Korean: ___",
+     "en": "to be low",
      "a": [
       "낮다"
      ]
@@ -785,6 +778,13 @@
      "a": [
       "얼마나"
      ]
+    },
+    {
+     "q": "\"to be few\" in Korean: ___",
+     "en": "to be few; to be little",
+     "a": [
+      "적다"
+     ]
     }
    ]
   },
@@ -792,11 +792,11 @@
    "cards": [
     {
      "ko": "삼",
-     "en": "three; 3 (numeral)"
+     "en": "three (Sino-Korean); 3 (numeral)"
     },
     {
      "ko": "셋",
-     "en": "three (numeral)"
+     "en": "three (native Korean) (numeral)"
     },
     {
      "ko": "약",
@@ -804,11 +804,11 @@
     },
     {
      "ko": "일곱",
-     "en": "seven (numeral)"
+     "en": "seven (native Korean) (numeral)"
     },
     {
      "ko": "십",
-     "en": "ten (numeral)"
+     "en": "ten (Sino-Korean) (numeral)"
     },
     {
      "ko": "반",
@@ -816,7 +816,7 @@
     },
     {
      "ko": "삼십",
-     "en": "thirty; 30 (numeral)"
+     "en": "thirty (Sino-Korean); 30 (numeral)"
     },
     {
      "ko": "여러",
@@ -828,63 +828,63 @@
     },
     {
      "ko": "아홉",
-     "en": "nine; 9 (numeral)"
+     "en": "nine (native Korean); 9 (numeral)"
     },
     {
      "ko": "넷",
-     "en": "four (numeral)"
+     "en": "four (native Korean) (numeral)"
     },
     {
      "ko": "다섯",
-     "en": "five (numeral)"
+     "en": "five (native Korean) (numeral)"
     },
     {
      "ko": "이십",
-     "en": "twenty (numeral)"
+     "en": "twenty (Sino-Korean) (numeral)"
     },
     {
      "ko": "여덟",
-     "en": "eight (numeral)"
+     "en": "eight (native Korean) (numeral)"
     },
     {
      "ko": "여섯",
-     "en": "six (numeral)"
+     "en": "six (native Korean) (numeral)"
     },
     {
      "ko": "서른",
-     "en": "thirty (numeral)"
+     "en": "thirty (native Korean) (numeral)"
     },
     {
      "ko": "오십",
-     "en": "fifty (numeral)"
+     "en": "fifty (Sino-Korean) (numeral)"
     },
     {
      "ko": "육",
-     "en": "six (numeral)"
+     "en": "six (Sino-Korean) (numeral)"
     },
     {
      "ko": "칠",
-     "en": "seven; 7 (numeral)"
+     "en": "seven (Sino-Korean); 7 (numeral)"
     },
     {
      "ko": "구십",
-     "en": "ninety; 90 (numeral)"
+     "en": "ninety (Sino-Korean); 90 (numeral)"
     }
    ],
    "quiz": [
     {
      "q": "What does 삼 mean?",
      "opts": [
-      "medicine",
-      "three",
-      "many",
-      "twenty"
+      "three (native Korean)",
+      "three (Sino-Korean)",
+      "thirty (Sino-Korean)",
+      "five (native Korean)"
      ],
      "a": 1,
-     "why": "삼 means three; 3. 한국에서 생활한 지 올해로 벌써 삼 년이 되었어요. (It has already been three years this year since I lived in Korea.)"
+     "why": "삼 means three (Sino-Korean); 3. 한국에서 산 지 벌써 삼 년이 되었어요. (It has already been three years since I started living in Korea.)"
     },
     {
-     "q": "Which Korean word means \"seven\"?",
+     "q": "Which Korean word means \"seven (native Korean)\"?",
      "opts": [
       "반",
       "넷",
@@ -892,51 +892,51 @@
       "서른"
      ],
      "a": 2,
-     "why": "일곱 means seven. 바구니 속에 신선하고 빨간 사과가 일곱 개 들어 있어요. (There are seven fresh and red apples inside the basket.)"
+     "why": "일곱 means seven (native Korean). 바구니 속에 신선하고 빨간 사과가 일곱 개 들어 있어요. (There are seven fresh and red apples inside the basket.)"
     },
     {
      "q": "What does 삼십 mean?",
      "opts": [
-      "nine",
-      "six",
-      "three",
-      "thirty"
+      "nine (native Korean)",
+      "six (native Korean)",
+      "ninety (Sino-Korean)",
+      "thirty (Sino-Korean)"
      ],
      "a": 3,
-     "why": "삼십 means thirty; 30. 책의 가격은 삼십 달러예요. (The price of the book is thirty dollars.)"
+     "why": "삼십 means thirty (Sino-Korean); 30. 책의 가격은 삼십 달러예요. (The price of the book is thirty dollars.)"
     },
     {
-     "q": "Which Korean word means \"nine\"?",
+     "q": "Which Korean word means \"nine (native Korean)\"?",
      "opts": [
       "아홉",
       "여덟",
       "칠",
-      "넷"
+      "일곱"
      ],
      "a": 0,
-     "why": "아홉 means nine; 9. 사과가 바구니에 아홉 개 있어요. (There are nine apples in the basket.)"
+     "why": "아홉 means nine (native Korean); 9. 사과가 바구니에 아홉 개 있어요. (There are nine apples in the basket.)"
     },
     {
      "q": "What does 이십 mean?",
      "opts": [
-      "six",
-      "twenty",
+      "six (Sino-Korean)",
+      "twenty (Sino-Korean)",
       "medicine",
       "many"
      ],
      "a": 1,
-     "why": "이십 means twenty. 이 책은 이십 달러예요. (This book is twenty dollars.)"
+     "why": "이십 means twenty (Sino-Korean). 이 책은 이십 달러예요. (This book is twenty dollars.)"
     },
     {
-     "q": "Which Korean word means \"thirty\"?",
+     "q": "Which Korean word means \"thirty (native Korean)\"?",
      "opts": [
-      "약",
-      "하나씩",
+      "셋",
+      "삼십",
       "서른",
-      "여덟"
+      "다섯"
      ],
      "a": 2,
-     "why": "서른 means thirty. 서른 살이 되면 독립하고 싶어요. (I want to be independent when I turn thirty.)"
+     "why": "서른 means thirty (native Korean). 서른 살이 되면 독립하고 싶어요. (I want to be independent when I turn thirty.)"
     }
    ],
    "fill": [
@@ -948,6 +948,20 @@
      ]
     },
     {
+     "q": "\"three (Sino-Korean)\" in Korean: ___",
+     "en": "three (Sino-Korean); 3",
+     "a": [
+      "삼"
+     ]
+    },
+    {
+     "q": "\"three (native Korean)\" in Korean: ___",
+     "en": "three (native Korean)",
+     "a": [
+      "셋"
+     ]
+    },
+    {
      "q": "\"medicine\" in Korean: ___",
      "en": "medicine; drug",
      "a": [
@@ -955,31 +969,17 @@
      ]
     },
     {
-     "q": "\"ten\" in Korean: ___",
-     "en": "ten",
+     "q": "\"seven (native Korean)\" in Korean: ___",
+     "en": "seven (native Korean)",
+     "a": [
+      "일곱"
+     ]
+    },
+    {
+     "q": "\"ten (Sino-Korean)\" in Korean: ___",
+     "en": "ten (Sino-Korean)",
      "a": [
       "십"
-     ]
-    },
-    {
-     "q": "\"half\" in Korean: ___",
-     "en": "half",
-     "a": [
-      "반"
-     ]
-    },
-    {
-     "q": "\"many\" in Korean: ___",
-     "en": "many; several",
-     "a": [
-      "여러"
-     ]
-    },
-    {
-     "q": "\"nine\" in Korean: ___",
-     "en": "nine; 9",
-     "a": [
-      "아홉"
      ]
     }
    ]
@@ -988,15 +988,15 @@
    "cards": [
     {
      "ko": "마흔",
-     "en": "forty; 40 (numeral)"
+     "en": "forty (native Korean); 40 (numeral)"
     },
     {
      "ko": "백",
-     "en": "hundred; 100 (numeral)"
+     "en": "one hundred (100) (numeral)"
     },
     {
      "ko": "백만",
-     "en": "million; 1,000,000 (numeral)"
+     "en": "one million (1,000,000) (numeral)"
     },
     {
      "ko": "번호",
@@ -1004,63 +1004,63 @@
     },
     {
      "ko": "사십",
-     "en": "forty (numeral)"
+     "en": "forty (Sino-Korean); 40 (numeral)"
     },
     {
      "ko": "세",
-     "en": "three; years of age (determiner)"
+     "en": "three (before a counter) (determiner)"
     },
     {
      "ko": "스물",
-     "en": "twenty; 20 (numeral)"
+     "en": "twenty (native Korean); 20 (numeral)"
     },
     {
      "ko": "십만",
-     "en": "one hundred thousand; 100,000 (numeral)"
+     "en": "one hundred thousand (100,000) (numeral)"
     },
     {
      "ko": "아흔",
-     "en": "ninety; 90 (numeral)"
+     "en": "ninety (native Korean); 90 (numeral)"
     },
     {
      "ko": "억",
-     "en": "hundred million; 100,000,000 (numeral)"
+     "en": "one hundred million (100,000,000) (numeral)"
     },
     {
      "ko": "여든",
-     "en": "eighty; 80 (numeral)"
+     "en": "eighty (native Korean); 80 (numeral)"
     },
     {
      "ko": "열",
-     "en": "ten; 10 (numeral)"
+     "en": "ten (native Korean); 10 (numeral)"
     },
     {
      "ko": "영",
-     "en": "zero; 0 (numeral)"
+     "en": "zero (0) (numeral)"
     },
     {
      "ko": "오",
-     "en": "five; 5 (numeral)"
+     "en": "five (Sino-Korean); 5 (numeral)"
     },
     {
      "ko": "육십",
-     "en": "sixty; 60 (numeral)"
+     "en": "sixty (Sino-Korean); 60 (numeral)"
     },
     {
      "ko": "일흔",
-     "en": "seventy; 70 (numeral)"
+     "en": "seventy (native Korean); 70 (numeral)"
     },
     {
      "ko": "천만",
-     "en": "ten million; 10,000,000 (numeral)"
+     "en": "ten million (10,000,000) (numeral)"
     },
     {
      "ko": "칠십",
-     "en": "seventy; 70 (numeral)"
+     "en": "seventy (Sino-Korean); 70 (numeral)"
     },
     {
      "ko": "팔십",
-     "en": "eighty; 80 (numeral)"
+     "en": "eighty (Sino-Korean); 80 (numeral)"
     },
     {
      "ko": "안",
@@ -1071,13 +1071,13 @@
     {
      "q": "What does 마흔 mean?",
      "opts": [
-      "hundred",
-      "forty",
-      "one hundred thousand",
-      "zero"
+      "one hundred (100)",
+      "forty (native Korean)",
+      "twenty (native Korean)",
+      "ten (native Korean)"
      ],
      "a": 1,
-     "why": "마흔 means forty; 40. 마흔 명의 관객이 모였어요. (Forty audience members gathered.)"
+     "why": "마흔 means forty (native Korean); 40. 마흔 명의 관객이 모였어요. (Forty audience members gathered.)"
     },
     {
      "q": "Which Korean word means \"number\"?",
@@ -1093,16 +1093,16 @@
     {
      "q": "What does 스물 mean?",
      "opts": [
-      "hundred million",
-      "sixty",
+      "one hundred million (100,000,000)",
+      "sixty (Sino-Korean)",
       "inside",
-      "twenty"
+      "twenty (native Korean)"
      ],
      "a": 3,
-     "why": "스물 means twenty; 20. 스물부터 서른까지 숫자를 세어요. (I count numbers from twenty to thirty.)"
+     "why": "스물 means twenty (native Korean); 20. 스물부터 서른까지 숫자를 세어요. (I count numbers from twenty to thirty.)"
     },
     {
-     "q": "Which Korean word means \"hundred million\"?",
+     "q": "Which Korean word means \"one hundred million (100,000,000)\"?",
      "opts": [
       "억",
       "오",
@@ -1110,29 +1110,29 @@
       "번호"
      ],
      "a": 0,
-     "why": "억 means hundred million; 100,000,000. 복권에 당첨되어 십억을 받았어요. (I won the lottery and received one billion won.)"
+     "why": "억 means one hundred million (100,000,000). 복권에 당첨되어 십억을 받았어요. (I won the lottery and received one billion won.)"
     },
     {
      "q": "What does 영 mean?",
      "opts": [
-      "seventy",
-      "zero",
-      "million",
-      "one hundred thousand"
+      "seventy (Sino-Korean)",
+      "zero (0)",
+      "one million (1,000,000)",
+      "one hundred thousand (100,000)"
      ],
      "a": 1,
-     "why": "영 means zero; 0. 축구 경기 점수가 이 대 영이에요. (The soccer match score is two to zero.)"
+     "why": "영 means zero (0). 축구 경기 점수가 이 대 영이에요. (The soccer score is two to zero.)"
     },
     {
-     "q": "Which Korean word means \"seventy\"?",
+     "q": "Which Korean word means \"seventy (native Korean)\"?",
      "opts": [
-      "백만",
-      "십만",
+      "백",
+      "스물",
       "일흔",
-      "영"
+      "열"
      ],
      "a": 2,
-     "why": "일흔 means seventy; 70. 마을에 일흔 가구가 살고 있어요. (Seventy households live in the village.)"
+     "why": "일흔 means seventy (native Korean); 70. 마을에 일흔 가구가 살고 있어요. (Seventy households live in the village.)"
     }
    ],
    "fill": [
@@ -1144,38 +1144,38 @@
      ]
     },
     {
-     "q": "\"hundred\" in Korean: ___",
-     "en": "hundred; 100",
+     "q": "\"forty (native Korean)\" in Korean: ___",
+     "en": "forty (native Korean); 40",
+     "a": [
+      "마흔"
+     ]
+    },
+    {
+     "q": "\"one hundred (100)\" in Korean: ___",
+     "en": "one hundred (100)",
      "a": [
       "백"
      ]
     },
     {
-     "q": "\"million\" in Korean: ___",
-     "en": "million; 1,000,000",
+     "q": "\"one million (1,000,000)\" in Korean: ___",
+     "en": "one million (1,000,000)",
      "a": [
       "백만"
      ]
     },
     {
-     "q": "\"three\" in Korean: ___",
-     "en": "three; years of age",
+     "q": "\"forty (Sino-Korean)\" in Korean: ___",
+     "en": "forty (Sino-Korean); 40",
+     "a": [
+      "사십"
+     ]
+    },
+    {
+     "q": "\"three (before a counter)\" in Korean: ___",
+     "en": "three (before a counter)",
      "a": [
       "세"
-     ]
-    },
-    {
-     "q": "\"twenty\" in Korean: ___",
-     "en": "twenty; 20",
-     "a": [
-      "스물"
-     ]
-    },
-    {
-     "q": "\"one hundred thousand\" in Korean: ___",
-     "en": "one hundred thousand; 100,000",
-     "a": [
-      "십만"
      ]
     }
    ]
@@ -1192,7 +1192,7 @@
     },
     {
      "ko": "여기",
-     "en": "here; this (pronoun)"
+     "en": "here; this place (pronoun)"
     },
     {
      "ko": "뒤",
@@ -1204,7 +1204,7 @@
     },
     {
      "ko": "오른쪽",
-     "en": "right (noun)"
+     "en": "right; right side (noun)"
     },
     {
      "ko": "근처",
@@ -1244,7 +1244,7 @@
     },
     {
      "ko": "선물하다",
-     "en": "give a gift (verb)"
+     "en": "to give as a gift (verb)"
     },
     {
      "ko": "문화원",
@@ -1320,7 +1320,7 @@
      "why": "어디에서나 means anywhere; everywhere. 한국 노래는 어디에서나 들려요. (Korean songs are heard everywhere.)"
     },
     {
-     "q": "Which Korean word means \"give a gift\"?",
+     "q": "Which Korean word means \"to give as a gift\"?",
      "opts": [
       "앞",
       "근처",
@@ -1328,7 +1328,7 @@
       "위"
      ],
      "a": 2,
-     "why": "선물하다 means give a gift. 어머니께 꽃다발을 선물하고 싶어요. (I want to gift a flower bouquet to my mother.)"
+     "why": "선물하다 means to give as a gift. 어머니께 꽃다발을 선물하고 싶어요. (I want to give my mother a bouquet of flowers.)"
     }
    ],
    "fill": [
@@ -1369,7 +1369,7 @@
     },
     {
      "q": "\"here\" in Korean: ___",
-     "en": "here; this",
+     "en": "here; this place",
      "a": [
       "여기"
      ]
@@ -1440,7 +1440,7 @@
     },
     {
      "ko": "얼마",
-     "en": "how much; some amount (noun)"
+     "en": "how much (pronoun)"
     },
     {
      "ko": "돈",
@@ -1480,7 +1480,7 @@
       "얼마"
      ],
      "a": 2,
-     "why": "가방 means bag. 학교에 갈 때 교과서와 필통을 가방에 넣어요. (When going to school, I put textbooks and pencil cases in my bag.)"
+     "why": "가방 means bag. 학교에 갈 때 교과서와 필통을 가방에 넣어요. (When I go to school, I put my textbooks and pencil case in my bag.)"
     },
     {
      "q": "What does 실내화 mean?",
@@ -1491,7 +1491,7 @@
       "indoor shoes"
      ],
      "a": 3,
-     "why": "실내화 means indoor shoes; slippers. 하얀 실내화를 깨끗이 빨았어요. (I washed the white slippers cleanly.)"
+     "why": "실내화 means indoor shoes; slippers. 하얀 실내화를 깨끗이 빨았어요. (I washed my white indoor shoes clean.)"
     },
     {
      "q": "Which Korean word means \"hiking boots\"?",
@@ -1524,7 +1524,7 @@
       "운동화"
      ],
      "a": 2,
-     "why": "얼마 means how much; some amount. 이 사과 한 상자에 얼마인지 여쭤봐요. (I ask how much this box of apples is.)"
+     "why": "얼마 means how much. 이 사과 한 상자가 얼마인지 물어봐요. (I ask how much this box of apples is.)"
     }
    ],
    "fill": [
@@ -1537,7 +1537,7 @@
     },
     {
      "q": "경복궁에서 예쁜 ___을 입었어요.",
-     "en": "I wore pretty Hanbok at Gyeongbokgung Palace.",
+     "en": "I wore a pretty hanbok at Gyeongbokgung Palace.",
      "a": [
       "한복"
      ]
@@ -1580,7 +1580,7 @@
     },
     {
      "ko": "들다",
-     "en": "to lift; to hold; to enter (verb)"
+     "en": "to lift; to hold (verb)"
     },
     {
      "ko": "바쁘다",
@@ -1588,7 +1588,7 @@
     },
     {
      "ko": "쉬다",
-     "en": "rest; take a break (verb)"
+     "en": "to rest; to take a break (verb)"
     },
     {
      "ko": "기다리다",
@@ -1652,7 +1652,7 @@
     },
     {
      "ko": "산책하다",
-     "en": "walk; stroll (verb)"
+     "en": "to take a walk; to stroll (verb)"
     }
    ],
    "quiz": [
@@ -1668,7 +1668,7 @@
      "why": "앉다 means to sit. 다리가 아파서 빈 의자에 잠깐 앉아요. (Because my legs hurt, I sit on an empty chair for a moment.)"
     },
     {
-     "q": "Which Korean word means \"rest\"?",
+     "q": "Which Korean word means \"to rest\"?",
      "opts": [
       "매일",
       "찾다",
@@ -1676,18 +1676,18 @@
       "준비하다"
      ],
      "a": 2,
-     "why": "쉬다 means rest; take a break. 주말에는 집에서 음악을 들으며 푹 쉬어요. (On weekends, I rest soundly at home listening to music.)"
+     "why": "쉬다 means to rest; to take a break. 피곤해서 잠깐 쉬고 싶어요. (I'm tired, so I want to rest for a moment.)"
     },
     {
      "q": "What does 자다 mean?",
      "opts": [
       "to put in",
       "to come in",
-      "walk",
+      "to take a walk",
       "to sleep"
      ],
      "a": 3,
-     "why": "자다 means to sleep. 피곤해서 어제는 저녁 일찍 푹 잤어요. (Because I was tired, I slept soundly early in the evening yesterday.)"
+     "why": "자다 means to sleep. 피곤해서 어제는 저녁 일찍 푹 잤어요. (I was tired, so I went to sleep early and slept well yesterday.)"
     },
     {
      "q": "Which Korean word means \"to put in\"?",
@@ -1709,7 +1709,7 @@
       "to get up"
      ],
      "a": 1,
-     "why": "씻다 means to wash; to clean. 밥을 먹기 전에 비누로 손을 깨끗하게 씻어요. (Before eating, I wash my hands cleanly with soap.)"
+     "why": "씻다 means to wash; to clean. 밥을 먹기 전에 비누로 손을 깨끗하게 씻어요. (Before eating, I wash my hands well with soap.)"
     },
     {
      "q": "Which Korean word means \"to prepare\"?",
@@ -1747,7 +1747,7 @@
     },
     {
      "q": "\"to lift\" in Korean: ___",
-     "en": "to lift; to hold; to enter",
+     "en": "to lift; to hold",
      "a": [
       "들다"
      ]
@@ -1760,8 +1760,8 @@
      ]
     },
     {
-     "q": "\"rest\" in Korean: ___",
-     "en": "rest; take a break",
+     "q": "\"to rest\" in Korean: ___",
+     "en": "to rest; to take a break",
      "a": [
       "쉬다"
      ]
@@ -1772,7 +1772,7 @@
    "cards": [
     {
      "ko": "다녀오다",
-     "en": "go and come back (verb)"
+     "en": "to go and come back (verb)"
     },
     {
      "ko": "약속",
@@ -1792,7 +1792,7 @@
     },
     {
      "ko": "또",
-     "en": "also; again (adverb)"
+     "en": "again; also (adverb)"
     },
     {
      "ko": "우체국",
@@ -1824,7 +1824,7 @@
     },
     {
      "ko": "시작되다",
-     "en": "start (verb)"
+     "en": "to begin; to be started (verb)"
     },
     {
      "ko": "식사",
@@ -1840,11 +1840,11 @@
     },
     {
      "ko": "계속하다",
-     "en": "continue (verb)"
+     "en": "to continue (verb)"
     },
     {
      "ko": "담배",
-     "en": "tobacco (noun)"
+     "en": "cigarette; tobacco (noun)"
     },
     {
      "ko": "대중목욕탕",
@@ -1856,12 +1856,12 @@
      "q": "What does 다녀오다 mean?",
      "opts": [
       "appointment",
-      "go and come back",
+      "to go and come back",
       "post office",
       "to get along"
      ],
      "a": 1,
-     "why": "다녀오다 means go and come back. 오전 아홉 시에 학교에 다녀와서 집에서 점심을 먹어요. (I go to school at 9 a.m. and return home to eat lunch.)"
+     "why": "다녀오다 means to go and come back. 주말에 부산에 다녀왔어요. (I went to Busan and came back over the weekend.)"
     },
     {
      "q": "Which Korean word means \"to return\"?",
@@ -1899,7 +1899,7 @@
     {
      "q": "What does 배달하다 mean?",
      "opts": [
-      "continue",
+      "to continue",
       "to deliver",
       "to walk",
       "to check"
@@ -1928,8 +1928,8 @@
      ]
     },
     {
-     "q": "건물 안에서는 ___를 팔지 않아요.",
-     "en": "They don't sell cigarettes inside the building.",
+     "q": "건물 안에서는 ___를 피울 수 없어요.",
+     "en": "You can't smoke inside the building.",
      "a": [
       "담배"
      ]
@@ -1942,8 +1942,8 @@
      ]
     },
     {
-     "q": "\"go and come back\" in Korean: ___",
-     "en": "go and come back",
+     "q": "\"to go and come back\" in Korean: ___",
+     "en": "to go and come back",
      "a": [
       "다녀오다"
      ]
@@ -1976,11 +1976,11 @@
     },
     {
      "ko": "약속하다",
-     "en": "promise; pledge; make an appointment (verb)"
+     "en": "to promise; to make an appointment (verb)"
     },
     {
      "ko": "주로",
-     "en": "usually (adverb)"
+     "en": "mainly; mostly; usually (adverb)"
     },
     {
      "ko": "계속",
@@ -2000,7 +2000,7 @@
     },
     {
      "ko": "샤워",
-     "en": "shower; shower bath (noun)"
+     "en": "shower (noun)"
     },
     {
      "ko": "세수",
@@ -2008,7 +2008,7 @@
     },
     {
      "ko": "주무시다",
-     "en": "sleep (honorific) (verb)"
+     "en": "to sleep (honorific) (verb)"
     },
     {
      "ko": "준비",
@@ -2016,7 +2016,7 @@
     },
     {
      "ko": "찾아보다",
-     "en": "look for; search; visit (verb)"
+     "en": "to look for; to look up (verb)"
     },
     {
      "ko": "초대",
@@ -2057,10 +2057,10 @@
       "preparation"
      ],
      "a": 1,
-     "why": "불편해지다 means to become inconvenient. 비가 와서 교통이 불편해졌어요. (Traffic became inconvenient because of rain.)"
+     "why": "불편해지다 means to become inconvenient. 비가 와서 교통이 불편해졌어요. (It became inconvenient to get around because of the rain.)"
     },
     {
-     "q": "Which Korean word means \"usually\"?",
+     "q": "Which Korean word means \"mainly\"?",
      "opts": [
       "목욕탕",
       "주무시다",
@@ -2068,7 +2068,7 @@
       "한가하다"
      ],
      "a": 2,
-     "why": "주로 means usually. 친구들과 한국어로 주로 말해요. (I mostly speak in Korean with friends.)"
+     "why": "주로 means mainly; mostly; usually. 친구들과 한국어로 주로 말해요. (I mostly speak in Korean with friends.)"
     },
     {
      "q": "What does 사용 mean?",
@@ -2079,7 +2079,7 @@
       "use"
      ],
      "a": 3,
-     "why": "사용 means use; usage. 컴퓨터를 오래 사용하면 눈이 아파요. (If you use a computer for long, your eyes hurt.)"
+     "why": "사용 means use; usage. 도서관에서는 휴대전화 사용이 안 돼요. (You can't use your cell phone in the library.)"
     },
     {
      "q": "Which Korean word means \"washing one's face\"?",
@@ -2096,12 +2096,12 @@
      "q": "What does 찾아보다 mean?",
      "opts": [
       "gift",
-      "look for",
-      "promise",
+      "to look for",
+      "to promise",
       "life"
      ],
      "a": 1,
-     "why": "찾아보다 means look for; search; visit. 서랍에서 열쇠를 찾아보세요. (Please look for the key in the drawer.)"
+     "why": "찾아보다 means to look for; to look up. 서랍에서 열쇠를 찾아보세요. (Please look for the key in the drawer.)"
     },
     {
      "q": "Which Korean word means \"to be free\"?",
@@ -2117,8 +2117,8 @@
    ],
    "fill": [
     {
-     "q": "컴퓨터를 오래 ___하면 눈이 아파요.",
-     "en": "If you use a computer for long, your eyes hurt.",
+     "q": "도서관에서는 휴대전화 ___이 안 돼요.",
+     "en": "You can't use your cell phone in the library.",
      "a": [
       "사용"
      ]
@@ -2132,7 +2132,7 @@
     },
     {
      "q": "운동이 끝난 후 ___를 했어요.",
-     "en": "After the exercise finished, I took a shower.",
+     "en": "I took a shower after exercising.",
      "a": [
       "샤워"
      ]
@@ -2152,8 +2152,8 @@
      ]
     },
     {
-     "q": "\"promise\" in Korean: ___",
-     "en": "promise; pledge; make an appointment",
+     "q": "\"to promise\" in Korean: ___",
+     "en": "to promise; to make an appointment",
      "a": [
       "약속하다"
      ]
@@ -2372,7 +2372,7 @@
     },
     {
      "ko": "시",
-     "en": "o'clock; hour (noun)"
+     "en": "o'clock; hour (bound noun)"
     },
     {
      "ko": "어제",
@@ -2482,7 +2482,7 @@
       "시"
      ],
      "a": 0,
-     "why": "전 means before; ago. 식사 전에는 손을 항상 깨끗하게 씻어요. (Before meals, I always wash my hands cleanly.)"
+     "why": "전 means before; ago. 식사 전에는 손을 항상 깨끗하게 씻어요. (I always wash my hands before meals.)"
     },
     {
      "q": "What does 날 mean?",
@@ -2509,6 +2509,13 @@
    ],
    "fill": [
     {
+     "q": "이번 ___에는 집에서 푹 쉬고 싶어요.",
+     "en": "This weekend, I want to rest soundly at home.",
+     "a": [
+      "주말"
+     ]
+    },
+    {
      "q": "상쾌한 ___ 공기를 마시며 산책해요.",
      "en": "I take a walk while breathing the fresh morning air.",
      "a": [
@@ -2520,13 +2527,6 @@
      "en": "Next weekend, I go on a trip to Jeju Island with friends.",
      "a": [
       "다음"
-     ]
-    },
-    {
-     "q": "친구와 식당에서 맛있는 ___을 먹었어요.",
-     "en": "I ate delicious lunch with a friend at a restaurant.",
-     "a": [
-      "점심"
      ]
     },
     {
@@ -2580,7 +2580,7 @@
     },
     {
      "ko": "월",
-     "en": "month; being monthly (noun)"
+     "en": "month (in dates) (noun)"
     },
     {
      "ko": "월요일",
@@ -2641,7 +2641,7 @@
      "opts": [
       "to be late",
       "to catch (cold)",
-      "month",
+      "month (in dates)",
       "Friday"
      ],
      "a": 1,
@@ -2656,18 +2656,18 @@
       "오전"
      ],
      "a": 2,
-     "why": "먼저 means first; beforehand. 식사하기 전에 손을 먼저 깨끗이 씻어요. (Before having a meal, I wash my hands cleanly first.)"
+     "why": "먼저 means first; beforehand. 식사하기 전에 손을 먼저 깨끗이 씻어요. (Before a meal, I wash my hands first.)"
     },
     {
      "q": "What does 월 mean?",
      "opts": [
       "Sunday",
-      "morning (a.m.)",
-      "to catch (cold)",
-      "month"
+      "month",
+      "right away",
+      "month (in dates)"
      ],
      "a": 3,
-     "why": "월 means month; being monthly. 봄이 시작되는 삼 월에는 따뜻한 바람이 불어요. (In March, when spring begins, a warm breeze blows.)"
+     "why": "월 means month (in dates). 삼월에는 따뜻한 바람이 불어요. (In March, a warm breeze blows.)"
     },
     {
      "q": "Which Korean word means \"Sunday\"?",
@@ -2689,7 +2689,7 @@
       "Monday"
      ],
      "a": 1,
-     "why": "나중 means later; after. 지금은 바쁘니까 자세한 이야기는 나중에 나눠요. (Because I am busy now, let's share detailed stories later.)"
+     "why": "나중 means later; after. 지금은 바쁘니까 나중에 이야기해요. (I'm busy now, so let's talk later.)"
     },
     {
      "q": "Which Korean word means \"morning (a.m.)\"?",
@@ -3144,7 +3144,7 @@
    "cards": [
     {
      "ko": "지나다",
-     "en": "pass; elapse (verb)"
+     "en": "to pass; to go by (verb)"
     },
     {
      "ko": "지난해",
@@ -3200,7 +3200,7 @@
     },
     {
      "ko": "불다",
-     "en": "blow (verb)"
+     "en": "to blow (verb)"
     },
     {
      "ko": "시원하다",
@@ -3228,12 +3228,12 @@
      "q": "What does 지나다 mean?",
      "opts": [
       "last year",
-      "pass",
+      "to pass",
       "to be warm",
       "winter"
      ],
      "a": 1,
-     "why": "지나다 means pass; elapse. 약국을 지나서 오른쪽으로 가세요. (Pass the pharmacy and go right.)"
+     "why": "지나다 means to pass; to go by. 약국을 지나서 오른쪽으로 가세요. (Pass the pharmacy and go right.)"
     },
     {
      "q": "Which Korean word means \"August\"?",
@@ -3250,7 +3250,7 @@
      "q": "What does 따뜻하다 mean?",
      "opts": [
       "to be hot (weather)",
-      "blow",
+      "to blow",
       "to be cloudy",
       "to be warm"
      ],
@@ -3314,8 +3314,8 @@
      ]
     },
     {
-     "q": "\"pass\" in Korean: ___",
-     "en": "pass; elapse",
+     "q": "\"to pass\" in Korean: ___",
+     "en": "to pass; to go by",
      "a": [
       "지나다"
      ]
@@ -3356,7 +3356,7 @@
     },
     {
      "ko": "싫어하다",
-     "en": "hate; dislike (verb)"
+     "en": "to dislike; to hate (verb)"
     },
     {
      "ko": "포기하다",
@@ -3368,7 +3368,7 @@
     },
     {
      "ko": "용서하다",
-     "en": "pardon; forgive (verb)"
+     "en": "to forgive; to pardon (verb)"
     },
     {
      "ko": "결심하다",
@@ -3380,7 +3380,7 @@
     },
     {
      "ko": "싶다",
-     "en": "want to (after -고) (adjective)"
+     "en": "to want to (after -고) (adjective)"
     },
     {
      "ko": "좋아하다",
@@ -3416,7 +3416,7 @@
     },
     {
      "ko": "걱정하다",
-     "en": "worry; be worried; be concerned (verb)"
+     "en": "to worry; to be worried (verb)"
     }
    ],
    "quiz": [
@@ -3447,7 +3447,7 @@
      "opts": [
       "to be good",
       "to be hard",
-      "worry",
+      "to worry",
       "to be bad"
      ],
      "a": 3,
@@ -3470,7 +3470,7 @@
       "to be okay",
       "mind",
       "surely",
-      "pardon"
+      "to forgive"
      ],
      "a": 1,
      "why": "마음 means mind; heart. 친구의 따뜻한 위로에 마음이 편안해졌어요. (My heart felt at ease with my friend's warm comfort.)"
@@ -3517,8 +3517,8 @@
      ]
     },
     {
-     "q": "\"hate\" in Korean: ___",
-     "en": "hate; dislike",
+     "q": "\"to dislike\" in Korean: ___",
+     "en": "to dislike; to hate",
      "a": [
       "싫어하다"
      ]
@@ -3540,7 +3540,7 @@
     },
     {
      "ko": "행복하다",
-     "en": "happy; content; joyful (adjective)"
+     "en": "to be happy (adjective)"
     },
     {
      "ko": "불편하다",
@@ -3560,7 +3560,7 @@
     },
     {
      "ko": "기쁘다",
-     "en": "happy; glad (adjective)"
+     "en": "to be glad; to be happy (adjective)"
     },
     {
      "ko": "고민하다",
@@ -3576,11 +3576,11 @@
     },
     {
      "ko": "걱정되다",
-     "en": "be worried; be concerned (verb)"
+     "en": "to be worried; to be concerned (verb)"
     },
     {
      "ko": "미워하다",
-     "en": "hate; dislike (verb)"
+     "en": "to hate; to dislike (verb)"
     },
     {
      "ko": "미안",
@@ -3596,7 +3596,7 @@
     },
     {
      "ko": "재미없다",
-     "en": "not interesting; boring (adjective)"
+     "en": "to be boring; to not be interesting (adjective)"
     },
     {
      "ko": "만들다",
@@ -3619,10 +3619,10 @@
     {
      "q": "What does 슬프다 mean?",
      "opts": [
-      "happy",
+      "to be happy",
       "to be sad",
-      "being sorry",
-      "to cook"
+      "to be glad",
+      "to hate"
      ],
      "a": 1,
      "why": "슬프다 means to be sad; to be sorrowful. 슬픈 영화를 보고 나서 눈물이 주르륵 흘렀어요. (After watching a sad movie, tears streamed down.)"
@@ -3641,13 +3641,13 @@
     {
      "q": "What does 기쁘다 mean?",
      "opts": [
-      "be worried",
-      "not interesting",
-      "to be sad",
-      "happy"
+      "to become comfortable",
+      "to dislike",
+      "bowl",
+      "to be glad"
      ],
      "a": 3,
-     "why": "기쁘다 means happy; glad. 시험에 합격해서 정말 기쁩니다. (I am truly happy because I passed the test.)"
+     "why": "기쁘다 means to be glad; to be happy. 시험에 합격해서 정말 기쁩니다. (I am truly happy because I passed the test.)"
     },
     {
      "q": "Which Korean word means \"to become comfortable\"?",
@@ -3672,15 +3672,15 @@
      "why": "미안 means being sorry. 기다리게 해서 정말 미안해요. (I am really sorry to have kept you waiting.)"
     },
     {
-     "q": "Which Korean word means \"not interesting\"?",
+     "q": "Which Korean word means \"to be boring\"?",
      "opts": [
       "행복하다",
-      "미안",
+      "기쁘다",
       "재미없다",
-      "요리"
+      "미워하다"
      ],
      "a": 2,
-     "why": "재미없다 means not interesting; boring. 재미없는 책을 읽다가 졸았어요. (I dozed off while reading an uninteresting book.)"
+     "why": "재미없다 means to be boring; to not be interesting. 재미없는 책을 읽다가 졸았어요. (I dozed off while reading an uninteresting book.)"
     }
    ],
    "fill": [
@@ -3689,6 +3689,13 @@
      "en": "to be sad; to be sorrowful",
      "a": [
       "슬프다"
+     ]
+    },
+    {
+     "q": "\"to be happy\" in Korean: ___",
+     "en": "to be happy",
+     "a": [
+      "행복하다"
      ]
     },
     {
@@ -3718,13 +3725,6 @@
      "a": [
       "후회하다"
      ]
-    },
-    {
-     "q": "\"to worry\" in Korean: ___",
-     "en": "to worry; to ponder; to agonize",
-     "a": [
-      "고민하다"
-     ]
     }
    ]
   },
@@ -3732,7 +3732,7 @@
    "cards": [
     {
      "ko": "밥하다",
-     "en": "cook rice (verb)"
+     "en": "to cook rice; to make a meal (verb)"
     },
     {
      "ko": "먹다",
@@ -3816,12 +3816,12 @@
      "q": "What does 밥하다 mean?",
      "opts": [
       "to eat",
-      "cook rice",
+      "to cook rice",
       "gimbap",
       "kimchi jjigae"
      ],
      "a": 1,
-     "why": "밥하다 means cook rice. 전기밥솥으로 밥하고 국을 끓여요. (I cook rice with the electric rice cooker and boil soup.)"
+     "why": "밥하다 means to cook rice; to make a meal. 전기밥솥으로 밥하고 국을 끓여요. (I cook rice with the electric rice cooker and boil soup.)"
     },
     {
      "q": "Which Korean word means \"meal\"?",
@@ -3902,8 +3902,8 @@
      ]
     },
     {
-     "q": "\"cook rice\" in Korean: ___",
-     "en": "cook rice",
+     "q": "\"to cook rice\" in Korean: ___",
+     "en": "to cook rice; to make a meal",
      "a": [
       "밥하다"
      ]
@@ -3944,7 +3944,7 @@
     },
     {
      "ko": "잡수시다",
-     "en": "eat (honorific) (verb)"
+     "en": "to eat (honorific) (verb)"
     },
     {
      "ko": "잡채",
@@ -3992,7 +3992,7 @@
     },
     {
      "ko": "한잔하다",
-     "en": "have a drink; drink lightly (verb)"
+     "en": "to have a drink (verb)"
     },
     {
      "ko": "술",
@@ -4160,7 +4160,7 @@
     },
     {
      "ko": "포장하다",
-     "en": "wrap; gift-wrap; pack (verb)"
+     "en": "to wrap; to pack (verb)"
     },
     {
      "ko": "시키다",
@@ -4192,15 +4192,15 @@
     },
     {
      "ko": "맛보다",
-     "en": "taste (verb)"
+     "en": "to taste (verb)"
     },
     {
      "ko": "맛없다",
-     "en": "tasteless; not delicious (adjective)"
+     "en": "to taste bad; to not be delicious (adjective)"
     },
     {
      "ko": "시다",
-     "en": "sour (adjective)"
+     "en": "to be sour (adjective)"
     }
    ],
    "quiz": [
@@ -4229,16 +4229,16 @@
     {
      "q": "What does 소금 mean?",
      "opts": [
-      "wrap",
+      "to wrap",
       "to be delicious",
-      "sour",
+      "to be sour",
       "salt"
      ],
      "a": 3,
      "why": "소금 means salt. 소금이 많이 들어가서 짜요. (It is salty because a lot of salt went in.)"
     },
     {
-     "q": "Which Korean word means \"wrap\"?",
+     "q": "Which Korean word means \"to wrap\"?",
      "opts": [
       "포장하다",
       "커피숍",
@@ -4246,12 +4246,12 @@
       "고기"
      ],
      "a": 0,
-     "why": "포장하다 means wrap; gift-wrap; pack. 남은 음식을 포장해 달라고 했어요. (I asked them to pack the leftover food.)"
+     "why": "포장하다 means to wrap; to pack. 남은 음식을 포장해 달라고 했어요. (I asked them to pack the leftover food.)"
     },
     {
      "q": "What does 인분 mean?",
      "opts": [
-      "taste",
+      "to taste",
       "serving",
       "fruit",
       "restaurant"
@@ -4320,7 +4320,7 @@
    "cards": [
     {
      "ko": "싱겁다",
-     "en": "bland; not salty enough (adjective)"
+     "en": "to be bland; to not be salty enough (adjective)"
     },
     {
      "ko": "짜다",
@@ -4376,7 +4376,7 @@
     },
     {
      "ko": "알다",
-     "en": "know; understand (verb)"
+     "en": "to know; to understand (verb)"
     },
     {
      "ko": "필요하다",
@@ -4404,12 +4404,12 @@
      "q": "What does 싱겁다 mean?",
      "opts": [
       "to be salty",
-      "bland",
+      "to be bland",
       "to see",
       "to receive"
      ],
      "a": 1,
-     "why": "싱겁다 means bland; not salty enough. 간을 안 해서 음식이 싱거워요. (The food is bland because it wasn't seasoned.)"
+     "why": "싱겁다 means to be bland; to not be salty enough. 간을 안 해서 음식이 싱거워요. (The food is bland because it wasn't seasoned.)"
     },
     {
      "q": "Which Korean word means \"to go\"?",
@@ -4426,7 +4426,7 @@
      "q": "What does 보다 mean?",
      "opts": [
       "to not exist",
-      "know",
+      "to know",
       "but",
       "to see"
      ],
@@ -4469,8 +4469,8 @@
    ],
    "fill": [
     {
-     "q": "\"bland\" in Korean: ___",
-     "en": "bland; not salty enough",
+     "q": "\"to be bland\" in Korean: ___",
+     "en": "to be bland; to not be salty enough",
      "a": [
       "싱겁다"
      ]
@@ -4736,7 +4736,7 @@
     },
     {
      "ko": "어떻다",
-     "en": "how; what ... is like (adjective)"
+     "en": "to be how; to be what (it is like) (adjective)"
     },
     {
      "ko": "무엇",
@@ -4752,7 +4752,7 @@
     },
     {
      "ko": "청소하다",
-     "en": "clean (verb)"
+     "en": "to clean (verb)"
     },
     {
      "ko": "정리하다",
@@ -4776,7 +4776,7 @@
     },
     {
      "ko": "목욕시키다",
-     "en": "give a bath (verb)"
+     "en": "to give a bath (verb)"
     },
     {
      "ko": "끄다",
@@ -4797,7 +4797,7 @@
      "opts": [
       "where",
       "what (casual)",
-      "how",
+      "to be how",
       "to tidy up"
      ],
      "a": 1,
@@ -4820,10 +4820,10 @@
       "to be clean",
       "to repair",
       "desk",
-      "how"
+      "to be how"
      ],
      "a": 3,
-     "why": "어떻다 means how; what ... is like. 오늘 날씨가 어떤지 창밖을 내다봐요. (I look out the window to see how the weather is today.)"
+     "why": "어떻다 means to be how; to be what (it is like). 오늘 날씨가 어떤지 창밖을 내다봐요. (I look out the window to see how the weather is today.)"
     },
     {
      "q": "Which Korean word means \"to be clean\"?",
@@ -4834,7 +4834,7 @@
       "어느"
      ],
      "a": 0,
-     "why": "깨끗하다 means to be clean. 방을 깨끗하게 청소하니 기분이 상쾌해요. (Cleaning the room cleanly makes me feel refreshed.)"
+     "why": "깨끗하다 means to be clean. 방을 깨끗하게 청소하니 기분이 상쾌해요. (Cleaning my room makes me feel refreshed.)"
     },
     {
      "q": "What does 청소 mean?",
@@ -4889,8 +4889,8 @@
      ]
     },
     {
-     "q": "\"how\" in Korean: ___",
-     "en": "how; what ... is like",
+     "q": "\"to be how\" in Korean: ___",
+     "en": "to be how; to be what (it is like)",
      "a": [
       "어떻다"
      ]
@@ -5140,11 +5140,11 @@
     },
     {
      "ko": "노래하다",
-     "en": "sing (verb)"
+     "en": "to sing (verb)"
     },
     {
      "ko": "추다",
-     "en": "dance (verb)"
+     "en": "to dance (춤을 추다) (verb)"
     },
     {
      "ko": "그리다",
@@ -5209,16 +5209,16 @@
     {
      "q": "What does 부엌 mean?",
      "opts": [
-      "sing",
+      "to sing",
       "party",
       "photo",
       "kitchen"
      ],
      "a": 3,
-     "why": "부엌 means kitchen. 부엌 싱크대를 깨끗하게 청소해요. (I clean the kitchen sink cleanly.)"
+     "why": "부엌 means kitchen. 부엌 싱크대를 깨끗하게 청소해요. (I clean the kitchen sink.)"
     },
     {
-     "q": "Which Korean word means \"sing\"?",
+     "q": "Which Korean word means \"to sing\"?",
      "opts": [
       "노래하다",
       "춤추다",
@@ -5226,15 +5226,15 @@
       "화장실"
      ],
      "a": 0,
-     "why": "노래하다 means sing. 기분이 좋아서 크게 노래했어요. (I felt good, so I sang out loud.)"
+     "why": "노래하다 means to sing. 기분이 좋아서 크게 노래했어요. (I felt good, so I sang out loud.)"
     },
     {
      "q": "What does 춤 mean?",
      "opts": [
-      "to hear",
+      "film",
       "dance",
-      "toilet",
-      "hobby"
+      "to close",
+      "picture"
      ],
      "a": 1,
      "why": "춤 means dance; dancing. 한국 전통 춤을 배우고 싶어요. (I want to learn traditional Korean dance.)"
@@ -5364,7 +5364,7 @@
     },
     {
      "ko": "운동하다",
-     "en": "exercise; take exercise (verb)"
+     "en": "to exercise; to work out (verb)"
     },
     {
      "ko": "공원",
@@ -5376,7 +5376,7 @@
     },
     {
      "ko": "놀다",
-     "en": "play; have fun (verb)"
+     "en": "to play; to have fun; to hang out (verb)"
     }
    ],
    "quiz": [
@@ -5407,7 +5407,7 @@
      "opts": [
       "karaoke room",
       "program",
-      "play",
+      "to play",
       "movie theater"
      ],
      "a": 3,
@@ -5438,10 +5438,10 @@
     {
      "q": "Which Korean word means \"exercise\"?",
      "opts": [
-      "노래",
-      "게임",
+      "찍다",
+      "영화관",
       "운동",
-      "콘서트"
+      "연극"
      ],
      "a": 2,
      "why": "운동 means exercise; sport. 건강한 생활을 위해 매일 가벼운 운동을 해요. (For a healthy life, I do light exercise every day.)"
@@ -5504,7 +5504,7 @@
     },
     {
      "ko": "수영하다",
-     "en": "swim (verb)"
+     "en": "to swim (verb)"
     },
     {
      "ko": "물놀이",
@@ -5625,7 +5625,7 @@
      "opts": [
       "Taekwondo",
       "basketball",
-      "swim",
+      "to swim",
       "kick"
      ],
      "a": 1,
@@ -5680,8 +5680,8 @@
      ]
     },
     {
-     "q": "\"swim\" in Korean: ___",
-     "en": "swim",
+     "q": "\"to swim\" in Korean: ___",
+     "en": "to swim",
      "a": [
       "수영하다"
      ]
@@ -5728,7 +5728,7 @@
     },
     {
      "ko": "피우다",
-     "en": "make bloom; open up (verb)"
+     "en": "to smoke; to make bloom (verb)"
     },
     {
      "ko": "꽃",
@@ -5797,7 +5797,7 @@
     {
      "q": "What does 바다 mean?",
      "opts": [
-      "make bloom",
+      "to smoke",
       "person",
       "guest",
       "sea"
@@ -5806,7 +5806,7 @@
      "why": "바다 means sea; ocean. 푸른 바다를 보며 힐링해요. (I heal while looking at the blue sea.)"
     },
     {
-     "q": "Which Korean word means \"make bloom\"?",
+     "q": "Which Korean word means \"to smoke\"?",
      "opts": [
       "피우다",
       "친구",
@@ -5814,7 +5814,7 @@
       "동물보호센터"
      ],
      "a": 0,
-     "why": "피우다 means make bloom; open up. 담배를 피우지 마세요. (Please do not smoke.)"
+     "why": "피우다 means to smoke; to make bloom. 담배를 피우지 마세요. (Please do not smoke.)"
     },
     {
      "q": "What does 나무 mean?",
@@ -6092,7 +6092,7 @@
     },
     {
      "ko": "도와주다",
-     "en": "help; assist (verb)"
+     "en": "to help; to assist (verb)"
     },
     {
      "ko": "아버지",
@@ -6124,7 +6124,7 @@
     },
     {
      "ko": "사귀다",
-     "en": "make friends; date (verb)"
+     "en": "to make friends; to date (verb)"
     },
     {
      "ko": "아내",
@@ -6213,7 +6213,7 @@
      "opts": [
       "photographer",
       "older sister (for females)",
-      "help",
+      "to help",
       "husband"
      ],
      "a": 1,
@@ -6268,8 +6268,8 @@
      ]
     },
     {
-     "q": "\"help\" in Korean: ___",
-     "en": "help; assist",
+     "q": "\"to help\" in Korean: ___",
+     "en": "to help; to assist",
      "a": [
       "도와주다"
      ]
@@ -6308,7 +6308,7 @@
     },
     {
      "ko": "멋있다",
-     "en": "cool; stylish; impressive (adjective)"
+     "en": "to be cool; to be stylish (adjective)"
     },
     {
      "ko": "선생님",
@@ -6344,7 +6344,7 @@
     },
     {
      "ko": "지각하다",
-     "en": "be late (verb)"
+     "en": "to be late (for school or work) (verb)"
     },
     {
      "ko": "칠판",
@@ -6410,7 +6410,7 @@
       "blackboard",
       "classroom",
       "homemaker",
-      "cool"
+      "to be cool"
      ],
      "a": 1,
      "why": "교실 means classroom. 아침에 교실에 들어가서 창문을 열고 환기해요. (I enter the classroom in the morning, open the window, and air it out.)"
@@ -6480,7 +6480,7 @@
     },
     {
      "ko": "공부하다",
-     "en": "study (verb)"
+     "en": "to study (verb)"
     },
     {
      "ko": "배우다",
@@ -6528,7 +6528,7 @@
     },
     {
      "ko": "연습하다",
-     "en": "practice; rehearse (verb)"
+     "en": "to practice; to rehearse (verb)"
     },
     {
      "ko": "숙제",
@@ -6548,7 +6548,7 @@
     },
     {
      "ko": "완성하다",
-     "en": "complete (verb)"
+     "en": "to complete (verb)"
     },
     {
      "ko": "글",
@@ -6559,10 +6559,10 @@
     {
      "q": "What does 쓰다 mean?",
      "opts": [
-      "study",
+      "to study",
       "to write",
-      "practice",
-      "eraser"
+      "study",
+      "word"
      ],
      "a": 1,
      "why": "쓰다 means to write; to use. 공책에 한국어 단어를 바르게 써요. (I write Korean words correctly in my notebook.)"
@@ -6581,9 +6581,9 @@
     {
      "q": "What does 공부 mean?",
      "opts": [
-      "notebook",
-      "Korean language",
-      "to write",
+      "exam",
+      "homework",
+      "writing",
       "study"
      ],
      "a": 3,
@@ -6603,10 +6603,10 @@
     {
      "q": "What does 연습 mean?",
      "opts": [
-      "complete",
+      "eraser",
       "practice",
-      "library",
-      "to teach"
+      "to learn",
+      "volume"
      ],
      "a": 1,
      "why": "연습 means practice; training. 방과 후에 피아노 연습을 해요. (I practice piano after school.)"
@@ -6615,9 +6615,9 @@
      "q": "Which Korean word means \"Korean language\"?",
      "opts": [
       "공부하다",
-      "연습",
+      "공부",
       "우리말",
-      "완성하다"
+      "단어"
      ],
      "a": 2,
      "why": "우리말 means Korean language; our language. 우리말 노래를 즐겨 들어요. (I enjoy listening to Korean songs.)"
@@ -6653,17 +6653,17 @@
      ]
     },
     {
+     "q": "\"to study\" in Korean: ___",
+     "en": "to study",
+     "a": [
+      "공부하다"
+     ]
+    },
+    {
      "q": "\"to learn\" in Korean: ___",
      "en": "to learn",
      "a": [
       "배우다"
-     ]
-    },
-    {
-     "q": "\"library\" in Korean: ___",
-     "en": "library",
-     "a": [
-      "도서관"
      ]
     }
    ]
@@ -6672,7 +6672,7 @@
    "cards": [
     {
      "ko": "집중하다",
-     "en": "concentrate (verb)"
+     "en": "to concentrate (verb)"
     },
     {
      "ko": "예",
@@ -6692,11 +6692,11 @@
     },
     {
      "ko": "반복하다",
-     "en": "repeat (verb)"
+     "en": "to repeat (verb)"
     },
     {
      "ko": "합격하다",
-     "en": "pass; get through (verb)"
+     "en": "to pass (an exam) (verb)"
     },
     {
      "ko": "볼펜",
@@ -6756,12 +6756,12 @@
      "q": "What does 집중하다 mean?",
      "opts": [
       "example",
-      "concentrate",
-      "pass",
+      "to concentrate",
+      "to pass (an exam)",
       "graduation"
      ],
      "a": 1,
-     "why": "집중하다 means concentrate. 선생님 말씀에 집중하세요. (Please concentrate on what the teacher says.)"
+     "why": "집중하다 means to concentrate. 선생님 말씀에 집중하세요. (Please concentrate on what the teacher says.)"
     },
     {
      "q": "Which Korean word means \"letter paper\"?",
@@ -6780,10 +6780,10 @@
       "pocket notebook",
       "college student",
       "university",
-      "pass"
+      "to pass (an exam)"
      ],
      "a": 3,
-     "why": "합격하다 means pass; get through. 한국어 시험에 꼭 합격하고 싶어요. (I really want to pass the Korean test.)"
+     "why": "합격하다 means to pass (an exam). 한국어 시험에 꼭 합격하고 싶어요. (I really want to pass the Korean test.)"
     },
     {
      "q": "Which Korean word means \"pocket notebook\"?",
@@ -6842,8 +6842,8 @@
      ]
     },
     {
-     "q": "\"concentrate\" in Korean: ___",
-     "en": "concentrate",
+     "q": "\"to concentrate\" in Korean: ___",
+     "en": "to concentrate",
      "a": [
       "집중하다"
      ]
@@ -7064,11 +7064,11 @@
    "cards": [
     {
      "ko": "봉사하다",
-     "en": "serve; volunteer (verb)"
+     "en": "to volunteer; to serve (verb)"
     },
     {
      "ko": "참석하다",
-     "en": "attend (verb)"
+     "en": "to attend (verb)"
     },
     {
      "ko": "뉴스",
@@ -7100,7 +7100,7 @@
     },
     {
      "ko": "죄송하다",
-     "en": "sorry (adjective)"
+     "en": "to be sorry (polite) (adjective)"
     },
     {
      "ko": "미안하다",
@@ -7147,13 +7147,13 @@
     {
      "q": "What does 봉사하다 mean?",
      "opts": [
-      "attend",
-      "serve",
+      "to attend",
+      "to volunteer",
       "no",
       "safely"
      ],
      "a": 1,
-     "why": "봉사하다 means serve; volunteer. 자원봉사 동아리에서 열심히 봉사했어요. (I actively volunteered in the volunteer club.)"
+     "why": "봉사하다 means to volunteer; to serve. 자원봉사 동아리에서 열심히 봉사했어요. (I actively volunteered in the volunteer club.)"
     },
     {
      "q": "Which Korean word means \"hello\"?",
@@ -7169,7 +7169,7 @@
     {
      "q": "What does 아니요 mean?",
      "opts": [
-      "sorry",
+      "to be sorry (polite)",
       "ah",
       "thought",
       "no"
@@ -7178,7 +7178,7 @@
      "why": "아니요 means no; no sir; no ma'am. 질문에 \"아니요\"라고 고개를 저으며 조용히 대답해요. (I answer no to the question while shaking my head quietly.)"
     },
     {
-     "q": "Which Korean word means \"sorry\"?",
+     "q": "Which Korean word means \"to be sorry (polite)\"?",
      "opts": [
       "죄송하다",
       "실례",
@@ -7186,7 +7186,7 @@
       "안녕하세요"
      ],
      "a": 0,
-     "why": "죄송하다 means sorry. 선생님의 질문에 바로 대답하지 못해 정말 죄송해요. (I am really sorry for not being able to answer the teacher's question immediately.)"
+     "why": "죄송하다 means to be sorry (polite). 선생님의 질문에 바로 대답하지 못해 정말 죄송해요. (I am really sorry for not being able to answer the teacher's question immediately.)"
     },
     {
      "q": "What does 감사 mean?",
@@ -7234,15 +7234,15 @@
      ]
     },
     {
-     "q": "\"serve\" in Korean: ___",
-     "en": "serve; volunteer",
+     "q": "\"to volunteer\" in Korean: ___",
+     "en": "to volunteer; to serve",
      "a": [
       "봉사하다"
      ]
     },
     {
-     "q": "\"attend\" in Korean: ___",
-     "en": "attend",
+     "q": "\"to attend\" in Korean: ___",
+     "en": "to attend",
      "a": [
       "참석하다"
      ]
@@ -7260,7 +7260,7 @@
    "cards": [
     {
      "ko": "그렇다",
-     "en": "so; as such; like that (adjective)"
+     "en": "to be so; to be like that (adjective)"
     },
     {
      "ko": "모르다",
@@ -7268,7 +7268,7 @@
     },
     {
      "ko": "이야기하다",
-     "en": "tell; say; speak (verb)"
+     "en": "to talk; to tell (verb)"
     },
     {
      "ko": "말",
@@ -7288,7 +7288,7 @@
     },
     {
      "ko": "설명하다",
-     "en": "explain; account for (verb)"
+     "en": "to explain (verb)"
     },
     {
      "ko": "말씀",
@@ -7320,7 +7320,7 @@
     },
     {
      "ko": "표현하다",
-     "en": "express; represent; manifest (verb)"
+     "en": "to express (verb)"
     },
     {
      "ko": "설명",
@@ -7328,7 +7328,7 @@
     },
     {
      "ko": "답하다",
-     "en": "answer; reply (verb)"
+     "en": "to answer; to reply (verb)"
     },
     {
      "ko": "말씀드리다",
@@ -7344,12 +7344,12 @@
      "q": "What does 그렇다 mean?",
      "opts": [
       "to not know",
-      "so",
+      "to be so",
       "to think",
       "like that"
      ],
      "a": 1,
-     "why": "그렇다 means so; as such; like that. 네, 그렇습니다. 제가 바로 그 사람이에요. (Yes, that is so. I am that very person.)"
+     "why": "그렇다 means to be so; to be like that. 네, 그렇습니다. 제가 바로 그 사람이에요. (Yes, that is so. I am that very person.)"
     },
     {
      "q": "Which Korean word means \"words\"?",
@@ -7387,16 +7387,16 @@
     {
      "q": "What does 소개 mean?",
      "opts": [
-      "answer",
+      "to answer",
       "introduction",
-      "tell",
-      "explain"
+      "to talk",
+      "to explain"
      ],
      "a": 1,
      "why": "소개 means introduction. 수업 시간에 자기 소개를 했어요. (I did a self-introduction during class.)"
     },
     {
-     "q": "Which Korean word means \"express\"?",
+     "q": "Which Korean word means \"to express\"?",
      "opts": [
       "모르다",
       "생각하다",
@@ -7404,7 +7404,7 @@
       "그렇게"
      ],
      "a": 2,
-     "why": "표현하다 means express; represent; manifest. 자신의 생각을 솔직하게 표현하세요. (Please express your thoughts honestly.)"
+     "why": "표현하다 means to express. 자신의 생각을 솔직하게 표현하세요. (Please express your thoughts honestly.)"
     }
    ],
    "fill": [
@@ -7430,8 +7430,8 @@
      ]
     },
     {
-     "q": "\"so\" in Korean: ___",
-     "en": "so; as such; like that",
+     "q": "\"to be so\" in Korean: ___",
+     "en": "to be so; to be like that",
      "a": [
       "그렇다"
      ]
@@ -7444,8 +7444,8 @@
      ]
     },
     {
-     "q": "\"tell\" in Korean: ___",
-     "en": "tell; say; speak",
+     "q": "\"to talk\" in Korean: ___",
+     "en": "to talk; to tell",
      "a": [
       "이야기하다"
      ]
@@ -7460,7 +7460,7 @@
     },
     {
      "ko": "뜻하다",
-     "en": "mean; intend (verb)"
+     "en": "to mean (verb)"
     },
     {
      "ko": "그래",
@@ -7492,7 +7492,7 @@
     },
     {
      "ko": "전화하다",
-     "en": "call; phone (verb)"
+     "en": "to call; to phone (verb)"
     },
     {
      "ko": "보내다",
@@ -7508,7 +7508,7 @@
     },
     {
      "ko": "통화하다",
-     "en": "talk over the telephone (verb)"
+     "en": "to talk on the phone (verb)"
     },
     {
      "ko": "여보세요",
@@ -7539,7 +7539,7 @@
     {
      "q": "What does 알려주다 mean?",
      "opts": [
-      "mean",
+      "to mean",
       "to inform",
       "being famous",
       "letter"
@@ -7561,7 +7561,7 @@
     {
      "q": "What does 유명 mean?",
      "opts": [
-      "call",
+      "to call",
       "hello (on phone)",
       "to ask for",
       "being famous"
@@ -7570,15 +7570,15 @@
      "why": "유명 means being famous; being popular. 유명한 관광지에 사람이 많아요. (There are many people at famous tourist attractions.)"
     },
     {
-     "q": "Which Korean word means \"call\"?",
+     "q": "Which Korean word means \"to call\"?",
      "opts": [
       "전화하다",
-      "통화하다",
-      "묻다",
-      "글쎄요"
+      "여보세요",
+      "달다",
+      "대답"
      ],
      "a": 0,
-     "why": "전화하다 means call; phone. 저녁 식사 후에 가족들에게 안부 전화를 해요. (After dinner, I call my family to check on them.)"
+     "why": "전화하다 means to call; to phone. 저녁 식사 후에 가족들에게 안부 전화를 해요. (After dinner, I call my family to check on them.)"
     },
     {
      "q": "What does 연락드리다 mean?",
@@ -7626,8 +7626,8 @@
      ]
     },
     {
-     "q": "\"mean\" in Korean: ___",
-     "en": "mean; intend",
+     "q": "\"to mean\" in Korean: ___",
+     "en": "to mean",
      "a": [
       "뜻하다"
      ]
@@ -7656,7 +7656,7 @@
     },
     {
      "ko": "부탁하다",
-     "en": "request (verb)"
+     "en": "to ask (a favor); to request (verb)"
     },
     {
      "ko": "돕다",
@@ -7735,7 +7735,7 @@
     {
      "q": "What does 질문 mean?",
      "opts": [
-      "request",
+      "to ask (a favor)",
       "question",
       "camera",
       "Seoul"
@@ -7746,10 +7746,10 @@
     {
      "q": "Which Korean word means \"request\"?",
      "opts": [
-      "카메라",
-      "서울",
+      "인터넷",
+      "환전소",
       "부탁",
-      "동대문"
+      "남대문"
      ],
      "a": 2,
      "why": "부탁 means request. 선배에게 도움을 부탁했어요. (I asked my senior for help.)"
@@ -7829,17 +7829,17 @@
      ]
     },
     {
+     "q": "\"to ask (a favor)\" in Korean: ___",
+     "en": "to ask (a favor); to request",
+     "a": [
+      "부탁하다"
+     ]
+    },
+    {
      "q": "\"to help\" in Korean: ___",
      "en": "to help",
      "a": [
       "돕다"
-     ]
-    },
-    {
-     "q": "\"mobile phone\" in Korean: ___",
-     "en": "mobile phone",
-     "a": [
-      "휴대전화"
      ]
     }
    ]
@@ -7888,7 +7888,7 @@
     },
     {
      "ko": "올라가다",
-     "en": "go up; rise; ascend (verb)"
+     "en": "to go up; to rise (verb)"
     },
     {
      "ko": "밑",
@@ -7916,7 +7916,7 @@
     },
     {
      "ko": "출발하다",
-     "en": "depart; leave (verb)"
+     "en": "to depart; to leave (verb)"
     },
     {
      "ko": "여행",
@@ -7975,7 +7975,7 @@
     {
      "q": "What does 건너편 mean?",
      "opts": [
-      "depart",
+      "to depart",
       "opposite side",
       "way",
       "this side"
@@ -8056,11 +8056,11 @@
     },
     {
      "ko": "구경하다",
-     "en": "watch (verb)"
+     "en": "to look around; to watch (verb)"
     },
     {
      "ko": "예매하다",
-     "en": "purchase in advance (verb)"
+     "en": "to buy (a ticket) in advance (verb)"
     },
     {
      "ko": "호텔",
@@ -8136,7 +8136,7 @@
      "why": "예약하다 means to book; to reserve. 식당에 저녁 자리를 예약했어요. (I reserved a dinner table at the restaurant.)"
     },
     {
-     "q": "Which Korean word means \"watch\"?",
+     "q": "Which Korean word means \"to look around\"?",
      "opts": [
       "호텔",
       "지하철",
@@ -8144,7 +8144,7 @@
       "이용하다"
      ],
      "a": 2,
-     "why": "구경하다 means watch. 새로 생긴 예쁜 가게를 구경해요. (I look around the newly opened pretty shop.)"
+     "why": "구경하다 means to look around; to watch. 새로 생긴 예쁜 가게를 구경해요. (I look around the newly opened pretty shop.)"
     },
     {
      "q": "What does 출발 mean?",
@@ -8276,7 +8276,7 @@
     },
     {
      "ko": "완료되다",
-     "en": "be completed (verb)"
+     "en": "to be completed (verb)"
     },
     {
      "ko": "일",
@@ -8345,7 +8345,7 @@
     {
      "q": "What does 아르바이트 mean?",
      "opts": [
-      "be completed",
+      "to be completed",
       "leave",
       "voice",
       "part-time job"
@@ -8354,7 +8354,7 @@
      "why": "아르바이트 means part-time job; side job; student job; moonlighting. 방학 동안 아르바이트를 구해요. (I look for a part-time job during vacation.)"
     },
     {
-     "q": "Which Korean word means \"be completed\"?",
+     "q": "Which Korean word means \"to be completed\"?",
      "opts": [
       "완료되다",
       "회의",
@@ -8362,7 +8362,7 @@
       "택시"
      ],
      "a": 0,
-     "why": "완료되다 means be completed. 공사가 완료되어 도로가 열렸어요. (Construction was completed, so the road opened.)"
+     "why": "완료되다 means to be completed. 공사가 완료되어 도로가 열렸어요. (Construction was completed, so the road opened.)"
     },
     {
      "q": "What does 회사 mean?",
@@ -8844,7 +8844,7 @@
     },
     {
      "ko": "끼다",
-     "en": "hang; cloud over (verb)"
+     "en": "to put on (gloves, a ring); to cloud over (verb)"
     },
     {
      "ko": "도",
@@ -9157,7 +9157,7 @@
       "to repair"
      ],
      "a": 1,
-     "why": "유리 means glass. 깨끗하게 닦은 창문 유리가 거울처럼 반짝여요. (The cleanly wiped window glass sparkles like a mirror.)"
+     "why": "유리 means glass. 깨끗하게 닦은 창문 유리가 거울처럼 반짝여요. (The clean window glass shines like a mirror.)"
     },
     {
      "q": "Which Korean word means \"to run\"?",
@@ -9236,11 +9236,11 @@
     },
     {
      "ko": "모시다",
-     "en": "serve; attend; wait on (verb)"
+     "en": "to serve; to take (someone) with respect (verb)"
     },
     {
      "ko": "어리다",
-     "en": "be young (adjective)"
+     "en": "to be young (adjective)"
     },
     {
      "ko": "어른",
@@ -9276,7 +9276,7 @@
     },
     {
      "ko": "물어보다",
-     "en": "ask; inquire; interrogate (verb)"
+     "en": "to ask; to inquire (verb)"
     },
     {
      "ko": "복잡하다",
@@ -9326,7 +9326,7 @@
      "q": "What does 어른 mean?",
      "opts": [
       "way",
-      "ask",
+      "to ask",
       "document",
       "adult"
      ],
@@ -9448,7 +9448,7 @@
     },
     {
      "ko": "복용하다",
-     "en": "take; take a dose (verb)"
+     "en": "to take (medicine) (verb)"
     },
     {
      "ko": "알약",
@@ -9620,7 +9620,7 @@
     },
     {
      "ko": "가리키다",
-     "en": "point; gesture; indicate (verb)"
+     "en": "to point at; to indicate (verb)"
     },
     {
      "ko": "가슴",
@@ -9688,7 +9688,7 @@
     },
     {
      "ko": "낫다",
-     "en": "recover; get well (verb)"
+     "en": "to get well; to recover (verb)"
     }
    ],
    "quiz": [
@@ -9719,7 +9719,7 @@
      "opts": [
       "palm",
       "lips",
-      "recover",
+      "to get well",
       "knee"
      ],
      "a": 3,
@@ -9741,7 +9741,7 @@
      "opts": [
       "tongue",
       "left hand",
-      "point",
+      "to point at",
       "toe"
      ],
      "a": 1,
@@ -9796,8 +9796,8 @@
      ]
     },
     {
-     "q": "\"point\" in Korean: ___",
-     "en": "point; gesture; indicate",
+     "q": "\"to point at\" in Korean: ___",
+     "en": "to point at; to indicate",
      "a": [
       "가리키다"
      ]
@@ -9816,7 +9816,7 @@
     },
     {
      "ko": "다치다",
-     "en": "be injured (verb)"
+     "en": "to get hurt; to be injured (verb)"
     },
     {
      "ko": "두통",
@@ -9937,7 +9937,7 @@
      "opts": [
       "to open",
       "as it is",
-      "be injured",
+      "to get hurt",
       "wound"
      ],
      "a": 1,
@@ -9992,8 +9992,8 @@
      ]
     },
     {
-     "q": "\"be injured\" in Korean: ___",
-     "en": "be injured",
+     "q": "\"to get hurt\" in Korean: ___",
+     "en": "to get hurt; to be injured",
      "a": [
       "다치다"
      ]
@@ -10008,7 +10008,7 @@
     },
     {
      "ko": "움직이다",
-     "en": "move; budge; be in motion (verb)"
+     "en": "to move (verb)"
     },
     {
      "ko": "잘못되다",
@@ -10087,7 +10087,7 @@
     {
      "q": "What does 올리다 mean?",
      "opts": [
-      "move",
+      "to move",
       "to raise",
       "full",
       "to be slow"
@@ -10181,8 +10181,8 @@
      ]
     },
     {
-     "q": "\"move\" in Korean: ___",
-     "en": "move; budge; be in motion",
+     "q": "\"to move\" in Korean: ___",
+     "en": "to move",
      "a": [
       "움직이다"
      ]
@@ -10220,7 +10220,7 @@
     },
     {
      "ko": "심하다",
-     "en": "severe; harsh (adjective)"
+     "en": "to be severe; to be serious (adjective)"
     },
     {
      "ko": "아무리",
@@ -10232,7 +10232,7 @@
     },
     {
      "ko": "약하다",
-     "en": "weak (adjective)"
+     "en": "to be weak (adjective)"
     },
     {
      "ko": "완전히",
@@ -10248,7 +10248,7 @@
     },
     {
      "ko": "적당하다",
-     "en": "suitable; proper; moderate (adjective)"
+     "en": "to be suitable; to be moderate (adjective)"
     },
     {
      "ko": "전혀",
@@ -10272,7 +10272,7 @@
     },
     {
      "ko": "충분하다",
-     "en": "sufficient; enough; ample (adjective)"
+     "en": "to be enough; to be sufficient (adjective)"
     },
     {
      "ko": "크기",
@@ -10328,12 +10328,12 @@
      "q": "What does 적당하다 mean?",
      "opts": [
       "the best",
-      "suitable",
+      "to be suitable",
       "to be empty",
       "slightly"
      ],
      "a": 1,
-     "why": "적당하다 means suitable; proper; moderate. 온도가 아주 적당해요. (The temperature is very moderate.)"
+     "why": "적당하다 means to be suitable; to be moderate. 온도가 아주 적당해요. (The temperature is very moderate.)"
     },
     {
      "q": "Which Korean word means \"accuracy (정확하다 = to be accurate)\"?",
@@ -10640,7 +10640,7 @@
     },
     {
      "ko": "쌓다",
-     "en": "pile; heap (verb)"
+     "en": "to pile up; to stack (verb)"
     },
     {
      "ko": "아래쪽",
@@ -10720,12 +10720,12 @@
      "q": "What does 쌓다 mean?",
      "opts": [
       "surroundings",
-      "pile",
+      "to pile up",
       "first",
       "outside"
      ],
      "a": 1,
-     "why": "쌓다 means pile; heap. 다양한 경험을 쌓으며 성장해요. (I grow while building various experiences.)"
+     "why": "쌓다 means to pile up; to stack. 다양한 경험을 쌓으며 성장해요. (I grow while building various experiences.)"
     },
     {
      "q": "Which Korean word means \"front\"?",
@@ -10836,7 +10836,7 @@
     },
     {
      "ko": "파랗다",
-     "en": "blue (adjective)"
+     "en": "to be blue (adjective)"
     },
     {
      "ko": "흰색",
@@ -10856,7 +10856,7 @@
     },
     {
      "ko": "굵다",
-     "en": "thick; fat (adjective)"
+     "en": "to be thick (adjective)"
     },
     {
      "ko": "까만색",
@@ -10894,8 +10894,8 @@
      "q": "What does 푸르다 mean?",
      "opts": [
       "color",
-      "to be thin",
-      "to be black",
+      "brown (color)",
+      "center",
       "to be blue"
      ],
      "a": 3,
@@ -10915,13 +10915,13 @@
     {
      "q": "What does 파랗다 mean?",
      "opts": [
-      "thick",
-      "blue",
-      "line",
-      "to be yellow"
+      "jet black (color)",
+      "to be blue",
+      "to be soft",
+      "color"
      ],
      "a": 1,
-     "why": "파랗다 means blue. 바닷물이 파랗게 반짝여요. (The sea water sparkles blue.)"
+     "why": "파랗다 means to be blue. 바닷물이 파랗게 반짝여요. (The sea water sparkles blue.)"
     },
     {
      "q": "Which Korean word means \"brown (color)\"?",
@@ -11012,7 +11012,7 @@
     },
     {
      "ko": "얇다",
-     "en": "thin (adjective)"
+     "en": "to be thin (adjective)"
     },
     {
      "ko": "주황색",
@@ -11114,7 +11114,7 @@
       "Lunar New Year's Day",
       "to be splendid",
       "purple (color)",
-      "thin"
+      "to be thin"
      ],
      "a": 1,
      "why": "화려하다 means to be splendid; to be gorgeous; flashy. 화려한 옷을 입었어요. (I wore flashy clothes.)"
@@ -11224,11 +11224,11 @@
     },
     {
      "ko": "갈아입다",
-     "en": "change one's clothes (verb)"
+     "en": "to change one's clothes (verb)"
     },
     {
      "ko": "매다",
-     "en": "tie; bind; lace (verb)"
+     "en": "to tie; to fasten (verb)"
     },
     {
      "ko": "단추",
@@ -11266,7 +11266,7 @@
       "church",
       "Christmas",
       "Taegeukgi",
-      "change one's clothes"
+      "to change one's clothes"
      ],
      "a": 1,
      "why": "크리스마스 means Christmas. 크리스마스 트리를 꾸며요. (I decorate the Christmas tree.)"
@@ -11308,12 +11308,12 @@
      "q": "What does 매다 mean?",
      "opts": [
       "to carry (on one's shoulder)",
-      "tie",
+      "to tie",
       "Mugunghwa",
       "hanok"
      ],
      "a": 1,
-     "why": "매다 means tie; bind; lace. 양복에 멋진 넥타이를 맸어요. (I wore a stylish necktie with my suit.)"
+     "why": "매다 means to tie; to fasten. 양복에 멋진 넥타이를 맸어요. (I wore a stylish necktie with my suit.)"
     },
     {
      "q": "Which Korean word means \"necktie\"?",
@@ -11533,7 +11533,7 @@
     },
     {
      "q": "___으로 땀을 깨끗하게 닦아요.",
-     "en": "I wipe sweat cleanly with a handkerchief.",
+     "en": "I wipe off my sweat with a handkerchief.",
      "a": [
       "손수건"
      ]
@@ -11572,7 +11572,7 @@
    "cards": [
     {
      "ko": "벌다",
-     "en": "make; earn (verb)"
+     "en": "to earn; to make (money) (verb)"
     },
     {
      "ko": "환전",
@@ -11580,7 +11580,7 @@
     },
     {
      "ko": "갚다",
-     "en": "pay back; repay (verb)"
+     "en": "to pay back; to repay (verb)"
     },
     {
      "ko": "공짜",
@@ -11608,7 +11608,7 @@
     },
     {
      "ko": "넘어지다",
-     "en": "fall down; trip over; tumble over (verb)"
+     "en": "to fall down; to trip over (verb)"
     },
     {
      "ko": "잊다",
@@ -11620,11 +11620,11 @@
     },
     {
      "ko": "마치다",
-     "en": "complete; finish (verb)"
+     "en": "to finish; to complete (verb)"
     },
     {
      "ko": "서다",
-     "en": "stand (verb)"
+     "en": "to stand; to stop (verb)"
     },
     {
      "ko": "자르다",
@@ -11636,7 +11636,7 @@
     },
     {
      "ko": "돌려주다",
-     "en": "give back; return (verb)"
+     "en": "to give back; to return (verb)"
     },
     {
      "ko": "따로",
@@ -11656,12 +11656,12 @@
      "q": "What does 벌다 mean?",
      "opts": [
       "foreign exchange",
-      "make",
+      "to earn",
       "free of charge (official",
       "stop"
      ],
      "a": 1,
-     "why": "벌다 means make; earn. 열심히 일해서 돈을 많이 벌었어요. (I worked hard and earned a lot of money.)"
+     "why": "벌다 means to earn; to make (money). 열심히 일해서 돈을 많이 벌었어요. (I worked hard and earned a lot of money.)"
     },
     {
      "q": "Which Korean word means \"free of charge (informal)\"?",
@@ -11677,7 +11677,7 @@
     {
      "q": "What does 무료 mean?",
      "opts": [
-      "fall down",
+      "to fall down",
       "to cut",
       "laundromat",
       "free of charge (official"
@@ -11686,7 +11686,7 @@
      "why": "무료 means free of charge (official; no fee). 가게에서 무료 음료수를 제공해요. (The shop offers free drinks.)"
     },
     {
-     "q": "Which Korean word means \"fall down\"?",
+     "q": "Which Korean word means \"to fall down\"?",
      "opts": [
       "넘어지다",
       "서다",
@@ -11694,18 +11694,18 @@
       "공짜"
      ],
      "a": 0,
-     "why": "넘어지다 means fall down; trip over; tumble over. 아이가 넘어지지 않게 손을 잡아요. (I hold the child's hand so they don't fall.)"
+     "why": "넘어지다 means to fall down; to trip over. 아이가 넘어지지 않게 손을 잡아요. (I hold the child's hand so they don't fall.)"
     },
     {
      "q": "What does 마치다 mean?",
      "opts": [
       "separately",
-      "complete",
-      "pay back",
+      "to finish",
+      "to pay back",
       "fare"
      ],
      "a": 1,
-     "why": "마치다 means complete; finish. 수업을 마치고 식당에 가요. (After finishing class, I go to the cafeteria.)"
+     "why": "마치다 means to finish; to complete. 수업을 마치고 식당에 가요. (After finishing class, I go to the cafeteria.)"
     },
     {
      "q": "Which Korean word means \"to lie down\"?",
@@ -11742,8 +11742,8 @@
      ]
     },
     {
-     "q": "\"make\" in Korean: ___",
-     "en": "make; earn",
+     "q": "\"to earn\" in Korean: ___",
+     "en": "to earn; to make (money)",
      "a": [
       "벌다"
      ]
@@ -11756,8 +11756,8 @@
      ]
     },
     {
-     "q": "\"pay back\" in Korean: ___",
-     "en": "pay back; repay",
+     "q": "\"to pay back\" in Korean: ___",
+     "en": "to pay back; to repay",
      "a": [
       "갚다"
      ]
@@ -11780,7 +11780,7 @@
     },
     {
      "ko": "만지다",
-     "en": "touch (verb)"
+     "en": "to touch (verb)"
     },
     {
      "ko": "조용히",
@@ -11796,11 +11796,11 @@
     },
     {
      "ko": "끝내다",
-     "en": "complete; finish (verb)"
+     "en": "to finish; to complete (verb)"
     },
     {
      "ko": "붙다",
-     "en": "stick to; cling to (verb)"
+     "en": "to stick to; to cling to (verb)"
     },
     {
      "ko": "서두르다",
@@ -11812,11 +11812,11 @@
     },
     {
      "ko": "잃어버리다",
-     "en": "lose (verb)"
+     "en": "to lose (verb)"
     },
     {
      "ko": "풀다",
-     "en": "untie (verb)"
+     "en": "to solve; to untie (verb)"
     },
     {
      "ko": "끊다",
@@ -11832,7 +11832,7 @@
     },
     {
      "ko": "갖다",
-     "en": "have; hold (verb)"
+     "en": "to have; to hold (verb)"
     },
     {
      "ko": "결정",
@@ -11854,13 +11854,13 @@
       "turn",
       "frequently",
       "to dream (a dream)",
-      "lose"
+      "to lose"
      ],
      "a": 1,
      "why": "자꾸 means frequently; repeatedly; again and again. 전화벨이 자꾸 울려요. (The phone bell rings repeatedly.)"
     },
     {
-     "q": "Which Korean word means \"touch\"?",
+     "q": "Which Korean word means \"to touch\"?",
      "opts": [
       "걸음",
       "외출",
@@ -11868,7 +11868,7 @@
       "간단히"
      ],
      "a": 2,
-     "why": "만지다 means touch. 박물관 작품을 만지지 마세요. (Please do not touch the museum artworks.)"
+     "why": "만지다 means to touch. 박물관 작품을 만지지 마세요. (Please do not touch the museum artworks.)"
     },
     {
      "q": "What does 꾸다 mean?",
@@ -11896,12 +11896,12 @@
      "q": "What does 풀다 mean?",
      "opts": [
       "decision",
-      "untie",
+      "to solve",
       "to close (eyes)",
-      "complete"
+      "to finish"
      ],
      "a": 1,
-     "why": "풀다 means untie. 어려운 수학 문제를 혼자 풀었어요. (I solved the difficult math problem by myself.)"
+     "why": "풀다 means to solve; to untie. 어려운 수학 문제를 혼자 풀었어요. (I solved the difficult math problem by myself.)"
     },
     {
      "q": "Which Korean word means \"simply\"?",
@@ -12008,7 +12008,7 @@
     },
     {
      "ko": "밀다",
-     "en": "push (verb)"
+     "en": "to push (verb)"
     },
     {
      "ko": "반드시",
@@ -12024,7 +12024,7 @@
     },
     {
      "ko": "뽑다",
-     "en": "pull; pick; pluck (verb)"
+     "en": "to pull out; to pick (verb)"
     },
     {
      "ko": "신청",
@@ -12040,7 +12040,7 @@
     },
     {
      "ko": "일어서다",
-     "en": "stand up; get up (verb)"
+     "en": "to stand up; to get up (verb)"
     }
    ],
    "quiz": [
@@ -12050,7 +12050,7 @@
       "to wake up",
       "cleanly",
       "to open (eyes)",
-      "push"
+      "to push"
      ],
      "a": 1,
      "why": "깨끗이 means cleanly; neatly. 방을 깨끗이 청소하고 환기해요. (I clean the room neatly and air it out.)"
@@ -12071,7 +12071,7 @@
      "opts": [
       "bath",
       "inconvenience",
-      "stand up",
+      "to stand up",
       "to open (eyes)"
      ],
      "a": 3,
@@ -12100,7 +12100,7 @@
      "why": "반드시 means must; certainly. 외출할 때 문을 반드시 잠그세요. (Make sure you certainly lock the door when going out.)"
     },
     {
-     "q": "Which Korean word means \"pull\"?",
+     "q": "Which Korean word means \"to pull out\"?",
      "opts": [
       "깨다",
       "뜨다",
@@ -12108,7 +12108,7 @@
       "밀다"
      ],
      "a": 2,
-     "why": "뽑다 means pull; pick; pluck. 우리 반 대표를 투표로 뽑았어요. (We elected our class representative by vote.)"
+     "why": "뽑다 means to pull out; to pick. 우리 반 대표를 투표로 뽑았어요. (We elected our class representative by vote.)"
     }
    ],
    "fill": [
@@ -12160,15 +12160,15 @@
    "cards": [
     {
      "ko": "잃다",
-     "en": "lose (verb)"
+     "en": "to lose (verb)"
     },
     {
      "ko": "잘못하다",
-     "en": "commit an error; blunder; do wrong (verb)"
+     "en": "to do wrong; to make a mistake (verb)"
     },
     {
      "ko": "잠자다",
-     "en": "sleep; slumber (verb)"
+     "en": "to sleep (verb)"
     },
     {
      "ko": "잡다",
@@ -12176,11 +12176,11 @@
     },
     {
      "ko": "졸다",
-     "en": "doze off; nod off (verb)"
+     "en": "to doze off; to nod off (verb)"
     },
     {
      "ko": "줍다",
-     "en": "pick up; gather (verb)"
+     "en": "to pick up (verb)"
     },
     {
      "ko": "직접",
@@ -12192,15 +12192,15 @@
     },
     {
      "ko": "쳐다보다",
-     "en": "look at; gaze at; stare (verb)"
+     "en": "to stare at; to look at (verb)"
     },
     {
      "ko": "틀다",
-     "en": "turn on (device); twist (verb)"
+     "en": "to turn on (a device) (verb)"
     },
     {
      "ko": "펴다",
-     "en": "open; spread out; unfold (verb)"
+     "en": "to open; to spread out; to unfold (verb)"
     },
     {
      "ko": "편리",
@@ -12212,11 +12212,11 @@
     },
     {
      "ko": "헤어지다",
-     "en": "part; bid farewell; say good-bye (verb)"
+     "en": "to part; to say goodbye; to break up (verb)"
     },
     {
      "ko": "흔들다",
-     "en": "wave; sway; shake (verb)"
+     "en": "to shake; to wave (verb)"
     },
     {
      "ko": "흘리다",
@@ -12243,13 +12243,13 @@
     {
      "q": "What does 잃다 mean?",
      "opts": [
-      "commit an error",
-      "lose",
+      "to do wrong",
+      "to lose",
       "directly",
       "convenience"
      ],
      "a": 1,
-     "why": "잃다 means lose. 방향을 잃지 마세요. (Do not lose your way.)"
+     "why": "잃다 means to lose. 방향을 잃지 마세요. (Do not lose your way.)"
     },
     {
      "q": "Which Korean word means \"to catch\"?",
@@ -12265,8 +12265,8 @@
     {
      "q": "What does 직접 mean?",
      "opts": [
-      "turn on (device)",
-      "wave",
+      "to turn on (a device)",
+      "to shake",
       "envelope",
       "directly"
      ],
@@ -12274,7 +12274,7 @@
      "why": "직접 means directly; in person. 선생님을 직접 만나요. (I meet the teacher in person.)"
     },
     {
-     "q": "Which Korean word means \"turn on (device)\"?",
+     "q": "Which Korean word means \"to turn on (a device)\"?",
      "opts": [
       "틀다",
       "헤어지다",
@@ -12282,14 +12282,14 @@
       "잡다"
      ],
      "a": 0,
-     "why": "틀다 means turn on (device); twist. 텔레비전을 틀었어요. (I turned on the television.)"
+     "why": "틀다 means to turn on (a device). 텔레비전을 틀었어요. (I turned on the television.)"
     },
     {
      "q": "What does 행동 mean?",
      "opts": [
       "vending machine",
       "behavior",
-      "sleep",
+      "to sleep",
       "to come visit"
      ],
      "a": 1,
@@ -12330,22 +12330,22 @@
      ]
     },
     {
-     "q": "\"lose\" in Korean: ___",
-     "en": "lose",
+     "q": "\"to lose\" in Korean: ___",
+     "en": "to lose",
      "a": [
       "잃다"
      ]
     },
     {
-     "q": "\"commit an error\" in Korean: ___",
-     "en": "commit an error; blunder; do wrong",
+     "q": "\"to do wrong\" in Korean: ___",
+     "en": "to do wrong; to make a mistake",
      "a": [
       "잘못하다"
      ]
     },
     {
-     "q": "\"sleep\" in Korean: ___",
-     "en": "sleep; slumber",
+     "q": "\"to sleep\" in Korean: ___",
+     "en": "to sleep",
      "a": [
       "잠자다"
      ]
@@ -12788,7 +12788,7 @@
     },
     {
      "ko": "이르다",
-     "en": "arrive; reach; be early (verb)"
+     "en": "to arrive; to reach; to be early (verb)"
     },
     {
      "ko": "이전",
@@ -12824,7 +12824,7 @@
     },
     {
      "ko": "선선하다",
-     "en": "cool; refreshing (adjective)"
+     "en": "to be cool; to be refreshing (adjective)"
     }
    ],
    "quiz": [
@@ -12855,7 +12855,7 @@
      "opts": [
       "at this time",
       "last time",
-      "cool",
+      "to be cool",
       "for a long time"
      ],
      "a": 3,
@@ -12972,7 +12972,7 @@
     },
     {
      "ko": "얼다",
-     "en": "freeze (verb)"
+     "en": "to freeze (verb)"
     },
     {
      "ko": "온도",
@@ -12992,7 +12992,7 @@
     },
     {
      "ko": "믿다",
-     "en": "believe; trust (verb)"
+     "en": "to believe; to trust (verb)"
     },
     {
      "ko": "급하다",
@@ -13072,12 +13072,12 @@
      "q": "What does 믿다 mean?",
      "opts": [
       "decision",
-      "believe",
+      "to believe",
       "to stop",
-      "freeze"
+      "to freeze"
      ],
      "a": 1,
-     "why": "믿다 means believe; trust. 약속을 꼭 지킬 거라고 믿어요. (I believe you will surely keep the promise.)"
+     "why": "믿다 means to believe; to trust. 약속을 꼭 지킬 거라고 믿어요. (I believe you will surely keep the promise.)"
     },
     {
      "q": "Which Korean word means \"to want\"?",
@@ -13140,7 +13140,7 @@
    "cards": [
     {
      "ko": "참다",
-     "en": "endure; withstand; bear; be patient (verb)"
+     "en": "to endure; to hold back (verb)"
     },
     {
      "ko": "태도",
@@ -13160,7 +13160,7 @@
     },
     {
      "ko": "놀라다",
-     "en": "be surprised; be astonished; be shocked; be scared (verb)"
+     "en": "to be surprised; to be shocked (verb)"
     },
     {
      "ko": "싸우다",
@@ -13168,7 +13168,7 @@
     },
     {
      "ko": "기뻐하다",
-     "en": "be glad; be happy (verb)"
+     "en": "to be glad; to be pleased (verb)"
     },
     {
      "ko": "느낌",
@@ -13188,11 +13188,11 @@
     },
     {
      "ko": "화나다",
-     "en": "get angry; be furious; be enraged (verb)"
+     "en": "to get angry (verb)"
     },
     {
      "ko": "심심하다",
-     "en": "bored (adjective)"
+     "en": "to be bored (adjective)"
     },
     {
      "ko": "희망",
@@ -13212,7 +13212,7 @@
     },
     {
      "ko": "궁금하다",
-     "en": "curious (adjective)"
+     "en": "to be curious (adjective)"
     },
     {
      "ko": "귀여워하다",
@@ -13224,12 +13224,12 @@
      "q": "What does 참다 mean?",
      "opts": [
       "attitude",
-      "endure",
+      "to endure",
       "to fight",
       "joy"
      ],
      "a": 1,
-     "why": "참다 means endure; withstand; bear; be patient. 조금만 더 참으세요. (Please endure just a little more.)"
+     "why": "참다 means to endure; to hold back. 조금만 더 참으세요. (Please endure just a little more.)"
     },
     {
      "q": "Which Korean word means \"to be scary\"?",
@@ -13268,12 +13268,12 @@
      "q": "What does 화나다 mean?",
      "opts": [
       "interest",
-      "get angry",
+      "to get angry",
       "to be excellent",
-      "be glad"
+      "to be glad"
      ],
      "a": 1,
-     "why": "화나다 means get angry; be furious; be enraged. 화난 얼굴을 풀고 웃어 보세요. (Please soften your angry face and smile.)"
+     "why": "화나다 means to get angry. 화난 얼굴을 풀고 웃어 보세요. (Please soften your angry face and smile.)"
     },
     {
      "q": "Which Korean word means \"worry\"?",
@@ -13310,8 +13310,8 @@
      ]
     },
     {
-     "q": "\"endure\" in Korean: ___",
-     "en": "endure; withstand; bear; be patient",
+     "q": "\"to endure\" in Korean: ___",
+     "en": "to endure; to hold back",
      "a": [
       "참다"
      ]
@@ -13336,7 +13336,7 @@
    "cards": [
     {
      "ko": "귀찮다",
-     "en": "troublesome; annoying; tiresome (adjective)"
+     "en": "to be annoying; to be a bother (adjective)"
     },
     {
      "ko": "그립다",
@@ -13356,11 +13356,11 @@
     },
     {
      "ko": "느끼다",
-     "en": "feel; perceive; sense (verb)"
+     "en": "to feel; to sense (verb)"
     },
     {
      "ko": "답답하다",
-     "en": "stifling; stuffy; frustrated (adjective)"
+     "en": "to be stuffy; to be frustrated (adjective)"
     },
     {
      "ko": "데이트",
@@ -13368,7 +13368,7 @@
     },
     {
      "ko": "바라보다",
-     "en": "look; stare; gaze (verb)"
+     "en": "to look at; to gaze at (verb)"
     },
     {
      "ko": "부끄럽다",
@@ -13376,7 +13376,7 @@
     },
     {
      "ko": "불쌍하다",
-     "en": "pitiful; pathetic (adjective)"
+     "en": "to be pitiful (adjective)"
     },
     {
      "ko": "불안",
@@ -13404,7 +13404,7 @@
     },
     {
      "ko": "외롭다",
-     "en": "lonely; solitary (adjective)"
+     "en": "to be lonely (adjective)"
     },
     {
      "ko": "울음",
@@ -13420,12 +13420,12 @@
      "q": "What does 귀찮다 mean?",
      "opts": [
       "to miss",
-      "troublesome",
-      "stifling",
+      "to be annoying",
+      "to be stuffy",
       "anxiety"
      ],
      "a": 1,
-     "why": "귀찮다 means troublesome; annoying; tiresome. 청소하기 귀찮아도 방을 치워요. (Even though cleaning is bothersome, I tidy up the room.)"
+     "why": "귀찮다 means to be annoying; to be a bother. 청소하기 귀찮아도 방을 치워요. (Even though cleaning is bothersome, I tidy up the room.)"
     },
     {
      "q": "Which Korean word means \"with surprise\"?",
@@ -13444,10 +13444,10 @@
       "to be shy",
       "to grieve",
       "smile",
-      "stifling"
+      "to be stuffy"
      ],
      "a": 3,
-     "why": "답답하다 means stifling; stuffy; frustrated. 일이 잘 안 풀려서 마음이 답답해요. (Things are not working out, so my heart feels frustrated.)"
+     "why": "답답하다 means to be stuffy; to be frustrated. 일이 잘 안 풀려서 마음이 답답해요. (Things are not working out, so my heart feels frustrated.)"
     },
     {
      "q": "Which Korean word means \"to be shy\"?",
@@ -13463,7 +13463,7 @@
     {
      "q": "What does 섭섭하다 mean?",
      "opts": [
-      "lonely",
+      "to be lonely",
       "to feel sorry",
       "nervousness",
       "date"
@@ -13506,8 +13506,8 @@
      ]
     },
     {
-     "q": "\"troublesome\" in Korean: ___",
-     "en": "troublesome; annoying; tiresome",
+     "q": "\"to be annoying\" in Korean: ___",
+     "en": "to be annoying; to be a bother",
      "a": [
       "귀찮다"
      ]
@@ -13532,7 +13532,7 @@
    "cards": [
     {
      "ko": "잊어버리다",
-     "en": "forget; be forgetful of (verb)"
+     "en": "to forget (verb)"
     },
     {
      "ko": "재미",
@@ -13540,11 +13540,11 @@
     },
     {
      "ko": "즐거워하다",
-     "en": "be joyful; be pleased (verb)"
+     "en": "to be delighted; to enjoy oneself (verb)"
     },
     {
      "ko": "지루하다",
-     "en": "boring; tedious (adjective)"
+     "en": "to be boring (adjective)"
     },
     {
      "ko": "지르다",
@@ -13560,7 +13560,7 @@
     },
     {
      "ko": "화내다",
-     "en": "get angry; lose one's temper (verb)"
+     "en": "to get angry; to lose one's temper (verb)"
     },
     {
      "ko": "숟가락",
@@ -13568,7 +13568,7 @@
     },
     {
      "ko": "깎다",
-     "en": "peel (verb)"
+     "en": "to peel; to cut; to give a discount (verb)"
     },
     {
      "ko": "굽다",
@@ -13576,7 +13576,7 @@
     },
     {
      "ko": "끓다",
-     "en": "boil (verb)"
+     "en": "to boil (verb)"
     },
     {
      "ko": "끓이다",
@@ -13600,7 +13600,7 @@
     },
     {
      "ko": "식다",
-     "en": "cool; cool down; get cold (verb)"
+     "en": "to cool down; to get cold (verb)"
     },
     {
      "ko": "썰다",
@@ -13616,15 +13616,15 @@
      "q": "What does 잊어버리다 mean?",
      "opts": [
       "fun",
-      "forget",
+      "to forget",
       "comfort",
-      "boil"
+      "to boil"
      ],
      "a": 1,
-     "why": "잊어버리다 means forget; be forgetful of. 비밀번호를 잊어버리지 마세요. (Do not forget your password.)"
+     "why": "잊어버리다 means to forget. 비밀번호를 잊어버리지 마세요. (Do not forget your password.)"
     },
     {
-     "q": "Which Korean word means \"boring\"?",
+     "q": "Which Korean word means \"to be boring\"?",
      "opts": [
       "짜증",
       "굽다",
@@ -13632,12 +13632,12 @@
       "볶다"
      ],
      "a": 2,
-     "why": "지루하다 means boring; tedious. 기다리는 시간이 지루했어요. (The waiting time was tedious.)"
+     "why": "지루하다 means to be boring. 기다리는 시간이 지루했어요. (The waiting time was tedious.)"
     },
     {
      "q": "What does 편안 mean?",
      "opts": [
-      "peel",
+      "to peel",
       "pot",
       "to ripen",
       "comfort"
@@ -13646,7 +13646,7 @@
      "why": "편안 means comfort; peace; ease. 마음이 아주 편안해요. (My heart is very comfortable.)"
     },
     {
-     "q": "Which Korean word means \"peel\"?",
+     "q": "Which Korean word means \"to peel\"?",
      "opts": [
       "깎다",
       "남기다",
@@ -13654,15 +13654,15 @@
       "지루하다"
      ],
      "a": 0,
-     "why": "깎다 means peel. 시장 가게에서 가격을 조금 깎았어요. (I haggled the price down a bit at the market.)"
+     "why": "깎다 means to peel; to cut; to give a discount. 시장 가게에서 가격을 조금 깎았어요. (I haggled the price down a bit at the market.)"
     },
     {
      "q": "What does 끓이다 mean?",
      "opts": [
-      "cool",
+      "to slice",
       "to boil",
-      "be joyful",
-      "get angry"
+      "to be boring",
+      "spoon"
      ],
      "a": 1,
      "why": "끓이다 means to boil; to brew. 주전자에 물을 끓여서 차를 마셔요. (I boil water in the kettle and drink tea.)"
@@ -13688,8 +13688,8 @@
      ]
     },
     {
-     "q": "\"forget\" in Korean: ___",
-     "en": "forget; be forgetful of",
+     "q": "\"to forget\" in Korean: ___",
+     "en": "to forget",
      "a": [
       "잊어버리다"
      ]
@@ -13702,15 +13702,15 @@
      ]
     },
     {
-     "q": "\"be joyful\" in Korean: ___",
-     "en": "be joyful; be pleased",
+     "q": "\"to be delighted\" in Korean: ___",
+     "en": "to be delighted; to enjoy oneself",
      "a": [
       "즐거워하다"
      ]
     },
     {
-     "q": "\"boring\" in Korean: ___",
-     "en": "boring; tedious",
+     "q": "\"to be boring\" in Korean: ___",
+     "en": "to be boring",
      "a": [
       "지루하다"
      ]
@@ -13740,7 +13740,7 @@
     },
     {
      "ko": "튀기다",
-     "en": "fry; deep-fry (verb)"
+     "en": "to deep-fry (verb)"
     },
     {
      "ko": "프라이팬",
@@ -13817,10 +13817,10 @@
       "tofu"
      ],
      "a": 1,
-     "why": "접시 means plate; dish. 접시를 깨끗이 닦아요. (I wipe the plate cleanly.)"
+     "why": "접시 means plate; dish. 접시를 깨끗이 닦아요. (I wash the plate clean.)"
     },
     {
-     "q": "Which Korean word means \"fry\"?",
+     "q": "Which Korean word means \"to deep-fry\"?",
      "opts": [
       "국",
       "찌개",
@@ -13828,7 +13828,7 @@
       "달걀"
      ],
      "a": 2,
-     "why": "튀기다 means fry; deep-fry. 바삭하게 튀겨 냅니다. (I fry it out crisply.)"
+     "why": "튀기다 means to deep-fry. 바삭하게 튀겨 냅니다. (I fry it out crisply.)"
     },
     {
      "q": "What does 과자 mean?",
@@ -13980,7 +13980,7 @@
     },
     {
      "ko": "씹다",
-     "en": "chew; masticate (verb)"
+     "en": "to chew (verb)"
     },
     {
      "ko": "야채",
@@ -14030,7 +14030,7 @@
      "q": "What does 상추 mean?",
      "opts": [
       "spoon and chopsticks",
-      "chew",
+      "to chew",
       "jajangmyeon",
       "lettuce"
      ],
@@ -14548,7 +14548,7 @@
     },
     {
      "ko": "진하다",
-     "en": "thick; rich; dark; deep (adjective)"
+     "en": "to be thick; to be strong; to be dark (adjective)"
     },
     {
      "ko": "이렇다",
@@ -14617,7 +14617,7 @@
     {
      "q": "What does 한식집 mean?",
      "opts": [
-      "thick",
+      "to be thick",
       "therefore",
       "set",
       "Korean restaurant"
@@ -14626,7 +14626,7 @@
      "why": "한식집 means Korean restaurant. 그 한식집은 반찬이 잘 나와요. (Side dishes are served well at that Korean restaurant.)"
     },
     {
-     "q": "Which Korean word means \"thick\"?",
+     "q": "Which Korean word means \"to be thick\"?",
      "opts": [
       "진하다",
       "그러나",
@@ -14634,7 +14634,7 @@
       "일식집"
      ],
      "a": 0,
-     "why": "진하다 means thick; rich; dark; deep. 향기가 아주 진해요. (The scent is very deep.)"
+     "why": "진하다 means to be thick; to be strong; to be dark. 향기가 아주 진해요. (The scent is very deep.)"
     },
     {
      "q": "What does 또는 mean?",
@@ -14776,7 +14776,7 @@
     },
     {
      "ko": "붙이다",
-     "en": "stick; paste (verb)"
+     "en": "to stick; to attach (verb)"
     },
     {
      "ko": "고장",
@@ -14835,7 +14835,7 @@
     {
      "q": "What does 저거 mean?",
      "opts": [
-      "stick",
+      "to stick",
       "that thing",
       "kilometer",
       "you (plural)"
@@ -15112,7 +15112,7 @@
     },
     {
      "ko": "좁다",
-     "en": "narrow; cramped (adjective)"
+     "en": "to be narrow; to be cramped (adjective)"
     },
     {
      "ko": "벽",
@@ -15192,7 +15192,7 @@
      "why": "초 means candle; second; beginning. 1분은 60초예요. (One minute is 60 seconds.)"
     },
     {
-     "q": "Which Korean word means \"narrow\"?",
+     "q": "Which Korean word means \"to be narrow\"?",
      "opts": [
       "계단",
       "방문",
@@ -15200,7 +15200,7 @@
       "기타"
      ],
      "a": 2,
-     "why": "좁다 means narrow; cramped. 골목길이 좁아서 차가 못 가요. (The alley is narrow, so cars cannot pass.)"
+     "why": "좁다 means to be narrow; to be cramped. 골목길이 좁아서 차가 못 가요. (The alley is narrow, so cars cannot pass.)"
     },
     {
      "q": "What does 이삿짐 mean?",
@@ -15233,7 +15233,7 @@
       "to build"
      ],
      "a": 1,
-     "why": "침실 means bedroom. 침실을 깨끗하게 청소해요. (I clean the bedroom cleanly.)"
+     "why": "침실 means bedroom. 침실을 깨끗하게 청소해요. (I clean the bedroom.)"
     },
     {
      "q": "Which Korean word means \"guitar\"?",
@@ -15504,7 +15504,7 @@
     },
     {
      "ko": "뛰다",
-     "en": "jump; hop; leap (verb)"
+     "en": "to run; to jump (verb)"
     },
     {
      "ko": "배드민턴",
@@ -15560,7 +15560,7 @@
     },
     {
      "ko": "날다",
-     "en": "fly (verb)"
+     "en": "to fly (verb)"
     },
     {
      "ko": "닭",
@@ -15584,7 +15584,7 @@
      "why": "달리기 means running. 달리기 시합에서 일등을 했어요. (I won first place in the running race.)"
     },
     {
-     "q": "Which Korean word means \"jump\"?",
+     "q": "Which Korean word means \"to run\"?",
      "opts": [
       "스케이트",
       "지다",
@@ -15592,7 +15592,7 @@
       "소"
      ],
      "a": 2,
-     "why": "뛰다 means jump; hop; leap. 기쁜 소식에 가슴이 두근두근 뛰었어요. (My heart beat thumping at the joyful news.)"
+     "why": "뛰다 means to run; to jump. 기쁜 소식에 가슴이 두근두근 뛰었어요. (My heart beat thumping at the joyful news.)"
     },
     {
      "q": "What does 스키장 mean?",
@@ -15619,7 +15619,7 @@
     {
      "q": "What does 테니스장 mean?",
      "opts": [
-      "fly",
+      "to fly",
       "tennis court",
       "to throw",
       "sports"
@@ -15896,11 +15896,11 @@
     },
     {
      "ko": "피다",
-     "en": "bloom; blossom (verb)"
+     "en": "to bloom; to blossom (verb)"
     },
     {
      "ko": "죽다",
-     "en": "die (verb)"
+     "en": "to die (verb)"
     },
     {
      "ko": "단풍",
@@ -15976,7 +15976,7 @@
      "why": "풍경 means scenery; scene; view; landscape. 창밖 풍경을 바라보아요. (I look at the scenery outside the window.)"
     },
     {
-     "q": "Which Korean word means \"bloom\"?",
+     "q": "Which Korean word means \"to bloom\"?",
      "opts": [
       "단풍",
       "정원",
@@ -15984,7 +15984,7 @@
       "아줌마"
      ],
      "a": 2,
-     "why": "피다 means bloom; blossom. 공원에 벚꽃이 활짝 피었어요. (Cherry blossoms bloomed fully in the park.)"
+     "why": "피다 means to bloom; to blossom. 공원에 벚꽃이 활짝 피었어요. (Cherry blossoms bloomed fully in the park.)"
     },
     {
      "q": "What does 자라다 mean?",
@@ -16096,7 +16096,7 @@
     },
     {
      "ko": "부지런하다",
-     "en": "diligent; hard-working (adjective)"
+     "en": "to be diligent; to be hard-working (adjective)"
     },
     {
      "ko": "성격",
@@ -16120,7 +16120,7 @@
     },
     {
      "ko": "착하다",
-     "en": "good-natured; kind; nice (adjective)"
+     "en": "to be kind; to be good-natured (adjective)"
     },
     {
      "ko": "삼촌",
@@ -16328,7 +16328,7 @@
     },
     {
      "ko": "안다",
-     "en": "embrace; hug; hold someone in one's arms (verb)"
+     "en": "to hug; to hold in one's arms (verb)"
     },
     {
      "ko": "애",
@@ -16548,7 +16548,7 @@
     },
     {
      "ko": "태어나다",
-     "en": "be born (verb)"
+     "en": "to be born (verb)"
     }
    ],
    "quiz": [
@@ -16579,7 +16579,7 @@
      "opts": [
       "professor",
       "president",
-      "be born",
+      "to be born",
       "police"
      ],
      "a": 3,
@@ -16692,7 +16692,7 @@
     },
     {
      "ko": "날씬하다",
-     "en": "slim; slender (adjective)"
+     "en": "to be slim (adjective)"
     },
     {
      "ko": "닮다",
@@ -16700,7 +16700,7 @@
     },
     {
      "ko": "뚱뚱하다",
-     "en": "fat; overweight (adjective)"
+     "en": "to be fat; to be overweight (adjective)"
     },
     {
      "ko": "멋",
@@ -16712,7 +16712,7 @@
     },
     {
      "ko": "잘생기다",
-     "en": "handsome; good-looking (adjective)"
+     "en": "to be handsome; to be good-looking (adjective)"
     },
     {
      "ko": "정문",
@@ -16753,8 +16753,8 @@
      "opts": [
       "age (honorific)",
       "to grow old",
-      "slim",
-      "handsome"
+      "to be slim",
+      "to be handsome"
      ],
      "a": 1,
      "why": "늙다 means to grow old; age. 나이가 들어도 마음은 늙지 않아요. (Even as age increases, the heart does not age.)"
@@ -16776,10 +16776,10 @@
       "stylishness",
       "high school",
       "kindergarten",
-      "slim"
+      "to be slim"
      ],
      "a": 3,
-     "why": "날씬하다 means slim; slender. 날씬한 핏의 원피스를 입었어요. (I wore a slim-fit dress.)"
+     "why": "날씬하다 means to be slim. 날씬한 핏의 원피스를 입었어요. (I wore a slim-fit dress.)"
     },
     {
      "q": "Which Korean word means \"stylishness\"?",
@@ -16900,7 +16900,7 @@
     },
     {
      "ko": "외우다",
-     "en": "memorize (verb)"
+     "en": "to memorize (verb)"
     },
     {
      "ko": "학원",
@@ -16912,7 +16912,7 @@
     },
     {
      "ko": "지우다",
-     "en": "erase (verb)"
+     "en": "to erase (verb)"
     },
     {
      "ko": "제출하다",
@@ -16920,7 +16920,7 @@
     },
     {
      "ko": "알맞다",
-     "en": "appropriate; proper; suitable (adjective)"
+     "en": "to be appropriate; to be suitable (adjective)"
     },
     {
      "ko": "일기",
@@ -16932,7 +16932,7 @@
     },
     {
      "ko": "틀리다",
-     "en": "be wrong; be incorrect (verb)"
+     "en": "to be wrong; to be incorrect (verb)"
     },
     {
      "ko": "가위",
@@ -16969,8 +16969,8 @@
     {
      "q": "What does 출석 mean?",
      "opts": [
-      "memorize",
-      "appropriate",
+      "to memorize",
+      "to be appropriate",
       "result",
       "attendance"
      ],
@@ -16978,7 +16978,7 @@
      "why": "출석 means attendance; presence. 모든 수업에 출석했어요. (I attended all classes.)"
     },
     {
-     "q": "Which Korean word means \"memorize\"?",
+     "q": "Which Korean word means \"to memorize\"?",
      "opts": [
       "외우다",
       "제출하다",
@@ -16986,18 +16986,18 @@
       "지각"
      ],
      "a": 0,
-     "why": "외우다 means memorize. 시험을 위해 문법을 외웠어요. (I memorized grammar for the exam.)"
+     "why": "외우다 means to memorize. 시험을 위해 문법을 외웠어요. (I memorized grammar for the exam.)"
     },
     {
      "q": "What does 지우다 mean?",
      "opts": [
-      "be wrong",
-      "erase",
+      "to be wrong",
+      "to erase",
       "middle school student",
       "semester"
      ],
      "a": 1,
-     "why": "지우다 means erase. 지우개로 잘못 쓴 글자를 지웠어요. (I erased the misspelled letter with an eraser.)"
+     "why": "지우다 means to erase. 지우개로 잘못 쓴 글자를 지웠어요. (I erased the misspelled letter with an eraser.)"
     },
     {
      "q": "Which Korean word means \"diary\"?",
@@ -17472,7 +17472,7 @@
     },
     {
      "ko": "비슷하다",
-     "en": "similar (adjective)"
+     "en": "to be similar (adjective)"
     },
     {
      "ko": "아무것",
@@ -17492,15 +17492,15 @@
     },
     {
      "ko": "간단하다",
-     "en": "simple (adjective)"
+     "en": "to be simple (adjective)"
     },
     {
      "ko": "똑같다",
-     "en": "exactly the same; equivalent to (adjective)"
+     "en": "to be exactly the same (adjective)"
     },
     {
      "ko": "알아보다",
-     "en": "investigate; examine; look into (verb)"
+     "en": "to look into; to find out (verb)"
     },
     {
      "ko": "단순",
@@ -17538,7 +17538,7 @@
       "choice",
       "welcome",
       "anything",
-      "exactly the same"
+      "to be exactly the same"
      ],
      "a": 1,
      "why": "환영 means welcome. 환영 파티를 열었어요. (We threw a welcome party.)"
@@ -17580,12 +17580,12 @@
      "q": "What does 알아보다 mean?",
      "opts": [
       "well",
-      "investigate",
+      "to look into",
       "mistake",
       "any"
      ],
      "a": 1,
-     "why": "알아보다 means investigate; examine; look into. 오랜만에 만난 친구를 알아봤어요. (I recognized my friend who I met after a long time.)"
+     "why": "알아보다 means to look into; to find out. 오랜만에 만난 친구를 알아봤어요. (I recognized my friend who I met after a long time.)"
     },
     {
      "q": "Which Korean word means \"meaning\"?",
@@ -17660,7 +17660,7 @@
     },
     {
      "ko": "분명하다",
-     "en": "clear; distinct (adjective)"
+     "en": "to be clear; to be certain (adjective)"
     },
     {
      "ko": "비밀",
@@ -17696,7 +17696,7 @@
     },
     {
      "ko": "옳다",
-     "en": "right; correct; proper (adjective)"
+     "en": "to be right; to be correct (adjective)"
     },
     {
      "ko": "이해",
@@ -17708,7 +17708,7 @@
     },
     {
      "ko": "전하다",
-     "en": "convey; give; pass on (verb)"
+     "en": "to convey; to pass on (verb)"
     },
     {
      "ko": "칭찬",
@@ -17740,7 +17740,7 @@
      "why": "만약 means supposing. 만약 도움이 필요하면 꼭 연락하세요. (In case you need help, definitely contact me.)"
     },
     {
-     "q": "Which Korean word means \"clear\"?",
+     "q": "Which Korean word means \"to be clear\"?",
      "opts": [
       "생각나다",
       "어떠하다",
@@ -17748,7 +17748,7 @@
       "전하다"
      ],
      "a": 2,
-     "why": "분명하다 means clear; distinct. 이유가 분명하니 안심하세요. (The reason is clear, so rest assured.)"
+     "why": "분명하다 means to be clear; to be certain. 이유가 분명하니 안심하세요. (The reason is clear, so rest assured.)"
     },
     {
      "q": "What does 소식 mean?",
@@ -17776,15 +17776,15 @@
      "q": "What does 옳다 mean?",
      "opts": [
       "loud voice",
-      "right",
+      "to be right",
       "of course",
       "no"
      ],
      "a": 1,
-     "why": "옳다 means right; correct; proper. 옳은 판단을 했어요. (You made the right judgment.)"
+     "why": "옳다 means to be right; to be correct. 옳은 판단을 했어요. (You made the right judgment.)"
     },
     {
-     "q": "Which Korean word means \"convey\"?",
+     "q": "Which Korean word means \"to convey\"?",
      "opts": [
       "만일",
       "소식",
@@ -17792,7 +17792,7 @@
       "역시"
      ],
      "a": 2,
-     "why": "전하다 means convey; give; pass on. 선생님께 편지를 전했어요. (I handed the letter to the teacher.)"
+     "why": "전하다 means to convey; to pass on. 선생님께 편지를 전했어요. (I handed the letter to the teacher.)"
     }
    ],
    "fill": [
@@ -17860,7 +17860,7 @@
     },
     {
      "ko": "떠들다",
-     "en": "clamor; make a noise (verb)"
+     "en": "to make noise; to chatter (verb)"
     },
     {
      "ko": "올림",
@@ -17880,7 +17880,7 @@
     },
     {
      "ko": "여쭙다",
-     "en": "ask; inquire (honorific) (verb)"
+     "en": "to ask (humble) (verb)"
     },
     {
      "ko": "혹시",
@@ -17896,7 +17896,7 @@
     },
     {
      "ko": "누르다",
-     "en": "press; push (verb)"
+     "en": "to press; to push (verb)"
     },
     {
      "ko": "메일",
@@ -17949,7 +17949,7 @@
     {
      "q": "What does 거절 mean?",
      "opts": [
-      "ask",
+      "to ask (humble)",
       "mail",
       "center",
       "refusal"
@@ -17958,7 +17958,7 @@
      "why": "거절 means refusal; rejection; denial. 친구의 제안을 거절하기 미안해요. (I feel sorry to decline my friend's suggestion.)"
     },
     {
-     "q": "Which Korean word means \"ask\"?",
+     "q": "Which Korean word means \"to ask (humble)\"?",
      "opts": [
       "여쭙다",
       "누르다",
@@ -17966,7 +17966,7 @@
       "통화"
      ],
      "a": 0,
-     "why": "여쭙다 means ask; inquire (honorific). 한 가지 여쭙고 싶어요. (I would like to ask one thing.)"
+     "why": "여쭙다 means to ask (humble). 한 가지 여쭙고 싶어요. (I would like to ask one thing.)"
     },
     {
      "q": "What does 연결 mean?",
@@ -18040,7 +18040,7 @@
    "cards": [
     {
      "ko": "막히다",
-     "en": "be blocked; be closed; be clogged (verb)"
+     "en": "to be blocked; to be clogged (verb)"
     },
     {
      "ko": "입구",
@@ -18112,11 +18112,11 @@
     },
     {
      "ko": "지나가다",
-     "en": "pass; go by (verb)"
+     "en": "to pass by; to go by (verb)"
     },
     {
      "ko": "걸어가다",
-     "en": "walk; tread; stride (verb)"
+     "en": "to walk; to go on foot (verb)"
     }
    ],
    "quiz": [
@@ -18124,12 +18124,12 @@
      "q": "What does 막히다 mean?",
      "opts": [
       "entrance",
-      "be blocked",
+      "to be blocked",
       "city",
       "downtown"
      ],
      "a": 1,
-     "why": "막히다 means be blocked; be closed; be clogged. 세면대 구멍이 머리카락으로 막혔어요. (The sink hole was clogged with hair.)"
+     "why": "막히다 means to be blocked; to be clogged. 세면대 구멍이 머리카락으로 막혔어요. (The sink hole was clogged with hair.)"
     },
     {
      "q": "Which Korean word means \"Gwangju\"?",
@@ -18147,7 +18147,7 @@
      "opts": [
       "building",
       "underground walkway",
-      "walk",
+      "to walk",
       "city"
      ],
      "a": 3,
@@ -18210,8 +18210,8 @@
      ]
     },
     {
-     "q": "\"be blocked\" in Korean: ___",
-     "en": "be blocked; be closed; be clogged",
+     "q": "\"to be blocked\" in Korean: ___",
+     "en": "to be blocked; to be clogged",
      "a": [
       "막히다"
      ]
@@ -18244,7 +18244,7 @@
     },
     {
      "ko": "건너다",
-     "en": "cross; go across (verb)"
+     "en": "to cross; to go across (verb)"
     },
     {
      "ko": "걸어오다",
@@ -18288,7 +18288,7 @@
     },
     {
      "ko": "들르다",
-     "en": "drop by (verb)"
+     "en": "to drop by; to stop by (verb)"
     },
     {
      "ko": "떨어지다",
@@ -18308,7 +18308,7 @@
     },
     {
      "ko": "멈추다",
-     "en": "stop doing; quit (verb)"
+     "en": "to stop (verb)"
     },
     {
      "ko": "미끄러지다",
@@ -18365,7 +18365,7 @@
      "opts": [
       "far",
       "back",
-      "cross",
+      "to cross",
       "to come down"
      ],
      "a": 1,
@@ -18420,8 +18420,8 @@
      ]
     },
     {
-     "q": "\"cross\" in Korean: ___",
-     "en": "cross; go across",
+     "q": "\"to cross\" in Korean: ___",
+     "en": "to cross; to go across",
      "a": [
       "건너다"
      ]
@@ -18640,7 +18640,7 @@
     },
     {
      "ko": "운전하다",
-     "en": "drive; operate (verb)"
+     "en": "to drive (verb)"
     },
     {
      "ko": "고속버스",
@@ -18656,7 +18656,7 @@
     },
     {
      "ko": "싣다",
-     "en": "load; lade; freight (verb)"
+     "en": "to load (verb)"
     },
     {
      "ko": "전철",
@@ -18700,7 +18700,7 @@
     },
     {
      "ko": "수고하다",
-     "en": "take the trouble (verb)"
+     "en": "to work hard; to take the trouble (verb)"
     },
     {
      "ko": "능력",
@@ -18720,7 +18720,7 @@
      "why": "이용 means use; utilization. 도서관 시설을 무료로 이용해요. (I use the library facilities for free.)"
     },
     {
-     "q": "Which Korean word means \"drive\"?",
+     "q": "Which Korean word means \"to drive\"?",
      "opts": [
       "교통사고",
       "주차",
@@ -18728,7 +18728,7 @@
       "그만두다"
      ],
      "a": 2,
-     "why": "운전하다 means drive; operate. 주말에 차를 운전해서 바다에 가요. (I drive a car to the sea on weekends.)"
+     "why": "운전하다 means to drive. 주말에 차를 운전해서 바다에 가요. (I drive a car to the sea on weekends.)"
     },
     {
      "q": "What does 기차역 mean?",
@@ -18758,7 +18758,7 @@
       "trouble",
       "cook",
       "truck",
-      "load"
+      "to load"
      ],
      "a": 1,
      "why": "요리사 means cook; chef. 요리사가 되고 싶어요. (I want to become a chef.)"

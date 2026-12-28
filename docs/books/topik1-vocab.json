@@ -343,6 +343,7 @@
   }
  ],
  "noGuide": true,
+ "noArrow": true,
  "inline": {
   "ta-01": {
    "id": "ta-01",
@@ -399,7 +400,7 @@
       {
        "ko": "병",
        "pos": "noun",
-       "en": "disease",
+       "en": "illness; disease",
        "ex": {
         "ko": "감기는 흔한 병이에요.",
         "en": "A cold is a common illness."
@@ -446,7 +447,7 @@
        "en": "hand",
        "ex": {
         "ko": "식사하기 전에 비누로 손을 깨끗이 씻어요.",
-        "en": "I wash my hands cleanly with soap before eating."
+        "en": "I wash my hands well with soap before eating."
        },
        "lv": 1,
        "fq": 5
@@ -457,7 +458,7 @@
        "en": "head; hair",
        "ex": {
         "ko": "날씨가 더워서 미용실에 가서 머리를 짧게 잘라요.",
-        "en": "The weather is hot, so I go to the hair salon and cut my hair short."
+        "en": "The weather is hot, so I go to the hair salon and get my hair cut short."
        },
        "lv": 1,
        "fq": 5
@@ -489,8 +490,8 @@
        "pos": "noun",
        "en": "mouth",
        "ex": {
-        "ko": "밥을 먹을 때 입을 크게 벌려요.",
-        "en": "I open my mouth wide when I eat."
+        "ko": "치과에서 입을 크게 벌렸어요.",
+        "en": "I opened my mouth wide at the dentist's."
        },
        "lv": 1,
        "fq": 5
@@ -512,7 +513,7 @@
        "en": "neck; throat",
        "ex": {
         "ko": "운동을 오래 해서 목이 말라요.",
-        "en": "My throat is dry because I exercised for a long time."
+        "en": "I am thirsty because I exercised for a long time."
        },
        "lv": 1,
        "fq": 4
@@ -522,8 +523,8 @@
        "pos": "noun",
        "en": "height",
        "ex": {
-        "ko": "일 년 사이에 키가 쑥쑥 자라요.",
-        "en": "My height grows quickly over the course of a year."
+        "ko": "일 년 사이에 키가 많이 컸어요.",
+        "en": "I grew a lot taller in one year."
        },
        "lv": 1,
        "fq": 4
@@ -544,8 +545,8 @@
        "pos": "noun",
        "en": "ear",
        "ex": {
-        "ko": "음악을 들을 때 귀가 아파요.",
-        "en": "My ears hurt when listening to music."
+        "ko": "음악을 너무 크게 들어서 귀가 아파요.",
+        "en": "My ears hurt because I listened to music too loud."
        },
        "lv": 1,
        "fq": 0
@@ -578,7 +579,7 @@
        "en": "face",
        "ex": {
         "ko": "아침에 일어나 얼굴을 깨끗이 씻어요.",
-        "en": "I get up in the morning and wash my face cleanly."
+        "en": "I get up in the morning and wash my face."
        },
        "lv": 1,
        "fq": 0
@@ -600,7 +601,7 @@
        "머리"
       ],
       "options": [
-       "disease",
+       "illness",
        "animal hospital",
        "hand",
        "head",
@@ -660,7 +661,7 @@
         "눈"
        ],
        "kind": "homonym",
-       "note": "눈 means eye on your face (눈이 커요) and also snow falling from the sky (눈이 와요). Context tells the meaning."
+       "note": "눈 means the eye on your face (눈이 커요) and also snow falling from the sky (눈이 와요). Context tells the meaning."
       },
       {
        "words": [
@@ -815,10 +816,10 @@
       {
        "ko": "피곤하다",
        "pos": "adjective",
-       "en": "tired; exhausted; fatigued",
+       "en": "to be tired; to be exhausted",
        "ex": {
-        "ko": "일이 많아서 몸이 참 피곤해요.",
-        "en": "There is a lot of work, so my body is very tired."
+        "ko": "일이 많아서 요즘 너무 피곤해요.",
+        "en": "I have a lot of work, so I am very tired these days."
        },
        "lv": 1,
        "fq": 4
@@ -837,7 +838,7 @@
       {
        "ko": "고프다",
        "pos": "adjective",
-       "en": "hungry",
+       "en": "to be hungry",
        "ex": {
         "ko": "점심시간이 지나서 배가 고파요.",
         "en": "Lunchtime has passed, so I am hungry."
@@ -850,8 +851,8 @@
        "pos": "verb",
        "en": "to become",
        "ex": {
-        "ko": "열심히 공부해서 훌륭한 선생님이 돼요.",
-        "en": "I study hard to become a great teacher."
+        "ko": "저는 커서 선생님이 되고 싶어요.",
+        "en": "I want to become a teacher when I grow up."
        },
        "lv": 1,
        "fq": 5
@@ -859,7 +860,7 @@
       {
        "ko": "같다",
        "pos": "adjective",
-       "en": "same; identical; equal",
+       "en": "to be the same; to be equal",
        "ex": {
         "ko": "친구와 저는 입고 있는 옷 색깔이 같아요.",
         "en": "My friend and I have the same clothing color."
@@ -881,10 +882,10 @@
       {
        "ko": "나다",
        "pos": "verb",
-       "en": "happen; break out; come out",
+       "en": "to come out; to happen; to break out",
        "ex": {
         "ko": "길가에서 갑자기 큰 소리가 나요.",
-        "en": "A loud noise suddenly comes out from the street."
+        "en": "A loud noise suddenly comes from the street."
        },
        "lv": 1,
        "fq": 5
@@ -894,8 +895,8 @@
        "pos": "adjective",
        "en": "to be big; to be large",
        "ex": {
-        "ko": "나무가 무럭무럭 커요.",
-        "en": "The tree grows quickly."
+        "ko": "이 가방은 저한테 너무 커요.",
+        "en": "This bag is too big for me."
        },
        "lv": 1,
        "fq": 5
@@ -905,8 +906,8 @@
        "pos": "adjective",
        "en": "to be small",
        "ex": {
-        "ko": "이 신발은 제 발 크기보다 치수가 조금 작아요.",
-        "en": "These shoes are a little small in size compared to my foot size."
+        "ko": "이 신발은 저한테 조금 작아요.",
+        "en": "These shoes are a little small for me."
        },
        "lv": 1,
        "fq": 5
@@ -927,8 +928,8 @@
        "pos": "verb",
        "en": "to fit; to be correct",
        "ex": {
-        "ko": "선생님의 질문에 준상의 대답이 딱 맞아요.",
-        "en": "Junsang's answer to the teacher's question is completely correct."
+        "ko": "네, 그 답이 맞아요.",
+        "en": "Yes, that answer is correct."
        },
        "lv": 1,
        "fq": 5
@@ -1017,11 +1018,11 @@
       ],
       "options": [
        "to become",
-       "same",
+       "to be the same",
        "nose",
        "to be painful",
-       "tired",
-       "hungry"
+       "to be tired",
+       "to be hungry"
       ],
       "answer": [
        "d",
@@ -1039,18 +1040,18 @@
         "a": "감기"
        },
        {
-        "q": "___하면 일찍 자요.",
-        "en": "I go to bed early when I am tired.",
+        "q": "따뜻한 물로 샤워하면 ___이 풀려요.",
+        "en": "A warm shower takes my tiredness away.",
         "a": "피곤"
        },
        {
         "q": "수업 시간에 늦지 않으려고 학교로 ___ 걸어갔어요.",
-        "en": "In order not to be late for class, I walked quickly to school.",
+        "en": "I walked quickly to school so I would not be late for class.",
         "a": "빨리"
        },
        {
         "q": "위층에서 ___ 소리가 나요.",
-        "en": "Thumping sound comes from upstairs.",
+        "en": "There is a thumping sound coming from upstairs.",
         "a": "쿵쿵"
        }
       ],
@@ -1092,7 +1093,7 @@
         "끝나다"
        ],
        "kind": "contrast",
-       "note": "Opposites. 시작하다 means to begin an action (수업을 시작해요), while 끝나다 means to finish or end (영화가 끝나요)."
+       "note": "Opposites. 시작하다 means to begin something (수업을 시작해요), while 끝나다 means to end (영화가 끝나요)."
       }
      ]
     },
@@ -1211,8 +1212,8 @@
        "pos": "adverb",
        "en": "all; completely",
        "ex": {
-        "ko": "오늘 해야 할 숙제를 다 끝내요.",
-        "en": "I finish all the homework I need to do today completely."
+        "ko": "오늘 해야 할 숙제를 다 했어요.",
+        "en": "I did all the homework I had to do today."
        },
        "lv": 1,
        "fq": 5
@@ -1222,8 +1223,8 @@
        "pos": "adverb",
        "en": "really; truly",
        "ex": {
-        "ko": "오늘 친구와 함께 먹은 점심은 정말 맛있어요.",
-        "en": "The lunch I ate with my friend today is truly delicious."
+        "ko": "오늘 친구와 먹은 점심은 정말 맛있었어요.",
+        "en": "The lunch I had with my friend today was really delicious."
        },
        "lv": 1,
        "fq": 5
@@ -1234,7 +1235,7 @@
        "en": "well",
        "ex": {
         "ko": "선생님의 설명을 듣고 문제를 아주 잘 풀어요.",
-        "en": "I solve the problem very well after listening to the teacher's explanation."
+        "en": "After listening to the teacher's explanation, I solve the problems very well."
        },
        "lv": 1,
        "fq": 5
@@ -1245,7 +1246,7 @@
        "en": "very",
        "ex": {
         "ko": "오늘 날씨가 맑아서 기분이 아주 좋아요.",
-        "en": "The weather is very sunny today, so I feel very good."
+        "en": "The weather is clear today, so I feel very good."
        },
        "lv": 1,
        "fq": 5
@@ -1333,7 +1334,7 @@
        "en": "again",
        "ex": {
         "ko": "틀린 문제를 책을 보며 다시 풀어요.",
-        "en": "I solve the incorrect problem again while looking at the book."
+        "en": "I solve the problems I got wrong again, looking at the book."
        },
        "lv": 1,
        "fq": 5
@@ -1343,8 +1344,8 @@
        "pos": "adverb",
        "en": "really; truly; very",
        "ex": {
-        "ko": "오늘 친구들과 함께 먹은 점심은 참 맛있어요.",
-        "en": "The lunch I ate with friends today is truly delicious."
+        "ko": "어제 본 영화가 참 재미있었어요.",
+        "en": "The movie I saw yesterday was really fun."
        },
        "lv": 1,
        "fq": 5
@@ -1355,7 +1356,7 @@
        "en": "all; everyone",
        "ex": {
         "ko": "수업이 끝나고 친구들 모두 집으로 돌아가요.",
-        "en": "Class ends, and all the friends return home."
+        "en": "Class ends, and all my friends go home."
        },
        "lv": 1,
        "fq": 5
@@ -1385,10 +1386,10 @@
       {
        "ko": "좀",
        "pos": "adverb",
-       "en": "a little",
+       "en": "a little; please (softens a request)",
        "ex": {
         "ko": "날씨가 더우니 창문을 좀 열어 주세요.",
-        "en": "The weather is hot, so please open the window a little."
+        "en": "It's hot, so please open the window."
        },
        "lv": 1,
        "fq": 4
@@ -1398,8 +1399,8 @@
        "pos": "adjective",
        "en": "to be long",
        "ex": {
-        "ko": "수미의 머리카락이 허리까지 길어요.",
-        "en": "Sumi's hair is long down to her waist."
+        "ko": "수미는 머리가 아주 길어요.",
+        "en": "Sumi has very long hair."
        },
        "lv": 1,
        "fq": 4
@@ -1456,12 +1457,12 @@
        },
        {
         "q": "새로 이사한 방이 ___ 넓고 깨끗해요.",
-        "en": "The newly moved room is very spacious and clean.",
+        "en": "The room I just moved into is very spacious and clean.",
         "a": "아주"
        },
        {
         "q": "건강을 위해 평소에 물을 ___ 마셔요.",
-        "en": "For health, I drink a lot of water usually.",
+        "en": "I usually drink a lot of water for my health.",
         "a": "많이"
        },
        {
@@ -1492,7 +1493,7 @@
         "모두"
        ],
        "kind": "synonym",
-       "note": "Both mean all or everyone. 다 is an everyday adverb (숙제를 다 했어요), while 모두 can be used as a noun or adverb (친구가 모두 왔어요)."
+       "note": "Both mean \"all\". 다 is an everyday adverb (숙제를 다 했어요), while 모두 can also mean \"everyone\" (모두 왔어요)."
       },
       {
        "words": [
@@ -1636,7 +1637,7 @@
       {
        "ko": "낮다",
        "pos": "adjective",
-       "en": "low",
+       "en": "to be low",
        "ex": {
         "ko": "이 산은 낮아서 오르기 쉬워요.",
         "en": "This mountain is low, so it is easy to climb."
@@ -1671,8 +1672,8 @@
        "pos": "adjective",
        "en": "to be few; to be little",
        "ex": {
-        "ko": "밥의 양이 너무 적어요.",
-        "en": "The portion of rice is too little."
+        "ko": "밥이 너무 적어요. 조금 더 주세요.",
+        "en": "There is too little rice. Please give me a bit more."
        },
        "lv": 1,
        "fq": 0
@@ -1680,7 +1681,7 @@
       {
        "ko": "제일",
        "pos": "adverb",
-       "en": "most; best; number one",
+       "en": "most; best",
        "ex": {
         "ko": "저는 사과를 제일 좋아해요.",
         "en": "I like apples the most."
@@ -1713,7 +1714,7 @@
       {
        "ko": "두",
        "pos": "determiner",
-       "en": "two",
+       "en": "two (before a counter)",
        "ex": {
         "ko": "아침에 따뜻한 빵 두 개를 먹어요.",
         "en": "I eat two pieces of warm bread in the morning."
@@ -1735,7 +1736,7 @@
       {
        "ko": "네",
        "pos": "determiner",
-       "en": "four; yes",
+       "en": "four (before a counter); yes",
        "ex": {
         "ko": "사과 네 개를 바구니에 담아요.",
         "en": "I put four apples into the basket."
@@ -1745,8 +1746,8 @@
       },
       {
        "ko": "만",
-       "pos": "noun",
-       "en": "ten thousand; 10,000",
+       "pos": "numeral",
+       "en": "ten thousand (10,000)",
        "ex": {
         "ko": "이 책은 서점에서 만 원에 팔아요.",
         "en": "This book sells for ten thousand won at the bookstore."
@@ -1759,8 +1760,8 @@
        "pos": "numeral",
        "en": "how many; some; several",
        "ex": {
-        "ko": "책상 위에 몇 권의 책이 놓여 있어요.",
-        "en": "There are several books placed on the desk."
+        "ko": "지금 교실에 학생이 몇 명 있어요?",
+        "en": "How many students are in the classroom now?"
        },
        "lv": 1,
        "fq": 5
@@ -1768,7 +1769,7 @@
       {
        "ko": "천",
        "pos": "numeral",
-       "en": "thousand; 1,000",
+       "en": "one thousand (1,000)",
        "ex": {
         "ko": "편의점에서 생수 한 병을 천 원에 샀어요.",
         "en": "I bought a bottle of mineral water for one thousand won at the convenience store."
@@ -1790,7 +1791,7 @@
       {
        "ko": "사",
        "pos": "numeral",
-       "en": "four; 4",
+       "en": "four (Sino-Korean); 4",
        "ex": {
         "ko": "우리 교실은 사 층에 있어요.",
         "en": "Our classroom is on the fourth floor."
@@ -1800,22 +1801,22 @@
       },
       {
        "ko": "번",
-       "pos": "noun",
+       "pos": "bound noun",
        "en": "time(s); number",
        "ex": {
-        "ko": "새로운 단어는 최소 세 번 이상 소리 내어 읽어요.",
-        "en": "I read new words out loud at least three times."
+        "ko": "새 단어는 세 번 읽어요.",
+        "en": "I read new words three times."
        },
        "lv": 1,
        "fq": 5
       },
       {
        "ko": "하나",
-       "pos": "noun",
-       "en": "one",
+       "pos": "numeral",
+       "en": "one (native Korean)",
        "ex": {
-        "ko": "식탁 위에 놓인 맛있는 사과 하나를 집어 들어요.",
-        "en": "I pick up one delicious apple placed on the dining table."
+        "ko": "저는 사과 하나를 먹었어요.",
+        "en": "I ate one apple."
        },
        "lv": 1,
        "fq": 5
@@ -1823,10 +1824,10 @@
       {
        "ko": "둘",
        "pos": "numeral",
-       "en": "two",
+       "en": "two (native Korean)",
        "ex": {
-        "ko": "사과 상자 안에 남은 사과가 둘이에요.",
-        "en": "There are two apples left in the apple box."
+        "ko": "저는 동생이 둘 있어요.",
+        "en": "I have two younger siblings."
        },
        "lv": 1,
        "fq": 5
@@ -1848,11 +1849,11 @@
        "특별하다"
       ],
       "options": [
-       "low",
+       "to be low",
        "to be high",
        "to be few",
        "to be special",
-       "ten thousand",
+       "two (before a counter)",
        "to be heavy"
       ],
       "answer": [
@@ -1876,8 +1877,8 @@
         "a": "얼마나"
        },
        {
-        "q": "반에서 키가 ___ 커요.",
-        "en": "He is the tallest in the class.",
+        "q": "언니가 우리 반에서 키가 ___ 커요.",
+        "en": "My older sister is the tallest in our class.",
         "a": "제일"
        },
        {
@@ -1924,7 +1925,7 @@
         "만"
        ],
        "kind": "homonym",
-       "note": "만 is the number ten thousand (만 원), and also a particle meaning only attached to nouns (물만 마셔요)."
+       "note": "만 is the number ten thousand (만 원). It is also a particle meaning \"only\", attached to a noun (물만 마셔요)."
       }
      ]
     },
@@ -1950,11 +1951,11 @@
       },
       {
        "q": "만 →",
-       "a": "ten thousand; 10,000"
+       "a": "ten thousand (10,000)"
       },
       {
        "q": "사 →",
-       "a": "four; 4"
+       "a": "four (Sino-Korean); 4"
       }
      ]
     },
@@ -1967,7 +1968,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "low →",
+       "q": "to be low →",
        "a": "낮다"
       },
       {
@@ -1975,15 +1976,15 @@
        "a": "제일"
       },
       {
-       "q": "one; a (before a counter) →",
+       "q": "one →",
        "a": "한"
       },
       {
-       "q": "thousand →",
+       "q": "one thousand (1,000) →",
        "a": "천"
       },
       {
-       "q": "one →",
+       "q": "one (native Korean) →",
        "a": "하나"
       }
      ]
@@ -2030,7 +2031,7 @@
       {
        "ko": "삼",
        "pos": "numeral",
-       "en": "three; 3",
+       "en": "three (Sino-Korean); 3",
        "ex": {
         "ko": "한국어 교실은 삼 층에 있어요.",
         "en": "The Korean classroom is on the third floor."
@@ -2041,7 +2042,7 @@
       {
        "ko": "셋",
        "pos": "numeral",
-       "en": "three",
+       "en": "three (native Korean)",
        "ex": {
         "ko": "책상 위에 연필이 셋 있어요.",
         "en": "There are three pencils on the desk."
@@ -2063,10 +2064,10 @@
       {
        "ko": "일곱",
        "pos": "numeral",
-       "en": "seven",
+       "en": "seven (native Korean)",
        "ex": {
-        "ko": "아침 일곱 시가 되면 알람 소리를 듣고 일어나요.",
-        "en": "When it becomes seven in the morning, I wake up hearing the alarm."
+        "ko": "아침 일곱 시에 일어나요.",
+        "en": "I get up at seven in the morning."
        },
        "lv": 1,
        "fq": 4
@@ -2074,7 +2075,7 @@
       {
        "ko": "십",
        "pos": "numeral",
-       "en": "ten",
+       "en": "ten (Sino-Korean)",
        "ex": {
         "ko": "한국어 시험을 시작하기 십 분 전에 교실에 도착해요.",
         "en": "I arrive at the classroom ten minutes before the Korean exam starts."
@@ -2096,7 +2097,7 @@
       {
        "ko": "삼십",
        "pos": "numeral",
-       "en": "thirty; 30",
+       "en": "thirty (Sino-Korean); 30",
        "ex": {
         "ko": "집까지 걸어서 딱 삼십 분 걸려요.",
         "en": "It takes exactly thirty minutes to walk home."
@@ -2129,7 +2130,7 @@
       {
        "ko": "아홉",
        "pos": "numeral",
-       "en": "nine; 9",
+       "en": "nine (native Korean); 9",
        "ex": {
         "ko": "아침 아홉 시에 학교에 가요.",
         "en": "I go to school at nine in the morning."
@@ -2140,10 +2141,10 @@
       {
        "ko": "넷",
        "pos": "numeral",
-       "en": "four",
+       "en": "four (native Korean)",
        "ex": {
-        "ko": "우리 반에는 동아리가 넷 있어요.",
-        "en": "There are four clubs in our class."
+        "ko": "우리 가족은 모두 넷이에요.",
+        "en": "There are four people in my family."
        },
        "lv": 1,
        "fq": 3
@@ -2151,7 +2152,7 @@
       {
        "ko": "다섯",
        "pos": "numeral",
-       "en": "five",
+       "en": "five (native Korean)",
        "ex": {
         "ko": "식탁 위에 사과가 다섯 개 있어요.",
         "en": "There are five apples on the table."
@@ -2162,7 +2163,7 @@
       {
        "ko": "이십",
        "pos": "numeral",
-       "en": "twenty",
+       "en": "twenty (Sino-Korean)",
        "ex": {
         "ko": "수업까지 아직 이십 분 남았어요.",
         "en": "There are still twenty minutes left until class."
@@ -2173,7 +2174,7 @@
       {
        "ko": "여덟",
        "pos": "numeral",
-       "en": "eight",
+       "en": "eight (native Korean)",
        "ex": {
         "ko": "아침 여덟 시에 일어나서 씻어요.",
         "en": "I wake up and wash at eight in the morning."
@@ -2184,7 +2185,7 @@
       {
        "ko": "여섯",
        "pos": "numeral",
-       "en": "six",
+       "en": "six (native Korean)",
        "ex": {
         "ko": "저녁 여섯 시에 친구와 만나요.",
         "en": "I meet my friend at six in the evening."
@@ -2195,7 +2196,7 @@
       {
        "ko": "서른",
        "pos": "numeral",
-       "en": "thirty",
+       "en": "thirty (native Korean)",
        "ex": {
         "ko": "형은 올해 나이가 서른이에요.",
         "en": "My older brother is thirty years old this year."
@@ -2206,10 +2207,10 @@
       {
        "ko": "오십",
        "pos": "numeral",
-       "en": "fifty",
+       "en": "fifty (Sino-Korean)",
        "ex": {
         "ko": "우리 어머니는 올해 오십 세예요.",
-        "en": "Our mother is fifty years old this year."
+        "en": "My mother is fifty years old this year."
        },
        "lv": 1,
        "fq": 1
@@ -2217,7 +2218,7 @@
       {
        "ko": "육",
        "pos": "numeral",
-       "en": "six",
+       "en": "six (Sino-Korean)",
        "ex": {
         "ko": "교실이 육 층에 있어요.",
         "en": "The classroom is on the sixth floor."
@@ -2228,7 +2229,7 @@
       {
        "ko": "칠",
        "pos": "numeral",
-       "en": "seven; 7",
+       "en": "seven (Sino-Korean); 7",
        "ex": {
         "ko": "제 생일은 칠월 칠 일이에요.",
         "en": "My birthday is July 7th."
@@ -2239,7 +2240,7 @@
       {
        "ko": "구십",
        "pos": "numeral",
-       "en": "ninety; 90",
+       "en": "ninety (Sino-Korean); 90",
        "ex": {
         "ko": "할머니께서 구십 세가 되셨어요.",
         "en": "My grandmother turned ninety years old."
@@ -2279,7 +2280,7 @@
         "삼"
        ],
        "kind": "contrast",
-       "note": "셋 is the native number three used with counters (사과 세 개), while 삼 is the Sino-Korean number used for dates and minutes (3월, 삼십 분)."
+       "note": "셋 is the native Korean three. It becomes 세 before a counter (사과 세 개). 삼 is the Sino-Korean three, used for dates and minutes (삼월, 삼십 분)."
       }
      ]
     },
@@ -2293,11 +2294,11 @@
      "items": [
       {
        "q": "삼 →",
-       "a": "three; 3"
+       "a": "three (Sino-Korean); 3"
       },
       {
        "q": "십 →",
-       "a": "ten"
+       "a": "ten (Sino-Korean)"
       },
       {
        "q": "하나씩 →",
@@ -2305,11 +2306,11 @@
       },
       {
        "q": "이십 →",
-       "a": "twenty"
+       "a": "twenty (Sino-Korean)"
       },
       {
        "q": "오십 →",
-       "a": "fifty"
+       "a": "fifty (Sino-Korean)"
       }
      ]
     },
@@ -2326,19 +2327,19 @@
        "a": "약"
       },
       {
-       "q": "thirty; 30 →",
+       "q": "thirty (Sino-Korean) →",
        "a": "삼십"
       },
       {
-       "q": "four →",
+       "q": "four (native Korean) →",
        "a": "넷"
       },
       {
-       "q": "six →",
+       "q": "six (native Korean) →",
        "a": "여섯"
       },
       {
-       "q": "seven; 7 →",
+       "q": "seven (Sino-Korean) →",
        "a": "칠"
       }
      ]
@@ -2385,7 +2386,7 @@
       {
        "ko": "마흔",
        "pos": "numeral",
-       "en": "forty; 40",
+       "en": "forty (native Korean); 40",
        "ex": {
         "ko": "삼촌은 올해 나이가 마흔이에요.",
         "en": "My uncle is forty years old this year."
@@ -2396,7 +2397,7 @@
       {
        "ko": "백",
        "pos": "numeral",
-       "en": "hundred; 100",
+       "en": "one hundred (100)",
        "ex": {
         "ko": "시험에서 백 점을 받았어요.",
         "en": "I received one hundred points on the exam."
@@ -2407,7 +2408,7 @@
       {
        "ko": "백만",
        "pos": "numeral",
-       "en": "million; 1,000,000",
+       "en": "one million (1,000,000)",
        "ex": {
         "ko": "컴퓨터 가격이 백만 원이에요.",
         "en": "The price of the computer is one million won."
@@ -2429,7 +2430,7 @@
       {
        "ko": "사십",
        "pos": "numeral",
-       "en": "forty",
+       "en": "forty (Sino-Korean); 40",
        "ex": {
         "ko": "선생님은 올해 사십 세이십니다.",
         "en": "The teacher is forty years old this year."
@@ -2440,7 +2441,7 @@
       {
        "ko": "세",
        "pos": "determiner",
-       "en": "three; years of age",
+       "en": "three (before a counter)",
        "ex": {
         "ko": "사과 세 개를 바구니에 담아요.",
         "en": "I put three apples in the basket."
@@ -2451,7 +2452,7 @@
       {
        "ko": "스물",
        "pos": "numeral",
-       "en": "twenty; 20",
+       "en": "twenty (native Korean); 20",
        "ex": {
         "ko": "제 동생은 올해 스물이에요.",
         "en": "My younger sibling is twenty this year."
@@ -2462,7 +2463,7 @@
       {
        "ko": "십만",
        "pos": "numeral",
-       "en": "one hundred thousand; 100,000",
+       "en": "one hundred thousand (100,000)",
        "ex": {
         "ko": "신발 가격이 십만 원이에요.",
         "en": "The price of the shoes is 100,000 won."
@@ -2473,7 +2474,7 @@
       {
        "ko": "아흔",
        "pos": "numeral",
-       "en": "ninety; 90",
+       "en": "ninety (native Korean); 90",
        "ex": {
         "ko": "할아버지는 연세가 아흔이십니다.",
         "en": "Grandfather is ninety years old."
@@ -2484,7 +2485,7 @@
       {
        "ko": "억",
        "pos": "numeral",
-       "en": "hundred million; 100,000,000",
+       "en": "one hundred million (100,000,000)",
        "ex": {
         "ko": "서울 아파트 가격이 일억 원을 넘어요.",
         "en": "Seoul apartment prices exceed 100 million won."
@@ -2495,7 +2496,7 @@
       {
        "ko": "여든",
        "pos": "numeral",
-       "en": "eighty; 80",
+       "en": "eighty (native Korean); 80",
        "ex": {
         "ko": "외할머니께서는 올해 여든이세요.",
         "en": "My maternal grandmother is eighty this year."
@@ -2506,7 +2507,7 @@
       {
        "ko": "열",
        "pos": "numeral",
-       "en": "ten; 10",
+       "en": "ten (native Korean); 10",
        "ex": {
         "ko": "손가락 열 개를 다 펴 보세요.",
         "en": "Please spread out all ten fingers."
@@ -2517,9 +2518,9 @@
       {
        "ko": "영",
        "pos": "numeral",
-       "en": "zero; 0",
+       "en": "zero (0)",
        "ex": {
-        "ko": "온도가 영도로 떨어져서 추워요.",
+        "ko": "기온이 영 도까지 떨어져서 추워요.",
         "en": "The temperature dropped to zero degrees, so it's cold."
        },
        "lv": 1,
@@ -2528,9 +2529,9 @@
       {
        "ko": "오",
        "pos": "numeral",
-       "en": "five; 5",
+       "en": "five (Sino-Korean); 5",
        "ex": {
-        "ko": "오월 오일은 어린이날이에요.",
+        "ko": "오월 오 일은 어린이날이에요.",
         "en": "May 5th is Children's Day."
        },
        "lv": 1,
@@ -2539,7 +2540,7 @@
       {
        "ko": "육십",
        "pos": "numeral",
-       "en": "sixty; 60",
+       "en": "sixty (Sino-Korean); 60",
        "ex": {
         "ko": "아버지는 올해 육십 세이십니다.",
         "en": "My father is sixty years old this year."
@@ -2550,7 +2551,7 @@
       {
        "ko": "일흔",
        "pos": "numeral",
-       "en": "seventy; 70",
+       "en": "seventy (native Korean); 70",
        "ex": {
         "ko": "아버지께서는 올해 일흔이십니다.",
         "en": "My father is seventy years old this year."
@@ -2561,7 +2562,7 @@
       {
        "ko": "천만",
        "pos": "numeral",
-       "en": "ten million; 10,000,000",
+       "en": "ten million (10,000,000)",
        "ex": {
         "ko": "서울의 인구는 천만 명쯤 돼요.",
         "en": "Seoul's population is about ten million people."
@@ -2572,7 +2573,7 @@
       {
        "ko": "칠십",
        "pos": "numeral",
-       "en": "seventy; 70",
+       "en": "seventy (Sino-Korean); 70",
        "ex": {
         "ko": "할머니께서 올해 칠십 세이십니다.",
         "en": "My grandmother is seventy years old this year."
@@ -2583,7 +2584,7 @@
       {
        "ko": "팔십",
        "pos": "numeral",
-       "en": "eighty; 80",
+       "en": "eighty (Sino-Korean); 80",
        "ex": {
         "ko": "할아버지께서 팔십 세가 되셨어요.",
         "en": "Grandfather turned eighty years old."
@@ -2626,7 +2627,7 @@
         "안"
        ],
        "kind": "homonym",
-       "note": "안 means inside (가방 안), and also the negative word not placed before verbs (안 가요, 안 먹어요)."
+       "note": "안 means inside (가방 안). It is also the word \"not\", placed before a verb (안 가요, 안 먹어요)."
       },
       {
        "words": [
@@ -2648,23 +2649,23 @@
      "items": [
       {
        "q": "마흔 →",
-       "a": "forty; 40"
+       "a": "forty (native Korean); 40"
       },
       {
        "q": "사십 →",
-       "a": "forty"
+       "a": "forty (Sino-Korean); 40"
       },
       {
        "q": "아흔 →",
-       "a": "ninety; 90"
+       "a": "ninety (native Korean); 90"
       },
       {
        "q": "영 →",
-       "a": "zero; 0"
+       "a": "zero (0)"
       },
       {
        "q": "천만 →",
-       "a": "ten million; 10,000,000"
+       "a": "ten million (10,000,000)"
       }
      ]
     },
@@ -2677,23 +2678,23 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "million →",
+       "q": "one million (1,000,000) →",
        "a": "백만"
       },
       {
-       "q": "twenty →",
+       "q": "twenty (native Korean) →",
        "a": "스물"
       },
       {
-       "q": "eighty; 80 →",
+       "q": "eighty (native Korean) →",
        "a": "여든"
       },
       {
-       "q": "sixty →",
+       "q": "sixty (Sino-Korean) →",
        "a": "육십"
       },
       {
-       "q": "eighty; 80 →",
+       "q": "eighty (Sino-Korean) →",
        "a": "팔십"
       }
      ]
@@ -2753,8 +2754,8 @@
        "pos": "noun",
        "en": "front",
        "ex": {
-        "ko": "도서관 정문 앞에서 친구를 만나기로 해요.",
-        "en": "I decide to meet my friend in front of the library's main gate."
+        "ko": "도서관 앞에서 친구를 만나기로 했어요.",
+        "en": "I arranged to meet my friend in front of the library."
        },
        "lv": 1,
        "fq": 5
@@ -2762,10 +2763,10 @@
       {
        "ko": "여기",
        "pos": "pronoun",
-       "en": "here; this",
+       "en": "here; this place",
        "ex": {
-        "ko": "여기 놓인 따뜻한 차 한 잔을 드세요.",
-        "en": "Please have a cup of warm tea placed here."
+        "ko": "여기가 우리 학교예요.",
+        "en": "This is our school."
        },
        "lv": 1,
        "fq": 5
@@ -2776,7 +2777,7 @@
        "en": "back; behind; after",
        "ex": {
         "ko": "수업이 끝난 뒤에 도서관으로 가요.",
-        "en": "I go to the library after class is over."
+        "en": "After class, I go to the library."
        },
        "lv": 1,
        "fq": 5
@@ -2795,10 +2796,10 @@
       {
        "ko": "오른쪽",
        "pos": "noun",
-       "en": "right",
+       "en": "right; right side",
        "ex": {
-        "ko": "복도 끝에서 오른쪽으로 돌면 조용한 도서관이 나와요.",
-        "en": "If you turn right at the end of the hallway, a quiet library appears."
+        "ko": "복도 끝에서 오른쪽으로 가면 도서관이 있어요.",
+        "en": "If you go right at the end of the hallway, there is a library."
        },
        "lv": 1,
        "fq": 5
@@ -2820,7 +2821,7 @@
        "en": "between; interval",
        "ex": {
         "ko": "책상과 의자 사이에 떨어진 지우개를 주워요.",
-        "en": "I pick up the eraser dropped between the desk and the chair."
+        "en": "I pick up the eraser that fell between the desk and the chair."
        },
        "lv": 1,
        "fq": 4
@@ -2841,8 +2842,8 @@
        "pos": "adjective",
        "en": "to be far",
        "ex": {
-        "ko": "회사에서 집까지 거리가 멀어요.",
-        "en": "The distance from the company to home is far."
+        "ko": "회사가 집에서 너무 멀어요.",
+        "en": "My office is too far from home."
        },
        "lv": 1,
        "fq": 4
@@ -2897,7 +2898,7 @@
        "en": "by category; by type",
        "ex": {
         "ko": "쓰레기를 종류별로 분리해서 버려요.",
-        "en": "I separate and discard garbage by category."
+        "en": "I sort the garbage by type and throw it away."
        },
        "lv": 1,
        "fq": 2
@@ -2905,10 +2906,10 @@
       {
        "ko": "선물하다",
        "pos": "verb",
-       "en": "give a gift",
+       "en": "to give as a gift",
        "ex": {
         "ko": "친구 생일에 모자를 선물했어요.",
-        "en": "I gifted a hat for my friend's birthday."
+        "en": "I gave my friend a hat for their birthday."
        },
        "lv": 1,
        "fq": 3
@@ -2951,8 +2952,8 @@
        "pos": "noun",
        "en": "clothes; clothing",
        "ex": {
-        "ko": "외출하기 전에 날씨에 맞는 단정한 옷을 골라 입어요.",
-        "en": "Before going out, I choose and wear neat clothes suitable for the weather."
+        "ko": "날씨가 추워서 따뜻한 옷을 입어요.",
+        "en": "It's cold, so I wear warm clothes."
        },
        "lv": 1,
        "fq": 5
@@ -2976,7 +2977,7 @@
       "options": [
        "to be close",
        "to be far",
-       "give a gift",
+       "to give as a gift",
        "outside",
        "front",
        "here"
@@ -3181,7 +3182,7 @@
        "en": "shoes",
        "ex": {
         "ko": "현관 앞에 벗어 놓은 신발을 가지런히 정리해요.",
-        "en": "I neatly arrange the shoes taken off in front of the entrance."
+        "en": "I neatly arrange the shoes by the front door."
        },
        "lv": 1,
        "fq": 5
@@ -3247,7 +3248,7 @@
        "en": "hanbok",
        "ex": {
         "ko": "명절 아침에 고운 한복을 입어요.",
-        "en": "I wear graceful Hanbok on holiday mornings."
+        "en": "I wear a beautiful hanbok on the morning of a holiday."
        },
        "lv": 1,
        "fq": 2
@@ -3258,7 +3259,7 @@
        "en": "hiking boots",
        "ex": {
         "ko": "산에 갈 때는 편한 등산화를 신으세요.",
-        "en": "Please wear comfortable hiking boots when going to the mountain."
+        "en": "Please wear comfortable hiking boots when you go hiking."
        },
        "lv": 1,
        "fq": 2
@@ -3320,11 +3321,11 @@
       },
       {
        "ko": "얼마",
-       "pos": "noun",
-       "en": "how much; some amount",
+       "pos": "pronoun",
+       "en": "how much",
        "ex": {
-        "ko": "이 신선하고 달콤한 사과는 가격이 얼마예요?",
-        "en": "How much is the price of this fresh and sweet apple?"
+        "ko": "이 사과는 얼마예요?",
+        "en": "How much is this apple?"
        },
        "lv": 1,
        "fq": 5
@@ -3386,13 +3387,13 @@
        "입다",
        "신다",
        "원",
-       "환전하다",
-       "신발"
+       "얼마",
+       "환전하다"
       ],
       "options": [
+       "how much",
        "to exchange currency",
        "shoes",
-       "pants",
        "to wear (clothes)",
        "to put on (shoes)",
        "won (Korean currency)"
@@ -3409,7 +3410,7 @@
       "items": [
        {
         "q": "학교에 갈 때 교과서와 필통을 ___에 넣어요.",
-        "en": "When going to school, I put textbooks and pencil cases in my bag.",
+        "en": "When I go to school, I put my textbooks and pencil case in my bag.",
         "a": "가방"
        },
        {
@@ -3424,7 +3425,7 @@
        },
        {
         "q": "하얀 ___를 깨끗이 빨았어요.",
-        "en": "I washed the white slippers cleanly.",
+        "en": "I washed my white indoor shoes clean.",
         "a": "실내화"
        }
       ],
@@ -3575,7 +3576,7 @@
       {
        "ko": "들다",
        "pos": "verb",
-       "en": "to lift; to hold; to enter",
+       "en": "to lift; to hold",
        "ex": {
         "ko": "친구를 위해 무거운 상자를 손으로 번쩍 들어요.",
         "en": "I lift the heavy box with my hands for my friend."
@@ -3597,7 +3598,7 @@
       {
        "ko": "쉬다",
        "pos": "verb",
-       "en": "rest; take a break",
+       "en": "to rest; to take a break",
        "ex": {
         "ko": "주말에는 집에서 음악을 들으며 푹 쉬어요.",
         "en": "I take a good rest at home listening to music on the weekend."
@@ -3632,8 +3633,8 @@
        "pos": "verb",
        "en": "to sleep",
        "ex": {
-        "ko": "피로를 풀기 위해 밤마다 따뜻한 이불 속에서 푹 자요.",
-        "en": "I sleep soundly under the warm blanket every night to relieve fatigue."
+        "ko": "저는 보통 밤 열한 시에 자요.",
+        "en": "I usually go to sleep at eleven at night."
        },
        "lv": 1,
        "fq": 5
@@ -3709,8 +3710,8 @@
        "pos": "noun",
        "en": "sleep",
        "ex": {
-        "ko": "피로를 풀기 위해 밤마다 따뜻한 방에서 깊은 잠을 자요.",
-        "en": "I sleep a deep sleep in a warm room every night to relieve fatigue."
+        "ko": "어젯밤에 잠을 잘 잤어요.",
+        "en": "I slept well last night."
        },
        "lv": 1,
        "fq": 5
@@ -3742,8 +3743,8 @@
        "pos": "verb",
        "en": "to have; to possess",
        "ex": {
-        "ko": "민수는 멋진 꿈을 가져요.",
-        "en": "Minsu has a wonderful dream."
+        "ko": "민수는 큰 꿈을 가지고 있어요.",
+        "en": "Minsu has a big dream."
        },
        "lv": 1,
        "fq": 5
@@ -3773,7 +3774,7 @@
       {
        "ko": "산책하다",
        "pos": "verb",
-       "en": "walk; stroll",
+       "en": "to take a walk; to stroll",
        "ex": {
         "ko": "귀여운 강아지 치즈와 함께 동네 공원을 산책해요.",
         "en": "I stroll in the neighborhood park together with the cute puppy Cheese."
@@ -3911,7 +3912,7 @@
       {
        "ko": "다녀오다",
        "pos": "verb",
-       "en": "go and come back",
+       "en": "to go and come back",
        "ex": {
         "ko": "오후에 책을 사러 서점에 다녀와요.",
         "en": "I go to the bookstore to buy a book in the afternoon and come back."
@@ -3957,8 +3958,8 @@
        "pos": "verb",
        "en": "to be decided; to be set",
        "ex": {
-        "ko": "다음 주 동아리 모임 날짜가 금요일 오후로 정해져요.",
-        "en": "The date for next week's club meeting is set for Friday afternoon."
+        "ko": "동아리 모임 날짜가 금요일로 정해졌어요.",
+        "en": "The date of the club meeting was set for Friday."
        },
        "lv": 1,
        "fq": 4
@@ -3966,10 +3967,10 @@
       {
        "ko": "또",
        "pos": "adverb",
-       "en": "also; again",
+       "en": "again; also",
        "ex": {
-        "ko": "점심을 먹고 시원한 주스를 또 마셔요.",
-        "en": "I have lunch and drink refreshing juice again."
+        "ko": "영화가 재미있어서 또 봤어요.",
+        "en": "The movie was fun, so I watched it again."
        },
        "lv": 1,
        "fq": 4
@@ -4046,7 +4047,7 @@
        "en": "to deliver",
        "ex": {
         "ko": "기사님이 피자를 집으로 배달해요.",
-        "en": "The driver delivers pizza to the house."
+        "en": "The delivery driver brings the pizza to our house."
        },
        "lv": 1,
        "fq": 3
@@ -4054,7 +4055,7 @@
       {
        "ko": "시작되다",
        "pos": "verb",
-       "en": "start",
+       "en": "to begin; to be started",
        "ex": {
         "ko": "종소리가 울리고 수업이 시작돼요.",
         "en": "The bell rings and the class begins."
@@ -4098,7 +4099,7 @@
       {
        "ko": "계속하다",
        "pos": "verb",
-       "en": "continue",
+       "en": "to continue",
        "ex": {
         "ko": "힘들어도 한국어 공부를 계속해요.",
         "en": "Even if it's hard, I continue studying Korean."
@@ -4109,7 +4110,7 @@
       {
        "ko": "담배",
        "pos": "noun",
-       "en": "tobacco",
+       "en": "cigarette; tobacco",
        "ex": {
         "ko": "건강을 위해 담배를 피우지 마세요.",
         "en": "Please do not smoke for your health."
@@ -4148,9 +4149,9 @@
        "to walk",
        "to return",
        "to be decided",
-       "also",
+       "again",
        "to check",
-       "go and come back"
+       "to go and come back"
       ],
       "answer": [
        "f",
@@ -4163,8 +4164,8 @@
      "cloze": {
       "items": [
        {
-        "q": "친구와 주말 ___을 지키기 위해 정시에 도착해요.",
-        "en": "To keep the weekend appointment with my friend, I arrive on time.",
+        "q": "친구와 한 ___을 꼭 지켜요.",
+        "en": "I always keep the promises I make to my friends.",
         "a": "약속"
        },
        {
@@ -4235,7 +4236,7 @@
      "items": [
       {
        "q": "다녀오다 →",
-       "a": "go and come back"
+       "a": "to go and come back"
       },
       {
        "q": "정해지다 →",
@@ -4280,7 +4281,7 @@
        "a": "식사"
       },
       {
-       "q": "tobacco →",
+       "q": "cigarette →",
        "a": "담배"
       }
      ]
@@ -4349,7 +4350,7 @@
       {
        "ko": "약속하다",
        "pos": "verb",
-       "en": "promise; pledge; make an appointment",
+       "en": "to promise; to make an appointment",
        "ex": {
         "ko": "주말에 만나기로 약속했어요.",
         "en": "We promised to meet on the weekend."
@@ -4360,7 +4361,7 @@
       {
        "ko": "주로",
        "pos": "adverb",
-       "en": "usually",
+       "en": "mainly; mostly; usually",
        "ex": {
         "ko": "주말에는 주로 집에서 편히 쉬어요.",
         "en": "On weekends, I mainly rest comfortably at home."
@@ -4395,8 +4396,8 @@
        "pos": "noun",
        "en": "use; usage",
        "ex": {
-        "ko": "전자레인지 사용법을 읽어요.",
-        "en": "I read how to use the microwave."
+        "ko": "이 앱은 사용 방법이 간단해요.",
+        "en": "This app is simple to use."
        },
        "lv": 1,
        "fq": 0
@@ -4406,8 +4407,8 @@
        "pos": "noun",
        "en": "life; living",
        "ex": {
-        "ko": "한국 생활에 이제 많이 익숙해요.",
-        "en": "I am very used to living in Korea now."
+        "ko": "이제 한국 생활에 많이 익숙해졌어요.",
+        "en": "I have gotten quite used to life in Korea now."
        },
        "lv": 1,
        "fq": 0
@@ -4415,7 +4416,7 @@
       {
        "ko": "샤워",
        "pos": "noun",
-       "en": "shower; shower bath",
+       "en": "shower",
        "ex": {
         "ko": "아침마다 따뜻한 물로 샤워해요.",
         "en": "I take a shower with warm water every morning."
@@ -4428,8 +4429,8 @@
        "pos": "noun",
        "en": "washing one's face",
        "ex": {
-        "ko": "아침에 일어나서 깨끗이 세수해요.",
-        "en": "I get up in the morning and wash my face cleanly."
+        "ko": "아침에 일어나서 세수해요.",
+        "en": "I get up in the morning and wash my face."
        },
        "lv": 1,
        "fq": 0
@@ -4437,7 +4438,7 @@
       {
        "ko": "주무시다",
        "pos": "verb",
-       "en": "sleep (honorific)",
+       "en": "to sleep (honorific)",
        "ex": {
         "ko": "할아버지, 안녕히 주무세요.",
         "en": "Good night, Grandfather."
@@ -4459,10 +4460,10 @@
       {
        "ko": "찾아보다",
        "pos": "verb",
-       "en": "look for; search; visit",
+       "en": "to look for; to look up",
        "ex": {
         "ko": "인터넷으로 맛집을 찾아보았어요.",
-        "en": "I looked up tasty restaurants on the internet."
+        "en": "I looked up good restaurants on the internet."
        },
        "lv": 1,
        "fq": 0
@@ -4472,8 +4473,8 @@
        "pos": "noun",
        "en": "invitation",
        "ex": {
-        "ko": "친구를 집에 초대해서 밥을 먹어요.",
-        "en": "I invite my friend to my house and eat together."
+        "ko": "친구의 초대를 받고 집에 놀러 갔어요.",
+        "en": "My friend invited me, so I went over to their house."
        },
        "lv": 1,
        "fq": 0
@@ -4483,8 +4484,8 @@
        "pos": "noun",
        "en": "need; necessity",
        "ex": {
-        "ko": "도움이 필요하면 언제든 말씀하세요.",
-        "en": "If you need help, please tell me anytime."
+        "ko": "지금은 새 옷을 살 필요가 없어요.",
+        "en": "There is no need to buy new clothes now."
        },
        "lv": 1,
        "fq": 0
@@ -4561,12 +4562,12 @@
        "한가하다"
       ],
       "options": [
-       "look for",
+       "to look for",
        "to be free",
        "use",
        "to become inconvenient",
-       "promise",
-       "sleep (honorific)"
+       "to promise",
+       "to sleep (honorific)"
       ],
       "answer": [
        "d",
@@ -4594,8 +4595,8 @@
         "a": "계속"
        },
        {
-        "q": "동네 ___에서 따뜻하게 씻어요.",
-        "en": "I wash warmly at the neighborhood bathhouse.",
+        "q": "동네 ___에서 따뜻한 물로 씻어요.",
+        "en": "I wash with warm water at the neighborhood bathhouse.",
         "a": "목욕탕"
        }
       ],
@@ -4659,11 +4660,11 @@
       },
       {
        "q": "샤워 →",
-       "a": "shower; shower bath"
+       "a": "shower"
       },
       {
        "q": "찾아보다 →",
-       "a": "look for; search; visit"
+       "a": "to look for; to look up"
       },
       {
        "q": "사다 →",
@@ -4680,7 +4681,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "promise →",
+       "q": "to promise →",
        "a": "약속하다"
       },
       {
@@ -4688,7 +4689,7 @@
        "a": "사용"
       },
       {
-       "q": "sleep (honorific) →",
+       "q": "to sleep (honorific) →",
        "a": "주무시다"
       },
       {
@@ -4778,8 +4779,8 @@
        "pos": "noun",
        "en": "thing; item; goods",
        "ex": {
-        "ko": "가방 안에 든 소중한 물건을 확인해요.",
-        "en": "I check the precious items in my bag."
+        "ko": "가방 안에 물건이 많아서 무거워요.",
+        "en": "My bag is heavy because there are many things in it."
        },
        "lv": 1,
        "fq": 5
@@ -4823,7 +4824,7 @@
        "en": "price",
        "ex": {
         "ko": "이 옷은 가격이 정말 싸요.",
-        "en": "The price of this clothing is really cheap."
+        "en": "This piece of clothing is really cheap."
        },
        "lv": 1,
        "fq": 4
@@ -4834,7 +4835,7 @@
        "en": "price; cost",
        "ex": {
         "ko": "이 사과는 크기에 비해 값이 싸요.",
-        "en": "This apple has a cheap price compared to its size."
+        "en": "These apples are cheap for their size."
        },
        "lv": 1,
        "fq": 4
@@ -4932,8 +4933,8 @@
        "pos": "noun",
        "en": "shopping",
        "ex": {
-        "ko": "백화점에 옷을 사러 쇼핑을 가요.",
-        "en": "I go shopping at the department store to buy clothes."
+        "ko": "주말에 백화점으로 쇼핑을 가요.",
+        "en": "I go shopping at the department store on the weekend."
        },
        "lv": 1,
        "fq": 0
@@ -5153,8 +5154,8 @@
        "pos": "bound noun",
        "en": "time; moment",
        "ex": {
-        "ko": "어린 시절 학교에 다닐 때가 떠올라요.",
-        "en": "The time when I attended school in my childhood comes to mind."
+        "ko": "어렸을 때 부산에 살았어요.",
+        "en": "I lived in Busan when I was young."
        },
        "lv": 1,
        "fq": 5
@@ -5183,7 +5184,7 @@
       },
       {
        "ko": "시",
-       "pos": "noun",
+       "pos": "bound noun",
        "en": "o'clock; hour",
        "ex": {
         "ko": "우리 모임은 내일 오후 두 시에 시작해요.",
@@ -5230,8 +5231,8 @@
        "pos": "noun",
        "en": "morning; breakfast",
        "ex": {
-        "ko": "매일 상쾌한 아침에 일어나서 물 한 잔을 마셔요.",
-        "en": "I wake up on a refreshing morning every day and drink a glass of water."
+        "ko": "저는 아침에 일어나서 물 한 잔을 마셔요.",
+        "en": "I drink a glass of water when I get up in the morning."
        },
        "lv": 1,
        "fq": 5
@@ -5241,8 +5242,8 @@
        "pos": "noun",
        "en": "after; later",
        "ex": {
-        "ko": "점심 식사 세 시간 후 도서관에서 친구를 다시 만나요.",
-        "en": "I meet my friend again at the library three hours after lunch."
+        "ko": "점심을 먹고 한 시간 후에 친구를 만나요.",
+        "en": "I meet my friend an hour after lunch."
        },
        "lv": 1,
        "fq": 5
@@ -5252,8 +5253,8 @@
        "pos": "noun",
        "en": "before; ago",
        "ex": {
-        "ko": "수업을 시작하기 전 책상 위를 깨끗이 정리해요.",
-        "en": "I tidy up the desk cleanly before starting class."
+        "ko": "수업을 시작하기 전에 책을 펴요.",
+        "en": "I open my book before class starts."
        },
        "lv": 1,
        "fq": 5
@@ -5264,7 +5265,7 @@
        "en": "next; following",
        "ex": {
         "ko": "수업이 끝난 다음 친구와 영화를 봐요.",
-        "en": "I watch a movie with a friend following the class."
+        "en": "After class ends, I watch a movie with my friend."
        },
        "lv": 1,
        "fq": 5
@@ -5340,8 +5341,8 @@
        "pos": "pronoun",
        "en": "when; what time",
        "ex": {
-        "ko": "우리 주말에 언제 만날지 약속 시간을 정해요.",
-        "en": "Let's decide what time we will meet this weekend."
+        "ko": "언제 시간이 있어요?",
+        "en": "When are you free?"
        },
        "lv": 1,
        "fq": 5
@@ -5351,8 +5352,8 @@
        "pos": "noun",
        "en": "a day",
        "ex": {
-        "ko": "오늘 하루도 도서관에서 즐겁게 보내요.",
-        "en": "I spend the day happily at the library today as well."
+        "ko": "오늘 하루도 즐겁게 보내세요.",
+        "en": "Have a great day today."
        },
        "lv": 1,
        "fq": 5
@@ -5362,8 +5363,8 @@
        "pos": "noun",
        "en": "week",
        "ex": {
-        "ko": "다음 주에 시작하는 한국어 특강을 신청해요.",
-        "en": "I sign up for the Korean special lecture starting next week."
+        "ko": "다음 주에 한국어 시험이 있어요.",
+        "en": "I have a Korean exam next week."
        },
        "lv": 1,
        "fq": 5
@@ -5378,19 +5379,19 @@
      },
      "match": {
       "words": [
+       "시",
        "일찍",
        "언제",
-       "시",
-       "어제",
+       "주말",
        "아침"
       ],
       "options": [
+       "early",
        "when",
-       "o'clock",
-       "yesterday",
+       "weekend",
        "morning",
        "after",
-       "early"
+       "o'clock"
       ],
       "answer": [
        "f",
@@ -5413,20 +5414,20 @@
         "a": "지금"
        },
        {
+        "q": "___ 재미있는 영화를 봤어요.",
+        "en": "I watched a fun movie yesterday.",
+        "a": "어제"
+       },
+       {
         "q": "집에서 회사까지 ___이 얼마나 걸려요?",
         "en": "How much time does it take from home to work?",
         "a": "시간"
-       },
-       {
-        "q": "이번 ___에는 집에서 푹 쉬고 싶어요.",
-        "en": "This weekend, I want to rest soundly at home.",
-        "a": "주말"
        }
       ],
       "bank": [
        "지금",
+       "어제",
        "시간",
-       "주말",
        "내일"
       ]
      }
@@ -5633,10 +5634,10 @@
       {
        "ko": "월",
        "pos": "noun",
-       "en": "month; being monthly",
+       "en": "month (in dates)",
        "ex": {
-        "ko": "새로운 학기는 매년 삼 월에 활기차게 시작해요.",
-        "en": "The new semester begins cheerfully every year in March."
+        "ko": "새 학기는 삼월에 시작해요.",
+        "en": "The new semester starts in March."
        },
        "lv": 1,
        "fq": 5
@@ -5668,8 +5669,8 @@
        "pos": "noun",
        "en": "Sunday",
        "ex": {
-        "ko": "한 주를 편안하게 쉬는 일요일에는 집에서 책을 읽어요.",
-        "en": "On Sunday, taking a comfortable rest for the week, I read books at home."
+        "ko": "일요일에는 집에서 책을 읽어요.",
+        "en": "On Sundays, I read books at home."
        },
        "lv": 1,
        "fq": 5
@@ -5757,7 +5758,7 @@
        "en": "last week",
        "ex": {
         "ko": "지난주에 도서관에서 빌린 책을 오늘 반납해요.",
-        "en": "I return the book borrowed from the library last week today."
+        "en": "Today I return the book I borrowed from the library last week."
        },
        "lv": 1,
        "fq": 4
@@ -5803,7 +5804,7 @@
       "options": [
        "right away",
        "night",
-       "during",
+       "month (in dates)",
        "to catch (cold)",
        "to be late",
        "late"
@@ -5825,7 +5826,7 @@
        },
        {
         "q": "식사하기 전에 손을 ___ 깨끗이 씻어요.",
-        "en": "Before having a meal, I wash my hands cleanly first.",
+        "en": "Before a meal, I wash my hands first.",
         "a": "먼저"
        },
        {
@@ -5916,7 +5917,7 @@
        "a": "토요일"
       },
       {
-       "q": "month; being monthly →",
+       "q": "month (in dates) →",
        "a": "월"
       },
       {
@@ -5924,7 +5925,7 @@
        "a": "저녁"
       },
       {
-       "q": "month; moon →",
+       "q": "month →",
        "a": "달"
       },
       {
@@ -6807,7 +6808,7 @@
       {
        "ko": "지나다",
        "pos": "verb",
-       "en": "pass; elapse",
+       "en": "to pass; to go by",
        "ex": {
         "ko": "시간이 참 빠르게 지나요.",
         "en": "Time passes really quickly."
@@ -6961,7 +6962,7 @@
       {
        "ko": "불다",
        "pos": "verb",
-       "en": "blow",
+       "en": "to blow",
        "ex": {
         "ko": "시원한 가을바람이 솔솔 불어요.",
         "en": "A cool autumn wind blows gently."
@@ -7044,7 +7045,7 @@
        "to be hot (weather)",
        "to become warm",
        "rain",
-       "pass",
+       "to pass",
        "to be warm",
        "to be cold (weather)"
       ],
@@ -7131,7 +7132,7 @@
      "items": [
       {
        "q": "지나다 →",
-       "a": "pass; elapse"
+       "a": "to pass; to go by"
       },
       {
        "q": "비 →",
@@ -7172,7 +7173,7 @@
        "a": "바람"
       },
       {
-       "q": "blow →",
+       "q": "to blow →",
        "a": "불다"
       },
       {
@@ -7267,7 +7268,7 @@
       {
        "ko": "싫어하다",
        "pos": "verb",
-       "en": "hate; dislike",
+       "en": "to dislike; to hate",
        "ex": {
         "ko": "저는 시끄러운 곳을 싫어해요.",
         "en": "I dislike noisy places."
@@ -7300,7 +7301,7 @@
       {
        "ko": "용서하다",
        "pos": "verb",
-       "en": "pardon; forgive",
+       "en": "to forgive; to pardon",
        "ex": {
         "ko": "사과를 듣고 친구를 너그럽게 용서해요.",
         "en": "Hearing the apology, I generously forgive my friend."
@@ -7333,7 +7334,7 @@
       {
        "ko": "싶다",
        "pos": "adjective",
-       "en": "want to (after -고)",
+       "en": "to want to (after -고)",
        "ex": {
         "ko": "이번 주말에는 따뜻한 온천으로 여행을 가고 싶어요.",
         "en": "I want to go on a trip to a warm hot spring this weekend."
@@ -7432,7 +7433,7 @@
       {
        "ko": "걱정하다",
        "pos": "verb",
-       "en": "worry; be worried; be concerned",
+       "en": "to worry; to be worried",
        "ex": {
         "ko": "너무 걱정하지 말고 편하게 쉬어요.",
         "en": "Do not worry too much and rest comfortably."
@@ -7461,7 +7462,7 @@
        "to be clear",
        "surely",
        "to be important",
-       "hate",
+       "to dislike",
        "to give up"
       ],
       "answer": [
@@ -7545,7 +7546,7 @@
       },
       {
        "q": "싫어하다 →",
-       "a": "hate; dislike"
+       "a": "to dislike; to hate"
       },
       {
        "q": "결심하다 →",
@@ -7578,7 +7579,7 @@
        "a": "나쁘다"
       },
       {
-       "q": "want to (after -고) →",
+       "q": "to want to (after -고) →",
        "a": "싶다"
       },
       {
@@ -7644,7 +7645,7 @@
       {
        "ko": "행복하다",
        "pos": "adjective",
-       "en": "happy; content; joyful",
+       "en": "to be happy",
        "ex": {
         "ko": "가족과 함께 있어서 행복해요.",
         "en": "I am happy to be with my family."
@@ -7699,7 +7700,7 @@
       {
        "ko": "기쁘다",
        "pos": "adjective",
-       "en": "happy; glad",
+       "en": "to be glad; to be happy",
        "ex": {
         "ko": "친구의 편지를 받아 마음이 기뻐요.",
         "en": "I am glad in my heart receiving my friend's letter."
@@ -7743,7 +7744,7 @@
       {
        "ko": "걱정되다",
        "pos": "verb",
-       "en": "be worried; be concerned",
+       "en": "to be worried; to be concerned",
        "ex": {
         "ko": "내일 시험 생각에 무척 걱정돼요.",
         "en": "I am very worried thinking about tomorrow's exam."
@@ -7754,7 +7755,7 @@
       {
        "ko": "미워하다",
        "pos": "verb",
-       "en": "hate; dislike",
+       "en": "to hate; to dislike",
        "ex": {
         "ko": "서로 미워하지 말고 사이좋게 지내요.",
         "en": "Don't hate each other and get along well."
@@ -7798,7 +7799,7 @@
       {
        "ko": "재미없다",
        "pos": "adjective",
-       "en": "not interesting; boring",
+       "en": "to be boring; to not be interesting",
        "ex": {
         "ko": "그 영화는 너무 재미없었어요.",
         "en": "That movie was so boring."
@@ -7861,17 +7862,17 @@
      "match": {
       "words": [
        "슬프다",
+       "행복하다",
        "불편하다",
        "싶어지다",
-       "울다",
-       "후회하다"
+       "울다"
       ],
       "options": [
+       "to be happy",
        "to be uncomfortable",
        "to want to",
        "to cry",
        "to regret",
-       "to worry",
        "to be sad"
       ],
       "answer": [
@@ -7990,11 +7991,11 @@
        "a": "불편하다"
       },
       {
-       "q": "happy; glad →",
+       "q": "to be glad →",
        "a": "기쁘다"
       },
       {
-       "q": "be worried →",
+       "q": "to be worried →",
        "a": "걱정되다"
       },
       {
@@ -8049,7 +8050,7 @@
       {
        "ko": "밥하다",
        "pos": "verb",
-       "en": "cook rice",
+       "en": "to cook rice; to make a meal",
        "ex": {
         "ko": "저녁에 먹을 밥을 해요.",
         "en": "I cook rice to eat for dinner."
@@ -8286,7 +8287,7 @@
        "bread",
        "ramen",
        "bulgogi",
-       "cook rice",
+       "to cook rice",
        "to eat",
        "meal"
       ],
@@ -8373,7 +8374,7 @@
      "items": [
       {
        "q": "밥하다 →",
-       "a": "cook rice"
+       "a": "to cook rice; to make a meal"
       },
       {
        "q": "김치 →",
@@ -8509,7 +8510,7 @@
       {
        "ko": "잡수시다",
        "pos": "verb",
-       "en": "eat (honorific)",
+       "en": "to eat (honorific)",
        "ex": {
         "ko": "할머니, 진지 잡수세요.",
         "en": "Grandmother, please have your meal."
@@ -8641,7 +8642,7 @@
       {
        "ko": "한잔하다",
        "pos": "verb",
-       "en": "have a drink; drink lightly",
+       "en": "to have a drink",
        "ex": {
         "ko": "퇴근하고 친구와 한잔했어요.",
         "en": "I had a drink with my friend after work."
@@ -8700,9 +8701,9 @@
       ],
       "options": [
        "grape",
-       "eat (honorific)",
+       "to eat (honorific)",
        "to drink",
-       "have a drink",
+       "to have a drink",
        "japchae",
        "chocolate"
       ],
@@ -8793,7 +8794,7 @@
       },
       {
        "q": "잡수시다 →",
-       "a": "eat (honorific)"
+       "a": "to eat (honorific)"
       },
       {
        "q": "마시다 →",
@@ -8805,7 +8806,7 @@
       },
       {
        "q": "한잔하다 →",
-       "a": "have a drink; drink lightly"
+       "a": "to have a drink"
       }
      ]
     },
@@ -8980,7 +8981,7 @@
       {
        "ko": "포장하다",
        "pos": "verb",
-       "en": "wrap; gift-wrap; pack",
+       "en": "to wrap; to pack",
        "ex": {
         "ko": "생일 선물을 예쁜 종이로 포장해요.",
         "en": "I wrap the birthday present in pretty paper."
@@ -9068,7 +9069,7 @@
       {
        "ko": "맛보다",
        "pos": "verb",
-       "en": "taste",
+       "en": "to taste",
        "ex": {
         "ko": "시장에서 떡볶이를 맛보았어요.",
         "en": "I tasted tteokbokki at the market."
@@ -9079,7 +9080,7 @@
       {
        "ko": "맛없다",
        "pos": "adjective",
-       "en": "tasteless; not delicious",
+       "en": "to taste bad; to not be delicious",
        "ex": {
         "ko": "음식이 식어서 맛없어요.",
         "en": "The food got cold so it is not tasty."
@@ -9090,7 +9091,7 @@
       {
        "ko": "시다",
        "pos": "adjective",
-       "en": "sour",
+       "en": "to be sour",
        "ex": {
         "ko": "레몬은 맛이 아주 시고 상큼해요.",
         "en": "Lemons taste very sour and refreshing."
@@ -9115,7 +9116,7 @@
        "맛있다"
       ],
       "options": [
-       "wrap",
+       "to wrap",
        "to order (food)",
        "serving",
        "to be delicious",
@@ -9250,7 +9251,7 @@
        "a": "맛있다"
       },
       {
-       "q": "tasteless →",
+       "q": "to taste bad →",
        "a": "맛없다"
       }
      ]
@@ -9297,7 +9298,7 @@
       {
        "ko": "싱겁다",
        "pos": "adjective",
-       "en": "bland; not salty enough",
+       "en": "to be bland; to not be salty enough",
        "ex": {
         "ko": "국이 싱거우니 소금을 더 넣어요.",
         "en": "The soup is bland, so add more salt."
@@ -9451,7 +9452,7 @@
       {
        "ko": "알다",
        "pos": "verb",
-       "en": "know; understand",
+       "en": "to know; to understand",
        "ex": {
         "ko": "저는 도서관으로 가는 빠른 길을 잘 알아요.",
         "en": "I know the fast way to the library well."
@@ -9534,7 +9535,7 @@
        "to go",
        "to come",
        "to see",
-       "bland",
+       "to be bland",
        "to be salty",
        "to do"
       ],
@@ -9615,7 +9616,7 @@
      "items": [
       {
        "q": "싱겁다 →",
-       "a": "bland; not salty enough"
+       "a": "to be bland; to not be salty enough"
       },
       {
        "q": "있다 →",
@@ -9656,7 +9657,7 @@
        "a": "못"
       },
       {
-       "q": "know →",
+       "q": "to know →",
        "a": "알다"
       },
       {
@@ -10189,7 +10190,7 @@
       {
        "ko": "어떻다",
        "pos": "adjective",
-       "en": "how; what ... is like",
+       "en": "to be how; to be what (it is like)",
        "ex": {
         "ko": "오늘 점심으로 따뜻한 국수를 먹는 것은 어때요?",
         "en": "How about having warm noodles for lunch today?"
@@ -10233,7 +10234,7 @@
       {
        "ko": "청소하다",
        "pos": "verb",
-       "en": "clean",
+       "en": "to clean",
        "ex": {
         "ko": "창문을 열고 거실을 깨끗이 청소해요.",
         "en": "I open the windows and clean the living room thoroughly."
@@ -10299,7 +10300,7 @@
       {
        "ko": "목욕시키다",
        "pos": "verb",
-       "en": "give a bath",
+       "en": "to give a bath",
        "ex": {
         "ko": "주말에 귀여운 강아지를 목욕시켜요.",
         "en": "I bathe the cute puppy on the weekend."
@@ -10360,7 +10361,7 @@
        "where",
        "who",
        "which",
-       "how",
+       "to be how",
        "what (formal)",
        "what (casual)"
       ],
@@ -10457,7 +10458,7 @@
       },
       {
        "q": "목욕시키다 →",
-       "a": "give a bath"
+       "a": "to give a bath"
       }
      ]
     },
@@ -10474,11 +10475,11 @@
        "a": "누구"
       },
       {
-       "q": "how →",
+       "q": "to be how →",
        "a": "어떻다"
       },
       {
-       "q": "clean →",
+       "q": "to clean →",
        "a": "청소하다"
       },
       {
@@ -10733,8 +10734,8 @@
        "pos": "noun",
        "en": "room",
        "ex": {
-        "ko": "환기를 시키려고 제 방 창문을 활짝 열어요.",
-        "en": "I open my room window wide to ventilate."
+        "ko": "더워서 방 창문을 열어요.",
+        "en": "It's hot, so I open the window in my room."
        },
        "lv": 1,
        "fq": 5
@@ -11048,7 +11049,7 @@
       {
        "ko": "노래하다",
        "pos": "verb",
-       "en": "sing",
+       "en": "to sing",
        "ex": {
         "ko": "가수가 무대에서 노래해요.",
         "en": "The singer sings on the stage."
@@ -11059,7 +11060,7 @@
       {
        "ko": "추다",
        "pos": "verb",
-       "en": "dance",
+       "en": "to dance (춤을 추다)",
        "ex": {
         "ko": "음악에 맞춰 신나게 춤을 춰요.",
         "en": "I dance excitedly to the music."
@@ -11179,16 +11180,16 @@
        "열다",
        "닫다",
        "노래하다",
-       "그리다",
-       "춤추다"
+       "추다",
+       "그리다"
       ],
       "options": [
        "door",
        "to open",
        "to close",
-       "sing",
-       "to draw",
-       "to dance"
+       "to sing",
+       "to dance (춤을 추다)",
+       "to draw"
       ],
       "answer": [
        "b",
@@ -11217,7 +11218,7 @@
        },
        {
         "q": "___ 싱크대를 깨끗하게 청소해요.",
-        "en": "I clean the kitchen sink cleanly.",
+        "en": "I clean the kitchen sink.",
         "a": "부엌"
        }
       ],
@@ -11310,7 +11311,7 @@
        "a": "부엌"
       },
       {
-       "q": "dance →",
+       "q": "to dance (춤을 추다) →",
        "a": "추다"
       },
       {
@@ -11541,7 +11542,7 @@
       {
        "ko": "운동하다",
        "pos": "verb",
-       "en": "exercise; take exercise",
+       "en": "to exercise; to work out",
        "ex": {
         "ko": "건강한 몸을 만들기 위해 매일 아침 공원에서 운동해요.",
         "en": "I exercise in the park every morning to build a healthy body."
@@ -11574,7 +11575,7 @@
       {
        "ko": "놀다",
        "pos": "verb",
-       "en": "play; have fun",
+       "en": "to play; to have fun; to hang out",
        "ex": {
         "ko": "주말에 공원에서 친구들과 재미있게 놀아요.",
         "en": "I have fun playing with friends in the park on the weekend."
@@ -11594,16 +11595,16 @@
       "words": [
        "찍다",
        "부르다",
-       "노래",
-       "게임",
-       "드라마"
+       "운동하다",
+       "놀다",
+       "노래"
       ],
       "options": [
        "to call",
+       "to exercise",
+       "to play",
        "song",
        "game",
-       "drama",
-       "karaoke room",
        "to take (photo)"
       ],
       "answer": [
@@ -11697,7 +11698,7 @@
       },
       {
        "q": "운동하다 →",
-       "a": "exercise; take exercise"
+       "a": "to exercise; to work out"
       }
      ]
     },
@@ -11795,7 +11796,7 @@
       {
        "ko": "수영하다",
        "pos": "verb",
-       "en": "swim",
+       "en": "to swim",
        "ex": {
         "ko": "여름에 수영장에서 수영해요.",
         "en": "I swim at the pool in summer."
@@ -12010,7 +12011,7 @@
        "walking",
        "kick",
        "jegichagi",
-       "swim",
+       "to swim",
        "to play (a racket or ball sport, an instrument)",
        "slide"
       ],
@@ -12118,7 +12119,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "swim →",
+       "q": "to swim →",
        "a": "수영하다"
       },
       {
@@ -12280,7 +12281,7 @@
       {
        "ko": "피우다",
        "pos": "verb",
-       "en": "make bloom; open up",
+       "en": "to smoke; to make bloom",
        "ex": {
         "ko": "정원에 예쁜 꽃을 피웠어요.",
         "en": "We made pretty flowers bloom in the garden."
@@ -12418,7 +12419,7 @@
        "mountain",
        "counter for animals",
        "to be beautiful",
-       "make bloom",
+       "to smoke",
        "to meet",
        "together"
       ],
@@ -13035,7 +13036,7 @@
       {
        "ko": "도와주다",
        "pos": "verb",
-       "en": "help; assist",
+       "en": "to help; to assist",
        "ex": {
         "ko": "민수가 무거운 짐을 드는 친구를 도와줘요.",
         "en": "Minsu helps his friend carrying heavy luggage."
@@ -13123,7 +13124,7 @@
       {
        "ko": "사귀다",
        "pos": "verb",
-       "en": "make friends; date",
+       "en": "to make friends; to date",
        "ex": {
         "ko": "학교에서 좋은 친구를 많이 사귀었어요.",
         "en": "I made many good friends at school."
@@ -13250,8 +13251,8 @@
        "younger brother",
        "husband",
        "older sister (for males)",
-       "help",
-       "make friends",
+       "to help",
+       "to make friends",
        "older brother"
       ],
       "answer": [
@@ -13366,7 +13367,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "help →",
+       "q": "to help →",
        "a": "도와주다"
       },
       {
@@ -13374,7 +13375,7 @@
        "a": "남동생"
       },
       {
-       "q": "make friends →",
+       "q": "to make friends →",
        "a": "사귀다"
       },
       {
@@ -13506,7 +13507,7 @@
       {
        "ko": "멋있다",
        "pos": "adjective",
-       "en": "cool; stylish; impressive",
+       "en": "to be cool; to be stylish",
        "ex": {
         "ko": "정장을 입은 모습이 참 멋있어요.",
         "en": "You look really cool wearing a suit."
@@ -13605,7 +13606,7 @@
       {
        "ko": "지각하다",
        "pos": "verb",
-       "en": "be late",
+       "en": "to be late (for school or work)",
        "ex": {
         "ko": "늦잠을 자서 학교 수업에 지각했어요.",
         "en": "I overslept and was late for school class."
@@ -13666,8 +13667,8 @@
        "office worker",
        "years old",
        "to be pretty",
-       "cool",
-       "be late",
+       "to be cool",
+       "to be late (for school or work)",
        "to read"
       ],
       "answer": [
@@ -13769,7 +13770,7 @@
       },
       {
        "q": "지각하다 →",
-       "a": "be late"
+       "a": "to be late (for school or work)"
       }
      ]
     },
@@ -13856,7 +13857,7 @@
       {
        "ko": "공부하다",
        "pos": "verb",
-       "en": "study",
+       "en": "to study",
        "ex": {
         "ko": "도서관에서 친구와 함께 한국어를 공부해요.",
         "en": "I study Korean together with my friend in the library."
@@ -13988,7 +13989,7 @@
       {
        "ko": "연습하다",
        "pos": "verb",
-       "en": "practice; rehearse",
+       "en": "to practice; to rehearse",
        "ex": {
         "ko": "친구와 한국어 말하기를 연습해요.",
         "en": "I practice Korean speaking with my friend."
@@ -14043,7 +14044,7 @@
       {
        "ko": "완성하다",
        "pos": "verb",
-       "en": "complete",
+       "en": "to complete",
        "ex": {
         "ko": "열심히 노력해서 그림을 완성했어요.",
         "en": "I worked hard and completed the drawing."
@@ -14073,16 +14074,16 @@
      "match": {
       "words": [
        "쓰다",
+       "공부하다",
        "배우다",
        "어렵다",
-       "가르치다",
-       "완성하다"
+       "가르치다"
       ],
       "options": [
+       "to study",
        "to learn",
        "to be difficult",
        "to teach",
-       "complete",
        "volume",
        "to write"
       ],
@@ -14214,7 +14215,7 @@
        "a": "숙제"
       },
       {
-       "q": "complete →",
+       "q": "to complete →",
        "a": "완성하다"
       }
      ]
@@ -14261,7 +14262,7 @@
       {
        "ko": "집중하다",
        "pos": "verb",
-       "en": "concentrate",
+       "en": "to concentrate",
        "ex": {
         "ko": "조용한 도서관에서 공부에 집중해요.",
         "en": "I focus on studying in the quiet library."
@@ -14316,7 +14317,7 @@
       {
        "ko": "반복하다",
        "pos": "verb",
-       "en": "repeat",
+       "en": "to repeat",
        "ex": {
         "ko": "단어를 여러 번 반복해서 외워요.",
         "en": "I memorize words by repeating them many times."
@@ -14327,7 +14328,7 @@
       {
        "ko": "합격하다",
        "pos": "verb",
-       "en": "pass; get through",
+       "en": "to pass (an exam)",
        "ex": {
         "ko": "열심히 공부해서 시험에 합격했어요.",
         "en": "I studied hard and passed the exam."
@@ -14498,9 +14499,9 @@
        "to be easy",
        "example",
        "dictionary",
-       "concentrate",
-       "repeat",
-       "pass"
+       "to concentrate",
+       "to repeat",
+       "to pass (an exam)"
       ],
       "answer": [
        "d",
@@ -14585,7 +14586,7 @@
      "items": [
       {
        "q": "집중하다 →",
-       "a": "concentrate"
+       "a": "to concentrate"
       },
       {
        "q": "필기도구 →",
@@ -14618,7 +14619,7 @@
        "a": "외국어"
       },
       {
-       "q": "pass →",
+       "q": "to pass (an exam) →",
        "a": "합격하다"
       },
       {
@@ -15093,7 +15094,7 @@
       {
        "ko": "봉사하다",
        "pos": "verb",
-       "en": "serve; volunteer",
+       "en": "to volunteer; to serve",
        "ex": {
         "ko": "주말마다 복지관에서 이웃을 위해 봉사해요.",
         "en": "I volunteer for neighbors at the community center every weekend."
@@ -15104,7 +15105,7 @@
       {
        "ko": "참석하다",
        "pos": "verb",
-       "en": "attend",
+       "en": "to attend",
        "ex": {
         "ko": "친구의 결혼식에 기쁘게 참석해요.",
         "en": "I gladly attend my friend's wedding ceremony."
@@ -15192,7 +15193,7 @@
       {
        "ko": "죄송하다",
        "pos": "adjective",
-       "en": "sorry",
+       "en": "to be sorry (polite)",
        "ex": {
         "ko": "약속 시간에 조금 늦어서 선생님께 정말 죄송해요.",
         "en": "I am truly sorry to my teacher for being a little late for the appointment."
@@ -15327,12 +15328,12 @@
        "고맙다"
       ],
       "options": [
-       "attend",
+       "to attend",
        "hello",
        "no",
        "to be thankful",
        "to greet",
-       "serve"
+       "to volunteer"
       ],
       "answer": [
        "f",
@@ -15417,7 +15418,7 @@
      "items": [
       {
        "q": "봉사하다 →",
-       "a": "serve; volunteer"
+       "a": "to volunteer; to serve"
       },
       {
        "q": "인사 →",
@@ -15509,7 +15510,7 @@
       {
        "ko": "그렇다",
        "pos": "adjective",
-       "en": "so; as such; like that",
+       "en": "to be so; to be like that",
        "ex": {
         "ko": "그 일의 사정은 원래 그렇다고 해요.",
         "en": "They say the circumstance of the matter is originally like that."
@@ -15531,7 +15532,7 @@
       {
        "ko": "이야기하다",
        "pos": "verb",
-       "en": "tell; say; speak",
+       "en": "to talk; to tell",
        "ex": {
         "ko": "카페에서 친구와 이야기해요.",
         "en": "I talk with a friend at the cafe."
@@ -15586,7 +15587,7 @@
       {
        "ko": "설명하다",
        "pos": "verb",
-       "en": "explain; account for",
+       "en": "to explain",
        "ex": {
         "ko": "단어의 뜻을 쉽게 설명해요.",
         "en": "I explain the meaning of the word easily."
@@ -15674,7 +15675,7 @@
       {
        "ko": "표현하다",
        "pos": "verb",
-       "en": "express; represent; manifest",
+       "en": "to express",
        "ex": {
         "ko": "고마운 마음을 말로 표현해요.",
         "en": "I express my grateful feelings in words."
@@ -15696,7 +15697,7 @@
       {
        "ko": "답하다",
        "pos": "verb",
-       "en": "answer; reply",
+       "en": "to answer; to reply",
        "ex": {
         "ko": "선생님의 질문에 차분하게 답했어요.",
         "en": "I answered the teacher's question calmly."
@@ -15745,10 +15746,10 @@
       "options": [
        "to inform",
        "to think",
-       "explain",
-       "so",
+       "to explain",
+       "to be so",
        "to not know",
-       "tell"
+       "to talk"
       ],
       "answer": [
        "d",
@@ -15833,7 +15834,7 @@
      "items": [
       {
        "q": "그렇다 →",
-       "a": "so; as such; like that"
+       "a": "to be so; to be like that"
       },
       {
        "q": "이야기 →",
@@ -15862,7 +15863,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "tell →",
+       "q": "to talk →",
        "a": "이야기하다"
       },
       {
@@ -15936,7 +15937,7 @@
       {
        "ko": "뜻하다",
        "pos": "verb",
-       "en": "mean; intend",
+       "en": "to mean",
        "ex": {
         "ko": "이 표시는 무엇을 뜻해요?",
         "en": "What does this sign mean?"
@@ -16024,7 +16025,7 @@
       {
        "ko": "전화하다",
        "pos": "verb",
-       "en": "call; phone",
+       "en": "to call; to phone",
        "ex": {
         "ko": "약속 장소에 도착해서 친구에게 바로 전화해요.",
         "en": "I arrive at the meeting spot and call my friend right away."
@@ -16068,7 +16069,7 @@
       {
        "ko": "통화하다",
        "pos": "verb",
-       "en": "talk over the telephone",
+       "en": "to talk on the phone",
        "ex": {
         "ko": "고향에 계신 부모님과 통화해요.",
         "en": "I talk on the phone with my parents in my hometown."
@@ -16159,9 +16160,9 @@
        "아니다"
       ],
       "options": [
-       "to call",
+       "to send",
        "to inform",
-       "mean",
+       "to mean",
        "okay",
        "well",
        "to not be"
@@ -16344,7 +16345,7 @@
       {
        "ko": "부탁하다",
        "pos": "verb",
-       "en": "request",
+       "en": "to ask (a favor); to request",
        "ex": {
         "ko": "친구에게 숙제 도움을 부탁해요.",
         "en": "I ask my friend for help with homework."
@@ -16560,19 +16561,19 @@
      },
      "match": {
       "words": [
+       "부탁하다",
        "돕다",
        "에서",
        "카메라",
-       "컴퓨터",
-       "앱"
+       "컴퓨터"
       ],
       "options": [
+       "to help",
        "at",
        "camera",
        "computer",
        "app",
-       "airport",
-       "to help"
+       "to ask (a favor)"
       ],
       "answer": [
        "f",
@@ -16859,7 +16860,7 @@
       {
        "ko": "올라가다",
        "pos": "verb",
-       "en": "go up; rise; ascend",
+       "en": "to go up; to rise",
        "ex": {
         "ko": "엘리베이터를 타고 위로 올라가요.",
         "en": "I take the elevator and go upstairs."
@@ -16936,7 +16937,7 @@
       {
        "ko": "출발하다",
        "pos": "verb",
-       "en": "depart; leave",
+       "en": "to depart; to leave",
        "ex": {
         "ko": "친구들과 약속한 시간에 맞춰 정류장에서 출발해요.",
         "en": "I depart from the bus stop on time as promised with my friends."
@@ -17110,7 +17111,7 @@
        "a": "돌아가다"
       },
       {
-       "q": "go up →",
+       "q": "to go up →",
        "a": "올라가다"
       },
       {
@@ -17198,7 +17199,7 @@
       {
        "ko": "구경하다",
        "pos": "verb",
-       "en": "watch",
+       "en": "to look around; to watch",
        "ex": {
         "ko": "시장에 가서 재미있게 구경했어요.",
         "en": "I went to the market and had fun looking around."
@@ -17209,7 +17210,7 @@
       {
        "ko": "예매하다",
        "pos": "verb",
-       "en": "purchase in advance",
+       "en": "to buy (a ticket) in advance",
        "ex": {
         "ko": "주말 기차표를 인터넷으로 예매했어요.",
         "en": "I booked weekend train tickets online."
@@ -17401,8 +17402,8 @@
       "options": [
        "arrival",
        "to book",
-       "watch",
-       "purchase in advance",
+       "to look around",
+       "to buy (a ticket) in advance",
        "to ride",
        "to fall"
       ],
@@ -17493,7 +17494,7 @@
       },
       {
        "q": "예매하다 →",
-       "a": "purchase in advance"
+       "a": "to buy (a ticket) in advance"
       },
       {
        "q": "여행사 →",
@@ -17606,7 +17607,7 @@
        "en": "car; automobile",
        "ex": {
         "ko": "새 자동차를 깨끗하게 세차해요.",
-        "en": "I wash the new car cleanly."
+        "en": "I wash my new car."
        },
        "lv": 1,
        "fq": 0
@@ -17680,7 +17681,7 @@
       {
        "ko": "완료되다",
        "pos": "verb",
-       "en": "be completed",
+       "en": "to be completed",
        "ex": {
         "ko": "모든 서류 준비가 완료되었어요.",
         "en": "All document preparations have been completed."
@@ -17815,7 +17816,7 @@
        "운전"
       ],
       "options": [
-       "be completed",
+       "to be completed",
        "to work",
        "to leave work",
        "driving",
@@ -18077,7 +18078,7 @@
        "en": "far; much more",
        "ex": {
         "ko": "안경을 깨끗이 닦고 나니 책의 글씨가 훨씬 잘 보여요.",
-        "en": "After wiping my glasses cleanly, the letters in the book are visible far better."
+        "en": "After I wiped my glasses clean, I could see the letters in the book much better."
        },
        "lv": 2,
        "fq": 4
@@ -18857,7 +18858,7 @@
       {
        "ko": "끼다",
        "pos": "verb",
-       "en": "hang; cloud over",
+       "en": "to put on (gloves, a ring); to cloud over",
        "ex": {
         "ko": "이른 아침이라 호수에 짙은 안개가 껴요.",
         "en": "Thick fog hangs over the lake because it is early morning."
@@ -19052,7 +19053,7 @@
        "to get wet",
        "to wish",
        "sun",
-       "hang"
+       "to put on (gloves, a ring)"
       ],
       "answer": [
        "f",
@@ -19141,7 +19142,7 @@
       },
       {
        "q": "끼다 →",
-       "a": "hang; cloud over"
+       "a": "to put on (gloves, a ring); to cloud over"
       },
       {
        "q": "젖다 →",
@@ -19497,7 +19498,7 @@
        },
        {
         "q": "깨끗하게 닦은 창문 ___가 거울처럼 반짝여요.",
-        "en": "The cleanly wiped window glass sparkles like a mirror.",
+        "en": "The clean window glass shines like a mirror.",
         "a": "유리"
        }
       ],
@@ -19689,7 +19690,7 @@
       {
        "ko": "모시다",
        "pos": "verb",
-       "en": "serve; attend; wait on",
+       "en": "to serve; to take (someone) with respect",
        "ex": {
         "ko": "부모님을 모시고 병원에 가요.",
         "en": "I take my parents to the hospital."
@@ -19700,7 +19701,7 @@
       {
        "ko": "어리다",
        "pos": "adjective",
-       "en": "be young",
+       "en": "to be young",
        "ex": {
         "ko": "강아지 치즈는 아직 나이가 어려서 잠을 많이 자요.",
         "en": "The puppy Cheese is still young, so he sleeps a lot."
@@ -19799,7 +19800,7 @@
       {
        "ko": "물어보다",
        "pos": "verb",
-       "en": "ask; inquire; interrogate",
+       "en": "to ask; to inquire",
        "ex": {
         "ko": "선생님께 모르는 문제를 조심스럽게 물어봐요.",
         "en": "I carefully ask the teacher about a problem I do not understand."
@@ -19880,10 +19881,10 @@
       ],
       "options": [
        "others",
-       "serve",
-       "be young",
+       "to serve",
+       "to be young",
        "to be cute",
-       "ask",
+       "to ask",
        "to be complicated"
       ],
       "answer": [
@@ -19973,7 +19974,7 @@
       },
       {
        "q": "모시다 →",
-       "a": "serve; attend; wait on"
+       "a": "to serve; to take (someone) with respect"
       },
       {
        "q": "귀엽다 →",
@@ -20010,7 +20011,7 @@
        "a": "한글"
       },
       {
-       "q": "ask →",
+       "q": "to ask →",
        "a": "물어보다"
       },
       {
@@ -20042,8 +20043,8 @@
   "tb-01": {
    "id": "tb-01",
    "title": {
-    "en": "Words 1 · Level 2",
-    "ko": "낱말 1 · 2급"
+    "en": "Words 49 · Level 2",
+    "ko": "낱말 49 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -20149,7 +20150,7 @@
       {
        "ko": "복용하다",
        "pos": "verb",
-       "en": "take; take a dose",
+       "en": "to take (medicine)",
        "ex": {
         "ko": "식사 후에 감기약을 복용하세요.",
         "en": "Please take your cold medicine after meals."
@@ -20295,7 +20296,7 @@
        "주사"
       ],
       "options": [
-       "take",
+       "to take (medicine)",
        "to be heard",
        "cold medicine",
        "injection",
@@ -20385,7 +20386,7 @@
       },
       {
        "q": "복용하다 →",
-       "a": "take; take a dose"
+       "a": "to take (medicine)"
       },
       {
        "q": "소화제 →",
@@ -20450,8 +20451,8 @@
   "tb-02": {
    "id": "tb-02",
    "title": {
-    "en": "Words 2 · Level 2",
-    "ko": "낱말 2 · 2급"
+    "en": "Words 50 · Level 2",
+    "ko": "낱말 50 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -20491,7 +20492,7 @@
       {
        "ko": "가리키다",
        "pos": "verb",
-       "en": "point; gesture; indicate",
+       "en": "to point at; to indicate",
        "ex": {
         "ko": "손가락으로 저 건물을 가리켜요.",
         "en": "I point at that building with my finger."
@@ -20678,7 +20679,7 @@
       {
        "ko": "낫다",
        "pos": "verb",
-       "en": "recover; get well",
+       "en": "to get well; to recover",
        "ex": {
         "ko": "푹 쉬니까 감기가 빨리 나아요.",
         "en": "Resting well makes the cold get better quickly."
@@ -20706,8 +20707,8 @@
        "knee",
        "toe",
        "sole of foot",
-       "point",
-       "recover",
+       "to point at",
+       "to get well",
        "hair (head)"
       ],
       "answer": [
@@ -20822,7 +20823,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "point →",
+       "q": "to point at →",
        "a": "가리키다"
       },
       {
@@ -20866,8 +20867,8 @@
   "tb-03": {
    "id": "tb-03",
    "title": {
-    "en": "Words 3 · Level 2",
-    "ko": "낱말 3 · 2급"
+    "en": "Words 51 · Level 2",
+    "ko": "낱말 51 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -20907,7 +20908,7 @@
       {
        "ko": "다치다",
        "pos": "verb",
-       "en": "be injured",
+       "en": "to get hurt; to be injured",
        "ex": {
         "ko": "축구를 하다가 다리를 다쳤어요.",
         "en": "I injured my leg while playing soccer."
@@ -21120,7 +21121,7 @@
       ],
       "options": [
        "sweat",
-       "be injured",
+       "to get hurt",
        "to apply",
        "to be sick",
        "as it is",
@@ -21230,7 +21231,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "be injured →",
+       "q": "to get hurt →",
        "a": "다치다"
       },
       {
@@ -21274,8 +21275,8 @@
   "tb-04": {
    "id": "tb-04",
    "title": {
-    "en": "Words 4 · Level 2",
-    "ko": "낱말 4 · 2급"
+    "en": "Words 52 · Level 2",
+    "ko": "낱말 52 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -21304,7 +21305,7 @@
       {
        "ko": "움직이다",
        "pos": "verb",
-       "en": "move; budge; be in motion",
+       "en": "to move",
        "ex": {
         "ko": "몸을 천천히 움직여요.",
         "en": "Move your body slowly."
@@ -21527,7 +21528,7 @@
        "강하다"
       ],
       "options": [
-       "move",
+       "to move",
        "to go wrong",
        "to reduce",
        "to be strong",
@@ -21690,8 +21691,8 @@
   "tb-05": {
    "id": "tb-05",
    "title": {
-    "en": "Words 5 · Level 2",
-    "ko": "낱말 5 · 2급"
+    "en": "Words 53 · Level 2",
+    "ko": "낱말 53 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -21764,7 +21765,7 @@
       {
        "ko": "심하다",
        "pos": "adjective",
-       "en": "severe; harsh",
+       "en": "to be severe; to be serious",
        "ex": {
         "ko": "감기가 심해서 병원에 다녀왔어요.",
         "en": "My cold was severe so I visited the hospital."
@@ -21797,7 +21798,7 @@
       {
        "ko": "약하다",
        "pos": "adjective",
-       "en": "weak",
+       "en": "to be weak",
        "ex": {
         "ko": "몸이 약해서 감기에 자주 걸려요.",
         "en": "My body is weak so I catch colds often."
@@ -21841,7 +21842,7 @@
       {
        "ko": "적당하다",
        "pos": "adjective",
-       "en": "suitable; proper; moderate",
+       "en": "to be suitable; to be moderate",
        "ex": {
         "ko": "적당한 가격에 샀어요.",
         "en": "I bought it at a suitable price."
@@ -21907,7 +21908,7 @@
       {
        "ko": "충분하다",
        "pos": "adjective",
-       "en": "sufficient; enough; ample",
+       "en": "to be enough; to be sufficient",
        "ex": {
         "ko": "시간이 아직 충분해요.",
         "en": "There is still plenty of time."
@@ -21944,11 +21945,11 @@
       ],
       "options": [
        "slightly",
-       "weak",
+       "to be weak",
        "completely",
        "to be empty",
        "centimeter",
-       "severe"
+       "to be severe"
       ],
       "answer": [
        "d",
@@ -22041,11 +22042,11 @@
       },
       {
        "q": "약하다 →",
-       "a": "weak"
+       "a": "to be weak"
       },
       {
        "q": "적당하다 →",
-       "a": "suitable; proper; moderate"
+       "a": "to be suitable; to be moderate"
       },
       {
        "q": "중요 →",
@@ -22078,7 +22079,7 @@
        "a": "점점"
       },
       {
-       "q": "sufficient →",
+       "q": "to be enough →",
        "a": "충분하다"
       }
      ]
@@ -22106,8 +22107,8 @@
   "tb-06": {
    "id": "tb-06",
    "title": {
-    "en": "Words 6 · Level 2",
-    "ko": "낱말 6 · 2급"
+    "en": "Words 54 · Level 2",
+    "ko": "낱말 54 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -22522,8 +22523,8 @@
   "tb-07": {
    "id": "tb-07",
    "title": {
-    "en": "Words 7 · Level 2",
-    "ko": "낱말 7 · 2급"
+    "en": "Words 55 · Level 2",
+    "ko": "낱말 55 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -22621,7 +22622,7 @@
        "en": "outside; surface; exterior",
        "ex": {
         "ko": "사과의 겉을 깨끗하게 씻어요.",
-        "en": "I wash the outside of the apple cleanly."
+        "en": "I wash the outside of the apple well."
        },
        "lv": 2,
        "fq": 0
@@ -22673,7 +22674,7 @@
       {
        "ko": "쌓다",
        "pos": "verb",
-       "en": "pile; heap",
+       "en": "to pile up; to stack",
        "ex": {
         "ko": "책상 위에 책을 높이 쌓았어요.",
         "en": "I piled up books high on the desk."
@@ -22777,7 +22778,7 @@
       "options": [
        "one or two",
        "near",
-       "pile",
+       "to pile up",
        "opposite",
        "lower part",
        "first"
@@ -22877,7 +22878,7 @@
       },
       {
        "q": "쌓다 →",
-       "a": "pile; heap"
+       "a": "to pile up; to stack"
       },
       {
        "q": "위쪽 →",
@@ -22938,8 +22939,8 @@
   "tb-08": {
    "id": "tb-08",
    "title": {
-    "en": "Words 8 · Level 2",
-    "ko": "낱말 8 · 2급"
+    "en": "Words 56 · Level 2",
+    "ko": "낱말 56 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -23089,7 +23090,7 @@
       {
        "ko": "파랗다",
        "pos": "adjective",
-       "en": "blue",
+       "en": "to be blue",
        "ex": {
         "ko": "맑은 가을 하늘이 아주 파래요.",
         "en": "The clear autumn sky is very blue."
@@ -23144,7 +23145,7 @@
       {
        "ko": "굵다",
        "pos": "adjective",
-       "en": "thick; fat",
+       "en": "to be thick",
        "ex": {
         "ko": "이 나무는 줄기가 아주 굵어요.",
         "en": "This tree has a very thick trunk."
@@ -23187,12 +23188,12 @@
        "부드럽다",
        "빨갛다",
        "어둡다",
-       "푸르다",
-       "노랗다"
+       "노랗다",
+       "하얗다"
       ],
       "options": [
-       "to be blue",
        "to be yellow",
+       "to be white",
        "line",
        "to be soft",
        "to be red",
@@ -23293,7 +23294,7 @@
       },
       {
        "q": "파랗다 →",
-       "a": "blue"
+       "a": "to be blue"
       },
       {
        "q": "검정 →",
@@ -23314,7 +23315,7 @@
        "a": "줄"
       },
       {
-       "q": "to be blue →",
+       "q": "to be blue; to be green →",
        "a": "푸르다"
       },
       {
@@ -23354,8 +23355,8 @@
   "tb-09": {
    "id": "tb-09",
    "title": {
-    "en": "Words 9 · Level 2",
-    "ko": "낱말 9 · 2급"
+    "en": "Words 57 · Level 2",
+    "ko": "낱말 57 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -23450,7 +23451,7 @@
       {
        "ko": "얇다",
        "pos": "adjective",
-       "en": "thin",
+       "en": "to be thin",
        "ex": {
         "ko": "여름에는 얇은 옷을 입어요.",
         "en": "I wear thin clothes in summer."
@@ -23609,7 +23610,7 @@
       "options": [
        "orange color",
        "to be red",
-       "thin",
+       "to be thin",
        "to be splendid",
        "red (color)",
        "color"
@@ -23770,8 +23771,8 @@
   "tb-10": {
    "id": "tb-10",
    "title": {
-    "en": "Words 10 · Level 2",
-    "ko": "낱말 10 · 2급"
+    "en": "Words 58 · Level 2",
+    "ko": "낱말 58 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -23910,7 +23911,7 @@
       {
        "ko": "갈아입다",
        "pos": "verb",
-       "en": "change one's clothes",
+       "en": "to change one's clothes",
        "ex": {
         "ko": "집에 와서 편한 옷으로 갈아입어요.",
         "en": "I come home and change into comfortable clothes."
@@ -23921,7 +23922,7 @@
       {
        "ko": "매다",
        "pos": "verb",
-       "en": "tie; bind; lace",
+       "en": "to tie; to fasten",
        "ex": {
         "ko": "풀린 신발 끈을 단단히 매요.",
         "en": "I tightly tie the untied shoelaces."
@@ -24023,8 +24024,8 @@
        "왕"
       ],
       "options": [
-       "change one's clothes",
-       "tie",
+       "to change one's clothes",
+       "to tie",
        "to carry (on one's shoulder)",
        "king",
        "yunnori (traditional Korean board game)",
@@ -24125,7 +24126,7 @@
       },
       {
        "q": "매다 →",
-       "a": "tie; bind; lace"
+       "a": "to tie; to fasten"
       },
       {
        "q": "디자인 →",
@@ -24186,8 +24187,8 @@
   "tb-11": {
    "id": "tb-11",
    "title": {
-    "en": "Words 11 · Level 2",
-    "ko": "낱말 11 · 2급"
+    "en": "Words 59 · Level 2",
+    "ko": "낱말 59 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -24602,8 +24603,8 @@
   "tb-12": {
    "id": "tb-12",
    "title": {
-    "en": "Words 12 · Level 2",
-    "ko": "낱말 12 · 2급"
+    "en": "Words 60 · Level 2",
+    "ko": "낱말 60 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -24621,7 +24622,7 @@
       {
        "ko": "벌다",
        "pos": "verb",
-       "en": "make; earn",
+       "en": "to earn; to make (money)",
        "ex": {
         "ko": "아르바이트를 해서 학비를 벌어요.",
         "en": "I work part-time to earn tuition."
@@ -24643,7 +24644,7 @@
       {
        "ko": "갚다",
        "pos": "verb",
-       "en": "pay back; repay",
+       "en": "to pay back; to repay",
        "ex": {
         "ko": "친구에게 빌린 돈을 모두 갚았어요.",
         "en": "I paid back all the money I borrowed from my friend."
@@ -24720,7 +24721,7 @@
       {
        "ko": "넘어지다",
        "pos": "verb",
-       "en": "fall down; trip over; tumble over",
+       "en": "to fall down; to trip over",
        "ex": {
         "ko": "빙판길에서 미끄러져 넘어졌어요.",
         "en": "I slipped and fell on the icy road."
@@ -24753,7 +24754,7 @@
       {
        "ko": "마치다",
        "pos": "verb",
-       "en": "complete; finish",
+       "en": "to finish; to complete",
        "ex": {
         "ko": "오후 여섯 시에 일을 마쳐요.",
         "en": "I finish work at six in the afternoon."
@@ -24764,7 +24765,7 @@
       {
        "ko": "서다",
        "pos": "verb",
-       "en": "stand",
+       "en": "to stand; to stop",
        "ex": {
         "ko": "버스 정류장에 줄을 서요.",
         "en": "I stand in line at the bus stop."
@@ -24797,7 +24798,7 @@
       {
        "ko": "돌려주다",
        "pos": "verb",
-       "en": "give back; return",
+       "en": "to give back; to return",
        "ex": {
         "ko": "빌린 책을 친구에게 돌려줘요.",
         "en": "I return the borrowed book to my friend."
@@ -24822,7 +24823,7 @@
        "en": "soap",
        "ex": {
         "ko": "비누로 손을 깨끗이 씻어요.",
-        "en": "I wash my hands cleanly with soap."
+        "en": "I wash my hands well with soap."
        },
        "lv": 2,
        "fq": 3
@@ -24856,10 +24857,10 @@
       ],
       "options": [
        "fare",
-       "make",
-       "pay back",
+       "to earn",
+       "to pay back",
        "to gather",
-       "fall down",
+       "to fall down",
        "to forget"
       ],
       "answer": [
@@ -24945,7 +24946,7 @@
      "items": [
       {
        "q": "벌다 →",
-       "a": "make; earn"
+       "a": "to earn; to make (money)"
       },
       {
        "q": "교통비 →",
@@ -24957,11 +24958,11 @@
       },
       {
        "q": "마치다 →",
-       "a": "complete; finish"
+       "a": "to finish; to complete"
       },
       {
        "q": "돌려주다 →",
-       "a": "give back; return"
+       "a": "to give back; to return"
       }
      ]
     },
@@ -24974,7 +24975,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "pay back →",
+       "q": "to pay back →",
        "a": "갚다"
       },
       {
@@ -25018,8 +25019,8 @@
   "tb-13": {
    "id": "tb-13",
    "title": {
-    "en": "Words 13 · Level 2",
-    "ko": "낱말 13 · 2급"
+    "en": "Words 61 · Level 2",
+    "ko": "낱말 61 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -25070,7 +25071,7 @@
       {
        "ko": "만지다",
        "pos": "verb",
-       "en": "touch",
+       "en": "to touch",
        "ex": {
         "ko": "귀여운 강아지를 손으로 만져요.",
         "en": "I touch the cute puppy with my hand."
@@ -25114,7 +25115,7 @@
       {
        "ko": "끝내다",
        "pos": "verb",
-       "en": "complete; finish",
+       "en": "to finish; to complete",
        "ex": {
         "ko": "오늘 할 일을 모두 끝냈어요.",
         "en": "I finished all the work to do today."
@@ -25125,7 +25126,7 @@
       {
        "ko": "붙다",
        "pos": "verb",
-       "en": "stick to; cling to",
+       "en": "to stick to; to cling to",
        "ex": {
         "ko": "옷에 하얀 먼지가 많이 붙었어요.",
         "en": "A lot of white dust stuck to the clothes."
@@ -25158,7 +25159,7 @@
       {
        "ko": "잃어버리다",
        "pos": "verb",
-       "en": "lose",
+       "en": "to lose",
        "ex": {
         "ko": "지하철에서 지갑을 잃어버렸어요.",
         "en": "I lost my wallet on the subway."
@@ -25169,7 +25170,7 @@
       {
        "ko": "풀다",
        "pos": "verb",
-       "en": "untie",
+       "en": "to solve; to untie",
        "ex": {
         "ko": "단단히 묶인 신발 끈을 풀어요.",
         "en": "I untie the tightly bound shoelaces."
@@ -25213,7 +25214,7 @@
       {
        "ko": "갖다",
        "pos": "verb",
-       "en": "have; hold",
+       "en": "to have; to hold",
        "ex": {
         "ko": "자신감을 갖고 열심히 도전하세요.",
         "en": "Have confidence and take on the challenge hard."
@@ -25271,10 +25272,10 @@
        "붙다"
       ],
       "options": [
-       "touch",
+       "to touch",
        "to dream (a dream)",
-       "complete",
-       "stick to",
+       "to finish",
+       "to stick to",
        "to hurry",
        "to close (eyes)"
       ],
@@ -25361,15 +25362,15 @@
       },
       {
        "q": "붙다 →",
-       "a": "stick to; cling to"
+       "a": "to stick to; to cling to"
       },
       {
        "q": "풀다 →",
-       "a": "untie"
+       "a": "to solve; to untie"
       },
       {
        "q": "갖다 →",
-       "a": "have; hold"
+       "a": "to have; to hold"
       }
      ]
     },
@@ -25426,8 +25427,8 @@
   "tb-14": {
    "id": "tb-14",
    "title": {
-    "en": "Words 14 · Level 2",
-    "ko": "낱말 14 · 2급"
+    "en": "Words 62 · Level 2",
+    "ko": "낱말 62 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -25448,7 +25449,7 @@
        "en": "cleanly; neatly",
        "ex": {
         "ko": "식사 전에 손을 깨끗이 씻어요.",
-        "en": "I wash my hands cleanly before eating."
+        "en": "I wash my hands well before eating."
        },
        "lv": 2,
        "fq": 0
@@ -25503,7 +25504,7 @@
        "en": "to be dirty; to be foul",
        "ex": {
         "ko": "손이 더러우니 비누로 깨끗이 씻어요.",
-        "en": "My hands are dirty, so I wash them cleanly with soap."
+        "en": "My hands are dirty, so I wash them well with soap."
        },
        "lv": 2,
        "fq": 0
@@ -25566,7 +25567,7 @@
       {
        "ko": "밀다",
        "pos": "verb",
-       "en": "push",
+       "en": "to push",
        "ex": {
         "ko": "문을 밀고 식당 안으로 들어가요.",
         "en": "I push the door and enter the restaurant."
@@ -25610,7 +25611,7 @@
       {
        "ko": "뽑다",
        "pos": "verb",
-       "en": "pull; pick; pluck",
+       "en": "to pull out; to pick",
        "ex": {
         "ko": "은행에서 대기 번호표를 뽑아요.",
         "en": "I pull a waiting ticket at the bank."
@@ -25635,7 +25636,7 @@
        "en": "brushing one's teeth",
        "ex": {
         "ko": "식사 후에는 깨끗하게 양치질을 해요.",
-        "en": "I brush my teeth cleanly after meals."
+        "en": "I brush my teeth well after meals."
        },
        "lv": 2,
        "fq": 0
@@ -25654,7 +25655,7 @@
       {
        "ko": "일어서다",
        "pos": "verb",
-       "en": "stand up; get up",
+       "en": "to stand up; to get up",
        "ex": {
         "ko": "자리에서 벌떡 일어섰어요.",
         "en": "I stood up quickly from my seat."
@@ -25834,8 +25835,8 @@
   "tb-15": {
    "id": "tb-15",
    "title": {
-    "en": "Words 15 · Level 2",
-    "ko": "낱말 15 · 2급"
+    "en": "Words 63 · Level 2",
+    "ko": "낱말 63 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -25853,7 +25854,7 @@
       {
        "ko": "잃다",
        "pos": "verb",
-       "en": "lose",
+       "en": "to lose",
        "ex": {
         "ko": "지갑을 길에서 잃어버렸어요.",
         "en": "I lost my wallet on the street."
@@ -25864,7 +25865,7 @@
       {
        "ko": "잘못하다",
        "pos": "verb",
-       "en": "commit an error; blunder; do wrong",
+       "en": "to do wrong; to make a mistake",
        "ex": {
         "ko": "제가 계산을 잘못했어요.",
         "en": "I calculated wrongly."
@@ -25875,7 +25876,7 @@
       {
        "ko": "잠자다",
        "pos": "verb",
-       "en": "sleep; slumber",
+       "en": "to sleep",
        "ex": {
         "ko": "아기가 곤히 잠자요.",
         "en": "The baby sleeps soundly."
@@ -25897,7 +25898,7 @@
       {
        "ko": "졸다",
        "pos": "verb",
-       "en": "doze off; nod off",
+       "en": "to doze off; to nod off",
        "ex": {
         "ko": "수업 시간에 깜빡 졸았어요.",
         "en": "I dozed off briefly during class."
@@ -25908,7 +25909,7 @@
       {
        "ko": "줍다",
        "pos": "verb",
-       "en": "pick up; gather",
+       "en": "to pick up",
        "ex": {
         "ko": "떨어진 쓰레기를 주워요.",
         "en": "I pick up the fallen trash."
@@ -25941,7 +25942,7 @@
       {
        "ko": "쳐다보다",
        "pos": "verb",
-       "en": "look at; gaze at; stare",
+       "en": "to stare at; to look at",
        "ex": {
         "ko": "하늘을 물끄러미 쳐다봐요.",
         "en": "I look up at the sky blankly."
@@ -25952,7 +25953,7 @@
       {
        "ko": "틀다",
        "pos": "verb",
-       "en": "turn on (device); twist",
+       "en": "to turn on (a device)",
        "ex": {
         "ko": "더워서 선풍기를 틀어요.",
         "en": "It is hot so I turn on the electric fan."
@@ -25963,7 +25964,7 @@
       {
        "ko": "펴다",
        "pos": "verb",
-       "en": "open; spread out; unfold",
+       "en": "to open; to spread out; to unfold",
        "ex": {
         "ko": "책을 펴고 공부해요.",
         "en": "I open the book and study."
@@ -25996,7 +25997,7 @@
       {
        "ko": "헤어지다",
        "pos": "verb",
-       "en": "part; bid farewell; say good-bye",
+       "en": "to part; to say goodbye; to break up",
        "ex": {
         "ko": "다음을 기약하며 헤어졌어요.",
         "en": "We parted promising next time."
@@ -26007,7 +26008,7 @@
       {
        "ko": "흔들다",
        "pos": "verb",
-       "en": "wave; sway; shake",
+       "en": "to shake; to wave",
        "ex": {
         "ko": "떠나는 친구에게 손을 흔들어요.",
         "en": "I wave my hand to a departing friend."
@@ -26087,12 +26088,12 @@
        "졸다"
       ],
       "options": [
-       "pick up",
-       "lose",
-       "commit an error",
-       "sleep",
+       "to pick up",
+       "to lose",
+       "to do wrong",
+       "to sleep",
        "to catch",
-       "doze off"
+       "to doze off"
       ],
       "answer": [
        "b",
@@ -26177,15 +26178,15 @@
      "items": [
       {
        "q": "잃다 →",
-       "a": "lose"
+       "a": "to lose"
       },
       {
        "q": "졸다 →",
-       "a": "doze off; nod off"
+       "a": "to doze off; to nod off"
       },
       {
        "q": "쳐다보다 →",
-       "a": "look at; gaze at; stare"
+       "a": "to stare at; to look at"
       },
       {
        "q": "행동 →",
@@ -26206,7 +26207,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "sleep →",
+       "q": "to sleep →",
        "a": "잠자다"
       },
       {
@@ -26214,11 +26215,11 @@
        "a": "직접"
       },
       {
-       "q": "open →",
+       "q": "to open →",
        "a": "펴다"
       },
       {
-       "q": "wave →",
+       "q": "to shake →",
        "a": "흔들다"
       },
       {
@@ -26250,8 +26251,8 @@
   "tb-16": {
    "id": "tb-16",
    "title": {
-    "en": "Words 16 · Level 2",
-    "ko": "낱말 16 · 2급"
+    "en": "Words 64 · Level 2",
+    "ko": "낱말 64 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -26666,8 +26667,8 @@
   "tb-17": {
    "id": "tb-17",
    "title": {
-    "en": "Words 17 · Level 2",
-    "ko": "낱말 17 · 2급"
+    "en": "Words 65 · Level 2",
+    "ko": "낱말 65 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -27082,8 +27083,8 @@
   "tb-18": {
    "id": "tb-18",
    "title": {
-    "en": "Words 18 · Level 2",
-    "ko": "낱말 18 · 2급"
+    "en": "Words 66 · Level 2",
+    "ko": "낱말 66 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -27211,7 +27212,7 @@
       {
        "ko": "이르다",
        "pos": "verb",
-       "en": "arrive; reach; be early",
+       "en": "to arrive; to reach; to be early",
        "ex": {
         "ko": "목적지에 이르렀어요.",
         "en": "We reached our destination."
@@ -27310,7 +27311,7 @@
       {
        "ko": "선선하다",
        "pos": "adjective",
-       "en": "cool; refreshing",
+       "en": "to be cool; to be refreshing",
        "ex": {
         "ko": "가을이 오니 바람이 선선해요.",
         "en": "Autumn is here, so the breeze is cool."
@@ -27338,9 +27339,9 @@
        "ten days",
        "old",
        "first",
-       "arrive",
+       "to arrive",
        "every year",
-       "cool"
+       "to be cool"
       ],
       "answer": [
        "b",
@@ -27462,7 +27463,7 @@
        "a": "오랫동안"
       },
       {
-       "q": "arrive →",
+       "q": "to arrive →",
        "a": "이르다"
       },
       {
@@ -27498,8 +27499,8 @@
   "tb-19": {
    "id": "tb-19",
    "title": {
-    "en": "Words 19 · Level 2",
-    "ko": "낱말 19 · 2급"
+    "en": "Words 67 · Level 2",
+    "ko": "낱말 67 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -27594,7 +27595,7 @@
       {
        "ko": "얼다",
        "pos": "verb",
-       "en": "freeze",
+       "en": "to freeze",
        "ex": {
         "ko": "추운 겨울에 강물이 꽁꽁 얼었어요.",
         "en": "The river froze solid in cold winter."
@@ -27649,7 +27650,7 @@
       {
        "ko": "믿다",
        "pos": "verb",
-       "en": "believe; trust",
+       "en": "to believe; to trust",
        "ex": {
         "ko": "저는 친구의 말을 항상 믿어요.",
         "en": "I always believe my friend's words."
@@ -27752,8 +27753,8 @@
       ],
       "options": [
        "to be chilly",
-       "freeze",
-       "believe",
+       "to freeze",
+       "to believe",
        "to be urgent",
        "fog",
        "to stop"
@@ -27853,7 +27854,7 @@
       },
       {
        "q": "믿다 →",
-       "a": "believe; trust"
+       "a": "to believe; to trust"
       },
       {
        "q": "노력 →",
@@ -27914,8 +27915,8 @@
   "tb-20": {
    "id": "tb-20",
    "title": {
-    "en": "Words 20 · Level 2",
-    "ko": "낱말 20 · 2급"
+    "en": "Words 68 · Level 2",
+    "ko": "낱말 68 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -27933,7 +27934,7 @@
       {
        "ko": "참다",
        "pos": "verb",
-       "en": "endure; withstand; bear; be patient",
+       "en": "to endure; to hold back",
        "ex": {
         "ko": "아픔을 꾹 참았어요.",
         "en": "I endured the pain patiently."
@@ -27988,7 +27989,7 @@
       {
        "ko": "놀라다",
        "pos": "verb",
-       "en": "be surprised; be astonished; be shocked; be scared",
+       "en": "to be surprised; to be shocked",
        "ex": {
         "ko": "큰 소리에 깜짝 놀랐어요.",
         "en": "I was startled by the loud noise."
@@ -28010,7 +28011,7 @@
       {
        "ko": "기뻐하다",
        "pos": "verb",
-       "en": "be glad; be happy",
+       "en": "to be glad; to be pleased",
        "ex": {
         "ko": "부모님이 제 소식을 크게 기뻐하셨어요.",
         "en": "My parents were very happy with my news."
@@ -28065,7 +28066,7 @@
       {
        "ko": "화나다",
        "pos": "verb",
-       "en": "get angry; be furious; be enraged",
+       "en": "to get angry",
        "ex": {
         "ko": "친구가 약속을 어겨서 화가 났어요.",
         "en": "I got angry because my friend broke the promise."
@@ -28076,7 +28077,7 @@
       {
        "ko": "심심하다",
        "pos": "adjective",
-       "en": "bored",
+       "en": "to be bored",
        "ex": {
         "ko": "주말에 심심해서 영화를 봤어요.",
         "en": "I was bored on the weekend, so I watched a movie."
@@ -28131,7 +28132,7 @@
       {
        "ko": "궁금하다",
        "pos": "adjective",
-       "en": "curious",
+       "en": "to be curious",
        "ex": {
         "ko": "친구의 시험 결과가 아주 궁금해요.",
         "en": "I am very curious about my friend's test result."
@@ -28167,10 +28168,10 @@
        "싸우다"
       ],
       "options": [
-       "be surprised",
+       "to be surprised",
        "to fight",
        "anger",
-       "endure",
+       "to endure",
        "to be excellent",
        "to be scary"
       ],
@@ -28257,7 +28258,7 @@
      "items": [
       {
        "q": "참다 →",
-       "a": "endure; withstand; bear; be patient"
+       "a": "to endure; to hold back"
       },
       {
        "q": "화 →",
@@ -28269,7 +28270,7 @@
       },
       {
        "q": "화나다 →",
-       "a": "get angry; be furious; be enraged"
+       "a": "to get angry"
       },
       {
        "q": "고민 →",
@@ -28302,7 +28303,7 @@
        "a": "희망"
       },
       {
-       "q": "curious →",
+       "q": "to be curious →",
        "a": "궁금하다"
       }
      ]
@@ -28330,8 +28331,8 @@
   "tb-21": {
    "id": "tb-21",
    "title": {
-    "en": "Words 21 · Level 2",
-    "ko": "낱말 21 · 2급"
+    "en": "Words 69 · Level 2",
+    "ko": "낱말 69 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -28349,7 +28350,7 @@
       {
        "ko": "귀찮다",
        "pos": "adjective",
-       "en": "troublesome; annoying; tiresome",
+       "en": "to be annoying; to be a bother",
        "ex": {
         "ko": "비 오는 날 밖에 나가기 귀찮아요.",
         "en": "It is bothersome to go out on a rainy day."
@@ -28404,7 +28405,7 @@
       {
        "ko": "느끼다",
        "pos": "verb",
-       "en": "feel; perceive; sense",
+       "en": "to feel; to sense",
        "ex": {
         "ko": "가을이 오니 아침에 쌀쌀함을 느껴요.",
         "en": "As autumn comes, I feel chilliness in the morning."
@@ -28415,7 +28416,7 @@
       {
        "ko": "답답하다",
        "pos": "adjective",
-       "en": "stifling; stuffy; frustrated",
+       "en": "to be stuffy; to be frustrated",
        "ex": {
         "ko": "방 안의 공기가 탁해서 답답해요.",
         "en": "The air in the room is dusty so it feels stuffy."
@@ -28437,7 +28438,7 @@
       {
        "ko": "바라보다",
        "pos": "verb",
-       "en": "look; stare; gaze",
+       "en": "to look at; to gaze at",
        "ex": {
         "ko": "언덕에서 저녁노을을 바라봐요.",
         "en": "I gaze at the sunset glow from the hill."
@@ -28459,7 +28460,7 @@
       {
        "ko": "불쌍하다",
        "pos": "adjective",
-       "en": "pitiful; pathetic",
+       "en": "to be pitiful",
        "ex": {
         "ko": "비 맞은 길고양이가 불쌍해 보여요.",
         "en": "The stray cat in the rain looks pitiful."
@@ -28536,7 +28537,7 @@
       {
        "ko": "외롭다",
        "pos": "adjective",
-       "en": "lonely; solitary",
+       "en": "to be lonely",
        "ex": {
         "ko": "혼자 있어서 외로워요.",
         "en": "I feel lonely being alone."
@@ -28584,11 +28585,11 @@
       ],
       "options": [
        "dream",
-       "troublesome",
+       "to be annoying",
        "to miss",
-       "feel",
-       "stifling",
-       "look"
+       "to feel",
+       "to be stuffy",
+       "to look at"
       ],
       "answer": [
        "b",
@@ -28665,7 +28666,7 @@
      "items": [
       {
        "q": "귀찮다 →",
-       "a": "troublesome; annoying; tiresome"
+       "a": "to be annoying; to be a bother"
       },
       {
        "q": "꿈 →",
@@ -28673,7 +28674,7 @@
       },
       {
        "q": "바라보다 →",
-       "a": "look; stare; gaze"
+       "a": "to look at; to gaze at"
       },
       {
        "q": "섭섭하다 →",
@@ -28698,11 +28699,11 @@
        "a": "긴장"
       },
       {
-       "q": "stifling →",
+       "q": "to be stuffy →",
        "a": "답답하다"
       },
       {
-       "q": "pitiful →",
+       "q": "to be pitiful →",
        "a": "불쌍하다"
       },
       {
@@ -28738,8 +28739,8 @@
   "tb-22": {
    "id": "tb-22",
    "title": {
-    "en": "Words 22 · Level 2",
-    "ko": "낱말 22 · 2급"
+    "en": "Words 70 · Level 2",
+    "ko": "낱말 70 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -28757,7 +28758,7 @@
       {
        "ko": "잊어버리다",
        "pos": "verb",
-       "en": "forget; be forgetful of",
+       "en": "to forget",
        "ex": {
         "ko": "약속 시간을 잊어버렸어요.",
         "en": "I forgot the appointment time."
@@ -28779,7 +28780,7 @@
       {
        "ko": "즐거워하다",
        "pos": "verb",
-       "en": "be joyful; be pleased",
+       "en": "to be delighted; to enjoy oneself",
        "ex": {
         "ko": "모두 매우 즐거워해요.",
         "en": "Everyone is very joyful."
@@ -28790,7 +28791,7 @@
       {
        "ko": "지루하다",
        "pos": "adjective",
-       "en": "boring; tedious",
+       "en": "to be boring",
        "ex": {
         "ko": "수업이 조금 지루해요.",
         "en": "The class is a bit boring."
@@ -28834,7 +28835,7 @@
       {
        "ko": "화내다",
        "pos": "verb",
-       "en": "get angry; lose one's temper",
+       "en": "to get angry; to lose one's temper",
        "ex": {
         "ko": "사소한 일에 화내지 마세요.",
         "en": "Please do not get angry over minor things."
@@ -28856,7 +28857,7 @@
       {
        "ko": "깎다",
        "pos": "verb",
-       "en": "peel",
+       "en": "to peel; to cut; to give a discount",
        "ex": {
         "ko": "칼로 사과 껍질을 깎아요.",
         "en": "I peel the apple skin with a knife."
@@ -28878,7 +28879,7 @@
       {
        "ko": "끓다",
        "pos": "verb",
-       "en": "boil",
+       "en": "to boil",
        "ex": {
         "ko": "냄비에서 물이 보글보글 끓어요.",
         "en": "Water boils bubbling in the pot."
@@ -28944,7 +28945,7 @@
       {
        "ko": "식다",
        "pos": "verb",
-       "en": "cool; cool down; get cold",
+       "en": "to cool down; to get cold",
        "ex": {
         "ko": "국이 식기 전에 따뜻할 때 드세요.",
         "en": "Please eat the soup while warm before it cools down."
@@ -28991,12 +28992,12 @@
        "화내다"
       ],
       "options": [
-       "be joyful",
-       "boring",
+       "to be delighted",
+       "to be boring",
        "to shout",
-       "get angry",
-       "peel",
-       "forget"
+       "to get angry",
+       "to peel",
+       "to forget"
       ],
       "answer": [
        "f",
@@ -29073,7 +29074,7 @@
      "items": [
       {
        "q": "잊어버리다 →",
-       "a": "forget; be forgetful of"
+       "a": "to forget"
       },
       {
        "q": "지르다 →",
@@ -29102,7 +29103,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "be joyful →",
+       "q": "to be delighted →",
        "a": "즐거워하다"
       },
       {
@@ -29146,8 +29147,8 @@
   "tb-23": {
    "id": "tb-23",
    "title": {
-    "en": "Words 23 · Level 2",
-    "ko": "낱말 23 · 2급"
+    "en": "Words 71 · Level 2",
+    "ko": "낱말 71 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -29198,7 +29199,7 @@
       {
        "ko": "튀기다",
        "pos": "verb",
-       "en": "fry; deep-fry",
+       "en": "to deep-fry",
        "ex": {
         "ko": "뜨거운 기름에 감자를 튀겨요.",
         "en": "I fry potatoes in hot oil."
@@ -29403,7 +29404,7 @@
        "pork",
        "fish (as food)",
        "to steam",
-       "fry",
+       "to deep-fry",
        "knife"
       ],
       "answer": [
@@ -29418,7 +29419,7 @@
       "items": [
        {
         "q": "___를 깨끗이 닦아요.",
-        "en": "I wipe the plate cleanly.",
+        "en": "I wash the plate clean.",
         "a": "접시"
        },
        {
@@ -29562,8 +29563,8 @@
   "tb-24": {
    "id": "tb-24",
    "title": {
-    "en": "Words 24 · Level 2",
-    "ko": "낱말 24 · 2급"
+    "en": "Words 72 · Level 2",
+    "ko": "낱말 72 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -29735,7 +29736,7 @@
       {
        "ko": "씹다",
        "pos": "verb",
-       "en": "chew; masticate",
+       "en": "to chew",
        "ex": {
         "ko": "음식을 꼭꼭 씹어서 천천히 삼켜요.",
         "en": "I chew food thoroughly and swallow slowly."
@@ -29816,7 +29817,7 @@
       ],
       "options": [
        "ox bone soup",
-       "chew",
+       "to chew",
        "candy",
        "pork belly",
        "lettuce",
@@ -29946,7 +29947,7 @@
        "a": "순두부찌개"
       },
       {
-       "q": "chew →",
+       "q": "to chew →",
        "a": "씹다"
       },
       {
@@ -29978,8 +29979,8 @@
   "tb-25": {
    "id": "tb-25",
    "title": {
-    "en": "Words 25 · Level 2",
-    "ko": "낱말 25 · 2급"
+    "en": "Words 73 · Level 2",
+    "ko": "낱말 73 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -30394,8 +30395,8 @@
   "tb-26": {
    "id": "tb-26",
    "title": {
-    "en": "Words 26 · Level 2",
-    "ko": "낱말 26 · 2급"
+    "en": "Words 74 · Level 2",
+    "ko": "낱말 74 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -30570,7 +30571,7 @@
        "en": "rice",
        "ex": {
         "ko": "밥을 지으려고 쌀을 깨끗이 씻어요.",
-        "en": "I wash uncooked rice cleanly to cook rice."
+        "en": "I rinse the rice well before cooking it."
        },
        "lv": 2,
        "fq": 0
@@ -30810,8 +30811,8 @@
   "tb-27": {
    "id": "tb-27",
    "title": {
-    "en": "Words 27 · Level 2",
-    "ko": "낱말 27 · 2급"
+    "en": "Words 75 · Level 2",
+    "ko": "낱말 75 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -30928,7 +30929,7 @@
       {
        "ko": "진하다",
        "pos": "adjective",
-       "en": "thick; rich; dark; deep",
+       "en": "to be thick; to be strong; to be dark",
        "ex": {
         "ko": "진한 커피를 마셔요.",
         "en": "I drink thick coffee."
@@ -31065,7 +31066,7 @@
       "options": [
        "order",
        "to be hot",
-       "thick",
+       "to be thick",
        "to be like this",
        "to be like that",
        "or"
@@ -31226,8 +31227,8 @@
   "tb-28": {
    "id": "tb-28",
    "title": {
-    "en": "Words 28 · Level 2",
-    "ko": "낱말 28 · 2급"
+    "en": "Words 76 · Level 2",
+    "ko": "낱말 76 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -31432,7 +31433,7 @@
       {
        "ko": "붙이다",
        "pos": "verb",
-       "en": "stick; paste",
+       "en": "to stick; to attach",
        "ex": {
         "ko": "편지 봉투에 예쁜 우표를 붙여요.",
         "en": "I stick a pretty stamp on the envelope."
@@ -31642,8 +31643,8 @@
   "tb-29": {
    "id": "tb-29",
    "title": {
-    "en": "Words 29 · Level 2",
-    "ko": "낱말 29 · 2급"
+    "en": "Words 77 · Level 2",
+    "ko": "낱말 77 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -31718,8 +31719,8 @@
        "pos": "noun",
        "en": "organizing; arrangement; cleanup",
        "ex": {
-        "ko": "책상 위를 깨끗이 정리해요.",
-        "en": "I organize on the desk cleanly."
+        "ko": "주말에 책상 정리를 했어요.",
+        "en": "I tidied up my desk over the weekend."
        },
        "lv": 2,
        "fq": 0
@@ -32058,8 +32059,8 @@
   "tb-30": {
    "id": "tb-30",
    "title": {
-    "en": "Words 30 · Level 2",
-    "ko": "낱말 30 · 2급"
+    "en": "Words 78 · Level 2",
+    "ko": "낱말 78 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -32110,7 +32111,7 @@
       {
        "ko": "좁다",
        "pos": "adjective",
-       "en": "narrow; cramped",
+       "en": "to be narrow; to be cramped",
        "ex": {
         "ko": "이 방은 혼자 살기에 조금 좁아요.",
         "en": "This room is a bit small to live in alone."
@@ -32312,7 +32313,7 @@
       ],
       "options": [
        "yard",
-       "narrow",
+       "to be narrow",
        "to build",
        "candle",
        "wall",
@@ -32466,8 +32467,8 @@
   "tb-31": {
    "id": "tb-31",
    "title": {
-    "en": "Words 31 · Level 2",
-    "ko": "낱말 31 · 2급"
+    "en": "Words 79 · Level 2",
+    "ko": "낱말 79 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -32882,8 +32883,8 @@
   "tb-32": {
    "id": "tb-32",
    "title": {
-    "en": "Words 32 · Level 2",
-    "ko": "낱말 32 · 2급"
+    "en": "Words 80 · Level 2",
+    "ko": "낱말 80 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -32934,7 +32935,7 @@
       {
        "ko": "뛰다",
        "pos": "verb",
-       "en": "jump; hop; leap",
+       "en": "to run; to jump",
        "ex": {
         "ko": "아침마다 운동장에서 가볍게 뛰어요.",
         "en": "I run lightly in the athletic field every morning."
@@ -33088,7 +33089,7 @@
       {
        "ko": "날다",
        "pos": "verb",
-       "en": "fly",
+       "en": "to fly",
        "ex": {
         "ko": "새들이 푸른 하늘을 자유롭게 날아요.",
         "en": "Birds fly freely in the blue sky."
@@ -33139,7 +33140,7 @@
        "to raise",
        "ski resort",
        "to throw",
-       "jump",
+       "to run",
        "to win"
       ],
       "answer": [
@@ -33298,8 +33299,8 @@
   "tb-33": {
    "id": "tb-33",
    "title": {
-    "en": "Words 33 · Level 2",
-    "ko": "낱말 33 · 2급"
+    "en": "Words 81 · Level 2",
+    "ko": "낱말 81 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -33714,8 +33715,8 @@
   "tb-34": {
    "id": "tb-34",
    "title": {
-    "en": "Words 34 · Level 2",
-    "ko": "낱말 34 · 2급"
+    "en": "Words 82 · Level 2",
+    "ko": "낱말 82 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -33766,7 +33767,7 @@
       {
        "ko": "피다",
        "pos": "verb",
-       "en": "bloom; blossom",
+       "en": "to bloom; to blossom",
        "ex": {
         "ko": "봄이 오면 길가에 꽃이 피어요.",
         "en": "Flowers bloom along the street when spring comes."
@@ -33777,7 +33778,7 @@
       {
        "ko": "죽다",
        "pos": "verb",
-       "en": "die",
+       "en": "to die",
        "ex": {
         "ko": "물을 주지 않아서 화분이 죽었어요.",
         "en": "The pot plant died because I didn't water it."
@@ -33967,8 +33968,8 @@
        "심다"
       ],
       "options": [
-       "bloom",
-       "die",
+       "to bloom",
+       "to die",
        "to grow",
        "to plant",
        "leaf",
@@ -34061,7 +34062,7 @@
       },
       {
        "q": "죽다 →",
-       "a": "die"
+       "a": "to die"
       },
       {
        "q": "잎 →",
@@ -34130,8 +34131,8 @@
   "tb-35": {
    "id": "tb-35",
    "title": {
-    "en": "Words 35 · Level 2",
-    "ko": "낱말 35 · 2급"
+    "en": "Words 83 · Level 2",
+    "ko": "낱말 83 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -34193,7 +34194,7 @@
       {
        "ko": "부지런하다",
        "pos": "adjective",
-       "en": "diligent; hard-working",
+       "en": "to be diligent; to be hard-working",
        "ex": {
         "ko": "아침 일찍 일어나는 부지런한 사람이에요.",
         "en": "He is a diligent person who wakes up early in the morning."
@@ -34259,7 +34260,7 @@
       {
        "ko": "착하다",
        "pos": "adjective",
-       "en": "good-natured; kind; nice",
+       "en": "to be kind; to be good-natured",
        "ex": {
         "ko": "마음이 아주 착해요.",
         "en": "His heart is very kind."
@@ -34383,11 +34384,11 @@
        "데려가다"
       ],
       "options": [
-       "good-natured",
+       "to be kind",
        "to take (someone along)",
        "by oneself",
        "to be smart",
-       "diligent",
+       "to be diligent",
        "to match"
       ],
       "answer": [
@@ -34477,7 +34478,7 @@
       },
       {
        "q": "부지런하다 →",
-       "a": "diligent; hard-working"
+       "a": "to be diligent; to be hard-working"
       },
       {
        "q": "여성 →",
@@ -34510,7 +34511,7 @@
        "a": "스스로"
       },
       {
-       "q": "good-natured →",
+       "q": "to be kind →",
        "a": "착하다"
       },
       {
@@ -34546,8 +34547,8 @@
   "tb-36": {
    "id": "tb-36",
    "title": {
-    "en": "Words 36 · Level 2",
-    "ko": "낱말 36 · 2급"
+    "en": "Words 84 · Level 2",
+    "ko": "낱말 84 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -34708,7 +34709,7 @@
       {
        "ko": "안다",
        "pos": "verb",
-       "en": "embrace; hug; hold someone in one's arms",
+       "en": "to hug; to hold in one's arms",
        "ex": {
         "ko": "엄마가 우는 아기를 따뜻하게 안아 줘요.",
         "en": "Mom warmly hugs the crying baby."
@@ -34801,7 +34802,7 @@
       "options": [
        "bride",
        "to bring (someone)",
-       "embrace",
+       "to hug",
        "mother-in-law (husband's mother)",
        "family member",
        "groom"
@@ -34962,8 +34963,8 @@
   "tb-37": {
    "id": "tb-37",
    "title": {
-    "en": "Words 37 · Level 2",
-    "ko": "낱말 37 · 2급"
+    "en": "Words 85 · Level 2",
+    "ko": "낱말 85 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -35190,7 +35191,7 @@
       {
        "ko": "태어나다",
        "pos": "verb",
-       "en": "be born",
+       "en": "to be born",
        "ex": {
         "ko": "저는 바다가 있는 부산에서 태어났어요.",
         "en": "I was born in Busan where there is sea."
@@ -35220,7 +35221,7 @@
        "police",
        "civil servant",
        "teacher",
-       "be born"
+       "to be born"
       ],
       "answer": [
        "f",
@@ -35378,8 +35379,8 @@
   "tb-38": {
    "id": "tb-38",
    "title": {
-    "en": "Words 38 · Level 2",
-    "ko": "낱말 38 · 2급"
+    "en": "Words 86 · Level 2",
+    "ko": "낱말 86 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -35463,7 +35464,7 @@
       {
        "ko": "날씬하다",
        "pos": "adjective",
-       "en": "slim; slender",
+       "en": "to be slim",
        "ex": {
         "ko": "꾸준히 운동해서 몸이 날씬해요.",
         "en": "I exercise steadily so my body is slim."
@@ -35485,7 +35486,7 @@
       {
        "ko": "뚱뚱하다",
        "pos": "adjective",
-       "en": "fat; overweight",
+       "en": "to be fat; to be overweight",
        "ex": {
         "ko": "뚱뚱한 체격을 줄이려고 운동해요.",
         "en": "I exercise to reduce my plump build."
@@ -35518,7 +35519,7 @@
       {
        "ko": "잘생기다",
        "pos": "adjective",
-       "en": "handsome; good-looking",
+       "en": "to be handsome; to be good-looking",
        "ex": {
         "ko": "얼굴이 참 잘생겼어요.",
         "en": "His face is very handsome."
@@ -35632,11 +35633,11 @@
       ],
       "options": [
        "to resemble",
-       "fat",
+       "to be fat",
        "stylishness",
        "to grow old",
        "to be young",
-       "slim"
+       "to be slim"
       ],
       "answer": [
        "d",
@@ -35729,7 +35730,7 @@
       },
       {
        "q": "뚱뚱하다 →",
-       "a": "fat; overweight"
+       "a": "to be fat; to be overweight"
       },
       {
        "q": "정문 →",
@@ -35754,7 +35755,7 @@
        "a": "젊다"
       },
       {
-       "q": "slim →",
+       "q": "to be slim →",
        "a": "날씬하다"
       },
       {
@@ -35794,8 +35795,8 @@
   "tb-39": {
    "id": "tb-39",
    "title": {
-    "en": "Words 39 · Level 2",
-    "ko": "낱말 39 · 2급"
+    "en": "Words 87 · Level 2",
+    "ko": "낱말 87 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -35912,7 +35913,7 @@
       {
        "ko": "외우다",
        "pos": "verb",
-       "en": "memorize",
+       "en": "to memorize",
        "ex": {
         "ko": "매일 아침 새 단어를 외워요.",
         "en": "I memorize new words every morning."
@@ -35945,10 +35946,10 @@
       {
        "ko": "지우다",
        "pos": "verb",
-       "en": "erase",
+       "en": "to erase",
        "ex": {
         "ko": "칠판의 낙서를 깨끗이 지워요.",
-        "en": "I cleanly erase the scribbles on the blackboard."
+        "en": "I erase the scribbles on the blackboard."
        },
        "lv": 2,
        "fq": 3
@@ -35967,7 +35968,7 @@
       {
        "ko": "알맞다",
        "pos": "adjective",
-       "en": "appropriate; proper; suitable",
+       "en": "to be appropriate; to be suitable",
        "ex": {
         "ko": "빈칸에 알맞은 단어를 넣으세요.",
         "en": "Please insert the appropriate word in the blank."
@@ -36000,7 +36001,7 @@
       {
        "ko": "틀리다",
        "pos": "verb",
-       "en": "be wrong; be incorrect",
+       "en": "to be wrong; to be incorrect",
        "ex": {
         "ko": "시험에서 두 문제가 틀렸어요.",
         "en": "I got two questions wrong on the exam."
@@ -36048,11 +36049,11 @@
       ],
       "options": [
        "elementary school",
-       "memorize",
-       "erase",
+       "to memorize",
+       "to erase",
        "to submit",
-       "appropriate",
-       "be wrong"
+       "to be appropriate",
+       "to be wrong"
       ],
       "answer": [
        "b",
@@ -36149,7 +36150,7 @@
       },
       {
        "q": "지우다 →",
-       "a": "erase"
+       "a": "to erase"
       },
       {
        "q": "유학 →",
@@ -36178,7 +36179,7 @@
        "a": "학원"
       },
       {
-       "q": "appropriate →",
+       "q": "to be appropriate →",
        "a": "알맞다"
       },
       {
@@ -36210,8 +36211,8 @@
   "tb-40": {
    "id": "tb-40",
    "title": {
-    "en": "Words 40 · Level 2",
-    "ko": "낱말 40 · 2급"
+    "en": "Words 88 · Level 2",
+    "ko": "낱말 88 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -36626,8 +36627,8 @@
   "tb-41": {
    "id": "tb-41",
    "title": {
-    "en": "Words 41 · Level 2",
-    "ko": "낱말 41 · 2급"
+    "en": "Words 89 · Level 2",
+    "ko": "낱말 89 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -37042,8 +37043,8 @@
   "tb-42": {
    "id": "tb-42",
    "title": {
-    "en": "Words 42 · Level 2",
-    "ko": "낱말 42 · 2급"
+    "en": "Words 90 · Level 2",
+    "ko": "낱말 90 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -37116,7 +37117,7 @@
       {
        "ko": "비슷하다",
        "pos": "adjective",
-       "en": "similar",
+       "en": "to be similar",
        "ex": {
         "ko": "동생과 저는 얼굴이 비슷해요.",
         "en": "My sibling and I have similar faces."
@@ -37171,7 +37172,7 @@
       {
        "ko": "간단하다",
        "pos": "adjective",
-       "en": "simple",
+       "en": "to be simple",
        "ex": {
         "ko": "선생님의 설명이 아주 간단해요.",
         "en": "The teacher's explanation is very simple."
@@ -37182,7 +37183,7 @@
       {
        "ko": "똑같다",
        "pos": "adjective",
-       "en": "exactly the same; equivalent to",
+       "en": "to be exactly the same",
        "ex": {
         "ko": "두 사람의 옷 모양이 똑같아요.",
         "en": "The styles of the two people's clothes are identical."
@@ -37193,7 +37194,7 @@
       {
        "ko": "알아보다",
        "pos": "verb",
-       "en": "investigate; examine; look into",
+       "en": "to look into; to find out",
        "ex": {
         "ko": "인터넷으로 여행 정보를 알아봐요.",
         "en": "I look into travel information on the internet."
@@ -37296,11 +37297,11 @@
       ],
       "options": [
        "anything",
-       "similar",
+       "to be similar",
        "any",
-       "simple",
-       "exactly the same",
-       "investigate"
+       "to be simple",
+       "to be exactly the same",
+       "to look into"
       ],
       "answer": [
        "b",
@@ -37397,7 +37398,7 @@
       },
       {
        "q": "알아보다 →",
-       "a": "investigate; examine; look into"
+       "a": "to look into; to find out"
       },
       {
        "q": "거짓말 →",
@@ -37422,7 +37423,7 @@
        "a": "아무것"
       },
       {
-       "q": "simple →",
+       "q": "to be simple →",
        "a": "간단하다"
       },
       {
@@ -37458,8 +37459,8 @@
   "tb-43": {
    "id": "tb-43",
    "title": {
-    "en": "Words 43 · Level 2",
-    "ko": "낱말 43 · 2급"
+    "en": "Words 91 · Level 2",
+    "ko": "낱말 91 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -37510,7 +37511,7 @@
       {
        "ko": "분명하다",
        "pos": "adjective",
-       "en": "clear; distinct",
+       "en": "to be clear; to be certain",
        "ex": {
         "ko": "그 학생은 한국어 발음이 분명해요.",
         "en": "That student's Korean pronunciation is distinct."
@@ -37609,7 +37610,7 @@
       {
        "ko": "옳다",
        "pos": "adjective",
-       "en": "right; correct; proper",
+       "en": "to be right; to be correct",
        "ex": {
         "ko": "그 생각이 옳아요.",
         "en": "That thought is right."
@@ -37642,7 +37643,7 @@
       {
        "ko": "전하다",
        "pos": "verb",
-       "en": "convey; give; pass on",
+       "en": "to convey; to pass on",
        "ex": {
         "ko": "안부 인사를 전해요.",
         "en": "I pass along my greetings."
@@ -37716,7 +37717,7 @@
        "maybe",
        "to go poorly",
        "news",
-       "clear"
+       "to be clear"
       ],
       "answer": [
        "f",
@@ -37813,7 +37814,7 @@
       },
       {
        "q": "옳다 →",
-       "a": "right; correct; proper"
+       "a": "to be right; to be correct"
       },
       {
        "q": "칭찬 →",
@@ -37874,8 +37875,8 @@
   "tb-44": {
    "id": "tb-44",
    "title": {
-    "en": "Words 44 · Level 2",
-    "ko": "낱말 44 · 2급"
+    "en": "Words 92 · Level 2",
+    "ko": "낱말 92 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -37937,7 +37938,7 @@
       {
        "ko": "떠들다",
        "pos": "verb",
-       "en": "clamor; make a noise",
+       "en": "to make noise; to chatter",
        "ex": {
         "ko": "도서관에서 크게 떠들지 마세요.",
         "en": "Please do not make loud noise in the library."
@@ -37992,7 +37993,7 @@
       {
        "ko": "여쭙다",
        "pos": "verb",
-       "en": "ask; inquire (honorific)",
+       "en": "to ask (humble)",
        "ex": {
         "ko": "선생님께 여쭈었어요.",
         "en": "I asked the teacher."
@@ -38036,7 +38037,7 @@
       {
        "ko": "누르다",
        "pos": "verb",
-       "en": "press; push",
+       "en": "to press; to push",
        "ex": {
         "ko": "원하는 층의 버튼을 누르고 기다려요.",
         "en": "I press the button for the desired floor and wait."
@@ -38128,11 +38129,11 @@
       ],
       "options": [
        "by any chance",
-       "press",
+       "to press",
        "Sincerely yours",
-       "clamor",
+       "to make noise",
        "to send",
-       "ask"
+       "to ask (humble)"
       ],
       "answer": [
        "d",
@@ -38221,7 +38222,7 @@
       },
       {
        "q": "떠들다 →",
-       "a": "clamor; make a noise"
+       "a": "to make noise; to chatter"
       },
       {
        "q": "소포 →",
@@ -38290,8 +38291,8 @@
   "tb-45": {
    "id": "tb-45",
    "title": {
-    "en": "Words 45 · Level 2",
-    "ko": "낱말 45 · 2급"
+    "en": "Words 93 · Level 2",
+    "ko": "낱말 93 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -38309,7 +38310,7 @@
       {
        "ko": "막히다",
        "pos": "verb",
-       "en": "be blocked; be closed; be clogged",
+       "en": "to be blocked; to be clogged",
        "ex": {
         "ko": "퇴근 시간에 도로가 심하게 막혀요.",
         "en": "The road is heavily congested during rush hour."
@@ -38507,7 +38508,7 @@
       {
        "ko": "지나가다",
        "pos": "verb",
-       "en": "pass; go by",
+       "en": "to pass by; to go by",
        "ex": {
         "ko": "바쁜 하루가 빠르게 지나갔어요.",
         "en": "A busy day passed by quickly."
@@ -38518,7 +38519,7 @@
       {
        "ko": "걸어가다",
        "pos": "verb",
-       "en": "walk; tread; stride",
+       "en": "to walk; to go on foot",
        "ex": {
         "ko": "집에서 가까운 학교에 걸어가요.",
         "en": "I walk to school which is close to home."
@@ -38544,9 +38545,9 @@
       ],
       "options": [
        "neighborhood",
-       "be blocked",
-       "pass",
-       "walk",
+       "to be blocked",
+       "to pass by",
+       "to walk",
        "Daejeon",
        "city"
       ],
@@ -38633,7 +38634,7 @@
      "items": [
       {
        "q": "막히다 →",
-       "a": "be blocked; be closed; be clogged"
+       "a": "to be blocked; to be clogged"
       },
       {
        "q": "대구 →",
@@ -38678,7 +38679,7 @@
        "a": "지하도"
       },
       {
-       "q": "pass →",
+       "q": "to pass by →",
        "a": "지나가다"
       }
      ]
@@ -38706,8 +38707,8 @@
   "tb-46": {
    "id": "tb-46",
    "title": {
-    "en": "Words 46 · Level 2",
-    "ko": "낱말 46 · 2급"
+    "en": "Words 94 · Level 2",
+    "ko": "낱말 94 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -38747,7 +38748,7 @@
       {
        "ko": "건너다",
        "pos": "verb",
-       "en": "cross; go across",
+       "en": "to cross; to go across",
        "ex": {
         "ko": "차를 조심하며 길을 건너요.",
         "en": "I cross the street while watching out for cars."
@@ -38868,7 +38869,7 @@
       {
        "ko": "들르다",
        "pos": "verb",
-       "en": "drop by",
+       "en": "to drop by; to stop by",
        "ex": {
         "ko": "퇴근길에 마트에 잠시 들렀어요.",
         "en": "I dropped by the mart on the way home from work."
@@ -38923,7 +38924,7 @@
       {
        "ko": "멈추다",
        "pos": "verb",
-       "en": "stop doing; quit",
+       "en": "to stop",
        "ex": {
         "ko": "빨간 불에는 차를 멈추어야 해요.",
         "en": "You must stop the car on the red light."
@@ -38959,7 +38960,7 @@
        "내려가다"
       ],
       "options": [
-       "cross",
+       "to cross",
        "to walk here",
        "to appear",
        "to go down",
@@ -39078,7 +39079,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "cross →",
+       "q": "to cross →",
        "a": "건너다"
       },
       {
@@ -39094,7 +39095,7 @@
        "a": "떨어지다"
       },
       {
-       "q": "stop doing →",
+       "q": "to stop →",
        "a": "멈추다"
       }
      ]
@@ -39122,8 +39123,8 @@
   "tb-47": {
    "id": "tb-47",
    "title": {
-    "en": "Words 47 · Level 2",
-    "ko": "낱말 47 · 2급"
+    "en": "Words 95 · Level 2",
+    "ko": "낱말 95 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -39538,8 +39539,8 @@
   "tb-48": {
    "id": "tb-48",
    "title": {
-    "en": "Words 48 · Level 2",
-    "ko": "낱말 48 · 2급"
+    "en": "Words 96 · Level 2",
+    "ko": "낱말 96 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
@@ -39590,7 +39591,7 @@
       {
        "ko": "운전하다",
        "pos": "verb",
-       "en": "drive; operate",
+       "en": "to drive",
        "ex": {
         "ko": "조심해서 안전하게 운전하세요.",
         "en": "Please drive carefully and safely."
@@ -39634,7 +39635,7 @@
       {
        "ko": "싣다",
        "pos": "verb",
-       "en": "load; lade; freight",
+       "en": "to load",
        "ex": {
         "ko": "트럭에 무거운 짐을 가득 실었어요.",
         "en": "We loaded heavy cargo fully onto the truck."
@@ -39755,7 +39756,7 @@
       {
        "ko": "수고하다",
        "pos": "verb",
-       "en": "take the trouble",
+       "en": "to work hard; to take the trouble",
        "ex": {
         "ko": "오늘 늦게까지 정말 수고하셨어요.",
         "en": "Thank you so much for your hard work late today."
@@ -39792,10 +39793,10 @@
       ],
       "options": [
        "train station",
-       "drive",
-       "load",
+       "to drive",
+       "to load",
        "to quit",
-       "take the trouble",
+       "to work hard",
        "traffic accident"
       ],
       "answer": [
@@ -39926,7 +39927,7 @@
        "a": "취직"
       },
       {
-       "q": "take the trouble →",
+       "q": "to work hard →",
        "a": "수고하다"
       }
      ]
@@ -39954,12 +39955,12 @@
   "tb-49": {
    "id": "tb-49",
    "title": {
-    "en": "Words 49 · Level 2",
-    "ko": "낱말 49 · 2급"
+    "en": "Words 97 · Level 2",
+    "ko": "낱말 97 · 2급"
    },
    "sub": {
     "en": "Up to 20 essential TOPIK I words, with an example sentence for each.",
-    "ko": "TOPIK I 필수 낱말 20개와 예문"
+    "ko": "TOPIK I 필수 낱말 11개와 예문"
    },
    "sections": [
     {

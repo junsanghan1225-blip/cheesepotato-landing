@@ -115,7 +115,7 @@ for (let u = 0; u < UNITS; u++) {
   secs.push({ type: 'practice', title: { en: 'Your turn', ko: '내 문장 쓰기' }, hint: 'Use each word in a true sentence about your own life. Say it aloud.', items: mine.map((w) => ({ q: `Write a sentence with ${w.head}. →`, a: '(Your own sentence · 내 문장)' })) });
   inline[id] = {
     id, title: { en: `Words ${no} · ${lvEn}`, ko: `낱말 ${no} · ${lvKo}` },
-    sub: { en: `Up to ${PER} essential TOPIK I words, with an example sentence for each.`, ko: `TOPIK I 필수 낱말 ${PER}개와 예문` },
+    sub: { en: `Up to ${PER} essential TOPIK I words, with an example sentence for each.`, ko: `TOPIK I 필수 낱말 ${ws.length}개와 예문` },
     sections: secs,
   };
   unitsOf.push({ id, lv: ws[0].level });
@@ -149,7 +149,7 @@ const book = {
   },
   bonusUnits: unitsOf.map((x) => x.id),
   back: { items: [[`${UNITS} units · ${UNITS}개 단원`, `TOPIK I words ${CFG.rangeEn} · TOPIK I 낱말 ${CFG.range}번째`], ['Example, checkup & writing practice · 예문 · 점검 · 쓰기 연습', 'Cover, write, check · 가리고 쓰고 확인하기'], ['Cheese = level, potato = how often · 치즈 = 급수, 감자 = 빈출도', 'Same scale in every book of the series · 시리즈 모든 권이 같은 눈금']], for: 'For TOPIK I learners · TOPIK I 준비에', price: '정가 6.9달러' },
-  parts, noGuide: true, inline, blocks: {}, unitCount: UNITS,
+  parts, noGuide: true, noArrow: true, inline, blocks: {}, unitCount: UNITS,
   coverAccent: '단어장',
   coverLevel: { code: VOL === 1 ? '1~2급' : '2급', name: 'TOPIK I 대비', bg: '#12704F', bg2: '#0B4A33', mascot: CFG.mascot, title: ['초급', '필수 단어장', `${VOL}권`], sub: `TOPIK I 필수 낱말 ${CFG.range}` },
   reviewer: base.reviewer, authorBio: base.authorBio,
