@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { HK_HEAD, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { siteHeaderBlock, T } from './lib/site-header.mjs';
 import { siteFooterBlock } from './lib/site-footer.mjs';
@@ -402,8 +403,8 @@ const head = (title, desc, url, extra = '') => `<!DOCTYPE html>
 <link rel="stylesheet" href="/vendor/pretendard.css">
 ${extra}</head>
 `;
-const pageTop = (title, desc, url) => head(title, desc, url, `<link rel="stylesheet" href="/page.css">\n<script src="/${JS}?v=${jsV}" defer></script>\n${PAGE_CSS}\n`) +
-  `<body>\n${siteHeaderBlock({ lang: 'en', active: 'sheets' })}\n<main${url === '/lesson-kit/' ? ' class="wide"' : ''}>\n`;
+const pageTop = (title, desc, url) => head(title, desc, url, `${HK_HEAD}\n<link rel="stylesheet" href="/page.css">\n<script src="/${JS}?v=${jsV}" defer></script>\n${PAGE_CSS}\n`) +
+  `<body>\n${siteHeaderBlock({ lang: 'en', active: 'sheets' })}\n<main class="wide">\n`;
 const pageEnd = `</main>\n${siteFooterBlock({ mode: 'en' })}\n</body>\n</html>\n`;
 
 function kitPage(k) {
@@ -467,12 +468,18 @@ function hubPage() {
   const row = (x) => `<li><a href="${x.u}"><span class="id">${x.t === 'test' ? T(`${x.id.replace('test-', '')} 갈래`, `Unit ${x.id.replace('test-', '')}`) : esc(x.id)}</span><span><b>${x.t === 'test' ? T(esc(x.ko), esc(x.en)) : esc(x.ko)}</b><em>${x.t === 'test' ? '' : `${esc(x.en)} · `}${T(esc(LV[x.l][0]), esc(LV[x.l][1]))}</em></span></a></li>`;
   const L = kitList();
   return pageTop('Korean lesson kits — homework, slides, speaking cards, tests', 'Free Korean grammar lesson kits for teachers: printable homework with answer keys, class slides, speaking cards, word tests and unit tests.', '/lesson-kit/') +
-`<div class="wl-hd"><h1>${T('레슨 키트', 'Lesson kits')}</h1><p>${T('문법 하나로 수업 한 번. 숙제지(정답 따로) · 수업 화면 · 말하기 카드 · 단어 테스트가 한 묶음이에요. 지금은 견본이고 계속 늘려요.', 'One grammar point, one lesson: homework with answers, class slides, speaking cards and a word test. These are the first samples; more are coming.')}</p></div>
-<h2 id="kits">${T('문법', 'Grammar')} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.t === 'kit').length}</small></h2>
-<ul class="lk-list">${L.filter((x) => x.t === 'kit').map(row).join('')}</ul>
-<h2 id="tests">${T('갈래 시험지', 'Unit tests')} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.t === 'test').length}</small></h2>
-<ul class="lk-list">${L.filter((x) => x.t === 'test').map(row).join('')}</ul>
-<p style="margin-top:24px"><a href="/worksheets/">${T('← 학습지 모음', '← All worksheets')}</a></p>
+hkTop({ h1: T('레슨 키트', 'Lesson kits'), n: L.length, lead: T('문법 하나로 수업 한 번이에요. 숙제지 · 수업 화면 · 말하기 카드 · 단어 테스트가 한 묶음이라 준비할 것이 없어요. 계속 늘리고 있어요.', 'One grammar point, one lesson. Homework, class slides, speaking cards and a word test come together, so there is nothing to prepare. More are on the way.'),
+  btns: [[L.find((x) => x.t === 'kit').u, T('견본 키트 열기', 'Open a sample kit'), 1], [`${L.find((x) => x.t === 'kit').u}class/`, T('수업 화면 보기', 'See the class slides')]], fig: `<div class="hk-pp"><i class="wide"><img src="/assets/sheets/kit-${kits[0].id}-class.jpg" alt="" width="500" height="281"></i></div>`,
+  nums: [[4, T('자료 (키트 하나에)', 'materials in each kit')], ['A4', T('숙제지 · 카드 · 테스트 인쇄', 'homework, cards and test to print')], [T('전체 화면', 'Full screen'), T('화면 공유용 수업 슬라이드', 'slides for screen sharing')], [T('무료', 'Free'), T('선생님 누구나', 'for every teacher')]] }) +
+`<div id="kits">${L.filter((x) => x.t === 'kit').map((x) => hkH(esc(x.ko), `${esc(x.en)} · ${T(esc(LV[x.l][0]), esc(LV[x.l][1]))}`, `<a href="${x.u}">${T('키트 열기 →', 'Open the kit →')}</a>`) + hkPapers([
+    { u: x.u, img: `kit-${x.id}-hw`, b: T('숙제지', 'Homework'), s: T('문법 정리와 연습, 정답 따로', 'Grammar summary and practice, answers separate') },
+    { u: `${x.u}class/`, img: `kit-${x.id}-class`, b: T('수업 화면', 'Class slides'), s: T('방향키로 넘기고 스페이스로 정답', 'Arrow keys to move, space for answers') },
+    { u: x.u, img: `kit-${x.id}-cards`, b: T('말하기 카드', 'Speaking cards'), s: T('질문 카드와 역할극', 'Questions and role-play') },
+    { u: x.u, img: `kit-${x.id}-words`, b: T('단어 테스트', 'Word test'), s: T('수업 처음 5분에', 'For the first five minutes') }])).join('')}</div>
+${hkH(T('갈래 시험지', 'Unit tests'), T('한 갈래를 마친 뒤 20문항', '20 questions after each unit'), `<a href="/tests/">${T('시험지 모두 보기 →', 'All tests →')}</a>`, 'tests')}
+${hkPapers(L.filter((x) => x.t === 'test').map((x) => ({ u: x.u, img: `kit-${x.id}`, b: T(esc(x.ko), esc(x.en)), s: T('고르기 15 · 문장 쓰기 5', '15 multiple choice, 5 writing'), e: T(esc(LV[x.l][0]), esc(LV[x.l][1])) })))}
+${hkH(T('수업 한 번, 이렇게 써요', 'One lesson with a kit'))}
+${hkSteps([[T('단어 테스트', 'Word test'), T('지난 수업 낱말을 짧게 확인해요.', 'A quick check of last lesson’s words.')], [T('수업 화면', 'Class slides'), T('화면을 공유하고 뜻 · 꼴 · 예문을 한 장씩 봐요.', 'Share your screen and go through meaning, form and examples.')], [T('말하기 카드', 'Speaking cards'), T('배운 문법으로 서로 묻고 답해요.', 'Ask and answer with the new grammar.')], [T('숙제지', 'Homework'), T('PDF 로 보내고 다음 수업에 정답지로 맞춰요.', 'Send the PDF and check it with the answer key next time.')]])}
 ` + pageEnd;
 }
 

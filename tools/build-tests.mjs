@@ -18,6 +18,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { SB_CATS } from '../sentences.js';
+import { HK_HEAD, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
 import { fileURLToPath } from 'node:url';
 import { siteHeaderBlock, T } from './lib/site-header.mjs';
 import { siteFooterBlock } from './lib/site-footer.mjs';
@@ -250,7 +252,7 @@ details.ts-show>summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:
 @media(max-width:600px){.ts-list a{grid-template-columns:1fr auto}.ts-list .tp{grid-column:1 / -1}}
 ${PAPER_CSS}
 @media print{
-  body>*:not(main),main>*:not(.lk-docs){display:none!important}
+  body>*:not(main),main>*:not(.hk-lay),.hk-lay>*:not(:first-child),.hk-lay>div>*:not(.lk-docs){display:none!important}
   main{padding:0!important;margin:0!important;max-width:none!important}
   .lk-doc[data-doc="ans"]{display:none}
   body:has(.lk-doc.on) .lk-doc:not(.on){display:none!important}
@@ -273,14 +275,16 @@ const head = (title, desc, url) => `<!DOCTYPE html>
 <link rel="stylesheet" href="/vendor/pretendard.css">
 <link rel="stylesheet" href="/page.css">
 ${JS_TAGS}
+${HK_HEAD}
 ${PAGE_CSS}
 </head>
 <body>
 ${siteHeaderBlock({ lang: 'en', active: 'sheets' })}
-<main class="${url === '/tests/' ? 'wide' : 'sheet'}">
+<main class="wide">
 `;
 const end = `</main>\n${siteFooterBlock({ mode: 'en' })}\n</body>\n</html>\n`;
 
+const NAME = new Map(SB_CATS.flatMap((c) => c.points).map((p) => [p.id, p.name]));
 function testPage(t) {
   const [lk, le] = LV[t.level], N = count(t);
   const kinds = t.sections.map((s) => `${(s.title || SEC[s.type]).ko} ${s.items.length}`).join(' · ');
@@ -294,11 +298,18 @@ function testPage(t) {
   <button type="button" data-print="ans">${T('정답 인쇄', 'Print answers')}</button>
   <button type="button" id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing">${T('수업 모드', 'Class mode')}</button>
 </div>
+<div class="hk-lay"><div>
 <div class="lk-docs">
 <div class="lk-doc" data-doc="test">${paper(t)}</div>
 <div class="lk-doc" data-doc="ans">${answers(t)}</div>
 </div>
 <details class="ts-show"><summary>${T('정답 보기', 'Show answers')}</summary>${answers(t)}</details>
+</div><aside class="hk-side">
+${hkBox(T('시험지 구성', 'What is on the test'), `<ol class="n">${t.sections.map((x) => { const q = x.title || SEC[x.type]; return `<li>${T(esc(q.ko), esc(q.en || q.ko))} <small>(${x.items.length})</small></li>`; }).join('')}</ol>`)}
+${(t.points || []).length ? hkBox(T('나오는 문법', 'Grammar covered'), hkLinks(t.points.map((id) => [`/sentence/${id}.html`, esc(NAME.get(id) || id), T('설명', 'Review')]))) : ''}
+${hkBox(T('다른 시험지', 'More tests'), hkLinks(testList().filter((x) => x.id !== t.id).slice(0, 5).map((x) => [x.u, T(esc(x.ko), esc(x.en)), T(`${x.n}문항`, `${x.n}`)])))}
+${hkBookBox('particles-workbook', 'test_side')}
+</aside></div>
 <script type="application/json" id="cmDeck">${dk}</script>
 ` + end;
 }
@@ -316,11 +327,13 @@ function hubPage() {
   const row = (x) => `<li><a href="${x.u}"><span class="tp">${T(esc(x.tp), esc(x.te))}</span><span><b>${T(esc(x.ko), esc(x.en))}</b></span><span class="c">${T(`${x.n}문항`, `${x.n} questions`)}</span></a></li>`;
   const lv = Object.keys(LV).filter((l) => L.some((x) => x.l === l));
   return head('Korean grammar tests — printable, with answer keys', 'Free printable Korean grammar tests for teachers and learners: beginner, intermediate and advanced, 20–40 questions each, answer key on the last page.', '/tests/') +
-`<div class="wl-hd"><h1>${T('시험지', 'Tests')} <small>${L.length}</small></h1><p>${T('수업 끝에 보는 문법 시험지예요. A4 1~2쪽이고 정답은 따로 인쇄해요. 화면 공유용 「수업 모드」도 있어요. 문항은 모두 창작이에요.', 'Printable grammar tests for the end of a lesson: one or two A4 pages, answers printed separately, and a class mode for screen sharing. All questions are original.')}</p></div>
-<nav class="ts-jump" aria-label="급별 바로가기">${lv.map((l) => `<a href="#${l}">${T(LV[l][0], LV[l][1])} ${L.filter((x) => x.l === l).length}</a>`).join('')}<a href="/worksheets/">${T('학습지 모음 →', 'All worksheets →')}</a></nav>
-${lv.map((l) => `<h2 id="${l}">${T(LV[l][0], LV[l][1])} <small style="font-size:13px;font-weight:600;color:var(--ink-3)">${L.filter((x) => x.l === l).length}</small></h2>
-<ul class="ts-list">${L.filter((x) => x.l === l && x.t === 'test').concat(L.filter((x) => x.l === l && x.t === 'kit')).map(row).join('')}</ul>`).join('\n')}
-<p style="margin-top:24px"><a href="/lesson-kit/">${T('레슨 키트 →', 'Lesson kits →')}</a></p>
+hkTop({ h1: T('시험지', 'Tests'), n: L.length, lead: T('수업 끝에 보는 문법 시험지예요. A4 1~2쪽이고 정답은 따로 인쇄해요. 화면에 크게 띄우는 「수업 모드」도 있어요. 문항은 모두 창작이에요.', 'Printable grammar tests for the end of a lesson: one or two A4 pages, answers printed separately, and a class mode for screen sharing. All questions are original.'),
+  btns: [[L[0].u, T('첫 시험지 열기', 'Open the first test'), 1], ['/lesson-kit/', T('레슨 키트 보기', 'See lesson kits')]], fig: hkFig(L.filter((x) => x.t === 'test').slice(0, 2).map((x) => `test-${x.id}`)),
+  nums: [[L.length, T('시험지', 'tests')], [L.reduce((q, x) => q + x.n, 0), T('창작 문항', 'original questions')], [T('4가지', '4 types'), T('고르기 · O/X · 빈칸 · 문장 만들기', 'choice, true or false, blanks, sentences')], [T('정답 따로', 'Answers'), T('학생용과 나눠 인쇄', 'on a separate page')]] }) +
+`${lv.map((l) => `${hkH(T(LV[l][0], LV[l][1]), T(`${L.filter((x) => x.l === l).length}편`, `${L.filter((x) => x.l === l).length} tests`), '', l)}
+${hkPapers(L.filter((x) => x.l === l).map((x) => ({ u: x.u, img: `${x.t}-${x.id}`, b: T(esc(x.ko), esc(x.en)), s: T(esc(x.tp), esc(x.te)), e: T(`${x.n}문항`, `${x.n} questions`) })))}`).join('\n')}
+${hkH(T('이렇게 쓰세요', 'How to use them'))}
+${hkSteps([[T('시험지 인쇄', 'Print the test'), T('A4 에 맞춰 두었어요. 온라인 수업이면 수업 모드로 띄우세요.', 'Laid out for A4. Teaching online? Open class mode.')], [T('10~15분 풀기', 'Give it 10–15 minutes'), T('고르기부터 문장 만들기까지 차례로 어려워져요.', 'It gets harder from choosing to writing sentences.')], [T('정답으로 맞추기', 'Mark it'), T('정답은 다른 장에 있어요. 틀린 문법은 설명 쪽으로 이어져요.', 'Answers are on another page, with links back to the grammar.')]])}
 ` + end;
 }
 

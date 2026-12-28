@@ -3,6 +3,7 @@
    자료는 전부 우리 것: sentences.js(이름 · 뜻 · 예문 · 대화 · more) · grammar-en.js · grammar-usage.js(연습 문장 GRAMMAR_PRACTICE) ·
    grammar-drill.js(바꾸기 표) · grammar-pairs.js(비교) · grammar-mark.js(문장 속 그 문법 자리 찾기 — 빈칸을 만든다).
    모든 문제는 창작 자료로 만든 것 — 기출 아님. build-pages.mjs 가 끝에 부른다. 생성물은 손으로 고치지 않는다. */
+import { HK_HEAD, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
 import { siteHeaderBlock, activeOf, T } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
 import { siteFooterBlock } from './lib/site-footer.mjs';   // 공통 꼬리말(기본 틀 6번)
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
@@ -306,17 +307,25 @@ for (const p of POINTS) {
 }
 export const WS_MADE = n;
 const LV_ORDER = ['beginner', 'intermediate', 'advanced'];
+/* 문법 한 장 = 카드(이름 · 뜻 · 무료/Pro) — 갈래 이름은 왼쪽. 문법 목록(/sentence/)과 같은 짜임 */
+const first = (x) => String(x || '').replace(/<[^>]+>/g, '').split(/\.(?:\s|$)|。/)[0];
+const cardList = () => LV_ORDER.filter((lv) => nByLv[lv]).map((lv) => `<section data-g>${hkH(T(LV[lv][0], LV[lv][1]), T(`${nByLv[lv]}장`, `${nByLv[lv]} sheets`), '', lv)}` + [...byCat.values()].filter((g) => g.lv === lv).map(({ cat, items }) =>
+  `<div class="hk-row" data-g><h3>${cat.en ? T(esc(cat.ko), esc(cat.en)) : esc(cat.ko)}<small>${T(`${items.length}장`, `${items.length} sheets`)}</small></h3><ul class="hk-cards">${items.map(({ p, free }) => { const e = first(GRAMMAR_EN[p.id]?.desc), k = first(p.desc);
+    return `<li data-l="${free ? 'free' : lv}" data-s="${esc([p.name, p.name.replace(/[^가-힣]/g, ''), k, e, cat.ko, cat.en].join(' ').toLowerCase())}"><a class="hk-c" href="/worksheet/${p.id}.html"><b>${esc(p.name)}</b><span>${e ? T(esc(k), esc(e)) : esc(k)}</span>${free ? `<em class="f">${T('무료', 'Free')}</em>` : '<em>Pro</em>'}</a></li>`; }).join('')}</ul></div>`).join('') + '</section>').join('\n');
 const list = (pro) => LV_ORDER.map((lv) => {
   const groups = [...byCat.values()].filter((g) => g.lv === lv);
   if (!groups.length) return '';
   return `<h2 class="ws-lv" id="${lv}">${T(LV[lv][0], LV[lv][1])} <small>${nByLv[lv]}</small></h2>` + groups.map(({ cat, items }) => `<h3 class="ws-cat">${cat.en ? T(esc(cat.ko), esc(cat.en)) : esc(cat.ko)} <small>${items.length}</small></h3><ul class="ws-tb">${items.map(({ p, free }) => `<li><a href="/worksheet/${pro && !free ? 'pro/' : ''}${p.id}.html"><b>${esc(p.name)}</b><span>${GRAMMAR_EN[p.id]?.desc ? T(esc(String(p.desc || '').split(/[.。]/)[0]), esc(String(GRAMMAR_EN[p.id].desc).replace(/<[^>]+>/g, '').split(/\.(?:\s|$)/)[0])) : esc(String(p.desc || '').split(/[.。]/)[0])}</span>${pro ? '' : free ? '<em class="f">' + T('무료', 'Free') + '</em>' : '<em>Pro</em>'}</a></li>`).join('')}</ul>`).join('\n');
 }).join('\n');
 writeFileSync(join(OUT, 'index.html'), head(`Free Korean Grammar Worksheets (Printable PDF) — Beginner to Advanced | CheesePotato`,
-  `${nFree} free printable Korean grammar worksheets, plus ${n - nFree} more with Pro, from beginner to advanced: explanation, examples, fill-in-the-blank, writing practice and an answer key.`, '/worksheet/') + `
-<div class="wl-hd"><h1>${T('문법 학습지', 'Grammar worksheets')} <small>${n}</small></h1><p>${T(`문법 하나에 한 장씩, 설명 · 예문 · 연습 · 정답지가 있어요. ${nFree}장은 모두 무료이고, 나머지는 설명만 무료예요. 연습 · 정답은 <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a>(반 학생은 무료)에서 열려요. 문항은 모두 창작이에요.`, `One sheet per grammar point: explanation, examples, practice and an answer key. ${nFree} are completely free; the rest show the explanation, and the practice and answers come with <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a> (free for class students). All practice is original.`)}</p></div>
-<style>${HUB_BOOKS_CSS}</style>${hubBooks(['particles-workbook', 'first-steps-workbook'], 'grammar-worksheets-hub', T('초급 문법을 책 한 권으로 차례대로 익히고 싶다면: 조사 · 첫걸음 워크북(PDF, 정답 포함).', 'Prefer one book in order? Two beginner workbooks with answer keys.'))}
-<nav class="ws-hub-nav" aria-label="단계">${LV_ORDER.filter((lv) => nByLv[lv]).map((lv) => `<a href="#${lv}">${T(LV[lv][0], LV[lv][1])} ${nByLv[lv]}</a>`).join('')}</nav>
-${list(false)}
+  `${nFree} free printable Korean grammar worksheets, plus ${n - nFree} more with Pro, from beginner to advanced: explanation, examples, fill-in-the-blank, writing practice and an answer key.`, '/worksheet/').replace('</head>', HK_HEAD + '\n</head>').replace(/<main[^>]*>/, '<main class="wide">') + `
+${hkTop({ h1: T('문법 학습지', 'Grammar worksheets'), n, lead: T(`문법 하나에 한 장씩, 설명 · 예문 · 연습 · 정답지가 있어요. ${nFree}장은 모두 무료이고, 나머지는 설명이 무료예요. 연습 · 정답은 <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a>(반 학생은 무료)에서 열려요.`, `One sheet per grammar point: explanation, examples, practice and an answer key. ${nFree} are completely free; the rest show the explanation, and the practice and answers come with <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a> (free for class students).`),
+  btns: [['#beginner', T('학습지 고르기', 'Choose a worksheet'), 1], ['/worksheets/', T('주제별 학습지', 'Topic worksheets')]], fig: hkFig(['gram-26-1', 'gram-32-1']),
+  nums: [[n, T('문법 학습지', 'grammar worksheets')], [T('3쪽', '3 pages'), T('설명 · 연습 · 정답', 'explanation, practice, answers')], [nFree, T('회원 가입 없이 전부 무료', 'free in full, no sign-up')], ['PDF · Word', T('인쇄하거나 고쳐 쓰기', 'print it or edit it')]] })}
+${hkFind('문법 · 뜻으로 찾기 (예: 려고, 이유, because)', 'Search by form or meaning (e.g. 려고, because)')}
+<div class="hk-tabs"><button type="button" class="on" data-l="">${T('전체', 'All')} <small>${n}</small></button><button type="button" data-l="free">${T('무료만', 'Free only')} <small>${nFree}</small></button></div>${HK_NONE}
+${cardList()}
+${hkBand(['particles-workbook', 'first-steps-workbook'], 'grammar-worksheets-hub', T('초급 문법을 책 한 권으로', 'Beginner grammar in one book'), T('낱장 대신 차례대로 익히고 싶다면 조사 워크북과 첫걸음 워크북이 있어요. PDF 이고 정답이 들어 있어요.', 'Prefer one book in order? Two beginner workbooks in PDF, with answer keys.'))}
 ` + foot);
 writeFileSync(join(OUT, 'pro', 'index.html'), head('Grammar worksheets (Pro) | CheesePotato', 'Pro grammar worksheets.', '/worksheet/pro/').replace('<meta name="referrer"', '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer"') + `
 <h1>${T('문법 학습지 Pro 전체', 'All grammar worksheets (Pro)')}</h1>

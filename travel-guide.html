@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon-32.png">
   <link rel="stylesheet" href="/vendor/pretendard.css">
   <link rel="stylesheet" href="/page.css">
+  <link rel="stylesheet" href="/hub.css">
   <!-- 여행 포켓 가이드(운영자 2026-11-11 「이렇게 말고 나눠주라고 각각」): 상황 7개를 한 묶음이 아니라 상황마다 따로(보기 · A4 한 장 PDF). ?cat=air 처럼 한 상황만 열 수 있다. 모양은 「선생님의 워크북」. 자료는 travel-data.js. -->
   <style>
     [hidden] { display: none !important; }
@@ -21,7 +22,7 @@
     .tg-lv { display: flex; border: 1.5px solid var(--ink); border-radius: 5px; overflow: hidden; background: var(--surface); }
     .tg-lv button { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: none; border: 0; border-right: 1.5px solid var(--ink); padding: 8px 15px; cursor: pointer; }
     .tg-lv button:last-child { border-right: 0; }
-    .tg-lv button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .tg-lv button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
     .tg-desc { flex: 1 1 280px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
     .tg-desc b { color: var(--ink); }
     .tg-links { font-size: 13px; margin-top: 10px; color: var(--ink-3); }
@@ -38,6 +39,7 @@
     .tg-ix .t em { display: block; font-style: normal; font-size: 12.5px; color: var(--ink-3); }
     .tg-ix .n { font-size: 12.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
     .tg-ix .b { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .tg-index { border-top: 0 !important; } .tg-cs .hk-c { padding: 18px 20px; } .tg-cs .hk-c > b { font-size: 19px; } .tg-cs a:not(.hk-b) { color: var(--ink); text-decoration: none; } .tg-cs .hk-act { margin: auto 0 0; padding-top: 16px; } .tg-index > .tg-ix { margin-top: 14px; border-top: 2px solid var(--ink); }
     .tg-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 22px 0 0; }
     .tg-tips p { font-size: 13.5px; line-height: 1.65; color: var(--ink-2); padding-left: 38px; position: relative; }
     .tg-tips p i { position: absolute; left: 0; top: 1px; font-style: normal; font-size: 12px; font-weight: 800; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 5px; padding: 0 5px; line-height: 1.5; }
@@ -246,7 +248,7 @@
         document.title = '여행 한국어 포켓 가이드 · 전체 | 치즈감자 CheesePotato';
       } else {
         document.getElementById('tgLede').innerHTML = T(`${TRAVEL_CATEGORIES.length}개 상황, ${TRAVEL_PHRASES.length}개 표현. 상황마다 A4 한 장 PDF 를 무료로 받을 수 있어요.`, `${TRAVEL_CATEGORIES.length} situations, ${TRAVEL_PHRASES.length} phrases. Each one is a free one-page A4 PDF.`);
-        document.getElementById('tgIndex').innerHTML = TRAVEL_CATEGORIES.map((c, i) => `<div class="tg-ix"><i>${no(i)}</i><span class="t"><b>${T(esc(c.ko), esc(c.en))}</b><em class="l-ko">${esc(c.desc)}</em></span><span class="n">${T(`표현 ${count(c.id)}개`, `${count(c.id)} phrases`)}</span><span class="b"><a class="tg-btn" href="?cat=${c.id}&amp;lvl=std">${T('이 상황만 보기', 'Open')}</a><a class="tg-btn dark" href="${pdfUrl(c.id, 'standard')}" download>A4 PDF · ${T('보통', 'Standard')}</a><a class="tg-btn" href="${pdfUrl(c.id, 'all-tiers')}" download>A4 PDF · ${T('3단계', '3 levels')}</a></span></div>`).join('') + `<div class="tg-ix"><i>전체</i><span class="t"><b>${T('전체 한 번에', 'All in one')}</b><em>${T(`일곱 상황 ${TRAVEL_PHRASES.length}개 표현 · 보통 2쪽 · 3단계 비교 4쪽`, `Seven situations, ${TRAVEL_PHRASES.length} phrases · 2 pages, or 4 with all levels`)}</em></span><span class="n">${T(`표현 ${TRAVEL_PHRASES.length}개`, `${TRAVEL_PHRASES.length} phrases`)}</span><span class="b"><a class="tg-btn" href="?cat=all&amp;lvl=std">${T('전체 보기', 'Open all')}</a><a class="tg-btn dark" href="${pdfUrl('full', 'standard')}" download>A4 PDF · ${T('보통', 'Standard')}</a><a class="tg-btn" href="${pdfUrl('full', 'all-tiers')}" download>A4 PDF · ${T('3단계', '3 levels')}</a></span></div>`;
+        document.getElementById('tgIndex').innerHTML = '<ul class="hk-cards two tg-cs">' + TRAVEL_CATEGORIES.map((c, i) => `<li><div class="hk-c"><b><a href="?cat=${c.id}&amp;lvl=std">${no(i)} ${T(esc(c.ko), esc(c.en))}</a></b><span>${T(esc(c.desc), `${count(c.id)} phrases`)}</span><ul>${TRAVEL_PHRASES.filter((p) => p.cat === c.id).slice(0, 3).map((p) => `<li><b>${esc((p.std || p.standard || p.tiers?.std || p).ko)}</b><br>${esc((p.std || p.standard || p.tiers?.std || p).en || p.en || '')}</li>`).join('')}</ul><div class="hk-act"><a class="hk-b p" href="?cat=${c.id}&amp;lvl=std">${T(`표현 ${count(c.id)}개 보기`, `See all ${count(c.id)}`)}</a><a class="hk-b" href="${pdfUrl(c.id, 'standard')}" download>A4 PDF</a><a class="hk-b" href="${pdfUrl(c.id, 'all-tiers')}" download>${T('3단계 PDF', '3-level PDF')}</a></div></div></li>`).join('') + '</ul>' + `<div class="tg-ix"><i>전체</i><span class="t"><b>${T('전체 한 번에', 'All in one')}</b><em>${T(`일곱 상황 ${TRAVEL_PHRASES.length}개 표현 · 보통 2쪽 · 3단계 비교 4쪽`, `Seven situations, ${TRAVEL_PHRASES.length} phrases · 2 pages, or 4 with all levels`)}</em></span><span class="n">${T(`표현 ${TRAVEL_PHRASES.length}개`, `${TRAVEL_PHRASES.length} phrases`)}</span><span class="b"><a class="tg-btn" href="?cat=all&amp;lvl=std">${T('전체 보기', 'Open all')}</a><a class="tg-btn dark" href="${pdfUrl('full', 'standard')}" download>A4 PDF · ${T('보통', 'Standard')}</a><a class="tg-btn" href="${pdfUrl('full', 'all-tiers')}" download>A4 PDF · ${T('3단계', '3 levels')}</a></span></div>`;
       }
     }
 
