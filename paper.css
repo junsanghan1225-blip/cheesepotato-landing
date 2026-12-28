@@ -1,0 +1,26 @@
+/* 인쇄 종이 한 벌(운영자 2026-12-28 「학습지 양식 깔끔하게 통일」) — 문법 학습지 · 주제별 학습지 · 시험지 · 레슨 키트 · 숫자 · 이름 쓰기가 모두 이 모양.
+   모양의 바탕은 운영자가 고른 레슨 키트(2026-12-14): 작은 머리 줄 → 급 · 갈래 → 큰 제목 → 주황 막대 → 한 줄 설명 → 번호 붙은 칸.
+   규칙: 글자는 잉크 #1d1a17 · 보조 #6d655c · 옅은 #8a8278, 줄은 머리카락 줄 #d9d2c6, 주황은 제목 밑 막대 한 곳만. 종이마다 다른 것(문항 · 표)만 만드는 도구에 둔다.
+   PDF 를 찍는 도구(build-tests · build-lesson-kit)도 이 파일을 읽어 넣는다. */
+.pp{background:#fff;color:#1d1a17;border:1px solid #d9d2c6;border-radius:5px;max-width:210mm;margin:0 auto 18px;padding:13mm 16mm 12mm;box-sizing:border-box;font:400 10.6pt/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;position:relative;text-align:left;word-break:keep-all}
+.pp *{box-sizing:border-box;font-family:inherit}
+.lk-run{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:7.8pt;font-weight:600;letter-spacing:.08em;color:#8a8278;padding-bottom:3mm;border-bottom:.6px solid #d9d2c6}
+.lk-run b{color:#1d1a17;font-weight:700;letter-spacing:.04em}
+.lk-name{letter-spacing:.02em;font-weight:500}
+.lk-date{display:inline-block;min-width:22mm;border-bottom:.6px solid #8a8278;text-align:center;color:#1d1a17;letter-spacing:.04em}.lk-date:not(:empty){border-bottom:0;min-width:0}
+.lk-head{margin:6mm 0 0}
+.lk-eye{display:flex;justify-content:space-between;gap:12px;font-size:8.6pt;font-weight:700;letter-spacing:.04em;color:#6d655c}
+.lk-eye .sc{color:#1d1a17;white-space:nowrap}.lk-eye .sc i{display:inline-block;width:12mm;border-bottom:.8px solid #1d1a17;margin:0 1mm}
+.pp .lk-h1{font-size:22pt;font-weight:800;letter-spacing:-.02em;line-height:1.22;margin:1.5mm 0 0;color:#1d1a17}
+.pp .lk-h1 small{display:block;margin:.6mm 0 0;font-size:10.4pt;font-weight:500;line-height:1.4;letter-spacing:0;color:#6d655c}
+.lk-bar{display:block;width:12mm;height:1.2mm;background:#E8642C;margin:2.6mm 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pp .lk-lead{font-size:11pt;line-height:1.6;color:#1d1a17;margin:0}
+.pp .lk-lead small{display:block;font-size:8.8pt;color:#6d655c;margin-top:.5mm}
+.lk-sec>h3,.pp .pp-h{display:flex;align-items:center;gap:2.6mm;margin:0 0 2.8mm;padding:0 0 1.8mm;border:0;border-bottom:1px solid #1d1a17;font-size:11.6pt;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:#1d1a17;break-after:avoid}
+.pp .pp-h{margin-top:6mm}
+.lk-sec>h3 .no,.pp-h .no{display:inline-flex;align-items:center;justify-content:center;width:6mm;height:6mm;border-radius:5px;background:#1d1a17;color:#fff;font-size:8.4pt;font-weight:700;letter-spacing:0;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lk-sec>h3 small,.pp .pp-h small{margin-left:auto;padding-left:4mm;font-size:8.4pt;font-weight:500;line-height:1.35;letter-spacing:0;color:#8a8278;text-align:right}
+.lk-foot{display:flex;justify-content:space-between;gap:12px;font-size:7.6pt;letter-spacing:.04em;color:#8a8278;margin-top:8mm}
+.lk-foot b{color:#1d1a17;font-weight:700}
+@media (max-width:600px){.pp{padding:18px 16px;font-size:15px}.pp .lk-h1{font-size:25px}.pp .lk-h1 small{font-size:14px}.lk-run{font-size:11.5px;letter-spacing:.02em}.lk-eye{font-size:12.5px}.pp .lk-lead{font-size:15.5px}.pp .lk-lead small{font-size:13px}.lk-sec>h3,.pp .pp-h{font-size:16px}.lk-sec>h3 small,.pp .pp-h small{font-size:12px}.lk-foot{font-size:11px}}
+@media print{.pp{max-width:none;margin:0;border:0;border-radius:0}}

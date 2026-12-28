@@ -3,7 +3,7 @@
    자료는 전부 우리 것: sentences.js(이름 · 뜻 · 예문 · 대화 · more) · grammar-en.js · grammar-usage.js(연습 문장 GRAMMAR_PRACTICE) ·
    grammar-drill.js(바꾸기 표) · grammar-pairs.js(비교) · grammar-mark.js(문장 속 그 문법 자리 찾기 — 빈칸을 만든다).
    모든 문제는 창작 자료로 만든 것 — 기출 아님. build-pages.mjs 가 끝에 부른다. 생성물은 손으로 고치지 않는다. */
-import { HK_HEAD, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
+import { HK_HEAD, PAPER_LINK, hkDoc, hkBtn, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
 import { siteHeaderBlock, activeOf, T } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
 import { siteFooterBlock } from './lib/site-footer.mjs';   // 공통 꼬리말(기본 틀 6번)
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
@@ -91,12 +91,9 @@ function sheet(p) {
   const secs = [rows.length && 'drill', blanks.length && 'blank', copyList.length && 'copy', scr.length && 'order', writes.length && 'write', 'own'].filter(Boolean);
   const SN = { drill: '바꿔 써요 · Change the word', blank: '빈칸 · Fill in the blank', copy: '따라 쓰기 · Copy', write: '한국어로 써요 · Write it in Korean', order: '순서대로 써요 · Put in order', own: '내 문장 · My own sentences' };   // 정답지 소제목(2026-11-24 — 전에는 번호만 있었다)
   const N = (k) => CIRC[secs.indexOf(k)];
-  const sheet1 = `<section class="ws-p">
-  <div class="ws-top"><span>이름 Name: ______________________</span><span>날짜 Date: ____________</span></div>
-  <p class="ws-kicker">문법 학습지 · Grammar worksheet — ${lvKo} ${lvEn} · ${esc(p.cat.ko)}</p>
-  <h1>${esc(p.name)}</h1>
-  <h2>뜻 · Meaning</h2>
-  <p>${esc(p.desc)}</p>${en.desc ? `<p class="ws-en" lang="en">${esc(en.desc)}</p>` : ''}
+  const sheet1 = `<section class="pp ws-p">
+  <div class="ws-top lk-run"><span>GRAMMAR · 문법 학습지</span><span class="lk-name">이름 Name ______________ &nbsp; 날짜 Date <span class="lk-date"></span></span></div>
+  <div class="lk-head"><div class="ws-kicker lk-eye">${lvKo} ${lvEn} · ${esc(p.cat.ko)}</div><div class="nw-h lk-h1">${esc(p.name)}</div><span class="lk-bar"></span><p class="lk-lead">${esc(p.desc)}${en.desc ? `<small lang="en">${esc(en.desc)}</small>` : ''}</p></div>
   <h2>형태 · Form</h2>
   ${rows.length ? `<div class="ws-make">${rows.slice(0, 2).map(([b, a]) => `<div class="ws-mk"><span class="bk"><i>${esc(b)}</i></span><em>→</em>${blkDiff(p, b, a)}</div>`).join('')}</div>` : ''}
   <p class="ws-form">${esc(en.form || more[0] || '')}${en.form && more[0] && en.form !== more[0] ? `<br><span class="ws-ko">${esc(more[0])}</span>` : ''}</p>
@@ -109,8 +106,8 @@ function sheet(p) {
   ${tpk ? `<h2>TOPIK 에서는 · In TOPIK-style sentences</h2><p class="ws-tpk">${hi(p, tpk[0])}</p>${tpk[1] ? `<p class="ws-en" lang="en">${esc(tpk[1])}</p>` : ''}` : ''}
   ${pair ? `<h2>헷갈리는 문법 · Often confused</h2><p><b>${esc(pair.title.ko)}</b> — ${esc(pair.gist.ko)}</p><p class="ws-en" lang="en">${esc(pair.gist.en)}</p>` : ''}
 </section>`;
-  const sheet2 = `<section class="ws-p">
-  <div class="ws-top"><span>${esc(p.name)} — 연습 Practice</span><span>이름 Name: ____________</span></div>
+  const sheet2 = `<section class="pp ws-p">
+  <div class="ws-top lk-run"><span>PRACTICE · 연습</span><span class="lk-name">${esc(p.name)}</span></div>
   ${rows.length ? `<h2>${N('drill')} 바꿔 써요 · Change the word — <b>${esc(dr.t)}</b></h2>
   <table class="ws-t"><tbody><tr class="ws-ex1"><td><span class="bk"><i>${esc(rows[0][0])}</i></span> <small>보기 e.g.</small></td><td>→</td><td>${blkDiff(p, rows[0][0], rows[0][1])}</td></tr>${rows.slice(1).map(([b]) => `<tr><td><span class="bk"><i>${esc(b)}</i></span></td><td>→</td><td><span class="ws-box"></span></td></tr>`).join('')}</tbody></table>` : ''}
   ${blanks.length ? `<h2>${N('blank')} 빈칸에 알맞은 말을 써요 · Fill in the blank (${esc(p.name)})</h2>
@@ -124,8 +121,8 @@ function sheet(p) {
   <h2>${N('own')} 내 문장 · My own sentences</h2>
   <div class="ws-wl"></div><div class="ws-wl"></div>
 </section>`;
-  const sheet3 = `<section class="ws-p ws-key">
-  <div class="ws-top"><span>${esc(p.name)} — 정답 Answer key</span><span>선생님 · 스스로 확인 Check yourself</span></div>
+  const sheet3 = `<section class="pp ws-p ws-key">
+  <div class="ws-top lk-run"><span>ANSWER KEY · 정답</span><span class="lk-name">${esc(p.name)}</span></div>
   ${rows.length ? `<h2>${N('drill')} ${SN.drill}</h2><p>${rows.map(([b, a]) => `${esc(b)} → <b>${esc(a)}</b>`).join(' · ')}</p>` : ''}
   ${blanks.length ? `<h2>${N('blank')} ${SN.blank}</h2><ol class="ws-q">${blanks.map((b) => `<li>${esc(b.sp[0])}<mark>${esc(b.sp[1])}</mark>${esc(b.sp[2])}</li>`).join('')}</ol>` : ''}
   ${copyList.length ? `<h2>${N('copy')} ${SN.copy}</h2><p>읽은 문장 그대로 · Exactly as printed.</p>` : ''}
@@ -185,22 +182,24 @@ function sheet(p) {
   if (hid.length) speak.push({ kind: 'speak', title: '⑦ 말해 보기 — 빈 곳 · Say the missing part', sub: spSub, items: hid });
   if (p.dlg?.length >= 2) speak.push({ kind: 'speak', title: '⑦ 말해 보기 — 대답하기 · Answer', sub: spSub, items: p.dlg.map((l) => { const m = /^([AB가나])\s*[:：]\s*(.*)$/.exec(l), s = m ? m[2] : l, who = m ? m[1] : 'A'; return { who, html: hi(p, s), say: s, hide: /[B나]/.test(who) ? 'all' : '' }; }) });
   const sum = [{ kind: 'summary', title: '⑨ 오늘 정리 · Today’s review' }];
-  return { sheet1, sheet2, sheet3, deck: { open: [...deck, ...cmp, ...speak], full: [...deck, ...quiz, ...cmp, ...speak, ...sum] }, has: { order: scr.length, rows: rows.length, blanks: blanks.length, writes: writes.length, copies: copyList.length } };
+  return { sheet1: heads(sheet1, 1), sheet2: heads(sheet2), sheet3: heads(sheet3), deck: { open: [...deck, ...cmp, ...speak], full: [...deck, ...quiz, ...cmp, ...speak, ...sum] }, has: { order: scr.length, rows: rows.length, blanks: blanks.length, writes: writes.length, copies: copyList.length } };
 }
 
-const CSS = `.ws-doc{max-width:820px;margin:0 auto}.ws-p{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;margin:18px 0}
-.ws-top{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-3);border-bottom:1px solid var(--line);padding-bottom:8px}
-.ws-kicker{margin:14px 0 0;font-size:12.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
-.ws-p h1{font-size:30px;line-height:1.25;margin:4px 0 6px}.ws-p h2{font-size:15px;margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}.ws-p p{margin:0 0 6px;font-size:15px}
-.ws-en{color:var(--ink-3);font-size:13.5px!important}.ws-form{font-weight:700;color:var(--ink)}.ws-ko{font-weight:500;color:var(--ink-3)}
+/* 칸 제목 — 「① 한국어 · English」 → 번호 · 한국어 · 작은 영어(paper.css 의 .pp-h). auto = 번호가 없는 쪽에 차례로 매긴다 */
+function heads(html, auto) {
+  let k = 0;
+  return html.replace(/<h2>([①-⑥])? ?([\s\S]*?)<\/h2>/g, (m, c, t) => { const i = t.indexOf(' · '), n = c ? '①②③④⑤⑥'.indexOf(c) + 1 : auto ? ++k : 0; return `<h2 class="pp-h">${n ? `<span class="no">${n}</span>` : ''}${i < 0 ? t : t.slice(0, i)}${i < 0 ? '' : `<small lang="en">${t.slice(i + 3)}</small>`}</h2>`; });
+}
+const CSS = `.pp.ws-p p{margin:0 0 6px;font-size:10.6pt;line-height:1.65;color:#1d1a17}.ws-lock h2{margin:0 0 10px;padding:0;border:0;font-size:19px}
+.pp.ws-p .ws-en{color:#6d655c;font-size:9.4pt}.ws-form{font-weight:700;color:var(--ink)}.ws-ko{font-weight:500;color:var(--ink-3)}
 .ws-ex{margin:0;padding-left:20px}.ws-ex li{margin:2px 0}mark{background:none;color:inherit;font-weight:800;box-shadow:inset 0 -.45em 0 #FFE08A;padding:0 1px}
 .ws-dlg{margin-top:8px;padding:10px 12px;background:#FBF6EC;border-radius:10px}.ws-dlg p{margin:2px 0!important}
 .ws-t{border-collapse:collapse}.ws-t td{padding:6px 8px;font-size:16px}.ws-line{min-width:180px;border-bottom:1.5px solid #999}
 .ws-q{margin:0;padding-left:22px}.ws-q li{margin:0 0 12px;font-size:16px}.ws-q small{display:block;color:var(--ink-3);font-size:12.5px}
 .ws-blank{display:inline-block;min-width:92px;height:1.5em;vertical-align:-.35em;border:1.5px solid #777;border-radius:5px;margin:0 4px}.ws-wl{height:30px;border-bottom:1.5px solid #bbb;margin-top:6px}
-.ws-pair{margin-top:14px!important;padding:8px 12px;background:#FBF6EC;border-radius:7px;font-size:13px!important}.ws-foot{margin-top:16px!important;font-size:12px!important;color:var(--ink-3)}
+.ws-pair{margin-top:14px!important;padding:8px 12px;background:#FBF6EC;border-radius:7px;font-size:13px!important}.ws-foot{margin-top:16px!important;font-size:8pt!important;color:#8a8278!important}
 .ws-acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.ws-top+h2{border-top:0!important;padding-top:0!important}.ws-t td{border:0!important;vertical-align:bottom}.ws-t td.ws-line{border-bottom:1.5px solid #999!important;width:60%}.bk{display:inline-flex;align-items:stretch;border:1.5px solid #8a8174;border-radius:5px;overflow:hidden;margin:2px 3px 2px 0;vertical-align:middle;font-size:15px;line-height:1.5}.bk i{font-style:normal;padding:1px 7px}.bk b{padding:1px 7px;background:#1B1512;color:#fff;font-weight:700}
+.ws-t td{border:0!important;vertical-align:bottom}.ws-t td.ws-line{border-bottom:1.5px solid #999!important;width:60%}.bk{display:inline-flex;align-items:stretch;border:1.5px solid #8a8174;border-radius:5px;overflow:hidden;margin:2px 3px 2px 0;vertical-align:middle;font-size:15px;line-height:1.5}.bk i{font-style:normal;padding:1px 7px}.bk b{padding:1px 7px;background:#1B1512;color:#fff;font-weight:700}
 .bk.on{border-color:#1B1512;padding:1px 7px}.bk.on b{padding:0 2px;margin:0 1px;border-radius:3px}.bks{display:inline-flex;flex-wrap:wrap;gap:2px}
 .ws-make{display:flex;flex-wrap:wrap;gap:6px 22px;margin:2px 0 4px}.ws-mk{display:flex;align-items:center;gap:8px}.ws-mk em{font-style:normal;color:var(--ink-3)}
 .ws-ex{list-style:none;padding:0!important}.ws-ex li{margin:3px 0!important}
@@ -210,14 +209,6 @@ span.ws-box{display:inline-block;width:150px;height:1.7em;border:1.5px solid #55
 .ws-tpk{font-size:15.5px!important}.ws-w{width:100%;border-collapse:collapse;font-size:14px}.ws-w td{padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}.ws-w td:first-child{width:18%}.ws-w td:nth-child(2){width:22%;color:var(--ink-3)}
 .ws-chips span{display:inline-block;padding:1px 8px;border:1px solid #999;border-radius:5px;margin:2px 0}.ws-can{list-style:none;padding:0;margin:0}.ws-can li{margin:4px 0;font-size:14px}
 /* 화면 틀(운영자 2026-11-24 「문법 학습지 포맷 · 디자인」): 학습지 종이는 가운데 그대로, PC 는 오른쪽 곁칸(받기 · 같은 갈래 · 연습), 주황은 뺀다 */
-.ws-lay{display:grid;grid-template-columns:minmax(0,820px) 280px;gap:40px;justify-content:center;align-items:start}
-.ws-side{position:sticky;top:84px}.ws-box{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;font-size:14.5px}
-.ws-box h3{margin:0;padding:11px 16px;font-size:13.5px;font-weight:800;border-bottom:1px solid var(--line)}.ws-box h3 small{display:block;font-weight:500;color:var(--ink-3);font-size:12.5px}
-.ws-box .ws-bt{display:grid;gap:8px;padding:14px 16px}.ws-box .ws-bt button,.ws-box .ws-bt a{display:flex;justify-content:center;align-items:center;min-height:40px;border-radius:8px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid var(--line);background:var(--tint);color:var(--ink)}
-.ws-box .ws-bt .ws-pri{background:var(--ink);color:var(--bg,#F2EEE4);border-color:var(--ink);font-weight:700}
-.ws-box .ws-note{margin:0;padding:0 16px 12px;font-size:12.5px;color:var(--ink-3)}
-.ws-go{list-style:none;margin:0;padding:0}.ws-go li+li{border-top:1px solid var(--line)}.ws-go a{display:flex;justify-content:space-between;gap:8px;padding:8px 16px;color:var(--ink);text-decoration:none;font-size:14px}.ws-go a:hover{background:var(--bg)}.ws-go li.on a{font-weight:800;box-shadow:inset 3px 0 0 var(--ink)}.ws-go small{color:var(--ink-3)}
-.ws-nav{font-size:13.5px;color:var(--ink-3)}.ws-nav a{color:var(--ink);text-decoration:none;font-weight:600}.ws-nav a:hover{text-decoration:underline}
 .ws-ex li::marker,.ws-q li::marker{color:var(--ink-3)}
 .ws-hub-nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin:22px 0 6px;position:sticky;top:64px;background:var(--bg);z-index:2}.ws-hub-nav a{padding:7px 13px;border:1px solid var(--ink);border-radius:5px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;background:var(--surface)}.ws-hub-nav a:hover{background:var(--ink);color:var(--bg)}.ws-hub-nav a:hover{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
 .ws-lv{border:0!important;padding-top:0!important;margin:34px 0 4px;font-size:24px;scroll-margin-top:120px}.ws-lv small{font-size:15px;color:var(--ink-3);font-weight:500}
@@ -225,9 +216,9 @@ span.ws-box{display:inline-block;width:150px;height:1.7em;border:1.5px solid #55
 .ws-tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--ink)}
 .ws-tb li{margin:0!important;padding:0!important;border-bottom:1px solid var(--line);line-height:1.35}.ws-tb li::before{display:none!important}.ws-tb a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:8px 0;color:var(--ink);text-decoration:none}.ws-tb a:hover{background:var(--surface)}
 .ws-tb b{font-size:15.5px}.ws-tb span{grid-column:1;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ws-tb em{grid-column:2;grid-row:1 / span 2;align-self:center;font-style:normal;font-size:12px;font-weight:700;color:var(--ink-3);padding:1px 6px;border:1px solid var(--line);border-radius:5px}.ws-tb em.f{color:var(--ink);border-color:var(--ink)}
-@media(max-width:900px){.ws-lay{display:block}.ws-side{position:static;margin-top:24px}.ws-tb{grid-template-columns:1fr}}
-@media(max-width:600px){.ws-p{padding:16px}.ws-t{table-layout:fixed;width:100%;min-width:0}.ws-t td:first-child{width:36%;overflow-wrap:anywhere}.ws-t td:nth-child(2){width:9%}.ws-line{min-width:0}.ws-top{flex-direction:column;gap:4px}.ws-p h1{font-size:24px;overflow-wrap:anywhere}}
-@media print{@page{margin:12mm}.ws-p h2{font-size:13.5px;margin:9px 0 4px;padding-top:6px;break-after:avoid}.ws-q small{font-size:11px}.ws-t td{padding:3px 8px;font-size:14px}.ws-top{padding-bottom:5px}.ws-kicker{margin-top:8px}.ws-dlg{padding:6px 10px}.ws-w td{padding:3px 8px 3px 0}.ws-q li,.ws-t tr,.ws-dlg,.ws-ex li,.ws-w tr{break-inside:avoid}.ws-w{font-size:12.5px}.ws-q li{margin:0 0 6px}body{background:#fff}.hd,.ws-acts,.ws-nav,.ft,.ws-intro,.ws-side{display:none!important}.ws-lay{display:block}main{padding:0!important;max-width:none}.ws-p{border:0;border-radius:0;padding:0;margin:0;break-after:page}.ws-p:last-child{break-after:auto}.ws-p h1{font-size:26px}.ws-p p,.ws-q li{font-size:13.5px}.ws-wl{height:22px}mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+@media(max-width:900px){.ws-tb{grid-template-columns:1fr}}
+@media(max-width:600px){.ws-w{table-layout:fixed;min-width:0}.ws-w td{white-space:normal!important;overflow-wrap:anywhere}.ws-t{table-layout:fixed;width:100%;min-width:0}.ws-t td:first-child{width:36%;overflow-wrap:anywhere}.ws-t td:nth-child(2){width:9%}.ws-line{min-width:0}}
+@media print{@page{margin:12mm}.pp .pp-h{margin:4mm 0 2mm;padding-bottom:1.2mm}.lk-head{margin-top:4mm}.ws-q small{font-size:11px}.ws-t td{padding:3px 8px;font-size:14px}.ws-dlg{padding:6px 10px}.ws-w td{padding:3px 8px 3px 0}.ws-q li,.ws-t tr,.ws-dlg,.ws-ex li,.ws-w tr{break-inside:avoid}.ws-w{font-size:12.5px}.ws-q li{margin:0 0 6px}body{background:#fff}.hd,.ws-acts,.ws-nav,.ft,.ws-intro{display:none!important}main{padding:0!important;max-width:none}.ws-p{padding:0;break-after:page}.ws-p:last-child{break-after:auto}.pp.ws-p p,.ws-q li{font-size:10.1pt}.pp.ws-p .ws-en{font-size:9pt}.ws-wl{height:22px}mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
 
 /* 수업 모드(class-mode.js) — 쪽 안의 덱(JSON)을 class-mode-page.js 가 읽어 연다. 주소 끝 자국은 파일 내용으로(바뀌면 주소도 바뀌어 옛 파일이 안 남는다) */
 const vOf = (f) => createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8);
@@ -257,6 +248,8 @@ ${jsonld}<link rel="stylesheet" href="/vendor/pretendard.css">
 <link rel="stylesheet" href="/page.css">
 <script src="/numbers-worksheet.js" defer></script>
 ${CM_TAG}
+${HK_HEAD}
+${PAPER_LINK}
 <style>${CSS}</style>
 </head>
 <body>
@@ -271,17 +264,18 @@ let n = 0, nFree = 0;
 mkdirSync(join(OUT, 'pro'), { recursive: true });
 const byCat = new Map();   // 키: 단계:갈래 id — 단계마다 갈래 목록을 따로 낸다
 const nByLv = {};
-const LOCK = (p) => `<section class="ws-p ws-lock"><h2>연습 · 정답은 Pro · Practice and answer key are Pro</h2>
+const LOCK = (p) => `<section class="pp ws-p ws-lock"><h2>연습 · 정답은 Pro · Practice and answer key are Pro</h2>
 <p>이 문법 학습지의 <b>연습(바꿔 쓰기 · 빈칸 · 따라 쓰기 · 한국어로 쓰기)과 정답</b>은 치즈감자 Pro(반 학생은 무료)에서 열려요. 7일 무료 체험으로 먼저 써 볼 수 있어요.</p>
 <p lang="en">The practice pages and answer key for <b>${esc(p.name)}</b> are part of CheesePotato Pro (free for class students). Try Pro free for 7 days.</p>
 <div class="ws-acts"><a class="btn main" href="/?utm_source=worksheet&amp;utm_medium=pro_lock#pro">Pro 7일 무료로 시작 · Try Pro free</a><a class="btn sub" href="/worksheet/">무료 학습지 보기 · Free worksheets</a></div></section>`;
-const NAV = (p, pro) => `<nav class="ws-nav"><a href="/worksheet/${pro ? 'pro/' : ''}">${T('← 문법 학습지', '← Grammar worksheets')}</a> · <a href="/sentence/${p.id}.html">${T('이 문법 자세히', 'About this grammar')}</a></nav>`;
-const SIB = (p, pro) => { const g = MADE.filter((x) => x.lv === p.lv && x.cat.id === p.cat.id); return g.length > 1 ? `<section class="ws-box"><h3>${T('같은 갈래 학습지', 'Same topic')}<small>${p.cat.en ? T(esc(p.cat.ko), esc(p.cat.en)) : esc(p.cat.ko)} ${g.length}</small></h3><ul class="ws-go">${g.slice(0, 14).map((x) => `<li${x.id === p.id ? ' class="on" aria-current="page"' : ''}><a href="/worksheet/${pro && !FREE.has(x.id) ? 'pro/' : ''}${x.id}.html">${esc(x.name)}<small>${FREE.has(x.id) ? T('무료', 'Free') : 'Pro'}</small></a></li>`).join('')}</ul></section>` : ''; };
-const wrap = (p, body, pro) => `<div class="ws-lay"><div class="ws-doc">${NAV(p, pro)}
+const SIB = (p, pro) => { const g = MADE.filter((x) => x.lv === p.lv && x.cat.id === p.cat.id); return g.length > 1 ? hkBox(T('같은 갈래 학습지', 'Same topic'), hkLinks(g.slice(0, 14).map((x) => [`/worksheet/${pro && !FREE.has(x.id) ? 'pro/' : ''}${x.id}.html`, esc(x.name), FREE.has(x.id) ? T('무료', 'Free') : 'Pro', x.id === p.id]))) : ''; };
+const wrap = (p, body, pro) => hkDoc({ crumb: [['/worksheets/', T('학습지', 'Worksheets')], [`/worksheet/${pro ? 'pro/' : ''}`, T('문법 학습지', 'Grammar worksheets')]], h1: esc(p.name),
+  lead: T(`${esc(LV[p.lv][0])} · ${esc(p.cat.ko)}. 설명 · 연습 · 정답이 A4 한 장씩이에요.`, `${esc(LV[p.lv][1])}${p.cat.en ? ` · ${esc(p.cat.en)}` : ''}. One A4 page each for explanation, practice and answers.`),
+  acts: hkBtn('id="wsPrint"', T('인쇄 · PDF', 'Print or save as PDF'), 1) + hkBtn('id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing"', T('수업 모드', 'Class mode')) + hkBtn('id="wsDocx"', 'Word') + (pro ? hkBtn('id="wsAnsDocx"', T('정답 Word', 'Answers in Word')) : '') }) + `<div class="hk-lay"><div class="ws-doc">
 ${body}
 </div>
-<aside class="ws-side"><section class="ws-box"><h3>${T('이 학습지 받기', 'Get this worksheet')}</h3><div class="ws-bt"><button type="button" class="ws-pri" id="wsPrint">${T('인쇄 · PDF 로 저장', 'Print or save as PDF')}</button><button type="button" id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing">${T('수업 모드', 'Class mode')}</button><button type="button" id="wsDocx">Word (.docx)</button>${pro ? `<button type="button" id="wsAnsDocx">${T('정답지 Word', 'Answers in Word')} (.docx)</button>` : ''}</div><p class="ws-note">${T('브라우저의 인쇄 → PDF 로 저장 · A4 3쪽(설명 · 연습 · 정답)', 'Print → Save as PDF · 3 A4 pages: explanation, practice, answers')}</p></section>
-<section class="ws-box"><h3>${T('화면에서 연습', 'Practise on screen')}</h3><ul class="ws-go"><li><a href="/?utm_source=worksheet&amp;utm_medium=${p.id}#learn/sentence/${p.id}">${T('이 문법 무료로 연습', 'Practise this grammar, free')}<small>→</small></a></li><li><a href="/sentence/${p.id}.html">${T('이 문법 설명 쪽', 'Grammar page')}<small>→</small></a></li><li><a href="/worksheet/">${T(`문법 학습지 전체 ${MADE.length}개`, `All ${MADE.length} grammar worksheets`)}<small>→</small></a></li></ul></section>
+<aside class="hk-side no-print">
+${hkBox(T('화면에서 연습', 'Practise on screen'), hkLinks([[`/?utm_source=worksheet&amp;utm_medium=${p.id}#learn/sentence/${p.id}`, T('이 문법 무료로 연습', 'Practise this grammar, free')], [`/sentence/${p.id}.html`, T('이 문법 설명 쪽', 'Grammar page')], ['/worksheet/', T(`문법 학습지 전체 ${MADE.length}개`, `All ${MADE.length} grammar worksheets`)]]))}
 ${SIB(p, pro)}</aside></div>
 <p class="ft">Made by a Korean teacher · <a href="/about.html">About</a> · <a href="/worksheet/">All grammar worksheets</a> · <a href="/privacy.html">Privacy</a></p>`;
 for (const p of POINTS) {
@@ -318,7 +312,7 @@ const list = (pro) => LV_ORDER.map((lv) => {
   return `<h2 class="ws-lv" id="${lv}">${T(LV[lv][0], LV[lv][1])} <small>${nByLv[lv]}</small></h2>` + groups.map(({ cat, items }) => `<h3 class="ws-cat">${cat.en ? T(esc(cat.ko), esc(cat.en)) : esc(cat.ko)} <small>${items.length}</small></h3><ul class="ws-tb">${items.map(({ p, free }) => `<li><a href="/worksheet/${pro && !free ? 'pro/' : ''}${p.id}.html"><b>${esc(p.name)}</b><span>${GRAMMAR_EN[p.id]?.desc ? T(esc(String(p.desc || '').split(/[.。]/)[0]), esc(String(GRAMMAR_EN[p.id].desc).replace(/<[^>]+>/g, '').split(/\.(?:\s|$)/)[0])) : esc(String(p.desc || '').split(/[.。]/)[0])}</span>${pro ? '' : free ? '<em class="f">' + T('무료', 'Free') + '</em>' : '<em>Pro</em>'}</a></li>`).join('')}</ul>`).join('\n');
 }).join('\n');
 writeFileSync(join(OUT, 'index.html'), head(`Free Korean Grammar Worksheets (Printable PDF) — Beginner to Advanced | CheesePotato`,
-  `${nFree} free printable Korean grammar worksheets, plus ${n - nFree} more with Pro, from beginner to advanced: explanation, examples, fill-in-the-blank, writing practice and an answer key.`, '/worksheet/').replace('</head>', HK_HEAD + '\n</head>').replace(/<main[^>]*>/, '<main class="wide">') + `
+  `${nFree} free printable Korean grammar worksheets, plus ${n - nFree} more with Pro, from beginner to advanced: explanation, examples, fill-in-the-blank, writing practice and an answer key.`, '/worksheet/').replace(/<main[^>]*>/, '<main class="wide">') + `
 ${hkTop({ h1: T('문법 학습지', 'Grammar worksheets'), n, lead: T(`문법 하나에 한 장씩, 설명 · 예문 · 연습 · 정답지가 있어요. ${nFree}장은 모두 무료이고, 나머지는 설명이 무료예요. 연습 · 정답은 <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a>(반 학생은 무료)에서 열려요.`, `One sheet per grammar point: explanation, examples, practice and an answer key. ${nFree} are completely free; the rest show the explanation, and the practice and answers come with <a href="/?utm_source=worksheet&amp;utm_medium=index#pro">Pro</a> (free for class students).`),
   btns: [['#beginner', T('학습지 고르기', 'Choose a worksheet'), 1], ['/worksheets/', T('주제별 학습지', 'Topic worksheets')]], fig: hkFig(['gram-26-1', 'gram-32-1']),
   nums: [[n, T('문법 학습지', 'grammar worksheets')], [T('3쪽', '3 pages'), T('설명 · 연습 · 정답', 'explanation, practice, answers')], [nFree, T('회원 가입 없이 전부 무료', 'free in full, no sign-up')], ['PDF · Word', T('인쇄하거나 고쳐 쓰기', 'print it or edit it')]] })}

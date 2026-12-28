@@ -6,7 +6,7 @@
    JSON 모양은 docs/worksheets/_schema.md. 인쇄 단추는 numbers-worksheet.js(id nwPrint · nwAns)를 같이 쓴다.
    node tools/build-sheets.mjs          만들기
    node tools/build-sheets.mjs --check  모양 검사 + 쪽이 자료와 같은지(CI) */
-import { HK_HEAD, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
+import { HK_HEAD, PAPER_LINK, hkDoc, hkBtn, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
 import { siteHeaderBlock, activeOf, T } from './lib/site-header.mjs';   // 공통 메뉴줄(docs/plans/web-frame.md)
 import { siteFooterBlock } from './lib/site-footer.mjs';   // 공통 꼬리말(기본 틀 6번)
 import { hubBooks, booksWithSheets, HUB_BOOKS_CSS } from './lib/hub-books.mjs';
@@ -84,7 +84,7 @@ const head = (title, desc, url, extra = '') => `<!DOCTYPE html>
 <link rel="stylesheet" href="/page.css">
 <script src="/numbers-worksheet.js" defer></script>
 <style>${CSS}</style>
-${/^\/(worksheets)\/$|-worksheet\/$/.test(url) ? HK_HEAD + '\n' : ''}${extra}</head>
+${/^\/(worksheets)\/$|-worksheet\/$/.test(url) ? HK_HEAD + '\n' + PAPER_LINK + '\n' : ''}${extra}</head>
 <body>
 ${siteHeaderBlock({ lang: 'en', active: activeOf(url) })}
 <main${/^\/(shop|worksheets)\/$|-worksheet\/$/.test(url) ? ' class="wide"' : ''}>
@@ -95,41 +95,39 @@ ${siteFooterBlock({ mode: 'en' })}
 </html>
 `;
 // 폰에서 표가 옆으로 밀릴 때 키보드로도 스크롤하게(주간 점검 #701)
-const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-label="${esc(s.title?.en || s.cols.join(' · '))}"><table class="nw-t"><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>` +
+const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-label="${esc(s.title?.en || s.cols.join(' · '))}"><table class="nw-t nw-l"><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>` +
   s.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i === 0 ? 'k' : 'l'}">${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></div>\n';
 /* 같은 급에서 바로 뒤에 오는 다섯 편(끝이면 앞에서) */
 const near = (w) => { const l = sheets.filter((x) => x.level === w.level || x.level === 'A2'), i = l.indexOf(w); return [1, 2, 3, 4, 5].map((k) => l[(i + k) % l.length]).filter((x, k, a) => x && x !== w && a.indexOf(x) === k); };
+const LVN = { A1: '초급 A1', A2: '초급 A2', B1: '중급 B1', B2: '중급 B2', C1: '고급 C1', all: '모든 급' };
 function sheetPage(w) {
   const ad = bookAd(w);
   let n = 0, pn = 0;
   const work = w.sections.map((s) => {
     n++;
-    const h = `    <div class="nw-h3">${n} · ${esc(s.title.en)}${s.title.ko ? ` · ${esc(s.title.ko)}` : ''}</div>\n`;
+    const h = `    <div class="nw-h3 pp-h"><span class="no">${n}</span>${esc(s.title.ko || s.title.en)}${s.title.ko ? `<small>${esc(s.title.en)}</small>` : ''}</div>\n`;
     if (s.type === 'table') return h + table(s) + (s.note ? `    <p class="nw-sub">${esc(s.note)}</p>\n` : '');
     if (s.type === 'text') return h + `    <p class="nw-sub">${esc(s.text)}</p>\n`;
     pn++;
-    return h + (s.hint ? `    <p class="nw-sub">${esc(s.hint)}</p>\n` : '') + `    <ol class="nw-q" style="padding:0">${s.items.map((x, i) => `<li>${i + 1}. ${qLine(x.q)}</li>`).join('')}</ol>\n`;
+    return h + (s.hint ? `    <p class="nw-sub">${esc(s.hint)}</p>\n` : '') + `    <ol class="nw-q" style="padding:0">${s.items.map((x, i) => `<li><span class="n">${i + 1}.</span> ${qLine(x.q)}</li>`).join('')}</ol>\n`;
   }).join('\n');
   let pi = 0;
   const ans = w.sections.filter((s) => s.type === 'practice').map((s) =>
-    `    <div class="nw-h3">${esc(s.title.en)}</div>\n    <ol class="nw-q" style="padding:0">${s.items.map((x, i) => `<li>${i + 1}. ${esc(x.a)}</li>`).join('')}</ol>\n`).join('');
+    `    <div class="nw-h3 pp-h"><span class="no">${w.sections.indexOf(s) + 1}</span>${esc(s.title.ko || s.title.en)}${s.title.ko ? `<small>${esc(s.title.en)}</small>` : ''}</div>\n    <ol class="nw-q" style="padding:0">${s.items.map((x, i) => `<li><span class="n">${i + 1}.</span> ${esc(x.a)}</li>`).join('')}</ol>\n`).join('');
   const url = `/${w.id}-worksheet/`;
   const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LearningResource', name: w.title.en, url: `https://everykoreans.com${url}`, inLanguage: ['en', 'ko'], isAccessibleForFree: true, educationalLevel: w.level, learningResourceType: 'Worksheet' })}</script>\n`;
   const wsFile = `<meta name="ws-file" content="${esc('Cheesepotato_' + (w.level === 'all' ? 'All' : w.level) + '_' + w.title.en.replace(/[^0-9A-Za-z]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40))}">\n`;
-  return head(`${w.title.en} (Free PDF)`, w.desc.en, url, ld + wsFile + (ad ? BOOK_AD_CSS : '')) + `<h1>${T(esc(w.title.ko), esc(w.title.en))}</h1>
-<p>${T(esc(w.sub.ko), esc(w.sub.en))}</p>
-<div class="hk-lay nw-lay"><div class="box">
-  <div class="nw-bar no-print"><div class="nw-row"><span>${T('학습지', 'Worksheet')}</span><button class="nw-b dark" id="nwPrint" type="button">${T('인쇄 · PDF', 'Print / PDF')}</button><button class="nw-b" id="nwDocx" type="button">Word</button></div><div class="nw-row"><span>${T('정답지', 'Answer key')}</span><button class="nw-b dark" id="nwAns" type="button">${T('인쇄 · PDF', 'Print / PDF')}</button><button class="nw-b" id="nwAnsDocx" type="button">Word</button></div></div>
-  <div class="nw-paper nw-work">
-    <div class="nw-top"><span>Name: ______________________</span><span>Date: ____________</span></div>
-    <div class="nw-h">${esc(w.title.en)} · ${esc(w.title.ko)}</div>
-    <p class="nw-sub">${esc(w.sub.en)}. ${esc(w.sub.ko)}</p>
+  return head(`${w.title.en} (Free PDF)`, w.desc.en, url, ld + wsFile + (ad ? BOOK_AD_CSS : '')) + hkDoc({ crumb: [['/worksheets/', T('학습지', 'Worksheets')]], h1: T(esc(w.title.ko), esc(w.title.en)), lead: T(esc(w.sub.ko), esc(w.sub.en)),
+  acts: hkBtn('id="nwPrint"', T('학습지 인쇄', 'Print worksheet'), 1) + hkBtn('id="nwAns"', T('정답 인쇄', 'Print answers')) + hkBtn('id="nwDocx"', 'Word') + hkBtn('id="nwAnsDocx"', T('정답 Word', 'Answers in Word')) }) + `<div class="hk-lay nw-lay"><div>
+  <div class="pp nw-paper nw-work">
+    <div class="nw-top lk-run"><span>WORKSHEET · 학습지</span><span class="lk-name">이름 Name ______________ &nbsp; 날짜 Date <span class="lk-date"></span></span></div>
+    <div class="lk-head"><div class="lk-eye">${esc(LVN[w.level] || w.level)}</div><div class="nw-h lk-h1">${esc(w.title.ko)}<small>${esc(w.title.en)}</small></div><span class="lk-bar"></span><p class="lk-lead">${esc(w.sub.ko)}<small>${esc(w.sub.en)}</small></p></div>
 ${work}
-    <div class="nw-foot">Free Korean lessons · everykoreans.com · 치즈감자 CheesePotato</div>
+    <div class="nw-foot lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span>창작 문항 · Original practice</span></div>
   </div>
-  <div class="nw-paper nw-ans">
-    <div class="nw-top"><span>Answer key · 정답</span><span>${esc(w.title.en)}</span></div>
-${ans}    <div class="nw-foot">Free Korean lessons · everykoreans.com · 치즈감자 CheesePotato</div>
+  <div class="pp nw-paper nw-ans">
+    <div class="nw-top lk-run"><span>ANSWER KEY · 정답</span><span class="lk-name">${esc(w.title.ko)}</span></div>
+${ans}    <div class="nw-foot lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span><span>창작 문항 · Original practice</span></div>
   </div>
 </div>
 <aside class="hk-side no-print">
@@ -213,7 +211,7 @@ hkTop({ h1: T('학습지', 'Worksheets'), n: all.length + gram.length + tests.le
 hkH(T('종류로 고르기', 'By type')) + hkPapers(kinds.map(([u, img, b, x]) => ({ u, img, b, s: x }))) +
 hkH(T('주제별 학습지', 'Topic worksheets'), T(`${all.length}편`, `${all.length} sheets`), '', 'wl-list') + hkFind('주제로 찾기 (예: 숫자, 병원, 형용사)', 'Search (e.g. numbers, hospital, adjectives)') +
 `<div class="hk-tabs" style="margin-bottom:22px"><button type="button" class="on" data-l="">${T('전체', 'All')} <small>${all.length}</small></button>${lvs.map(([k, name]) => `<button type="button" data-l="${k}">${lvT(name)} <small>${cnt(k)}</small></button>`).join('')}</div>` + HK_NONE +
-hkPapers(all.map((x) => ({ u: x.u, img: thumb(x), b: T(esc(x.ko), esc(x.en)), s: T(esc(x.en), esc(x.ko)), e: lvT(LVN[x.lv] || x.lv), at: `data-l="${x.lv}" data-s="${esc((x.ko + ' ' + x.en).toLowerCase())}"` }))) +
+hkPapers(all.map((x) => ({ u: x.u, img: thumb(x), ...(/^(test|kit|gram)/.test(thumb(x)) ? {} : { t: { A1: 0, A2: 2, B1: 1, B2: 1, C1: 3 }[x.lv] || 0 }), b: T(esc(x.ko), esc(x.en)), s: T(esc(x.en), esc(x.ko)), e: lvT(LVN[x.lv] || x.lv), at: `data-l="${x.lv}" data-s="${esc((x.ko + ' ' + x.en).toLowerCase())}"` }))) +
 hkH(T('이렇게 쓰세요', 'How to use them')) + hkSteps([[T('고르고 열기', 'Pick and open'), T('종이 그림을 보고 고르세요. 누르면 전체가 보여요.', 'Choose by the preview. Click to see the whole sheet.')], [T('인쇄하거나 저장', 'Print or save'), T('A4 에 맞춰 두었어요. PDF 와 Word 로도 저장돼요.', 'Laid out for A4. You can also save as PDF or Word.')], [T('풀고 맞춰 보기', 'Do it and check'), T('정답지는 따로 인쇄돼요. 틀린 문법은 설명 쪽에서 다시 보세요.', 'The answer key prints separately. Look up what you missed on the grammar page.')]]) +
 hkBand([...new Set(['particles-workbook', ...booksWithSheets(sheets.map((w) => w.id))])].slice(0, 3), 'worksheets-hub', T('한 권으로 이어서 풀기', 'Prefer one book?'), T('낱장을 단원 차례대로 묶고 복습과 정답을 넣은 PDF 책이에요. 인쇄해도 되고 태블릿에 써도 돼요.', 'The same kind of practice in unit order, with reviews and answers in one PDF. Print it or write on a tablet.')) +
 `

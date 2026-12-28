@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { SB_CATS } from '../sentences.js';
-import { HK_HEAD, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
+import { HK_HEAD, PAPER_LINK, PAPER_BASE, hkDoc, hkBtn, hkTop, hkFig, hkH, hkPapers, hkFind, HK_NONE, hkBox, hkLinks, hkBookBox, hkBand, hkSteps } from './lib/hub-kit.mjs';   // 목록 쪽 부품(hub.css · hub.js)
 import { fileURLToPath } from 'node:url';
 import { siteHeaderBlock, T } from './lib/site-header.mjs';
 import { siteFooterBlock } from './lib/site-footer.mjs';
@@ -100,22 +100,7 @@ if (bad.length) { console.error('시험지 자료에 문제가 있다:\n  - ' + 
 /* ── 종이(A4) — 흰 바탕 · 검정 글자 · 얇은 줄. 주황은 쓰지 않는다(운영자 확정본 모양) ── */
 const INK = '#1d1a17', MUTE = '#6d655c', FAINT = '#9a9288', RULE = '#d9d2c6';
 const PAPER_CSS = `
-.ts-pg{background:#fff;color:${INK};border:1px solid ${RULE};border-radius:5px;max-width:210mm;margin:0 auto 18px;padding:13mm 16mm 12mm;box-sizing:border-box;font:400 11pt/1.55 Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:left;word-break:keep-all}
-.ts-pg *{box-sizing:border-box}
-.ts-top{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm 10mm;flex-wrap:wrap;padding-bottom:2.6mm;border-bottom:1.2px solid ${INK}}
-.ts-h1{margin:0;font-size:19pt;font-weight:800;line-height:1.2;letter-spacing:-.01em}
-.ts-h1 small{font-size:10.5pt;font-weight:500;color:${MUTE};letter-spacing:0;margin-left:2.4mm}
-.ts-who{font-size:9.6pt;color:${MUTE};white-space:nowrap}
-.ts-who .ln{display:inline-block;width:34mm;border-bottom:.8px solid ${INK};margin-left:1.6mm}
-.ts-date{display:inline-block;min-width:20mm;border-bottom:.8px solid ${INK};text-align:center;color:${INK};margin-left:1.6mm}
-.ts-meta{display:flex;justify-content:space-between;gap:3mm 10mm;flex-wrap:wrap;padding:2.2mm 0;border-bottom:.6px solid ${RULE};font-size:9.8pt}
-.ts-meta b{font-weight:700;margin-right:1.6mm}
-.ts-meta .en{color:${MUTE};font-size:8.8pt}
-.ts-score{white-space:nowrap;font-weight:700}
-.ts-score .ln{display:inline-block;width:12mm;border-bottom:.8px solid ${INK}}
-.ts-sec{margin-top:5mm}
-.ts-sec>h3{margin:0;font-size:12pt;font-weight:800;line-height:1.35}
-.ts-sec>h3 small{font-size:9.4pt;font-weight:600;color:${MUTE};margin-left:2mm}
+.ts-sec{margin-top:6mm}
 .ts-desc{margin:.6mm 0 2.6mm;font-size:9.4pt;color:${MUTE}}
 .ts-desc i{font-style:normal;color:${FAINT}}
 ol.ts-q{list-style:none;padding:0;margin:0}
@@ -131,9 +116,7 @@ ol.ts-q>li>.n{font-weight:700}
 .ts-wl{display:flex;align-items:flex-end;gap:2mm;margin-top:2.6mm;color:${FAINT}}
 .ts-wl span{flex:1;border-bottom:.8px solid ${INK};height:1.2em}
 .ts-cue{display:inline-block;font-weight:700;border:.8px solid ${INK};border-radius:5px;padding:0 1.6mm;margin-right:2mm;font-size:9.6pt;line-height:1.45}
-.ts-end{margin-top:4mm;font-size:8pt;color:${FAINT};display:flex;justify-content:space-between;gap:4mm}
 /* 정답 쪽 — 고르기 · 빈칸은 두 줄로 흐르게, 틀린 문장은 한 줄씩(고친 문장 + 짧은 이유) */
-.ts-ans .ts-top{border-bottom-width:.8px}
 .ts-ak{margin-top:4mm}
 .ts-ak h4{margin:0 0 1.2mm;font-size:10.4pt;font-weight:800}
 .ts-ak h4 small{font-weight:500;color:${MUTE};margin-left:1.6mm;font-size:8.8pt}
@@ -144,11 +127,11 @@ ol.ts-q>li>.n{font-weight:700}
 .ts-ak ol li{display:grid;grid-template-columns:8mm 1fr;padding:.8mm 0;border-bottom:.6px solid ${RULE}}
 .ts-ak ol li .n{color:${FAINT};font-weight:700}
 .ts-ak .why{color:${MUTE};font-size:9pt}
-@media (max-width:600px){.ts-pg{padding:18px 16px;font-size:15px}.ts-h1{font-size:24px}.ts-h1 small{display:block;margin:2px 0 0}.ts-who .ln{width:90px}.ts-ox{float:none;display:block;margin:4px 0 0}.ts-br{white-space:normal}.ts-flow span{white-space:normal}}
+@media (max-width:600px){.ts-ox{float:none;display:block;margin:4px 0 0}.ts-br{white-space:normal}.ts-flow span{white-space:normal}}
 @media print{
   @page{size:A4;margin:12mm 0 11mm}
   html,body{background:#fff!important}
-  .ts-pg{max-width:none;width:210mm;margin:0;border:0;border-radius:0;padding:0 16mm}
+  .ts-pg{width:210mm;padding:0 16mm}
   .ts-pg+.ts-pg{break-before:page;page-break-before:always}
 }`;
 
@@ -159,13 +142,14 @@ const brackets = (q, opts) => {
 const blank = '<span class="ts-blank"></span>';
 const secHead = (no, s) => {
   const d = SEC[s.type], ti = s.title || { ko: d.ko, en: d.en }, de = s.desc || { ko: d.dko, en: d.den };
-  return `<h3>${no}. ${esc(ti.ko)}<small>${esc(ti.en)}</small></h3><p class="ts-desc">${esc(de.ko)} <i>·</i> ${esc(de.en)}</p>`;
+  return `<h3 class="pp-h"><span class="no">${no}</span>${esc(ti.ko)}<small>${esc(ti.en)}</small></h3><p class="ts-desc">${esc(de.ko)} <i>·</i> ${esc(de.en)}</p>`;
 };
-const dateCell = (o) => `<span class="ts-date lk-date">${o.date ? esc(o.date) : ''}</span>`;
+const dateCell = (o) => `<span class="lk-date">${o.date ? esc(o.date) : ''}</span>`;
 function top(t, o, ans) {
-  const [lk, le] = LV[t.level];
-  return `<div class="ts-top"><h1 class="ts-h1">${esc(t.title.ko)}${ans ? ' — 정답' : ''}<small>${esc(t.title.en)}${ans ? ' · Answer key' : ''}</small></h1>` +
-    (ans ? `<span class="ts-who">${esc(lk)} ${esc(le)} · ${count(t)}문항</span>` : `<span class="ts-who">이름 Name<span class="ln"></span> &nbsp; 날짜 Date${dateCell(o)}</span>`) + '</div>';
+  const [lk, le] = LV[t.level], N = count(t);
+  return `<div class="lk-run"><span>${ans ? 'ANSWER KEY · 정답' : 'TEST · 시험지'}</span><span class="lk-name">${ans ? esc(t.title.ko) : `이름 Name ______________ &nbsp; 날짜 Date ${dateCell(o)}`}</span></div>
+<div class="lk-head"><div class="lk-eye"><span>${esc(lk)} ${esc(le)} · ${N}문항</span>${ans ? '' : `<span class="sc">점수 Score <i></i> / ${N}</span>`}</div><h1 class="lk-h1">${esc(t.title.ko)}${ans ? ' — 정답' : ''}<small>${esc(t.title.en)}</small></h1><span class="lk-bar"></span>${ans ? '' : `
+<p class="lk-lead">${esc(t.target.ko)}<small>${esc(t.target.en)}</small></p>`}</div>`;
 }
 /* 시험지 — 문항 번호는 묶음을 넘어 이어진다 */
 function paper(t, o = {}) {
@@ -183,11 +167,10 @@ function paper(t, o = {}) {
     return `<div class="ts-sec">${secHead(si + 1, s)}<ol class="ts-q">${li}</ol></div>`;
   }).join('\n');
   const N = count(t);
-  return `<section class="ts-pg">
+  return `<section class="pp ts-pg">
 ${top(t, o, false)}
-<div class="ts-meta"><span><b>목표 문법</b>${esc(t.target.ko)} <span class="en">· ${esc(t.target.en)}</span></span><span class="ts-score">점수 Score: <span class="ln"></span> / ${N}</span></div>
 ${secs}
-<div class="ts-end"><span>치즈감자 · everykoreans.com/tests/</span><span>창작 문항(기출 아님) · Original questions</span></div>
+<div class="lk-foot"><span>치즈감자 · everykoreans.com/tests/</span><span>창작 문항(기출 아님) · Original questions</span></div>
 </section>`;
 }
 /* 정답 — 마지막 쪽. 고르기 · 빈칸은 흐르는 두 줄, O/X 는 틀린 것만 한 줄씩(고친 문장 + 이유), 문장 만들기는 예시 답 */
@@ -205,10 +188,10 @@ function answers(t, o = {}) {
     }
     return `<div class="ts-ak">${head(' · 예시 답 Model answers')}<ol>${s.items.map((x, i) => `<li><span class="n">${nums[i]}</span><span>${esc(x.ans)}</span></li>`).join('')}</ol></div>`;
   }).join('\n');
-  return `<section class="ts-pg ts-ans">
+  return `<section class="pp ts-pg ts-ans">
 ${top(t, o, true)}
 ${parts}
-<div class="ts-end"><span>문장 만들기는 문법 모양과 뜻이 맞으면 맞아요. · Any answer with the right form and meaning is correct.</span></div>
+<div class="lk-foot"><span>문장 만들기는 문법 모양과 뜻이 맞으면 맞아요. · Any answer with the right form and meaning is correct.</span></div>
 </section>`;
 }
 
@@ -236,10 +219,8 @@ const vOf = (f) => crypto.createHash('sha256').update(fs.readFileSync(path.join(
 /* 인쇄 단추 · 날짜 칸은 레슨 키트 쪽의 lesson-kit.js 그대로(data-print · .lk-doc · .lk-date), 수업 모드는 학습지 쪽의 class-mode-page.js 그대로(#wsClass · #cmDeck) */
 const JS_TAGS = `<script src="/lesson-kit.js?v=${vOf('lesson-kit.js')}" defer></script>
 <script src="/class-mode-page.js?v=${vOf('class-mode-page.js')}" data-cm-js="/class-mode.js?v=${vOf('class-mode.js')}" data-cm-css="/class-mode.css?v=${vOf('class-mode.css')}" defer></script>`;
-const PAGE_CSS = `<style>
-.ts-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.ts-btns button,.ts-btns a{font:600 14px/1 Pretendard,sans-serif;height:44px;display:inline-flex;align-items:center;border:1px solid rgba(27,21,18,.14);background:rgba(27,21,18,.06);color:var(--ink,#1B1512);border-radius:8px;padding:0 14px;cursor:pointer;text-decoration:none}
-.ts-btns .dark{background:var(--ink,#1B1512);border-color:var(--ink,#1B1512);color:var(--bg,#fff)}
+const PAGE_CSS = `${PAPER_LINK}
+<style>
 .lk-doc[data-doc="ans"]{display:none}
 details.ts-show{margin:6px 0 24px;border-top:1px solid var(--line,#d9d2c6)}
 details.ts-show>summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}
@@ -287,18 +268,11 @@ const end = `</main>\n${siteFooterBlock({ mode: 'en' })}\n</body>\n</html>\n`;
 const NAME = new Map(SB_CATS.flatMap((c) => c.points).map((p) => [p.id, p.name]));
 function testPage(t) {
   const [lk, le] = LV[t.level], N = count(t);
-  const kinds = t.sections.map((s) => `${(s.title || SEC[s.type]).ko} ${s.items.length}`).join(' · ');
   const dk = JSON.stringify(deck(t)).replace(/</g, '\\u003c');
   return head(`${t.title.en} — ${t.title.ko} (${N} questions, printable)`, `Printable Korean ${t.topic.en.toLowerCase()} test for ${le.toLowerCase()} learners: ${N} questions (${t.target.en}) with an answer key. Free A4 PDF for teachers.`, `/tests/${t.id}/`) +
-`<p><a href="/tests/">${T('← 시험지', '← Tests')}</a></p>
-<h1>${T(esc(t.title.ko), esc(t.title.en))}</h1>
-<p>${T(`${esc(lk)} · ${N}문항(${esc(kinds)}). ${esc(t.target.ko)}. 문항은 모두 창작이에요.`, `${esc(le)} · ${N} original questions on ${esc(t.target.en)}, with an answer key.`)}</p>
-<div class="ts-btns">
-  <button class="dark" type="button" data-print="test">${T('시험지 인쇄', 'Print test')}</button>
-  <button type="button" data-print="ans">${T('정답 인쇄', 'Print answers')}</button>
-  <button type="button" id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing">${T('수업 모드', 'Class mode')}</button>
-</div>
-<div class="hk-lay"><div>
+hkDoc({ crumb: [['/worksheets/', T('학습지', 'Worksheets')], ['/tests/', T('시험지', 'Tests')]], h1: T(esc(t.title.ko), esc(t.title.en)),
+  lead: T(`${esc(lk)} ${N}문항 · ${esc(t.target.ko)}. 문항은 모두 창작이에요.`, `${esc(le)} · ${N} original questions on ${esc(t.target.en)}, with an answer key.`),
+  acts: hkBtn('data-print="test"', T('시험지 인쇄', 'Print test'), 1) + hkBtn('data-print="ans"', T('정답 인쇄', 'Print answers')) + hkBtn('id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing"', T('수업 모드', 'Class mode')) }) + `<div class="hk-lay"><div>
 <div class="lk-docs">
 <div class="lk-doc" data-doc="test">${paper(t)}</div>
 <div class="lk-doc" data-doc="ans">${answers(t)}</div>
@@ -353,7 +327,7 @@ if (PDF) {
   const made = [];
   for (const t of tests.filter((t) => !ids.length || ids.includes(t.id))) {
     const pg = await browser.newPage();
-    cur = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><style>${FACE}</style><style>${PAPER_CSS}</style></head><body style="margin:0">${paper(t)}${answers(t)}</body></html>`;
+    cur = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><style>${FACE}</style><style>${PAPER_BASE}${PAPER_CSS}</style></head><body style="margin:0">${paper(t)}${answers(t)}</body></html>`;
     await pg.goto(base + '__ts.html', { waitUntil: 'networkidle' }); await pg.evaluate(() => document.fonts.ready);
     await pg.emulateMedia({ media: 'print' });
     /* 빈 곳 없이(운영자 확정본 「1~2쪽을 빈 곳 없이」): 마지막 쪽이 덜 차면 문항 사이 간격(--gap)을 넓혀 쪽 끝까지 채운다.

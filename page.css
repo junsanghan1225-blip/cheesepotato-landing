@@ -1,5 +1,5 @@
-/* 본문 글꼴 IBM Plex Sans KR(2026-11-21 글꼴 짝 「D」) — @import 는 맨 위에만 둘 수 있다. Pretendard 는 쪽마다 따로 부른다 */
-@import url('vendor/ibm-plex-kr.css');
+/* 글꼴은 Pretendard 하나(운영자 2026-12-28 「폰트 더 깔끔하게」) — 앱 화면과 같은 글꼴. 전에는 본문만 IBM Plex Sans KR 이라 쪽을 옮기면 글자가 달라 보였다 */
+@import url('vendor/pretendard.css');
 /* 손으로 쓴 정적 쪽(about · korean-name · korean-age)의 모양 — teacher.html 의 스타일을 그대로 옮겨 왔다. */
 :root {
   --bg:#F2EEE4; --surface:#fff; --tint:#FDF0E2;
@@ -11,10 +11,9 @@
 @media screen and (prefers-color-scheme:dark) {
   :root { color-scheme:dark; --bg:#17130F; --surface:#221C17; --tint:#2E2015; --ink:#F2EAE0; --ink-2:#CBB8A6; --ink-3:#9C8973; --line:rgba(242,234,224,.16); --orange:#FF9E5C; --orange-deep:#FFA05E; }
   :root .btn.main, :root .mk-g button.on, :root .pg2 .btn:not(.ghost) { color:#17130F !important; }
-  .ts-pg, .lk-pg, .ws-p, .nw-paper { color-scheme:light; --bg:#F2EEE4; --surface:#fff; --tint:#FDF0E2; --ink:#1B1512; --ink-2:#4E3E31; --ink-3:#78674F; --line:rgba(27,21,18,.11); --orange:#FF914D; --orange-deep:#AE4710; color:var(--ink); }
+  .pp { color-scheme:light; --bg:#F2EEE4; --surface:#fff; --tint:#FDF0E2; --ink:#1B1512; --ink-2:#4E3E31; --ink-3:#78674F; --line:rgba(27,21,18,.11); --orange:#FF914D; --orange-deep:#AE4710; color:var(--ink); }
 }
-* { box-sizing:border-box; margin:0; padding:0; font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
-/* 제목은 Pretendard(글꼴 짝 「D」: 제목 Pretendard · 본문 IBM Plex Sans KR) */
+* { box-sizing:border-box; margin:0; padding:0; font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
 :is(h1,h2,h3,h4), :is(h1,h2,h3,h4) * { font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
 body { background:var(--bg); color:var(--ink-2); -webkit-font-smoothing:antialiased; line-height:1.75; }
 a { color:var(--orange-deep); }
@@ -38,7 +37,7 @@ main.wide > p, main.wide > .lead { max-width:720px; }
 main.read, main.sheet { max-width:1200px; padding-left:40px; padding-right:40px; }
 main.read > * { max-width:720px; }
 main.sheet > * { max-width:900px; }
-.nw-t { min-width:0; } .nw-t th, .nw-t td { white-space:normal; word-break:keep-all; overflow-wrap:anywhere; }   /* 학습지 표가 종이 밖으로 잘리지 않게 */
+.nw-t { min-width:0; } .nw-t th, .nw-t td { white-space:normal; word-break:keep-all; overflow-wrap:break-word; }   /* 학습지 표가 종이 밖으로 잘리지 않게 */
 main.sheet > h1 + p { max-width:720px; }
 @media (max-width:600px) { main.wide, main.read, main.sheet { padding-left:20px; padding-right:20px; } }
 

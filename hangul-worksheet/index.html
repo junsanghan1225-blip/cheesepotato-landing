@@ -17,52 +17,33 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hangul Name Tracing Worksheet","url":"https://everykoreans.com/hangul-worksheet/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://everykoreans.com/#org"}}</script>
 <link rel="stylesheet" href="/vendor/pretendard.css">
 <link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/hub.css">
+<link rel="stylesheet" href="/paper.css">
 <script src="/korean-name.js" defer></script>
 <script src="/hangul-worksheet.js" defer></script>
 <style>
-/* 상위 4개와 같은 틀(운영자 2026-12-18): 짧은 제목 · 왼쪽 학습지 · 오른쪽 곁칸, 잉크 단추 · 누르는 칸, 주황은 쓰지 않는다 */
-.ws-hd{margin-top:-24px}.ws-hd h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 4px}.ws-hd h1 small{font-size:20px;color:var(--ink-3);font-weight:600;margin-left:8px}.ws-hd p{margin:0 0 18px;color:var(--ink-3)}
-.ws-lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-.ws-box{margin:0;padding:18px;border:2px solid var(--ink);border-bottom-width:5px;border-radius:12px}
-.ws-box label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-.ws-inrow{display:flex;gap:8px}.ws-inrow input{flex:1;min-width:0;margin:0}
-.ws-print{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:var(--bg,#F2EEE4);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.ws-print svg,.ws-sbox svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ws-demo{margin:14px 0 -8px;font-size:12.5px;font-weight:700;color:var(--ink-3)}
-.ws-h3 i{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:5px;background:var(--ink);color:#fff;font-style:normal;font-size:12px}
-.ws-side{display:grid;gap:14px}.ws-sbox{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff)}
-.ws-sbox h3{margin:0 0 8px;font-size:15.5px}.ws-sbox h3 small{font-weight:500;color:var(--ink-3);font-size:12.5px;margin-left:4px}
-.ws-sbox ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}.ws-sbox ol li::marker{color:var(--ink-3);font-weight:700}.ws-sbox ol li{margin:0 0 4px}.ws-sbox p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink-2)}
-.ws-ln{display:block;padding:10px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;background:var(--surface,#fff);color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.ws-ln:hover{border-color:var(--ink)}
-.ws-ln2 small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-3);margin-top:2px}
-@media(max-width:900px){.ws-lay{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.ws-hd h1{font-size:30px}.ws-inrow{flex-wrap:wrap}.ws-print{width:100%;justify-content:center}.ws-box{padding:14px}}
+.hw-in{display:grid;gap:6px;margin:0 0 18px}.hw-in label{font-size:14px;font-weight:700;color:var(--ink)}.hw-in div{display:flex;gap:8px;flex-wrap:wrap}.hw-in input{flex:1;min-width:200px;max-width:420px;min-height:48px;margin:0;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.ws-demo{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink-3)}
 /* 학습지 — 화면에서는 종이처럼, 인쇄하면 A4 한 장(머리띠 · 설명은 숨김) */
-.ws-paper { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; margin:18px 0; }
-.ws-top { display:flex; justify-content:space-between; gap:12px; font-size:13px; color:var(--ink-3); border-bottom:1px solid var(--line); padding-bottom:8px; }
 .ws-name { font-size:44px; font-weight:800; color:var(--ink); margin:14px 0 0; letter-spacing:.06em; }
 .ws-rom { font-size:14px; color:var(--ink-3); margin-bottom:12px; }
-.ws-row { display:grid; grid-template-columns:repeat(8, 1fr); border-left:1px solid #bbb; border-top:1px solid #bbb; margin:0 0 6px; }
+.ws-row { display:grid; grid-template-columns:repeat(8, 1fr); border-left:1px solid #d9d2c6; border-top:1px solid #d9d2c6; margin:0 0 6px; }
 .ws-l .ws-row { grid-template-columns:repeat(6, 1fr); }
-.ws-c { position:relative; aspect-ratio:1; border-right:1px solid #bbb; border-bottom:1px solid #bbb; display:grid; place-items:center; font-size:clamp(20px,6vw,42px); font-weight:500; line-height:1; color:#1B1512;
-  background:linear-gradient(#e6e6e6,#e6e6e6) center/100% 1px no-repeat, linear-gradient(#e6e6e6,#e6e6e6) center/1px 100% no-repeat; }
+.ws-c { position:relative; aspect-ratio:1; border-right:1px solid #d9d2c6; border-bottom:1px solid #d9d2c6; display:grid; place-items:center; font-size:clamp(20px,6vw,42px); font-weight:500; line-height:1; color:#1B1512;
+  background:linear-gradient(#efeae0,#efeae0) center/100% 1px no-repeat, linear-gradient(#efeae0,#efeae0) center/1px 100% no-repeat; }
 .ws-c.trace { color:#d4d4d4; }
-.ws-h3 { font-size:15px; font-weight:800; color:var(--ink); margin:18px 0 8px; }
 .ws-letters { display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; }
 .ws-lh { display:flex; align-items:center; gap:10px; margin-bottom:4px; }
 .ws-lh b { font-size:30px; color:var(--ink); }
 .ws-lh span { font-size:14px; font-weight:700; color:var(--ink); display:flex; flex-direction:column; }
 .ws-lh small { font-weight:500; color:var(--ink-3); font-size:12px; }
-.ws-foot { margin-top:14px; font-size:12px; color:var(--ink-3); text-align:center; }
 @media (max-width:520px) { .ws-letters { grid-template-columns:1fr; } }
 @media print {
   @page { size:A4; margin:12mm; }
   body { background:#fff; }
-  .hd, .no-print, .ft, .ws-hd, .box > label, .ws-inrow { display:none !important; }
-  .ws-lay { display:block; } .ws-box { border:0; padding:0; }
+  .hd, .no-print, .ft { display:none !important; }
   main { padding:0 !important; max-width:none; }
-  .box { border:0; padding:0; margin:0; }
-  .ws-paper { border:0; padding:0; margin:0; }
+  .ws-paper { padding:0; }
   .ws-paper { -webkit-print-color-adjust:exact; print-color-adjust:exact; }   /* 칸 안 점선 십자(배경)도 찍히게 */
   .ws-row { grid-template-columns:repeat(8, 17mm); width:max-content; margin-bottom:1.5mm; }
   .ws-l .ws-row { grid-template-columns:repeat(6, 11mm); }
@@ -70,7 +51,7 @@
   .ws-l .ws-c { font-size:7mm; }
   .ws-lh b { font-size:22px; }
   .ws-name { font-size:30px; margin-top:8px; }
-  .ws-h3 { margin:10px 0 6px; }
+  .pp .pp-h { margin:10px 0 6px; }
   .ws-letters { gap:6px 12px; }
   .ws-l { break-inside:avoid; }
 }
@@ -80,36 +61,27 @@
 <style>.sh{position:sticky;top:0;z-index:30;background:var(--bg,#F2EEE4);border-bottom:1px solid var(--line,rgba(27,21,18,.11));font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}.sh-in{box-sizing:border-box;max-width:1200px;height:64px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:6px}.sh a{text-decoration:none}.sh-brand{display:flex;align-items:center;gap:9px;margin-right:auto;color:var(--ink,#1B1512);font-size:16px;font-weight:800;letter-spacing:-.02em}.sh-brand img{width:28px;height:28px;border-radius:7px}.sh-nav{display:flex;gap:2px}.sh-nav a{display:block;padding:8px 12px;border-radius:5px;color:var(--ink-2,var(--ink2,#4E3E31));font-size:15px;font-weight:600;line-height:1.2}.sh-nav a:hover{color:var(--ink,#1B1512);background:var(--line,rgba(27,21,18,.11))}.sh-nav a[aria-current]{color:var(--ink,#1B1512);box-shadow:inset 0 -2px 0 var(--ink,#1B1512);border-radius:0}.sh-ic,.sh-go,.sh-b,.sh-menu summary{box-sizing:border-box;height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap}.sh-ic{gap:6px;padding:0 12px;border-radius:5px;color:var(--ink-2,var(--ink2,#4E3E31));font-size:14px;font-weight:500}.sh-ic:hover{color:var(--ink,#1B1512);background:var(--line,rgba(27,21,18,.11))}.sh svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sh-nav{margin-right:6px}.sh-go{padding:0 16px;border-radius:8px;background:var(--ink,#1B1512);color:var(--bg,#F2EEE4);font-size:14px;font-weight:700}.sh-go:hover{opacity:.9}.sh-b{min-width:46px;padding:0 12px;border:1px solid var(--line,rgba(27,21,18,.11));border-radius:5px;background:none;color:var(--ink-2,var(--ink2,#4E3E31));font:700 12px/1 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;cursor:pointer}.sh-b:hover{color:var(--ink,#1B1512);border-color:var(--ink,#1B1512)}.sh-inn,[data-in] .sh-out,.sh-sun,[data-dark="1"] .sh-moon{display:none}[data-in] .sh-inn{display:inline}[data-dark="1"] .sh-sun{display:block}span.l-ko,span.l-en{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;padding:0!important;margin:0!important;border:0!important;background:none!important;min-width:0!important}[data-ui=ko] .l-en,[data-ui=en] .l-ko,html[lang=en]:not([data-ui]) .l-ko,html:not([lang=en]):not([data-ui]) .l-en{display:none!important}.sh-in{position:relative;gap:8px}.sh-menu summary{list-style:none;cursor:pointer;width:44px;flex-direction:column;gap:6px;border:1px solid var(--line,rgba(27,21,18,.11));border-radius:5px}.sh-menu summary::-webkit-details-marker{display:none}.sh-menu summary i{display:block;width:18px;height:2px;background:var(--ink,#1B1512);border-radius:1px}.sh-menu[open] summary{border-color:var(--ink,#1B1512)}.sh-menu[open]>summary::before{content:'';position:fixed;left:0;right:0;top:64px;bottom:0;background:rgba(27,21,18,.28);cursor:default}.sh-pan{z-index:1;position:absolute;left:40px;right:40px;top:58px;display:grid;grid-template-columns:repeat(5,1fr);gap:0 22px;padding:18px 22px 20px;background:var(--bg,#F2EEE4);border:1px solid var(--ink,#1B1512);border-radius:8px;max-height:calc(100vh - 80px);overflow:auto;box-sizing:border-box}.sh-col{display:flex;flex-direction:column;min-width:0}.sh-pan a{padding:6px 0;color:var(--ink-2,var(--ink2,#4E3E31));font-size:14.5px;font-weight:500;line-height:1.35}.sh-pan a:hover{color:var(--ink,#1B1512);text-decoration:underline;text-underline-offset:3px}.sh-pan .sh-h{color:var(--ink,#1B1512);font-size:15.5px;font-weight:700;padding:0 0 8px;margin-bottom:4px;border-bottom:1px solid var(--line,rgba(27,21,18,.11))}.sh-pan a[aria-current]{text-decoration:underline;text-underline-offset:4px}@media(max-width:900px){.sh-in{height:56px;padding:0 16px}.sh-brand span{display:none}.sh-menu[open]>summary::before{top:56px}.sh-ic span,.sh-nav{display:none}.sh-ic{padding:0 11px}.sh-go{padding:0 13px;font-size:13.5px}.sh-pan{left:20px;right:20px;grid-template-columns:repeat(3,1fr);gap:18px 18px}}@media(max-width:600px){.sh-pan{left:12px;right:12px;top:52px;grid-template-columns:1fr 1fr;padding:16px 16px 18px;max-height:calc(100vh - 66px)}.sh-pan a{padding:7px 0}}@media print{.sh{display:none}}</style>
 <script src="/site-hd.js"></script><header class="sh" data-d="en"><div class="sh-in"><a class="sh-brand" href="/" aria-label="치즈감자 · CheesePotato"><img src="/logo-256.png" alt="" width="28" height="28"><span>치즈감자</span></a><nav class="sh-nav" aria-label="메뉴 · Menu"><a href="/#learn/topik">TOPIK</a><a href="/#words"><span class="l-ko">단어</span><span class="l-en">Words</span></a><a href="/shop/"><span class="l-ko">책</span><span class="l-en">Books</span></a><a href="/worksheets/" aria-current="page"><span class="l-ko">학습지</span><span class="l-en">Worksheets</span></a></nav><a class="sh-ic" href="/#search" aria-label="검색 · Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span><span class="l-ko">검색</span><span class="l-en">Search</span></span></a><a class="sh-go" href="/#account"><span class="sh-out"><span class="l-ko">로그인</span><span class="l-en">Log in</span></span><span class="sh-inn"><span class="l-ko">내 계정</span><span class="l-en">Account</span></span></a><button class="sh-b sh-tb" type="button" aria-label="어두운 모드 · Dark mode"><svg class="sh-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sh-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button><button class="sh-b sh-lb" type="button" aria-label="한국어 ↔ English"><span class="l-ko">KO</span><span class="l-en">EN</span></button><details class="sh-menu"><summary aria-label="메뉴 · Menu"><i></i><i></i></summary><nav class="sh-pan" aria-label="메뉴 · Menu"><div class="sh-col"><a class="sh-h" href="/#home"><span class="l-ko">오늘 공부</span><span class="l-en">Today's study</span></a><a href="/#learn/mine"><span class="l-ko">내 코스</span><span class="l-en">My course (by level)</span></a><a href="/#learn/report"><span class="l-ko">레벨테스트 결과</span><span class="l-en">Level test results</span></a><a href="/#learn/wrong"><span class="l-ko">오답 노트</span><span class="l-en">My mistakes</span></a><a href="/#learn/class"><span class="l-ko">내 반 · 숙제</span><span class="l-en">My class · homework</span></a><a href="/#pro"><span class="l-ko">구독 · Pro</span><span class="l-en">Subscription · Pro</span></a></div><div class="sh-col"><a class="sh-h" href="/#learn/path"><span class="l-ko">한국어 배우기</span><span class="l-en">Learn Korean</span></a><a href="/#learn/courses"><span class="l-ko">코스 전체</span><span class="l-en">All courses</span></a><a href="/#learn/sentence"><span class="l-ko">문법</span><span class="l-en">Grammar</span></a><a href="/#learn/convo"><span class="l-ko">회화 연습</span><span class="l-en">Practice a conversation</span></a></div><div class="sh-col"><a class="sh-h" href="/#learn/topik">TOPIK</a><a href="/#learn/topik/listening"><span class="l-ko">듣기</span><span class="l-en">Listening</span></a><a href="/#learn/topik/reading"><span class="l-ko">읽기</span><span class="l-en">Reading</span></a><a href="/#learn/topik/II/writing"><span class="l-ko">쓰기 · AI 채점</span><span class="l-en">Writing · AI scoring</span></a><a href="/exam-room/"><span class="l-ko">TOPIK 시험장</span><span class="l-en">TOPIK exam room</span></a><a href="/ox/"><span class="l-ko">OX 퀴즈</span><span class="l-en">OX quiz</span></a><a href="/#learn/eps"><span class="l-ko">EPS-TOPIK</span><span class="l-en">EPS-TOPIK (work in Korea)</span></a></div><div class="sh-col"><a class="sh-h" href="/#words"><span class="l-ko">단어</span><span class="l-en">Words</span></a><a href="/#games"><span class="l-ko">게임</span><span class="l-en">Games</span></a><a href="/#blocks"><span class="l-ko">단어 감자</span><span class="l-en">Word potatoes</span></a><a href="/#potdle"><span class="l-ko">오늘의 감자들</span><span class="l-en">Potato Wordle</span></a></div><div class="sh-col"><a class="sh-h" href="/shop/" aria-current="page"><span class="l-ko">책</span><span class="l-en">Books</span></a><a href="/worksheets/"><span class="l-ko">학습지</span><span class="l-en">Worksheets</span></a><a href="/blog/"><span class="l-ko">블로그</span><span class="l-en">Blog</span></a><a href="https://play.google.com/store/apps/details?id=com.cheesepotato.app"><span class="l-ko">앱 다운로드</span><span class="l-en">Get the app</span></a></div></nav></details></div></header>
 <main class="wide">
-<div class="ws-hd"><h1>Name tracing <small>이름 따라 쓰기</small></h1><p>Type a name, print one A4 sheet — free · 이름을 넣으면 따라 쓰기 학습지가 나와요</p></div>
-<div class="ws-lay"><div class="ws-main">
-<div class="box ws-box">
-  <label for="wsIn">Name — in English or Korean · 이름(영어나 한글)</label>
-  <div class="ws-inrow"><input id="wsIn" type="text" autocomplete="off" maxlength="20" placeholder="e.g. Emily or 에밀리"><button class="ws-print no-print" id="wsPrint" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M5 9h14v8h-3M8 17H5V9M8 14h8v7H8z"/></svg>Print / PDF</button></div>
+<header class="hk-doc no-print"><p class="hk-eye"><a href="/worksheets/"><span class="l-ko">학습지</span><span class="l-en">Worksheets</span></a></p><h1><span class="l-ko">내 이름 따라 쓰기</span><span class="l-en">Name tracing</span></h1><p class="hk-lead"><span class="l-ko">이름을 넣으면 따라 쓰는 A4 한 장이 나와요.</span><span class="l-en">Type a name and print one A4 tracing sheet.</span></p><div class="hk-act"><button type="button" class="hk-b p" id="wsPrint"><span class="l-ko">인쇄 · PDF</span><span class="l-en">Print / PDF</span></button></div></header>
+<div class="hk-lay"><div>
+<div class="hw-in no-print"><label for="wsIn"><span class="l-ko">이름(영어나 한글)</span><span class="l-en">Name, in English or Korean</span></label><div><input id="wsIn" type="text" autocomplete="off" maxlength="20" placeholder="Emily / 에밀리"></div></div>
   <div id="wsSheet">
-    <p class="ws-demo no-print" id="wsDemo" hidden>Example · 보기 — type your name above</p>
-    <div class="ws-paper">
-      <div class="ws-top"><span>Name: ______________________</span><span>Date: ____________</span></div>
+    <p class="ws-demo no-print" id="wsDemo" hidden><span class="l-ko">보기예요. 위에 이름을 넣어 보세요.</span><span class="l-en">This is an example. Type your name above.</span></p>
+    <div class="pp ws-paper">
+      <div class="lk-run"><span>WORKSHEET · 학습지</span><span class="lk-name">날짜 Date ______________</span></div>
       <div class="ws-name" id="wsName"></div>
       <div class="ws-rom" id="wsRom"></div>
-      <div class="ws-h3"><i>1</i>Look, trace, then write it yourself</div>
+      <div class="pp-h"><span class="no">1</span>보고, 따라 쓰고, 혼자 써요<small>Look, trace, then write it yourself</small></div>
       <div id="wsRows"></div>
-      <div class="ws-h3"><i>2</i>The letters in this name</div>
+      <div class="pp-h"><span class="no">2</span>이 이름에 있는 글자<small>The letters in this name</small></div>
       <div class="ws-letters" id="wsLetters"></div>
-      <div class="ws-foot">Free Hangul lessons · everykoreans.com · 치즈감자 CheesePotato</div>
+      <div class="lk-foot"><span>EVERYKOREANS.COM · 치즈감자</span></div>
     </div>
   </div>
 </div>
-</div>
-<aside class="ws-side no-print">
-<div class="ws-sbox"><h3>How to use it <small>쓰는 법</small></h3><ol>
-  <li>Row 1 shows the name. Trace the light letters in rows 2–4.</li>
-  <li>Write it on your own in the last two rows.</li>
-  <li>Inside each block, write <b>top to bottom, left to right</b>.</li>
-  <li>Section 2 has every letter in the name with its sound.</li>
-</ol></div>
-<div class="ws-sbox"><h3>For teachers <small>선생님께</small></h3><p>Type each student’s name and print one sheet each — a good first-class activity.</p><a class="ws-ln" href="/for-teachers.html">Free class tools →</a></div>
-<a class="ws-ln ws-ln2" href="/?utm_source=tool&amp;utm_medium=hangul_worksheet#learn/path/basic"><b>Learn every Hangul letter</b><small>24 basic letters with sound, step by step · 한글 배우기</small></a>
-<a class="ws-ln ws-ln2" href="/worksheets/"><b>More worksheets</b><small>Free, with answer keys · 학습지 더 보기</small></a>
+<aside class="hk-side no-print">
+<section class="hk-box"><h3><span class="l-ko">쓰는 법</span><span class="l-en">How to use it</span></h3><ol class="n"><li><span class="l-ko">첫 줄을 보고 2~4줄의 옅은 글자를 따라 써요.</span><span class="l-en">Look at row 1, then trace the light letters in rows 2–4.</span></li><li><span class="l-ko">마지막 두 줄은 혼자 써요.</span><span class="l-en">Write it on your own in the last two rows.</span></li><li><span class="l-ko">글자마다 위에서 아래로, 왼쪽에서 오른쪽으로 써요.</span><span class="l-en">Inside each block, write top to bottom, left to right.</span></li></ol></section>
+<section class="hk-box"><h3><span class="l-ko">선생님께</span><span class="l-en">For teachers</span></h3><p><span class="l-ko">학생 이름을 넣어 한 장씩 인쇄하면 첫 수업 활동으로 좋아요.</span><span class="l-en">Type each student’s name and print one sheet each. It works well as a first-class activity.</span></p></section>
+<section class="hk-box"><h3><span class="l-ko">이어서 하기</span><span class="l-en">Do these next</span></h3><ul><li><a href="/?utm_source=tool&amp;utm_medium=hangul_worksheet#learn/path/basic"><span><span class="l-ko">한글 배우기</span><span class="l-en">Learn every Hangul letter</span></span></a></li><li><a href="/worksheets/"><span><span class="l-ko">학습지 모두 보기</span><span class="l-en">All worksheets</span></span></a></li><li><a href="/for-teachers.html"><span><span class="l-ko">선생님용 도구</span><span class="l-en">Free class tools</span></span></a></li></ul></section>
 </aside>
 </div>
 <p class="ft">Made by a Korean teacher · <a href="/about.html">About</a> · <a href="/korean-name/">Your name in Korean</a> · <a href="/my-korean-name/">Korean name generator</a> · <a href="/korean-zodiac/">Korean zodiac</a> · <a href="/korean-proverb/">Korean fortune cookie</a> · <a href="/korean-birthday/">Happy birthday in Korean</a> · <a href="/korean-word-today/">Word of the day</a> · <a href="/hangul-worksheet/">Name tracing worksheet</a> · <a href="/korean-age/">Korean age calculator</a> · <a href="/privacy.html">Privacy</a></p>

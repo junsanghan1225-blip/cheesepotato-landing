@@ -37,6 +37,7 @@ import { SB_CATS, SB_MORE } from '../sentences.js';
 import { COURSES } from '../courses.js';
 import { TW_ITEMS, TW_QS } from '../topik-writing.js';
 import { BLOG_POSTS } from '../blog.js';
+import { blogCover } from './lib/blog-covers.mjs';
 import { TOPIK_READING, TOPIK_BLUEPRINT } from '../topik.js';
 import { TOPIK2_READING, TOPIK2_BLUEPRINT } from '../topik2.js';
 import { TOPIKL_BY_EXAM } from '../topik-listening.js';
@@ -115,9 +116,9 @@ const CSS = `
 ${tokensCss()}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink2);line-height:1.7;
-  font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-/* 글꼴 두 가지(운영자 2026-11-21 글꼴 짝 시안 「D」 — 「이걸로 다 바꾸자」, 그 전 몇 시간은 「B」 고운돋움): 본문 IBM Plex Sans KR · 제목과 낱말은 Pretendard. 둘 다 필요한 글자 조각만 받는다 */
+/* 글꼴은 Pretendard 하나(운영자 2026-12-28 「폰트 더 깔끔하게」 — 앱 화면과 같게) */
 h1,h2,h3,.wd-en,.hd-brand,.cta{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 button,input,select,textarea{font-family:inherit}
 h1,h3,.wd-en{color:var(--ink)}
@@ -339,7 +340,6 @@ function page({ url, title, desc, body, kind = 'article', jsonld, extraCss = '',
 <meta name="twitter:image" content="${SITE}/og-image.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="stylesheet" href="/vendor/pretendard.css">
-<link rel="stylesheet" href="/vendor/ibm-plex-kr.css">
 <script src="${PAGE_JS}" defer></script>${body.includes('data-lead=') ? `<script src="${SUB_JS}" defer></script>` : ''}${/class="hk-/.test(body) ? HK_HEAD : ''}${extraHead}${[].concat(jsonld ?? []).map(ld).join('')}
 <style>${CSS}${extraCss}${kind === 'website' ? HUB_FRAME : ''}</style>
 </head>
@@ -1162,8 +1162,7 @@ const HUB_MODERN_CSS = '.wrap{max-width:1200px;padding-left:40px;padding-right:4
       '@media(max-width:600px){.tw-how{grid-template-columns:1fr}.tw-bk{grid-template-columns:96px 1fr;gap:14px;padding:16px}.tw-bk-t h3{font-size:17px}}' +
       '@media(max-width:600px){.wrap{padding-left:20px;padding-right:20px}.tw-q{min-height:0;padding:18px}.tw-q span{font-size:18px}.cat .pts{grid-template-columns:1fr}}' +
       /* 문항 고르기(C 탭 + D 한 줄 목록) */
-      /* 목록 글꼴은 본문과 같은 IBM Plex Sans KR(2026-11-21 글꼴 짝 「D」 — 처음엔 고운돋움 「B로 가자」였다) */
-      '#tw-list,.tw-sub,.tw-tabs,.tw-tools,.tw-rows,.tw-more,.tw-empty,.tw-note{font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif}' +
+      '#tw-list,.tw-sub,.tw-tabs,.tw-tools,.tw-rows,.tw-more,.tw-empty,.tw-note{font-family:"Pretendard Variable",Pretendard,sans-serif}' +
       '.tw-sub{margin:0 0 16px;font-size:16px;color:var(--dim)}' +
       '.tw-tabs{display:grid;grid-template-columns:minmax(max-content,15fr) minmax(max-content,15fr) 30fr 50fr;gap:8px;margin-bottom:14px}' +
       '.tw-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}' +
@@ -1197,7 +1196,7 @@ const HUB_MODERN_CSS = '.wrap{max-width:1200px;padding-left:40px;padding-right:4
   /* 읽기 · 듣기 쪽에서 더 쓰는 것(2026-11-21 「이에 맞춰 이런 스타일로 읽기 듣기」): 두 칸 카드 · 두 칸 탭 · 유형 칩 · 유형 글자 */
   '.tw-pick.two,.tw-tabs.two{grid-template-columns:1fr 1fr}' +
   '.tw-q.ex b::before{content:none}' +
-  '.tw-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif}.tw-chips[hidden]{display:none}' +
+  '.tw-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font-family:"Pretendard Variable",Pretendard,sans-serif}.tw-chips[hidden]{display:none}' +
   '.tw-chips button{padding:8px 12px;border:0;border-radius:8px;background:var(--card);font:inherit;font-size:15px;color:var(--ink);cursor:pointer}' +
   '.tw-chips button.on{background:var(--ink);color:var(--bg)}.tw-chips small{margin-left:5px;font-size:13px;opacity:.6}' +
   '.tw-st.ty{color:var(--dim)}' +
@@ -2739,7 +2738,7 @@ a.gcard:hover .glinkgo{color:var(--ink)}
 :root{--brand:#B8763E;--rb-deck:var(--surface-2);--rb-rail:#9C9184;--rb-hair:var(--line)}
 @media(prefers-color-scheme:dark){:root{--brand:#D99A5C;--rb-rail:#8A8073}}
 
-body{font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 /* 제목은 Pretendard(2026-11-21 글꼴 짝 「D」 — 전에는 고운바탕). 인용 글만 고운바탕 그대로 */
 h1,.rb-id h1,.rb-card h1,.rb-post h2,.blog-article h2{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;letter-spacing:-.02em}
 .rb-id h1{font-size:26px}
@@ -3325,8 +3324,8 @@ const NB_CSS = [
   '.nb-t td:last-child{width:96px;text-align:right;color:var(--dim);font-size:13px;padding-top:13px}.nb-t tr.on a{font-weight:800}',
   '.nb-pg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:14px 0;font-size:14px}.nb-pg a{color:var(--dim);text-decoration:none}.nb-pg a.on{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:4px}',
   '.nb-all{display:block;padding:12px 0;font-size:13.5px;color:var(--dim);text-decoration:none}.nb-all:hover{color:var(--ink)}',
-  '.nb-cvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;margin:0 0 40px;padding:0;list-style:none}.nb-cvs li{margin:0;padding:0}.nb-cv{display:block;color:var(--ink);text-decoration:none}.nb-cv i{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-style:normal;box-sizing:border-box}.nb-cv i span{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere}.nb-cv i.c1{background:var(--tint)}.nb-cv i.c2{background:var(--ink-bg,#1B1512)}.nb-cv i.c2 span{color:#F2EAE0}.nb-cv i.c3{background:var(--soft)}.nb-cv:hover i{border-color:var(--ink)}',
-  '.nb-cv small{display:block;margin:10px 0 2px;font-size:13px;color:var(--dim)}.nb-cv b{display:block;font-size:16.5px;line-height:1.42;word-break:keep-all}.nb-cv:hover b{text-decoration:underline}.nb-cv p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}@media(max-width:900px){.nb-cvs{grid-template-columns:1fr 1fr}}@media(max-width:600px){.nb-cvs{gap:22px 12px}.nb-cv i span{font-size:20px}.nb-cv b{font-size:15px}.nb-cv p{display:none}}',
+  '.nb-cvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;margin:0 0 40px;padding:0;list-style:none}.nb-cvs li{margin:0;padding:0}.nb-cv{display:block;color:var(--ink);text-decoration:none}.nb-cv i{display:block;font-style:normal;aspect-ratio:16/10;overflow:hidden;border-radius:8px}.nb-cv svg{display:block;width:100%;height:100%;font-family:"Pretendard Variable",Pretendard,sans-serif}',
+  '.nb-cv small{display:block;margin:10px 0 2px;font-size:13px;color:var(--dim)}.nb-cv b{display:block;font-size:16.5px;line-height:1.42;word-break:keep-all}.nb-cv:hover b{text-decoration:underline}.nb-cv p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}@media(max-width:900px){.nb-cvs{grid-template-columns:1fr 1fr}}@media(max-width:600px){.nb-cvs{gap:22px 12px}.nb-cv b{font-size:15px}.nb-cv p{display:none}}',
   '.nb-latest{margin-top:36px}.nb-latest>h2{font-size:13px;color:var(--dim);margin:0 0 4px}',
   '.nb-post{padding:22px 0;border-bottom:1px solid var(--line)}.nb-post .c{font-size:13px;color:var(--orange-deep,#AE4710);font-weight:700;text-decoration:none}',
   '.nb-post .t{display:block;margin:4px 0 6px;font-size:21px;font-weight:800;color:var(--ink);text-decoration:none;line-height:1.35}.nb-post .t:hover{text-decoration:underline}',
@@ -3430,7 +3429,7 @@ function blogPage(post, prev, next) {
 }
 
 /* 블로그 첫 쪽(1쪽은 /blog/, 2쪽부터 /blog/page/N.html) — 「전체 글」 표 10줄 + 쪽 번호. 1쪽에는 최근 글 셋과 묻고 답하기 칸 */
-/* 글 카드 표지 — 제목 속 한국어 낱말을 크게(사진 없이, 90 Day Korean 블로그의 카드 짜임) */
+/* 글 카드 표지 — 그림은 lib/blog-covers.mjs(글마다 정한 그림 · 낱말). 거기 없는 새 글만 제목에서 낱말을 뽑는다 */
 const nbWord = (p) => {
   const t = p.title.replace(/[「」『』“”"']/g, ' ').replace(/\s+/g, ' '), one = (re) => t.match(re)?.[0].trim();
   const g = one(/^[^—:]*(?:-|~)[^—:]*?(?:vs\.?|와|과|·|\/)[^—:]*/) || one(/^(?:[가-힣]+ (?:·|vs) )+[가-힣]+/);
@@ -3440,7 +3439,7 @@ const nbWord = (p) => {
   if (/예스24/.test(t)) return '책 고르기';
   const e = one(/-[^\s,—:]*[가-힣][^\s,—:]*/) || one(/[가-힣]{2,}(?: [가-힣]{1,4}(?=[ ,.!?]|$))?/); return e && e.length > 1 ? e : catOfPost(p).ko;
 };
-const nbCov = (p) => { const c = catOfPost(p); return `<li><a class="nb-cv" href="/blog/${esc(p.id)}.html"><i class="c${BLOG_CATS.indexOf(c)}" translate="no"><span>${esc(nbWord(p))}</span></i><small>${TT(esc(c.ko), esc(BI_WORDS[c.ko] || c.ko))} · ${ymd(p.date)}</small><b>${esc(p.title)}</b><p>${esc(clip(p.excerpt || '', 78))}</p></a></li>`; };
+const nbCov = (p, i) => { const c = catOfPost(p); return `<li><a class="nb-cv" href="/blog/${esc(p.id)}.html"><i translate="no">${blogCover(p.id, nbWord(p), i)}</i><small>${TT(esc(c.ko), esc(BI_WORDS[c.ko] || c.ko))} · ${ymd(p.date)}</small><b>${esc(p.title)}</b><p>${esc(clip(p.excerpt || '', 78))}</p></a></li>`; };
 function blogHub(posts, k = 1) {
   const pages = Math.max(1, Math.ceil(posts.length / BLOG_PER));
   const list = posts.slice((k - 1) * BLOG_PER, k * BLOG_PER);
