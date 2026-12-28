@@ -5308,7 +5308,7 @@
     },
     {
      "ko": "수많다",
-     "en": "to be numerous; countless (adjective)"
+     "en": "to be numerous; to be countless (adjective)"
     },
     {
      "ko": "수천",
@@ -5485,7 +5485,7 @@
     },
     {
      "q": "\"to be numerous\" in Korean: ___",
-     "en": "to be numerous; countless",
+     "en": "to be numerous; to be countless",
      "a": [
       "수많다"
      ]
@@ -8240,7 +8240,7 @@
    "cards": [
     {
      "ko": "적",
-     "en": "(-은 적이 있다) experience; time; enemy (noun)"
+     "en": "experience; time (-은 적이 있다); enemy (noun)"
     },
     {
      "ko": "인류",
@@ -8324,12 +8324,12 @@
      "q": "What does 적 mean?",
      "opts": [
       "measure (to deal with a problem)",
-      "(-은 적이 있다) experience",
+      "experience",
       "acceptance",
       "group"
      ],
      "a": 1,
-     "why": "적 means (-은 적이 있다) experience; time; enemy. 군인들은 적의 공격을 막았다. (The soldiers held off the enemy's attack.)"
+     "why": "적 means experience; time (-은 적이 있다); enemy. 군인들은 적의 공격을 막았다. (The soldiers held off the enemy's attack.)"
     },
     {
      "q": "Which Korean word means \"improvement\"?",
@@ -8410,8 +8410,8 @@
      ]
     },
     {
-     "q": "\"(-은 적이 있다) experience\" in Korean: ___",
-     "en": "(-은 적이 있다) experience; time; enemy",
+     "q": "\"experience\" in Korean: ___",
+     "en": "experience; time (-은 적이 있다); enemy",
      "a": [
       "적"
      ]
@@ -8664,7 +8664,7 @@
     },
     {
      "ko": "불구하다",
-     "en": "(-에도 불구하고) despite; in spite of (verb)"
+     "en": "despite (-에도 불구하고); in spite of (verb)"
     },
     {
      "ko": "손쉽다",
