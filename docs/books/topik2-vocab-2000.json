@@ -225,6 +225,7 @@
  "noGuide": true,
  "noArrow": true,
  "crWide": true,
+ "padTo": 332,
  "inline": {
   "tw-01": {
    "id": "tw-01",

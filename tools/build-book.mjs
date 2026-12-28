@@ -1454,7 +1454,7 @@ if (B.splitSections && !B.airy) {
 }
 for (const [k, html] of blocks) { counts[k] = countPages(await pdf(html)); if (process.env.BOOK_DEBUG) { console.log("  블록", k, counts[k]); if (k === "unit1") fs.writeFileSync("/tmp/blk-unit1.pdf", await pdf(html)); } }
 let total = Object.values(counts).reduce((a, b) => a + b, 0);
-const memoPages = (total + 1) % 2 === 0 ? 1 : 2;   // 메모 쪽은 1~2쪽 — 총 쪽수는 짝수(인쇄 · 제본)
+const memoPages = Math.max((total + 1) % 2 === 0 ? 1 : 2, (B.padTo || 0) - total);   // 메모 쪽은 1~2쪽 — 총 쪽수는 짝수(인쇄 · 제본). padTo: 판매처에 등록한 쪽수보다 줄면 메모 쪽으로 채워 개정판 등록을 피한다
 if (!B.compact) { blocks.push(['memo', memoBlock(memoPages)]); counts.memo = memoPages; total += memoPages; }
 /* 시작 쪽 = 앞 블록 쪽수의 합 + 1 */
 let at = 1; const start = {};
