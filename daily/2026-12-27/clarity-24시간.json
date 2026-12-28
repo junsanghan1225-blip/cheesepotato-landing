@@ -1,0 +1,349 @@
+{
+ "overall": [
+  {
+   "metricName": "DeadClickCount",
+   "information": [
+    {
+     "sessionsCount": 30,
+     "sessionsWithMetricPercentage": 10,
+     "sessionsWithoutMetricPercentage": 90,
+     "pagesViews": 3,
+     "subTotal": 16
+    }
+   ]
+  },
+  {
+   "metricName": "ExcessiveScroll",
+   "information": [
+    {
+     "sessionsCount": 30,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "RageClickCount",
+   "information": [
+    {
+     "sessionsCount": 30,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "QuickbackClick",
+   "information": [
+    {
+     "sessionsCount": 30,
+     "sessionsWithMetricPercentage": 13.33,
+     "sessionsWithoutMetricPercentage": 86.67,
+     "pagesViews": 12,
+     "subTotal": 12
+    }
+   ]
+  },
+  {
+   "metricName": "ScriptErrorCount",
+   "information": [
+    {
+     "sessionsCount": 30,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ErrorClickCount",
+   "information": [
+    {
+     "sessionsCount": 30,
+     "sessionsWithMetricPercentage": 0,
+     "sessionsWithoutMetricPercentage": 100,
+     "pagesViews": 0,
+     "subTotal": 0
+    }
+   ]
+  },
+  {
+   "metricName": "ScrollDepth",
+   "information": [
+    {
+     "averageScrollDepth": 52.88
+    }
+   ]
+  },
+  {
+   "metricName": "Traffic",
+   "information": [
+    {
+     "totalSessionCount": 30,
+     "totalBotSessionCount": 56,
+     "distinctUserCount": 26,
+     "pagesPerSessionPercentage": 2.566666666666667
+    }
+   ]
+  },
+  {
+   "metricName": "EngagementTime",
+   "information": [
+    {
+     "totalTime": 596,
+     "activeTime": 408
+    }
+   ]
+  },
+  {
+   "metricName": "Browser",
+   "information": [
+    {
+     "name": "Chrome",
+     "sessionsCount": 11
+    },
+    {
+     "name": "MobileSafari",
+     "sessionsCount": 7
+    },
+    {
+     "name": "ChromeMobile",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Edge",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Firefox",
+     "sessionsCount": 2
+    },
+    {
+     "name": "YandexBrowser",
+     "sessionsCount": 1
+    },
+    {
+     "name": "GoogleApp",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Device",
+   "information": [
+    {
+     "name": "Mobile",
+     "sessionsCount": 13
+    },
+    {
+     "name": "PC",
+     "sessionsCount": 13
+    },
+    {
+     "name": "Tablet",
+     "sessionsCount": 4
+    }
+   ]
+  },
+  {
+   "metricName": "OS",
+   "information": [
+    {
+     "name": "IOS",
+     "sessionsCount": 11
+    },
+    {
+     "name": "Windows",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Android",
+     "sessionsCount": 6
+    },
+    {
+     "name": "Linux",
+     "sessionsCount": 2
+    },
+    {
+     "name": "MacOSX",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "Country",
+   "information": [
+    {
+     "name": "Korea, Republic of",
+     "sessionsCount": 10
+    },
+    {
+     "name": "Germany",
+     "sessionsCount": 5
+    },
+    {
+     "name": "United States",
+     "sessionsCount": 3
+    },
+    {
+     "name": "Viet Nam",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Hungary",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Japan",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Mongolia",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Portugal",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Russian Federation",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Saudi Arabia",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PageTitle",
+   "information": [
+    {
+     "name": "치즈감자 웹사이트 — 무료 한국어 학습과 TOPIK 연습 | Learn Korean Free",
+     "sessionsCount": 18
+    },
+    {
+     "name": "TOPIK Vocabulary List — Free CSV & Anki Download (Levels 1–6) | CheesePotato",
+     "sessionsCount": 8
+    },
+    {
+     "name": "Everykoreans — Korean Books & Worksheet Shop | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Korean First Steps Workbook — Everykoreans | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "TOPIK Listening Practice: 165 Questions with Transcripts (TOPIK I & II) | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "토픽 쓰기 연습 문제 200개, 모범답안 무료 — TOPIK II 51~54번 | CheesePotato",
+     "sessionsCount": 2
+    },
+    {
+     "name": "Free Korean Worksheets (Printable PDF) | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Intermediate Vocabulary Workbook 1 (for TOPIK II) — Everykoreans | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Intermediate Vocabulary Workbook 2 (for TOPIK II) — Everykoreans | CheesePotato",
+     "sessionsCount": 1
+    },
+    {
+     "name": "Intermediate Vocabulary Workbook 3 (for TOPIK II) — Everykoreans | CheesePotato",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "ReferrerUrl",
+   "information": [
+    {
+     "name": "everykoreans.com",
+     "sessionsCount": 8
+    },
+    {
+     "name": "chatgpt.com",
+     "sessionsCount": 3
+    },
+    {
+     "name": "teams.public.onecdn.static.microsoft",
+     "sessionsCount": 2
+    },
+    {
+     "name": "accounts.google.com",
+     "sessionsCount": 1
+    },
+    {
+     "name": "com.google.android.googlequicksearchbox",
+     "sessionsCount": 1
+    },
+    {
+     "name": "polar.sh",
+     "sessionsCount": 1
+    },
+    {
+     "name": "www.google.com",
+     "sessionsCount": 1
+    }
+   ]
+  },
+  {
+   "metricName": "PopularPages",
+   "information": [
+    {
+     "url": "https://everykoreans.com/",
+     "visitsCount": 18
+    },
+    {
+     "url": "https://everykoreans.com/topik-vocabulary-list/",
+     "visitsCount": 8
+    },
+    {
+     "url": "https://everykoreans.com/en/topik-listening/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/shop/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/shop/first-steps-workbook/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/topik-writing/",
+     "visitsCount": 2
+    },
+    {
+     "url": "https://everykoreans.com/exam-room/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/lesson-kit/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/lesson-kit/28-6/",
+     "visitsCount": 1
+    },
+    {
+     "url": "https://everykoreans.com/shop/thanks/",
+     "visitsCount": 1
+    }
+   ]
+  }
+ ],
+ "byUrl": [],
+ "note": ""
+}
