@@ -235,6 +235,7 @@ const FRAME_H1 = (sel = 'h1') => `${sel}{font-size:44px;line-height:1.15;letter-
   `@media(max-width:900px){${sel}{font-size:36px}}@media(max-width:600px){${sel}{font-size:30px}}`;
 const FRAME_WIDE = '@media(min-width:601px){.wrap{max-width:1200px;padding-left:40px;padding-right:40px}}';
 /* 목록 쪽은 모두 같은 틀: 넓은 폭 · 제목 44/36/30 · 제목 옆 작은 개수 · 소개 글 폭 720(2026-12-28) */
+const KEEP = new Set(['/sentence/']);
 const HUB_FRAME = FRAME_WIDE + FRAME_H1('.wrap h1') + '.wrap h1 small{font-size:20px;font-weight:600;color:var(--dim);margin-left:8px;letter-spacing:0;font-variant-numeric:tabular-nums}.wrap .lead{max-width:720px}.wrap .lead,.wrap li,.wrap p,.wrap small{word-break:keep-all;overflow-wrap:anywhere}.wrap>.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin:18px 0 8px;font-size:15.5px}';
 const FRAME_BTN = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;box-shadow:none;box-sizing:border-box';
 const FRAME_BTN2 = 'border:1px solid rgba(var(--ink-rgb),.14);background:rgba(var(--ink-rgb),.06);color:var(--ink);font-weight:600';
@@ -334,12 +335,12 @@ function page({ url, title, desc, body, kind = 'article', jsonld, extraCss = '',
 <link rel="stylesheet" href="/vendor/pretendard.css">
 <link rel="stylesheet" href="/vendor/ibm-plex-kr.css">
 <script src="${PAGE_JS}" defer></script>${body.includes('data-lead=') ? `<script src="${SUB_JS}" defer></script>` : ''}${extraHead}${[].concat(jsonld ?? []).map(ld).join('')}
-<style>${CSS}${extraCss}${kind === 'website' ? HUB_FRAME : ''}</style>
+<style>${CSS}${extraCss}${kind === 'website' && !KEEP.has(url) ? HUB_FRAME : ''}</style>
 </head>
 <body>
 ${HEADER(en || lang === 'vi' || lang === 'ja', url)}
 <div class="wrap">
-${bi(tidy(body).replaceAll('<a href="/">치즈감자</a>', `<a href="/">${TT('치즈감자', 'CheesePotato')}</a>`), kind !== 'website' && (/^\/(dictionary|topik[12]-words|korean-word-for)\//.test(url) ? 'word' : true))}
+${KEEP.has(url) ? tidy(body) : bi(tidy(body).replaceAll('<a href="/">치즈감자</a>', `<a href="/">${TT('치즈감자', 'CheesePotato')}</a>`), kind !== 'website' && (/^\/(dictionary|topik[12]-words|korean-word-for)\//.test(url) ? 'word' : true))}
 </div>
 ${siteFooterBlock({ mode: en || lang === 'vi' || lang === 'ja' ? 'en' : 'ko' })}
 </body>
@@ -499,7 +500,7 @@ function hubPage(cats, total) {
     if (!inLv.length) return '';
     const n = inLv.reduce((a, x) => a + x.points.length, 0);
     /* 문법 첫 쪽 시안 A(운영자 2026-11-22 「②A」): 급마다 접기(초급만 펼침) · 갈래 이름 왼쪽 · 표현은 글자 목록(알약 · 이모지 없음) */
-    return `<details class="gl-lv"${lv === 'beginner' ? ' open' : ''}><summary><span>${LV_KO[lv]} <small>${n}</small></span></summary>` +
+    return `<details class="gl-lv"${lv === 'beginner' ? ' open' : ''}><summary><span>${LV_KO[lv]} · ${LV_EN[lv]}<small>${n}개</small></span></summary>` +
       inLv.map(({ cat, points }, i) =>
         `<div class="gl-r"${i ? '' : ` id="${lv}"`}><h3>${esc(cat.ko)}<small lang="en">${esc(cat.en)}</small></h3><ul>` +
         points.map((p) => `<li><a href="/sentence/${esc(p.id)}.html">${esc(p.name)}</a></li>`).join('') +
@@ -508,8 +509,10 @@ function hubPage(cats, total) {
 
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › 문법 표현</nav>',
-    `<h1>${TT('문법', 'Grammar')} <small>${total}</small></h1>`,
-    `<p class="lead">${TT('초급부터 고급까지, 표현마다 뜻 · 형태 · 주의할 점 · 예문 · 대화를 붙였어요.', 'Beginner to advanced. Each point has its meaning, form, examples and a short dialogue.')}</p>`,
+    /* 문법 목록은 한 · 영을 같이 보이는 예전 모양 그대로 둔다(운영자 2026-12-28 「문법 목록 전 상태 유지」) — page() 의 KEEP 도 같이 */
+    `<h1>한국어 문법 표현 ${total}개</h1>`,
+    '<p class="lead">초급부터 고급까지, 표현마다 뜻풀이 · 형태 · 주의할 점 · 예문과 대화문을 붙였습니다.<br>' +
+    `${total} Korean grammar points from beginner to advanced — each with meaning, form, examples and a short dialogue.</p>`,
     `<nav class="gl-j" aria-label="급 바로가기">${order.map((lv) => { const n = cats.reduce((a, c) => a + c.points.filter((p) => tier(p) === lv).length, 0); return n ? `<a href="#${lv}">${LV_KO[lv]} ${n}</a>` : ''; }).join('')}<a class="gl-app" href="/#learn/sentence">예문 만들기 →</a></nav>`,
     sections,
   ].join('\n');
