@@ -7573,9 +7573,9 @@
      "q": "Which Korean word means \"to call\"?",
      "opts": [
       "전화하다",
-      "통화하다",
-      "묻다",
-      "글쎄요"
+      "여보세요",
+      "달다",
+      "대답"
      ],
      "a": 0,
      "why": "전화하다 means to call; to phone. 저녁에 다시 전화해 주세요. (Please call me again in the evening.)"
@@ -9944,7 +9944,7 @@
      "why": "그대로 means as it is; just the same. 선생님이 말한 그대로 했어요. (I did it just as the teacher said.)"
     },
     {
-     "q": "Which Korean word means \"variety (다양하다 = to be various)\"?",
+     "q": "Which Korean word means \"variety\"?",
      "opts": [
       "냄새",
       "배탈",
@@ -10336,7 +10336,7 @@
      "why": "적당하다 means to be suitable; to be just right. 방 온도가 아주 적당해요. (The temperature of the room is just right.)"
     },
     {
-     "q": "Which Korean word means \"accuracy (정확하다 = to be accurate)\"?",
+     "q": "Which Korean word means \"accuracy\"?",
      "opts": [
       "부족",
       "아무리",
@@ -12246,7 +12246,7 @@
       "to do wrong",
       "to lose",
       "in person",
-      "convenience (편리하다 = to be convenient)"
+      "convenience"
      ],
      "a": 1,
      "why": "잃다 means to lose. 사고로 기억을 잃었어요. (They lost their memory in an accident.)"
@@ -12658,7 +12658,7 @@
      "q": "What does 이틀 mean?",
      "opts": [
       "the past",
-      "same time (동시에 = at the same time)",
+      "same time",
       "three days",
       "two days"
      ],
@@ -13617,7 +13617,7 @@
      "opts": [
       "fun",
       "to forget",
-      "comfort (편안하다 = to be comfortable)",
+      "comfort",
       "to boil"
      ],
      "a": 1,
@@ -13640,7 +13640,7 @@
       "to peel",
       "pot",
       "to ripen",
-      "comfort (편안하다 = to be comfortable)"
+      "comfort"
      ],
      "a": 3,
      "why": "편안 means comfort (편안하다 = to be comfortable). 이 침대는 아주 편안해요. (This bed is very comfortable.)"

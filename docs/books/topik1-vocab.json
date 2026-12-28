@@ -344,6 +344,7 @@
  ],
  "noGuide": true,
  "noArrow": true,
+ "crWide": true,
  "inline": {
   "ta-01": {
    "id": "ta-01",
@@ -1552,7 +1553,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "really; truly [정○] →",
+       "q": "really [정○] →",
        "a": "정말"
       },
       {
@@ -1564,7 +1565,7 @@
        "a": "너무"
       },
       {
-       "q": "all; everyone [모○] →",
+       "q": "all [모○] →",
        "a": "모두"
       },
       {
@@ -10065,7 +10066,7 @@
        "a": "그러니까"
       },
       {
-       "q": "I; me (humble) [one syllable] →",
+       "q": "I [one syllable] →",
        "a": "저"
       },
       {
@@ -10073,7 +10074,7 @@
        "a": "제"
       },
       {
-       "q": "that; that thing [그○] →",
+       "q": "that [그○] →",
        "a": "그것"
       },
       {
@@ -11180,16 +11181,16 @@
        "열다",
        "닫다",
        "노래하다",
-       "추다",
-       "그리다"
+       "그리다",
+       "듣다"
       ],
       "options": [
-       "to hear",
+       "door",
        "to open",
        "to close",
        "to sing",
-       "to dance (춤을 추다)",
-       "to draw"
+       "to draw",
+       "to hear"
       ],
       "answer": [
        "b",
@@ -11311,7 +11312,7 @@
        "a": "부엌"
       },
       {
-       "q": "to dance (춤을 추다) →",
+       "q": "to dance [추○] →",
        "a": "추다"
       },
       {
@@ -16160,7 +16161,7 @@
        "아니다"
       ],
       "options": [
-       "to call (전화를 걸다)",
+       "to send",
        "to inform",
        "to mean",
        "okay",
@@ -22907,11 +22908,11 @@
        "a": "반대"
       },
       {
-       "q": "inside; inner part [안○] →",
+       "q": "inside [안○] →",
        "a": "안쪽"
       },
       {
-       "q": "surroundings; around [주○] →",
+       "q": "surroundings [주○] →",
        "a": "주위"
       }
      ]
@@ -23315,7 +23316,7 @@
        "a": "줄"
       },
       {
-       "q": "to be blue; to be green [푸○○] →",
+       "q": "to be blue [푸○○] →",
        "a": "푸르다"
       },
       {
@@ -27051,7 +27052,7 @@
        "a": "그날"
       },
       {
-       "q": "same time (동시에 = at the same time) →",
+       "q": "same time →",
        "a": "동시"
       },
       {
@@ -28707,7 +28708,7 @@
        "a": "불쌍하다"
       },
       {
-       "q": "to be sad; to grieve [슬○○○] →",
+       "q": "to be sad [슬○○○] →",
        "a": "슬퍼하다"
       },
       {
@@ -29107,7 +29108,7 @@
        "a": "즐거워하다"
       },
       {
-       "q": "comfort (편안하다 = to be comfortable) →",
+       "q": "comfort →",
        "a": "편안"
       },
       {
@@ -29523,7 +29524,7 @@
        "a": "칼"
       },
       {
-       "q": "snack; cookie [과○] →",
+       "q": "snack [과○] →",
        "a": "과자"
       },
       {
