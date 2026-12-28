@@ -377,7 +377,7 @@ const hlSpan = (ko, w, pos) => {
   const verb = w.endsWith('다') && (!pos || pos === 'verb' || pos === 'adjective');
   const kp = pos === 'adjective' ? '형용사' : '동사', stem = verb ? w.slice(0, -1) : w;
   const cj = verb ? (conjugate(w, kp) || []).map(([, f]) => f.replace(/(요|어요| 거예요)$/, '')) : [];
-  const forms = [...new Set([w, ...cj, ...(verb ? krForms(stem) : []), stem])].filter(Boolean).sort((a, b) => b.length - a.length);
+  const forms = [...new Set([w, ...cj, ...(verb ? krForms(stem) : []), stem, ...(/..하다$/.test(w) ? [w.slice(0, -2)] : [])])].filter(Boolean).sort((a, b) => b.length - a.length);
   const at = (f, ok) => { const out = []; for (let i = ko.indexOf(f); i >= 0; i = ko.indexOf(f, i + 1)) if (ok(i, f)) out.push(i); return verb ? out.pop() : out[0]; };
   const han = (c) => !!c && /[가-힣]/.test(c), start = (i) => !han(ko[i - 1]), alone = (i, f) => start(i) && !han(ko[i + f.length]);
   for (const ok of verb ? [start, () => true] : [alone, start, () => true]) for (const f of forms) { const i = at(f, ok); if (i !== undefined) return [i, i + f.length]; }
@@ -393,7 +393,8 @@ const krForms = (stem) => {
   else if (jung === 11) out.push(pre + mk(cho, 10), pre + mk(cho, 10, 20));
   else if (jung === 8) out.push(pre + mk(cho, 9), pre + mk(cho, 9, 20));
   else if (jung === 13) out.push(pre + mk(cho, 14), pre + mk(cho, 14, 20));
-  else if (jung === 18) { const pv = c.length ? c[c.length - 1].charCodeAt(0) - 0xAC00 : -1, pj = pv >= 0 ? Math.floor((pv % 588) / 28) : -1, ju = pj === 0 || pj === 8 ? 0 : 4; out.push(pre + mk(cho, ju), pre + mk(cho, ju, 20)); }
+  else if (jung === 18) { const pv = c.length ? c[c.length - 1].charCodeAt(0) - 0xAC00 : -1, pj = pv >= 0 ? Math.floor((pv % 588) / 28) : -1, ju = cho !== 10 && (pj === 0 || pj === 8) ? 0 : 4;   // 쓰다 붙은 말은 늘 써(받아써요)
+    out.push(pre + mk(cho, ju), pre + mk(cho, ju, 20)); }
   return out;
 };
 const cheeseIc = (on) => `<span class="ic2 ic2c${on ? '' : ' off'}">${cheeseLevel(2).icon.replace('viewBox="0 0 96 96"', 'viewBox="15 27 66 48" preserveAspectRatio="xMidYMid meet"')}</span>`;   // 그림 둘레 빈 칸을 잘라 크게

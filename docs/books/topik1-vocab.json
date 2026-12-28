@@ -970,7 +970,7 @@
       {
        "ko": "조용하다",
        "pos": "adjective",
-       "en": "to be quiet; quiet",
+       "en": "to be quiet",
        "ex": {
         "ko": "도서관 열람실이 아주 조용해요.",
         "en": "The library reading room is very quiet."
@@ -1552,7 +1552,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "really; truly →",
+       "q": "really; truly [정○] →",
        "a": "정말"
       },
       {
@@ -1564,7 +1564,7 @@
        "a": "너무"
       },
       {
-       "q": "all; everyone →",
+       "q": "all; everyone [모○] →",
        "a": "모두"
       },
       {
@@ -4493,7 +4493,7 @@
       {
        "ko": "한가하다",
        "pos": "adjective",
-       "en": "to be free; not busy",
+       "en": "to be free; to not be busy",
        "ex": {
         "ko": "주말에는 일이 없어서 한가해요.",
         "en": "I am free on weekends because there is no work."
@@ -5929,7 +5929,7 @@
        "a": "달"
       },
       {
-       "q": "every day →",
+       "q": "every day [날○○] →",
        "a": "날마다"
       }
      ]
@@ -7788,7 +7788,7 @@
       {
        "ko": "싫다",
        "pos": "adjective",
-       "en": "to dislike; not to like",
+       "en": "to not like; to dislike",
        "ex": {
         "ko": "저는 비 오는 날이 싫어요.",
         "en": "I dislike rainy days."
@@ -7999,7 +7999,7 @@
        "a": "걱정되다"
       },
       {
-       "q": "to dislike →",
+       "q": "to not like →",
        "a": "싫다"
       },
       {
@@ -9300,8 +9300,8 @@
        "pos": "adjective",
        "en": "to be bland; to not be salty enough",
        "ex": {
-        "ko": "국이 싱거우니 소금을 더 넣어요.",
-        "en": "The soup is bland, so add more salt."
+        "ko": "국이 싱거워서 소금을 더 넣어요.",
+        "en": "The soup is bland, so I add more salt."
        },
        "lv": 1,
        "fq": 0
@@ -9441,7 +9441,7 @@
       {
        "ko": "못하다",
        "pos": "verb",
-       "en": "to be unable to; cannot; to be bad at",
+       "en": "to be unable to; to be bad at; (after -지) can't",
        "ex": {
         "ko": "저는 수영을 못해요.",
         "en": "I can't swim."
@@ -9938,16 +9938,16 @@
        "때문",
        "이",
        "제",
-       "이렇게",
-       "거기"
+       "거기",
+       "그쪽"
       ],
       "options": [
-       "that way",
+       "my",
        "because of",
        "this",
        "my (humble)",
-       "like this",
-       "there"
+       "there",
+       "that way"
       ],
       "answer": [
        "b",
@@ -9970,21 +9970,21 @@
         "a": "그러니까"
        },
        {
-        "q": "비가 와요? ___ 우산을 챙기세요.",
-        "en": "Is it raining? Then take an umbrella.",
-        "a": "그러면"
-       },
-       {
         "q": "비가 와요. ___ 운동하러 가요.",
         "en": "It is raining. However, I am going out to exercise.",
         "a": "그렇지만"
+       },
+       {
+        "q": "___ 하면 아주 쉬워요.",
+        "en": "If you do it this way, it is very easy.",
+        "a": "이렇게"
        }
       ],
       "bank": [
        "그럼",
        "그러니까",
-       "그러면",
-       "그렇지만"
+       "그렇지만",
+       "이렇게"
       ]
      }
     },
@@ -10065,7 +10065,7 @@
        "a": "그러니까"
       },
       {
-       "q": "I; me (humble) →",
+       "q": "I; me (humble) [one syllable] →",
        "a": "저"
       },
       {
@@ -10073,7 +10073,7 @@
        "a": "제"
       },
       {
-       "q": "that; that thing →",
+       "q": "that; that thing [그○] →",
        "a": "그것"
       },
       {
@@ -10168,7 +10168,7 @@
       {
        "ko": "무슨",
        "pos": "determiner",
-       "en": "what; what kind of",
+       "en": "what (before a noun)",
        "ex": {
         "ko": "오늘 점심으로 무슨 음식을 먹을까요?",
         "en": "What food shall we have for lunch today?"
@@ -10179,7 +10179,7 @@
       {
        "ko": "어떤",
        "pos": "determiner",
-       "en": "what kind of; which; some",
+       "en": "what kind of; some",
        "ex": {
         "ko": "어떤 책을 읽고 싶어요?",
         "en": "What kind of book do you want to read?"
@@ -10361,7 +10361,7 @@
        "where",
        "who",
        "which",
-       "what",
+       "what (before a noun)",
        "what kind of",
        "what (casual form of 무엇)"
       ],
@@ -10446,7 +10446,7 @@
       },
       {
        "q": "무슨 →",
-       "a": "what; what kind of"
+       "a": "what (before a noun)"
       },
       {
        "q": "왜 →",
@@ -12273,7 +12273,7 @@
        "en": "to be beautiful",
        "ex": {
         "ko": "제주도 바다가 정말 아름다워요.",
-        "en": "Jeju Island's sea is truly beautiful."
+        "en": "The sea around Jeju Island is really beautiful."
        },
        "lv": 1,
        "fq": 0
@@ -13697,15 +13697,15 @@
         "a": "주부"
        },
        {
-        "q": "이 회사에는 ___이 백 명 있어요.",
-        "en": "This company has one hundred employees.",
-        "a": "직원"
+        "q": "모르는 단어를 ___께 여쭤봐요.",
+        "en": "I ask the teacher about words I don't know.",
+        "a": "선생님"
        }
       ],
       "bank": [
        "종업원",
        "주부",
-       "직원",
+       "선생님",
        "영화배우"
       ]
      }
@@ -14429,8 +14429,8 @@
        "pos": "noun",
        "en": "main building",
        "ex": {
-        "ko": "학교 행정실은 본관 1층에 있어요.",
-        "en": "The school admin office is on the 1st floor of the main building."
+        "ko": "도서관은 본관 일 층에 있어요.",
+        "en": "The library is on the first floor of the main building."
        },
        "lv": 1,
        "fq": 3
@@ -22771,14 +22771,14 @@
       "words": [
        "첫째",
        "한두",
-       "가까이",
        "쌓다",
+       "전체",
        "바깥쪽"
       ],
       "options": [
        "one or two",
-       "near",
        "to pile up",
+       "whole",
        "the outside",
        "opposite",
        "first"
@@ -22799,11 +22799,6 @@
         "a": "전부"
        },
        {
-        "q": "반 ___가 소풍을 갔어요.",
-        "en": "The whole class went on a picnic.",
-        "a": "전체"
-       },
-       {
         "q": "버스가 반대 ___으로 가요.",
         "en": "The bus goes in the opposite direction.",
         "a": "방향"
@@ -22812,13 +22807,18 @@
         "q": "새들이 푸른 하늘로 ___ 날아요.",
         "en": "Birds fly high into the blue sky.",
         "a": "높이"
+       },
+       {
+        "q": "이쪽으로 ___ 오세요.",
+        "en": "Please come closer this way.",
+        "a": "가까이"
        }
       ],
       "bank": [
-       "높이",
+       "가까이",
        "전부",
-       "전체",
-       "방향"
+       "방향",
+       "높이"
       ]
      }
     },
@@ -22907,11 +22907,11 @@
        "a": "반대"
       },
       {
-       "q": "inside; inner part →",
+       "q": "inside; inner part [안○] →",
        "a": "안쪽"
       },
       {
-       "q": "surroundings; around →",
+       "q": "surroundings; around [주○] →",
        "a": "주위"
       }
      ]
@@ -23194,7 +23194,7 @@
       "options": [
        "to be yellow",
        "to be white",
-       "line",
+       "middle",
        "to be soft",
        "to be red",
        "to be dark"
@@ -23215,11 +23215,6 @@
         "a": "중심"
        },
        {
-        "q": "방 ___에 탁자를 놓았어요.",
-        "en": "I placed a table in the center of the room.",
-        "a": "중앙"
-       },
-       {
         "q": "무슨 ___을 좋아해요?",
         "en": "What color do you like?",
         "a": "색깔"
@@ -23228,13 +23223,18 @@
         "q": "저는 머리가 ___이에요.",
         "en": "My hair is black.",
         "a": "검은색"
+       },
+       {
+        "q": "___ 불이 켜지면 길을 건너요.",
+        "en": "I cross the street when the green light comes on.",
+        "a": "초록색"
        }
       ],
       "bank": [
        "중심",
-       "중앙",
        "색깔",
-       "검은색"
+       "검은색",
+       "초록색"
       ]
      }
     },
@@ -23315,7 +23315,7 @@
        "a": "줄"
       },
       {
-       "q": "to be blue; to be green →",
+       "q": "to be blue; to be green [푸○○] →",
        "a": "푸르다"
       },
       {
@@ -25503,8 +25503,8 @@
        "pos": "adjective",
        "en": "to be dirty",
        "ex": {
-        "ko": "손이 더러우니 비누로 깨끗이 씻어요.",
-        "en": "My hands are dirty, so I wash them well with soap."
+        "ko": "손이 더러워서 비누로 씻어요.",
+        "en": "My hands are dirty, so I wash them with soap."
        },
        "lv": 2,
        "fq": 0
@@ -27467,7 +27467,7 @@
        "a": "이르다"
       },
       {
-       "q": "last time →",
+       "q": "last time [지○○] →",
        "a": "지난번"
       },
       {
@@ -28707,7 +28707,7 @@
        "a": "불쌍하다"
       },
       {
-       "q": "to be sad; to grieve →",
+       "q": "to be sad; to grieve [슬○○○] →",
        "a": "슬퍼하다"
       },
       {
@@ -29523,7 +29523,7 @@
        "a": "칼"
       },
       {
-       "q": "snack; cookie →",
+       "q": "snack; cookie [과○] →",
        "a": "과자"
       },
       {
@@ -30920,8 +30920,8 @@
        "pos": "adjective",
        "en": "to be hot",
        "ex": {
-        "ko": "국이 뜨거우니까 조심하세요.",
-        "en": "The soup is hot, so be careful."
+        "ko": "국이 뜨거워요. 조심하세요.",
+        "en": "The soup is hot. Be careful."
        },
        "lv": 2,
        "fq": 0
@@ -31400,7 +31400,7 @@
       {
        "ko": "저런",
        "pos": "determiner",
-       "en": "that kind of; such",
+       "en": "like that (over there); such",
        "ex": {
         "ko": "저런 차는 처음 봐요.",
         "en": "I've never seen a car like that."
@@ -31611,7 +31611,7 @@
        "a": "이런"
       },
       {
-       "q": "that kind of →",
+       "q": "like that (over there) →",
        "a": "저런"
       },
       {
@@ -35651,7 +35651,7 @@
       "items": [
        {
         "q": "___가 어떻게 되세요?",
-        "en": "How old are you? (polite)",
+        "en": "May I ask your age?",
         "a": "연세"
        },
        {
@@ -36668,7 +36668,7 @@
       {
        "ko": "세계",
        "pos": "noun",
-       "en": "world",
+       "en": "world (all the countries)",
        "ex": {
         "ko": "저는 세계 여러 나라를 여행했어요.",
         "en": "I have traveled to many countries around the world."
@@ -36679,7 +36679,7 @@
       {
        "ko": "세상",
        "pos": "noun",
-       "en": "world",
+       "en": "world (the life around us)",
        "ex": {
         "ko": "이 세상에는 아름다운 곳이 참 많아요.",
         "en": "There are really many beautiful places in this world."
@@ -36999,7 +36999,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "world →",
+       "q": "world (all the countries) →",
        "a": "세계"
       },
       {
@@ -38827,8 +38827,8 @@
        "pos": "verb",
        "en": "to turn; to go around",
        "ex": {
-        "ko": "사거리에서 오른쪽으로 도세요.",
-        "en": "Please turn right at the intersection."
+        "ko": "공원을 한 바퀴 돌았어요.",
+        "en": "I went around the park once."
        },
        "lv": 2,
        "fq": 0

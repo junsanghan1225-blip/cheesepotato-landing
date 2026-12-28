@@ -28,6 +28,7 @@ const POS = { 명사: 'noun', 동사: 'verb', 형용사: 'adjective', 부사: 'a
 /* 빈출도 감자 1~5: TOPIK II 단어장과 같은 눈금(우리 TOPIK 낱말 목록에서 나오는 횟수 freq: 30 이상 5개 · 12 이상 4개 · 6 이상 3개 · 3 이상 2개 · 그 아래 1개).
    1권은 2~5개, 2권은 1~2개가 많다. 한 단원 안에 여러 단계가 섞이도록 단원은 주제로 묶는다 */
 const fq = (f) => (f <= 0 ? 0 : f >= 30 ? 5 : f >= 12 ? 4 : f >= 6 ? 3 : f >= 3 ? 2 : 1);
+const glosses = (w) => String(w.en).split(';').map((x) => x.trim());
 const first = (en) => String(en).split(';')[0].trim();
 const pick = (arr, f) => arr.filter((_, i) => f(i));
 const LV_KO = { 1: '1급', 2: '2급' };
@@ -95,7 +96,8 @@ for (let u = 0; u < UNITS; u++) {
   secs.push({ type: 'vocab', title: { en: 'Words', ko: '낱말' }, from: CFG.offset + u * PER, entries: ws.map((w) => ({ ko: w.head, pos: POS[w.pos] || w.pos, en: w.en, ex: exOf(w), lv: w.level, fq: fq(w.freq) })) });
   const firsts = ws.map((w) => first(w.en));
   /* 단원 점검(Checkup): 짝짓기 5 + 빈칸 4(낱말 상자). 빈칸 문장은 책에 실린 첫 예문이 아니라 둘째 예문 */
-  const clozeW = ws.filter((w) => ['명사', '부사'].includes(w.pos) && w.head.length >= 2 && w.examples[1] && w.examples[1].ko.split(w.head).length === 2).slice(0, 4);
+  const clozeW = ws.filter((w) => ['명사', '부사'].includes(w.pos) && w.head.length >= 2 && w.examples[1] && w.examples[1].ko.split(w.head).length === 2)
+    .filter((w, i, a) => !a.slice(0, i).some((x) => glosses(x).some((g) => glosses(w).includes(g)))).slice(0, 4);   // 뜻이 같은 낱말(그럼 · 그러면)이 낱말 상자에 같이 들어가면 답이 둘 — 하나만(검수 2026-12-28)
   const rest = ws.filter((w) => !clozeW.includes(w) && firsts.filter((x) => x === first(w.en)).length === 1);
   const matchW = [...rest.filter((w) => w.pos !== '명사'), ...rest.filter((w) => w.pos === '명사')].slice(0, 5);
   const decoy = rest.find((w) => !matchW.includes(w)) || ws.find((w) => !matchW.includes(w) && !clozeW.includes(w));
@@ -109,7 +111,7 @@ for (let u = 0; u < UNITS; u++) {
   if (Array.isArray(NOTES[id]) && NOTES[id].length) secs.push({ type: 'compare', noIndex: true, title: { en: 'Look-alike words', ko: '헷갈리는 낱말' }, items: NOTES[id] });
   const uniq = (i) => firsts.filter((x) => x === firsts[i]).length === 1;
   secs.push({ type: 'practice', title: { en: 'Write the meaning', ko: '뜻 쓰기' }, hint: 'Cover the word list first, then write the English meaning.', items: pick(ws, (i) => i % 4 === 0).map((w) => ({ q: `${w.head} →`, a: w.en })) });
-  secs.push({ type: 'practice', title: { en: 'Write the Korean', ko: '한국어 쓰기' }, hint: 'Cover the word list first, then write the Korean word.', items: ws.map((w, i) => ({ w, i })).filter(({ i }) => i % 4 === 2).map(({ w, i }) => ({ q: `${uniq(i) ? firsts[i] : w.en} →`, a: w.head })) });
+  secs.push({ type: 'practice', title: { en: 'Write the Korean', ko: '한국어 쓰기' }, hint: 'Cover the word list first, then write the Korean word.', items: ws.map((w, i) => ({ w, i })).filter(({ i }) => i % 4 === 2).map(({ w, i }) => ({ q: `${uniq(i) ? firsts[i] : `${w.en} [${w.head.length > 1 ? `${w.head[0]}${'○'.repeat(w.head.length - 1)}` : 'one syllable'}]`} →`, a: w.head })) });   // 같은 단원에 뜻이 같은 낱말이 있으면 첫 글자 힌트 — 답이 하나뿐이게(검수 2026-12-28)
   const OK = ws.filter((w) => !AVOID.has(w.head));   // 「내 문장 쓰기」에 어울리지 않는 낱말은 건너뛴다
   const mine = [OK[3], OK[12]].filter(Boolean);
   secs.push({ type: 'practice', title: { en: 'Your turn', ko: '내 문장 쓰기' }, hint: 'Use each word in a true sentence about your own life. Say it aloud.', items: mine.map((w) => ({ q: `Write a sentence with ${w.head}. →`, a: '(Your own sentence · 내 문장)' })) });

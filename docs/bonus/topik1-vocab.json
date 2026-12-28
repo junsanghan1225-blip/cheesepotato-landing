@@ -272,7 +272,7 @@
     },
     {
      "ko": "조용하다",
-     "en": "to be quiet; quiet (adjective)"
+     "en": "to be quiet (adjective)"
     },
     {
      "ko": "좋아지다",
@@ -2028,7 +2028,7 @@
     },
     {
      "ko": "한가하다",
-     "en": "to be free; not busy (adjective)"
+     "en": "to be free; to not be busy (adjective)"
     },
     {
      "ko": "사다",
@@ -2112,7 +2112,7 @@
       "준비"
      ],
      "a": 2,
-     "why": "한가하다 means to be free; not busy. 한가한 오후에 공원을 산책해요. (I take a walk in the park on a leisurely afternoon.)"
+     "why": "한가하다 means to be free; to not be busy. 한가한 오후에 공원을 산책해요. (I take a walk in the park on a leisurely afternoon.)"
     }
    ],
    "fill": [
@@ -3592,7 +3592,7 @@
     },
     {
      "ko": "싫다",
-     "en": "to dislike; not to like (adjective)"
+     "en": "to not like; to dislike (adjective)"
     },
     {
      "ko": "재미없다",
@@ -3642,12 +3642,12 @@
      "q": "What does 기쁘다 mean?",
      "opts": [
       "to become comfortable",
-      "to dislike",
+      "to not like",
       "bowl",
       "to be glad"
      ],
      "a": 3,
-     "why": "기쁘다 means to be glad; to be happy. 시험에 합격해서 정말 기쁩니다. (I am truly happy because I passed the test.)"
+     "why": "기쁘다 means to be glad; to be happy. 시험에 합격해서 정말 기뻐요. (I am really happy that I passed the exam.)"
     },
     {
      "q": "Which Korean word means \"to become comfortable\"?",
@@ -3854,7 +3854,7 @@
       "밥"
      ],
      "a": 0,
-     "why": "불고기 means bulgogi. 식당에서 불고기 2인분을 시켰어요. (I ordered 2 servings of bulgogi at the restaurant.)"
+     "why": "불고기 means bulgogi. 식당에서 불고기 이 인분을 시켰어요. (I ordered two servings of bulgogi at the restaurant.)"
     },
     {
      "q": "What does 수박 mean?",
@@ -3881,8 +3881,8 @@
    ],
    "fill": [
     {
-     "q": "식당에서 ___ 2인분을 시켰어요.",
-     "en": "I ordered 2 servings of bulgogi at the restaurant.",
+     "q": "식당에서 ___ 이 인분을 시켰어요.",
+     "en": "I ordered two servings of bulgogi at the restaurant.",
      "a": [
       "불고기"
      ]
@@ -4372,7 +4372,7 @@
     },
     {
      "ko": "못하다",
-     "en": "to be unable to; cannot; to be bad at (verb)"
+     "en": "to be unable to; to be bad at; (after -지) can't (verb)"
     },
     {
      "ko": "알다",
@@ -4665,17 +4665,17 @@
    ],
    "fill": [
     {
+     "q": "비가 와요? ___ 우산을 챙기세요.",
+     "en": "Is it raining? Then take an umbrella.",
+     "a": [
+      "그러면"
+     ]
+    },
+    {
      "q": "날씨가 추워요. ___ 맑아요.",
      "en": "The weather is cold. However, it is clear.",
      "a": [
       "하지만"
-     ]
-    },
-    {
-     "q": "___ 하면 아주 쉬워요.",
-     "en": "If you do it this way, it is very easy.",
-     "a": [
-      "이렇게"
      ]
     },
     {
@@ -4728,11 +4728,11 @@
     },
     {
      "ko": "무슨",
-     "en": "what; what kind of (determiner)"
+     "en": "what (before a noun) (determiner)"
     },
     {
      "ko": "어떤",
-     "en": "what kind of; which; some (determiner)"
+     "en": "what kind of; some (determiner)"
     },
     {
      "ko": "어떻다",
@@ -4889,15 +4889,15 @@
      ]
     },
     {
-     "q": "\"what\" in Korean: ___",
-     "en": "what; what kind of",
+     "q": "\"what (before a noun)\" in Korean: ___",
+     "en": "what (before a noun)",
      "a": [
       "무슨"
      ]
     },
     {
      "q": "\"what kind of\" in Korean: ___",
-     "en": "what kind of; which; some",
+     "en": "what kind of; some",
      "a": [
       "어떤"
      ]
@@ -6429,17 +6429,17 @@
    ],
    "fill": [
     {
+     "q": "이 회사에는 ___이 백 명 있어요.",
+     "en": "This company has one hundred employees.",
+     "a": [
+      "직원"
+     ]
+    },
+    {
      "q": "아침마다 많은 ___들이 지하철을 타요.",
      "en": "Many office workers take the subway every morning.",
      "a": [
       "회사원"
-     ]
-    },
-    {
-     "q": "모르는 단어를 ___께 여쭤봐요.",
-     "en": "I ask the teacher about words I don't know.",
-     "a": [
-      "선생님"
      ]
     },
     {
@@ -10741,10 +10741,10 @@
    ],
    "fill": [
     {
-     "q": "이쪽으로 ___ 오세요.",
-     "en": "Please come closer this way.",
+     "q": "반 ___가 소풍을 갔어요.",
+     "en": "The whole class went on a picnic.",
      "a": [
-      "가까이"
+      "전체"
      ]
     },
     {
@@ -10769,17 +10769,17 @@
      ]
     },
     {
-     "q": "\"whole\" in Korean: ___",
-     "en": "whole; entirety",
-     "a": [
-      "전체"
-     ]
-    },
-    {
      "q": "\"first\" in Korean: ___",
      "en": "first",
      "a": [
       "첫째"
+     ]
+    },
+    {
+     "q": "\"one or two\" in Korean: ___",
+     "en": "one or two",
+     "a": [
+      "한두"
      ]
     }
    ]
@@ -10937,10 +10937,10 @@
    ],
    "fill": [
     {
-     "q": "___ 불이 켜지면 길을 건너요.",
-     "en": "I cross the street when the green light comes on.",
+     "q": "방 ___에 탁자를 놓았어요.",
+     "en": "I placed a table in the center of the room.",
      "a": [
-      "초록색"
+      "중앙"
      ]
     },
     {
@@ -10965,17 +10965,17 @@
      ]
     },
     {
-     "q": "\"middle\" in Korean: ___",
-     "en": "middle; center",
-     "a": [
-      "중앙"
-     ]
-    },
-    {
      "q": "\"line\" in Korean: ___",
      "en": "line; rope; way (in -ㄹ 줄 알다: know how to)",
      "a": [
       "줄"
+     ]
+    },
+    {
+     "q": "\"to be soft\" in Korean: ___",
+     "en": "to be soft; to be tender",
+     "a": [
+      "부드럽다"
      ]
     }
    ]
@@ -14764,7 +14764,7 @@
     },
     {
      "ko": "저런",
-     "en": "that kind of; such (determiner)"
+     "en": "like that (over there); such (determiner)"
     },
     {
      "ko": "저분",
@@ -14814,7 +14814,7 @@
      "q": "What does 그곳 mean?",
      "opts": [
       "this place",
-      "that kind of",
+      "like that (over there)",
       "housework",
       "that place"
      ],
@@ -17264,11 +17264,11 @@
     },
     {
      "ko": "세계",
-     "en": "world (noun)"
+     "en": "world (all the countries) (noun)"
     },
     {
      "ko": "세상",
-     "en": "world (noun)"
+     "en": "world (the life around us) (noun)"
     },
     {
      "ko": "시민",
@@ -17348,15 +17348,15 @@
      "why": "국제 means international. 부산에서 국제 영화제가 열려요. (An international film festival is held in Busan.)"
     },
     {
-     "q": "Which Korean word means \"world\"?",
+     "q": "Which Korean word means \"world (the life around us)\"?",
      "opts": [
-      "안전",
-      "자유",
+      "신분증",
+      "경찰서",
       "세상",
-      "야"
+      "뵙다"
      ],
      "a": 2,
-     "why": "세상 means world. 세상에서 제일 맛있는 음식이 뭐예요? (What is the most delicious food in the world?)"
+     "why": "세상 means world (the life around us). 세상에서 제일 맛있는 음식이 뭐예요? (What is the most delicious food in the world?)"
     },
     {
      "q": "What does 안전 mean?",
@@ -17385,7 +17385,7 @@
      "opts": [
       "oh",
       "self-introduction",
-      "world",
+      "world (all the countries)",
       "immigration"
      ],
      "a": 1,
@@ -17440,10 +17440,10 @@
      ]
     },
     {
-     "q": "\"immigration\" in Korean: ___",
-     "en": "immigration; entry and exit (of a country)",
+     "q": "\"world (all the countries)\" in Korean: ___",
+     "en": "world (all the countries)",
      "a": [
-      "출입국"
+      "세계"
      ]
     }
    ]
@@ -18358,7 +18358,7 @@
       "걸어오다"
      ],
      "a": 0,
-     "why": "돌다 means to turn; to go around. 공원을 한 바퀴 돌았어요. (I went around the park once.)"
+     "why": "돌다 means to turn; to go around. 사거리에서 오른쪽으로 도세요. (Please turn right at the intersection.)"
     },
     {
      "q": "What does 뒤쪽 mean?",
