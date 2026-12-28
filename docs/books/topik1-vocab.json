@@ -32078,10 +32078,10 @@
       {
        "ko": "초",
        "pos": "noun",
-       "en": "candle; second; beginning",
+       "en": "candle; second (time)",
        "ex": {
         "ko": "케이크에 초를 꽂아요.",
-        "en": "Put candles on the cake."
+        "en": "I put candles on the cake."
        },
        "lv": 2,
        "fq": 0
@@ -32221,10 +32221,10 @@
       {
        "ko": "놀이",
        "pos": "noun",
-       "en": "play; game",
+       "en": "game; play",
        "ex": {
-        "ko": "친구들과 재미있는 민속놀이를 해요.",
-        "en": "I play fun folk games with friends."
+        "ko": "설날에는 여러 가지 놀이를 해요.",
+        "en": "We play many kinds of games on Lunar New Year's Day."
        },
        "lv": 2,
        "fq": 3
@@ -32234,8 +32234,8 @@
        "pos": "noun",
        "en": "toy",
        "ex": {
-        "ko": "방에 흩어진 장난감을 상자에 치워요.",
-        "en": "I put away toys scattered in the room into the box."
+        "ko": "장난감을 상자에 넣어요.",
+        "en": "I put the toys in the box."
        },
        "lv": 2,
        "fq": 3
@@ -32256,8 +32256,8 @@
        "pos": "noun",
        "en": "fishing",
        "ex": {
-        "ko": "주말에 아버지와 바다낚시를 가요.",
-        "en": "I go sea fishing with my father on weekends."
+        "ko": "주말에 아버지와 낚시를 가요.",
+        "en": "I go fishing with my father on the weekend."
        },
        "lv": 2,
        "fq": 0
@@ -32265,10 +32265,10 @@
       {
        "ko": "독서",
        "pos": "noun",
-       "en": "reading",
+       "en": "reading (books)",
        "ex": {
-        "ko": "주말에 도서관에서 독서를 즐겨요.",
-        "en": "I enjoy reading at the library on weekends."
+        "ko": "제 취미는 독서예요.",
+        "en": "My hobby is reading."
        },
        "lv": 2,
        "fq": 0
@@ -32278,8 +32278,8 @@
        "pos": "noun",
        "en": "violin",
        "ex": {
-        "ko": "어릴 때부터 바이올린을 연주해요.",
-        "en": "I have played the violin since childhood."
+        "ko": "저는 어릴 때부터 바이올린을 배웠어요.",
+        "en": "I have learned the violin since I was little."
        },
        "lv": 2,
        "fq": 0
@@ -32289,8 +32289,8 @@
        "pos": "noun",
        "en": "musical instrument",
        "ex": {
-        "ko": "피아노나 기타 같은 악기를 연주해요.",
-        "en": "I play musical instruments like the piano or guitar."
+        "ko": "피아노는 제가 좋아하는 악기예요.",
+        "en": "The piano is my favorite instrument."
        },
        "lv": 2,
        "fq": 0
@@ -32330,8 +32330,8 @@
      "cloze": {
       "items": [
        {
-        "q": "식당 ___을 닦아요.",
-        "en": "I wipe the restaurant table.",
+        "q": "카페에 ___이 열 개 있어요.",
+        "en": "There are ten tables in the cafe.",
         "a": "테이블"
        },
        {
@@ -32340,8 +32340,8 @@
         "a": "이사"
        },
        {
-        "q": "___이 미끄러우니 조심하세요.",
-        "en": "The stairs are slippery, so please be careful.",
+        "q": "___이 미끄러우니까 조심하세요.",
+        "en": "The stairs are slippery, so be careful.",
         "a": "계단"
        },
        {
@@ -32372,7 +32372,7 @@
         "초"
        ],
        "kind": "homonym",
-       "note": "초 means a wax candle (촛불을 켜요), a second of clock time (십 초 동안), and the beginning of a period (학기 초)."
+       "note": "초 means a candle (초를 켜요), a second of time (십 초 동안), and the beginning of a period (학기 초)."
       },
       {
        "words": [
@@ -32380,7 +32380,7 @@
         "지상"
        ],
        "kind": "contrast",
-       "note": "Opposites. 지하 means underground or basement level (지하철, 지하 1층), while 지상 means above ground (지상 주차장)."
+       "note": "Opposites. 지하 means underground or basement level (지하 일 층), while 지상 means above ground (지상 주차장)."
       }
      ]
     },
@@ -32394,7 +32394,7 @@
      "items": [
       {
        "q": "초 →",
-       "a": "candle; second; beginning"
+       "a": "candle; second (time)"
       },
       {
        "q": "벽 →",
@@ -32486,10 +32486,10 @@
       {
        "ko": "인형",
        "pos": "noun",
-       "en": "doll; puppet; stuffed animal",
+       "en": "doll; stuffed animal",
        "ex": {
         "ko": "귀여운 곰 인형을 샀어요.",
-        "en": "I bought a cute teddy bear doll."
+        "en": "I bought a cute teddy bear."
        },
        "lv": 2,
        "fq": 0
@@ -32499,8 +32499,8 @@
        "pos": "verb",
        "en": "to enjoy",
        "ex": {
-        "ko": "주말에 휴식을 즐겨요.",
-        "en": "I enjoy a rest on the weekend."
+        "ko": "저는 주말에 운동을 즐겨요.",
+        "en": "I enjoy exercising on the weekend."
        },
        "lv": 2,
        "fq": 0
@@ -32508,10 +32508,10 @@
       {
        "ko": "방송",
        "pos": "noun",
-       "en": "broadcasting",
+       "en": "broadcast; program",
        "ex": {
-        "ko": "라디오에서 안내 방송이 나와요.",
-        "en": "An announcement broadcast comes from the radio."
+        "ko": "지하철에서 안내 방송이 나와요.",
+        "en": "There is an announcement on the subway."
        },
        "lv": 2,
        "fq": 4
@@ -32519,7 +32519,7 @@
       {
        "ko": "미술관",
        "pos": "noun",
-       "en": "art museum; art gallery",
+       "en": "art museum",
        "ex": {
         "ko": "주말에 미술관에 그림을 보러 가요.",
         "en": "I go to the art museum to see paintings on the weekend."
@@ -32541,7 +32541,7 @@
       {
        "ko": "광고",
        "pos": "noun",
-       "en": "advertisement; commercial",
+       "en": "advertisement",
        "ex": {
         "ko": "텔레비전에서 재미있는 광고를 봤어요.",
         "en": "I saw an interesting commercial on TV."
@@ -32552,10 +32552,10 @@
       {
        "ko": "만화",
        "pos": "noun",
-       "en": "comics; manga; cartoon",
+       "en": "comics; cartoon",
        "ex": {
-        "ko": "주말에 방에서 만화책을 재미있게 읽어요.",
-        "en": "I enjoy reading comic books in my room on weekends."
+        "ko": "저는 만화를 자주 봐요.",
+        "en": "I often read comics."
        },
        "lv": 2,
        "fq": 0
@@ -32563,10 +32563,10 @@
       {
        "ko": "매표소",
        "pos": "noun",
-       "en": "ticket office; box office",
+       "en": "ticket office",
        "ex": {
-        "ko": "극장 매표소에서 영화 표를 샀어요.",
-        "en": "I bought a movie ticket at the theater box office."
+        "ko": "매표소에서 영화 표를 샀어요.",
+        "en": "I bought a movie ticket at the ticket office."
        },
        "lv": 2,
        "fq": 0
@@ -32574,10 +32574,10 @@
       {
        "ko": "방송국",
        "pos": "noun",
-       "en": "broadcasting station",
+       "en": "broadcasting station; TV station",
        "ex": {
-        "ko": "친구와 라디오 방송국을 견학해요.",
-        "en": "I tour the radio broadcasting station with my friend."
+        "ko": "방송국에서 유명한 배우를 봤어요.",
+        "en": "I saw a famous actor at the TV station."
        },
        "lv": 2,
        "fq": 0
@@ -32587,8 +32587,8 @@
        "pos": "noun",
        "en": "video",
        "ex": {
-        "ko": "주말에 재미있는 비디오를 보았어요.",
-        "en": "I watched an entertaining video on the weekend."
+        "ko": "비디오를 보면서 한국어를 배워요.",
+        "en": "I learn Korean by watching videos."
        },
        "lv": 2,
        "fq": 0
@@ -32596,7 +32596,7 @@
       {
        "ko": "소설",
        "pos": "noun",
-       "en": "novel; fiction",
+       "en": "novel",
        "ex": {
         "ko": "주말에 재미있는 한국 소설을 읽어요.",
         "en": "I read an interesting Korean novel on the weekend."
@@ -32609,8 +32609,8 @@
        "pos": "noun",
        "en": "album; photo album",
        "ex": {
-        "ko": "가족 사진 앨범을 펼쳐 보아요.",
-        "en": "I open and view the family photo album."
+        "ko": "가족 앨범을 같이 봤어요.",
+        "en": "We looked at the family album together."
        },
        "lv": 2,
        "fq": 0
@@ -32620,8 +32620,8 @@
        "pos": "noun",
        "en": "celebrity; entertainer",
        "ex": {
-        "ko": "유명한 연예인을 봤어요.",
-        "en": "I saw a famous celebrity."
+        "ko": "길에서 유명한 연예인을 봤어요.",
+        "en": "I saw a famous celebrity on the street."
        },
        "lv": 2,
        "fq": 0
@@ -32631,8 +32631,8 @@
        "pos": "noun",
        "en": "art",
        "ex": {
-        "ko": "예술 작품을 감상해요.",
-        "en": "I appreciate artworks."
+        "ko": "저는 예술에 관심이 많아요.",
+        "en": "I am very interested in art."
        },
        "lv": 2,
        "fq": 0
@@ -32642,8 +32642,8 @@
        "pos": "noun",
        "en": "musician",
        "ex": {
-        "ko": "그는 훌륭한 음악가예요.",
-        "en": "He is a great musician."
+        "ko": "베토벤은 유명한 음악가예요.",
+        "en": "Beethoven is a famous musician."
        },
        "lv": 2,
        "fq": 0
@@ -32653,8 +32653,8 @@
        "pos": "noun",
        "en": "popularity",
        "ex": {
-        "ko": "학생들에게 인기가 많아요.",
-        "en": "He is very popular among students."
+        "ko": "그 가수는 인기가 많아요.",
+        "en": "That singer is very popular."
        },
        "lv": 2,
        "fq": 0
@@ -32662,7 +32662,7 @@
       {
        "ko": "입장권",
        "pos": "noun",
-       "en": "admission ticket; entrance ticket",
+       "en": "admission ticket",
        "ex": {
         "ko": "매표소에서 입장권을 사요.",
         "en": "I buy an admission ticket at the ticket office."
@@ -32673,10 +32673,10 @@
       {
        "ko": "차다",
        "pos": "verb",
-       "en": "to kick; to wear (a watch)",
+       "en": "to kick; to be cold; to wear (a watch)",
        "ex": {
-        "ko": "운동장에서 축구공을 차요.",
-        "en": "I kick a soccer ball in the schoolyard."
+        "ko": "운동장에서 공을 차요.",
+        "en": "I kick a ball on the sports field."
        },
        "lv": 2,
        "fq": 1
@@ -32686,8 +32686,8 @@
        "pos": "noun",
        "en": "game; match",
        "ex": {
-        "ko": "오늘 저녁에 축구 경기를 응원해요.",
-        "en": "I cheer for the soccer match this evening."
+        "ko": "저녁에 축구 경기를 볼 거예요.",
+        "en": "I will watch a soccer match this evening."
        },
        "lv": 2,
        "fq": 0
@@ -32695,10 +32695,10 @@
       {
        "ko": "공",
        "pos": "noun",
-       "en": "ball; zero",
+       "en": "ball",
        "ex": {
-        "ko": "마당에서 강아지와 공 놀이를 해요.",
-        "en": "I play ball with the puppy in the yard."
+        "ko": "공원에서 공을 던지고 놀아요.",
+        "en": "We play in the park, throwing a ball."
        },
        "lv": 2,
        "fq": 0
@@ -32738,13 +32738,13 @@
      "cloze": {
       "items": [
        {
-        "q": "방에 ___이 많이 있어요.",
+        "q": "방에 ___이 많아요.",
         "en": "There are many dolls in the room.",
         "a": "인형"
        },
        {
-        "q": "저녁에 재미있는 텔레비전 ___을 봐요.",
-        "en": "I watch an interesting TV broadcast in the evening.",
+        "q": "저녁에 재미있는 ___을 봐요.",
+        "en": "I watch a fun program in the evening.",
         "a": "방송"
        },
        {
@@ -32796,7 +32796,7 @@
         "차다"
        ],
        "kind": "homonym",
-       "note": "차다 means to be full or filled up, and also to kick. (물이 가득 차요 / 공을 발로 차요)"
+       "note": "차다 means to kick (공을 차요), to be cold (물이 차요), to wear a watch (시계를 차요), and to be full (가득 차요)."
       }
      ]
     },
@@ -32810,7 +32810,7 @@
      "items": [
       {
        "q": "인형 →",
-       "a": "doll; puppet; stuffed animal"
+       "a": "doll; stuffed animal"
       },
       {
        "q": "잡지 →",
@@ -32818,7 +32818,7 @@
       },
       {
        "q": "방송국 →",
-       "a": "broadcasting station"
+       "a": "broadcasting station; TV station"
       },
       {
        "q": "연예인 →",
@@ -32826,7 +32826,7 @@
       },
       {
        "q": "입장권 →",
-       "a": "admission ticket; entrance ticket"
+       "a": "admission ticket"
       }
      ]
     },
@@ -32839,7 +32839,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "broadcasting →",
+       "q": "broadcast →",
        "a": "방송"
       },
       {
@@ -32904,8 +32904,8 @@
        "pos": "noun",
        "en": "running",
        "ex": {
-        "ko": "아침마다 공원에서 달리기를 해요.",
-        "en": "I do running in the park every morning."
+        "ko": "저는 아침마다 달리기를 해요.",
+        "en": "I go running every morning."
        },
        "lv": 2,
        "fq": 0
@@ -32913,10 +32913,10 @@
       {
        "ko": "대회",
        "pos": "noun",
-       "en": "competition; contest",
+       "en": "contest; competition",
        "ex": {
         "ko": "한국어 말하기 대회에 참가했어요.",
-        "en": "I participated in the Korean speech contest."
+        "en": "I took part in a Korean speaking contest."
        },
        "lv": 2,
        "fq": 0
@@ -32924,10 +32924,10 @@
       {
        "ko": "던지다",
        "pos": "verb",
-       "en": "to throw; cast",
+       "en": "to throw",
        "ex": {
-        "ko": "운동장에서 친구에게 공을 던져요.",
-        "en": "I throw the ball to my friend in the yard."
+        "ko": "친구에게 공을 던져요.",
+        "en": "I throw the ball to my friend."
        },
        "lv": 2,
        "fq": 0
@@ -32937,8 +32937,8 @@
        "pos": "verb",
        "en": "to run; to jump",
        "ex": {
-        "ko": "아침마다 운동장에서 가볍게 뛰어요.",
-        "en": "I run lightly in the athletic field every morning."
+        "ko": "복도에서 뛰지 마세요.",
+        "en": "Don't run in the hallway."
        },
        "lv": 2,
        "fq": 0
@@ -32959,8 +32959,8 @@
        "pos": "noun",
        "en": "skates; ice skating",
        "ex": {
-        "ko": "겨울에 아이스링크에서 스케이트를 타요.",
-        "en": "I skate at the ice rink in winter."
+        "ko": "겨울에 스케이트를 타요.",
+        "en": "I go ice skating in winter."
        },
        "lv": 2,
        "fq": 0
@@ -32971,7 +32971,7 @@
        "en": "ski resort",
        "ex": {
         "ko": "겨울 방학에 친구들과 스키장에 가요.",
-        "en": "I go to the ski resort with friends during winter break."
+        "en": "I go to a ski resort with my friends during winter vacation."
        },
        "lv": 2,
        "fq": 0
@@ -32981,8 +32981,8 @@
        "pos": "noun",
        "en": "sports",
        "ex": {
-        "ko": "주말마다 다양한 스포츠를 즐겨요.",
-        "en": "I enjoy various sports every weekend."
+        "ko": "무슨 스포츠를 좋아해요?",
+        "en": "What sports do you like?"
        },
        "lv": 2,
        "fq": 0
@@ -32990,10 +32990,10 @@
       {
        "ko": "올림픽",
        "pos": "noun",
-       "en": "Olympic Games; Olympics",
+       "en": "the Olympics",
        "ex": {
-        "ko": "올림픽 경기를 봐요.",
-        "en": "I watch Olympic games."
+        "ko": "올림픽은 사 년에 한 번 열려요.",
+        "en": "The Olympics are held once every four years."
        },
        "lv": 2,
        "fq": 0
@@ -33001,10 +33001,10 @@
       {
        "ko": "이기다",
        "pos": "verb",
-       "en": "to win; beat",
+       "en": "to win; to beat",
        "ex": {
-        "ko": "경기에서 꼭 이겨요.",
-        "en": "We definitely win in the game."
+        "ko": "이번 경기에서 꼭 이기고 싶어요.",
+        "en": "I really want to win this game."
        },
        "lv": 2,
        "fq": 0
@@ -33014,8 +33014,8 @@
        "pos": "verb",
        "en": "to lose (a game); to set (sun)",
        "ex": {
-        "ko": "시합에서 안 지려고 해요.",
-        "en": "I try not to lose in the match."
+        "ko": "어제 경기에서 우리 팀이 졌어요.",
+        "en": "Our team lost yesterday's game."
        },
        "lv": 2,
        "fq": 0
@@ -33047,8 +33047,8 @@
        "pos": "noun",
        "en": "team",
        "ex": {
-        "ko": "우리 팀이 시합에서 이겼어요.",
-        "en": "Our team won in the match."
+        "ko": "우리 팀이 경기에서 이겼어요.",
+        "en": "Our team won the match."
        },
        "lv": 2,
        "fq": 0
@@ -33058,7 +33058,7 @@
        "pos": "noun",
        "en": "gym; fitness club",
        "ex": {
-        "ko": "퇴근 후 헬스클럽에 가요.",
+        "ko": "퇴근 후에 헬스클럽에 가요.",
         "en": "I go to the gym after work."
        },
        "lv": 2,
@@ -33067,10 +33067,10 @@
       {
        "ko": "소",
        "pos": "noun",
-       "en": "cow; cattle",
+       "en": "cow",
        "ex": {
-        "ko": "시골 외할머니 댁에서 소를 길러요.",
-        "en": "We raise cattle at my maternal grandmother's house in the countryside."
+        "ko": "할아버지는 시골에서 소를 키우세요.",
+        "en": "My grandfather raises cows in the countryside."
        },
        "lv": 2,
        "fq": 1
@@ -33078,10 +33078,10 @@
       {
        "ko": "기르다",
        "pos": "verb",
-       "en": "to raise; to cultivate",
+       "en": "to raise; to grow",
        "ex": {
-        "ko": "화분에 예쁜 꽃을 정성껏 기르고 있어요.",
-        "en": "I am growing pretty flowers in a flowerpot with care."
+        "ko": "할머니는 꽃을 기르세요.",
+        "en": "My grandmother grows flowers."
        },
        "lv": 2,
        "fq": 0
@@ -33091,8 +33091,8 @@
        "pos": "verb",
        "en": "to fly",
        "ex": {
-        "ko": "새들이 푸른 하늘을 자유롭게 날아요.",
-        "en": "Birds fly freely in the blue sky."
+        "ko": "새가 하늘을 날아요.",
+        "en": "A bird is flying in the sky."
        },
        "lv": 2,
        "fq": 0
@@ -33100,10 +33100,10 @@
       {
        "ko": "닭",
        "pos": "noun",
-       "en": "chicken / hen / rooster",
+       "en": "chicken; hen; rooster",
        "ex": {
-        "ko": "시골 마당에서 닭이 울어요.",
-        "en": "A rooster crows in the countryside yard."
+        "ko": "아침에 닭이 울어요.",
+        "en": "The rooster crows in the morning."
        },
        "lv": 2,
        "fq": 0
@@ -33113,8 +33113,8 @@
        "pos": "noun",
        "en": "animal",
        "ex": {
-        "ko": "강아지와 고양이 같은 동물을 좋아해요.",
-        "en": "I like animals like puppies and cats."
+        "ko": "저는 동물을 좋아해요.",
+        "en": "I like animals."
        },
        "lv": 2,
        "fq": 0
@@ -33154,23 +33154,23 @@
      "cloze": {
       "items": [
        {
-        "q": "___ 시합에서 일등을 했어요.",
-        "en": "I won first place in the running race.",
+        "q": "___ 대회에서 일등을 했어요.",
+        "en": "I won first place in a running race.",
         "a": "달리기"
        },
        {
         "q": "수영 ___에서 금메달을 땄어요.",
-        "en": "I won a gold medal in the swimming competition.",
+        "en": "I won a gold medal at the swimming competition.",
         "a": "대회"
        },
        {
-        "q": "새 ___ 라켓을 샀어요.",
-        "en": "I bought a new badminton racket.",
+        "q": "언니는 ___을 잘 쳐요.",
+        "en": "My older sister is good at badminton.",
         "a": "배드민턴"
        },
        {
-        "q": "발에 잘 맞는 ___를 빌렸어요.",
-        "en": "I rented skates that fit my feet well.",
+        "q": "___를 빌렸어요.",
+        "en": "I rented a pair of skates.",
         "a": "스케이트"
        }
       ],
@@ -33204,7 +33204,7 @@
         "키우다"
        ],
        "kind": "synonym",
-       "note": "Both mean to raise, rear, or grow pets, plants, or children. (강아지를 길러요 / 화초를 키워요)"
+       "note": "Both mean to raise pets, plants or children. (강아지를 길러요 / 화초를 키워요)"
       },
       {
        "words": [
@@ -33212,7 +33212,7 @@
         "소"
        ],
        "kind": "homonym",
-       "note": "소 means a cow or bull, and also the stuffing or filling inside dumplings or pastries. (소에게 풀을 줘요 / 만두에 소를 넣어요)"
+       "note": "소 means a cow, and also the filling inside dumplings. (소에게 풀을 줘요 / 만두에 소를 넣어요)"
       }
      ]
     },
@@ -33234,7 +33234,7 @@
       },
       {
        "q": "올림픽 →",
-       "a": "Olympic Games; Olympics"
+       "a": "the Olympics"
       },
       {
        "q": "테니스장 →",
@@ -33242,7 +33242,7 @@
       },
       {
        "q": "기르다 →",
-       "a": "to raise; to cultivate"
+       "a": "to raise; to grow"
       }
      ]
     },
@@ -33271,7 +33271,7 @@
        "a": "헬스클럽"
       },
       {
-       "q": "chicken / hen / rooster →",
+       "q": "chicken →",
        "a": "닭"
       }
      ]
@@ -35814,10 +35814,10 @@
       {
        "ko": "입학",
        "pos": "noun",
-       "en": "admission to school; entrance",
+       "en": "entering a school; admission",
        "ex": {
-        "ko": "올해 대학교에 입학해요.",
-        "en": "I enter university this year."
+        "ko": "동생이 올해 대학교에 입학을 했어요.",
+        "en": "My younger sibling entered university this year."
        },
        "lv": 2,
        "fq": 0
@@ -35825,10 +35825,10 @@
       {
        "ko": "중학교",
        "pos": "noun",
-       "en": "middle school; junior high school",
+       "en": "middle school",
        "ex": {
-        "ko": "동생이 중학교에 입학해요.",
-        "en": "My younger sibling enters middle school."
+        "ko": "동생은 중학교에 다녀요.",
+        "en": "My younger sibling goes to middle school."
        },
        "lv": 2,
        "fq": 0
@@ -35838,8 +35838,8 @@
        "pos": "noun",
        "en": "middle school student",
        "ex": {
-        "ko": "이제 의젓한 중학생이에요.",
-        "en": "Now he is a mature middle school student."
+        "ko": "제 동생은 중학생이에요.",
+        "en": "My younger sibling is a middle school student."
        },
        "lv": 2,
        "fq": 0
@@ -35847,9 +35847,9 @@
       {
        "ko": "지각",
        "pos": "noun",
-       "en": "being late; tardiness",
+       "en": "being late (for school or work)",
        "ex": {
-        "ko": "오늘 아침에 지각했어요.",
+        "ko": "오늘 아침에 지각을 했어요.",
         "en": "I was late this morning."
        },
        "lv": 2,
@@ -35871,8 +35871,8 @@
        "pos": "noun",
        "en": "elementary school student",
        "ex": {
-        "ko": "의젓한 초등학생이 되었어요.",
-        "en": "He became a mature elementary student."
+        "ko": "제 딸은 초등학생이에요.",
+        "en": "My daughter is an elementary school student."
        },
        "lv": 2,
        "fq": 0
@@ -35880,10 +35880,10 @@
       {
        "ko": "출석",
        "pos": "noun",
-       "en": "attendance; presence",
+       "en": "attendance",
        "ex": {
         "ko": "선생님이 출석을 불러요.",
-        "en": "The teacher calls the attendance."
+        "en": "The teacher takes attendance."
        },
        "lv": 2,
        "fq": 0
@@ -35891,7 +35891,7 @@
       {
        "ko": "학기",
        "pos": "noun",
-       "en": "semester; academic term",
+       "en": "semester",
        "ex": {
         "ko": "새 학기가 시작되었어요.",
         "en": "A new semester has begun."
@@ -35902,10 +35902,10 @@
       {
        "ko": "학년",
        "pos": "noun",
-       "en": "school year; grade level",
+       "en": "grade; year (in school)",
        "ex": {
-        "ko": "올해 대학교 이 학년이에요.",
-        "en": "I am a sophomore at university this year."
+        "ko": "저는 대학교 이 학년이에요.",
+        "en": "I am a second-year student at university."
        },
        "lv": 2,
        "fq": 0
@@ -35924,10 +35924,10 @@
       {
        "ko": "학원",
        "pos": "noun",
-       "en": "academy; private institute",
+       "en": "private academy; private institute",
        "ex": {
-        "ko": "방과 후에 영어 학원에 다녀요.",
-        "en": "I attend an English academy after school."
+        "ko": "저녁에 영어 학원에 다녀요.",
+        "en": "I go to an English academy in the evening."
        },
        "lv": 2,
        "fq": 3
@@ -35935,10 +35935,10 @@
       {
        "ko": "글씨",
        "pos": "noun",
-       "en": "handwriting; lettering",
+       "en": "handwriting; letters",
        "ex": {
-        "ko": "공책에 또박또박 글씨를 써요.",
-        "en": "I write letters clearly in the notebook."
+        "ko": "제 동생은 글씨를 예쁘게 써요.",
+        "en": "My younger sibling has pretty handwriting."
        },
        "lv": 2,
        "fq": 3
@@ -35959,8 +35959,8 @@
        "pos": "verb",
        "en": "to submit",
        "ex": {
-        "ko": "선생님께 과제 보고서를 제출했어요.",
-        "en": "I submitted the assignment report to the teacher."
+        "ko": "선생님께 숙제를 제출했어요.",
+        "en": "I submitted my homework to the teacher."
        },
        "lv": 2,
        "fq": 2
@@ -35971,7 +35971,7 @@
        "en": "to be appropriate; to be suitable",
        "ex": {
         "ko": "빈칸에 알맞은 단어를 넣으세요.",
-        "en": "Please insert the appropriate word in the blank."
+        "en": "Please put the right word in the blank."
        },
        "lv": 2,
        "fq": 2
@@ -35979,10 +35979,10 @@
       {
        "ko": "일기",
        "pos": "noun",
-       "en": "diary; journal",
+       "en": "diary",
        "ex": {
-        "ko": "잠들기 전에 일기를 쓰고 자요.",
-        "en": "I write in my diary before falling asleep."
+        "ko": "저는 매일 밤 일기를 써요.",
+        "en": "I write in my diary every night."
        },
        "lv": 2,
        "fq": 2
@@ -36014,8 +36014,8 @@
        "pos": "noun",
        "en": "scissors",
        "ex": {
-        "ko": "종이를 가위로 예쁘게 잘라요.",
-        "en": "I cut paper prettily with scissors."
+        "ko": "가위로 종이를 잘라요.",
+        "en": "I cut paper with scissors."
        },
        "lv": 2,
        "fq": 0
@@ -36023,7 +36023,7 @@
       {
        "ko": "결과",
        "pos": "noun",
-       "en": "result; outcome",
+       "en": "result",
        "ex": {
         "ko": "시험 결과가 좋아서 기뻐요.",
         "en": "I am happy because my test results are good."
@@ -36066,23 +36066,23 @@
      "cloze": {
       "items": [
        {
-        "q": "___ 축하 선물을 줘요.",
-        "en": "I give an admission congratulatory gift.",
+        "q": "___ 선물로 가방을 받았어요.",
+        "en": "I got a bag as a gift for starting school.",
         "a": "입학"
        },
        {
-        "q": "___ 교실이 넓어요.",
-        "en": "The middle school classroom is spacious.",
+        "q": "우리 집 앞에 ___가 있어요.",
+        "en": "There is a middle school in front of my house.",
         "a": "중학교"
        },
        {
-        "q": "___들이 모여서 공부해요.",
-        "en": "Middle school students gather to study.",
+        "q": "이 만화는 ___에게 인기가 많아요.",
+        "en": "This comic is popular with middle school students.",
         "a": "중학생"
        },
        {
-        "q": "___하지 않게 서둘러요.",
-        "en": "Hurry up so as not to be late.",
+        "q": "___이 많으면 안 돼요.",
+        "en": "You shouldn't be late so often.",
         "a": "지각"
        }
       ],
@@ -36138,7 +36138,7 @@
      "items": [
       {
        "q": "입학 →",
-       "a": "admission to school; entrance"
+       "a": "entering a school; admission"
       },
       {
        "q": "초등학교 →",
@@ -36146,7 +36146,7 @@
       },
       {
        "q": "학년 →",
-       "a": "school year; grade level"
+       "a": "grade; year (in school)"
       },
       {
        "q": "지우다 →",
@@ -36175,7 +36175,7 @@
        "a": "출석"
       },
       {
-       "q": "academy →",
+       "q": "private academy →",
        "a": "학원"
       },
       {
@@ -36243,8 +36243,8 @@
        "pos": "noun",
        "en": "education; training",
        "ex": {
-        "ko": "아이들을 위한 예절 교육을 해요.",
-        "en": "We conduct etiquette education for children."
+        "ko": "아이들에게는 교육이 중요해요.",
+        "en": "Education is important for children."
        },
        "lv": 2,
        "fq": 0
@@ -36254,8 +36254,8 @@
        "pos": "noun",
        "en": "letter; character",
        "ex": {
-        "ko": "칠판에 큰 글자로 단어를 적어요.",
-        "en": "I write words in big letters on the board."
+        "ko": "칠판의 글자가 너무 작아요.",
+        "en": "The letters on the blackboard are too small."
        },
        "lv": 2,
        "fq": 0
@@ -36263,10 +36263,10 @@
       {
        "ko": "기억",
        "pos": "noun",
-       "en": "memory; remembrance",
+       "en": "memory",
        "ex": {
-        "ko": "어릴 적 즐거운 기억이 떠올라요.",
-        "en": "Fun childhood memories come to mind."
+        "ko": "어릴 때 기억이 나요.",
+        "en": "I remember my childhood."
        },
        "lv": 2,
        "fq": 0
@@ -36274,10 +36274,10 @@
       {
        "ko": "기억나다",
        "pos": "verb",
-       "en": "to remember; come to mind",
+       "en": "to remember; to come to mind",
        "ex": {
         "ko": "친구의 이름이 갑자기 기억났어요.",
-        "en": "My friend's name suddenly came to mind."
+        "en": "I suddenly remembered my friend's name."
        },
        "lv": 2,
        "fq": 0
@@ -36287,8 +36287,8 @@
        "pos": "noun",
        "en": "notebook",
        "ex": {
-        "ko": "수업 내용을 노트에 꼼꼼히 적어요.",
-        "en": "I meticulously write down class contents in the notebook."
+        "ko": "수업 내용을 노트에 적어요.",
+        "en": "I write down the class notes in my notebook."
        },
        "lv": 2,
        "fq": 0
@@ -36296,7 +36296,7 @@
       {
        "ko": "문제",
        "pos": "noun",
-       "en": "problem; issue",
+       "en": "question; problem",
        "ex": {
         "ko": "시험 문제가 생각보다 쉬웠어요.",
         "en": "The exam questions were easier than I thought."
@@ -36307,10 +36307,10 @@
       {
        "ko": "받아쓰다",
        "pos": "verb",
-       "en": "to take dictation; write down",
+       "en": "to write down; to take dictation",
        "ex": {
         "ko": "선생님 말씀을 공책에 받아써요.",
-        "en": "I write down the teacher's words in my notebook."
+        "en": "I write down what the teacher says in my notebook."
        },
        "lv": 2,
        "fq": 0
@@ -36320,8 +36320,8 @@
        "pos": "noun",
        "en": "review",
        "ex": {
-        "ko": "수업 후에 배운 내용을 복습해요.",
-        "en": "I review the learned content after class."
+        "ko": "수업 후에 복습을 해요.",
+        "en": "I review after class."
        },
        "lv": 2,
        "fq": 0
@@ -36331,8 +36331,8 @@
        "pos": "noun",
        "en": "prize; award",
        "ex": {
-        "ko": "말하기 대회에서 일등 상을 받았어요.",
-        "en": "I received the first prize in the speech contest."
+        "ko": "말하기 대회에서 상을 받았어요.",
+        "en": "I won a prize in the speaking contest."
        },
        "lv": 2,
        "fq": 0
@@ -36340,10 +36340,10 @@
       {
        "ko": "성적",
        "pos": "noun",
-       "en": "grade; academic record",
+       "en": "grades (at school)",
        "ex": {
         "ko": "열심히 공부해서 좋은 성적을 받았어요.",
-        "en": "I studied hard and received good grades."
+        "en": "I studied hard and got good grades."
        },
        "lv": 2,
        "fq": 0
@@ -36353,8 +36353,8 @@
        "pos": "noun",
        "en": "language",
        "ex": {
-        "ko": "외국 언어를 배우는 것은 아주 재미있어요.",
-        "en": "Learning a foreign language is very fun."
+        "ko": "저는 세 가지 언어를 할 수 있어요.",
+        "en": "I can speak three languages."
        },
        "lv": 2,
        "fq": 0
@@ -36362,10 +36362,10 @@
       {
        "ko": "예습",
        "pos": "noun",
-       "en": "preview; preparation for class",
+       "en": "preparing for class; preview",
        "ex": {
-        "ko": "수업 전에 예습해요.",
-        "en": "I preview before class."
+        "ko": "저는 수업 전에 예습을 해요.",
+        "en": "I prepare for my lessons before class."
        },
        "lv": 2,
        "fq": 0
@@ -36373,10 +36373,10 @@
       {
        "ko": "점수",
        "pos": "noun",
-       "en": "score; grade; mark",
+       "en": "score",
        "ex": {
-        "ko": "시험 점수가 높아요.",
-        "en": "The exam score is high."
+        "ko": "이번 시험은 점수가 높아요.",
+        "en": "My score on this exam is high."
        },
        "lv": 2,
        "fq": 0
@@ -36409,7 +36409,7 @@
        "en": "history",
        "ex": {
         "ko": "한국 역사를 배워요.",
-        "en": "I learn Korean history."
+        "en": "I am learning Korean history."
        },
        "lv": 2,
        "fq": 0
@@ -36419,8 +36419,8 @@
        "pos": "noun",
        "en": "graduate school",
        "ex": {
-        "ko": "대학교를 졸업하고 대학원에 진학해요.",
-        "en": "After graduating college, I advance to graduate school."
+        "ko": "대학교를 졸업하고 대학원에 갔어요.",
+        "en": "After graduating from university, I went to graduate school."
        },
        "lv": 2,
        "fq": 0
@@ -36428,10 +36428,10 @@
       {
        "ko": "유학생",
        "pos": "noun",
-       "en": "international student; student studying abroad",
+       "en": "international student",
        "ex": {
-        "ko": "한국에 온 유학생이에요.",
-        "en": "I am an international student in Korea."
+        "ko": "저는 한국에서 공부하는 유학생이에요.",
+        "en": "I am an international student studying in Korea."
        },
        "lv": 2,
        "fq": 0
@@ -36441,8 +36441,8 @@
        "pos": "noun",
        "en": "domestic; within the country",
        "ex": {
-        "ko": "이번 여름에는 국내 여행을 가요.",
-        "en": "This summer I go on a domestic trip."
+        "ko": "이번 여름에는 국내 여행을 해요.",
+        "en": "I am traveling within the country this summer."
        },
        "lv": 2,
        "fq": 0
@@ -36464,9 +36464,9 @@
        "복습"
       ],
       "options": [
-       "to take dictation",
+       "to write down",
        "notebook",
-       "problem",
+       "question",
        "review",
        "prize",
        "to remember"
@@ -36482,23 +36482,23 @@
      "cloze": {
       "items": [
        {
-        "q": "___를 읽으며 열심히 예습해요.",
-        "en": "I prepare thoroughly while reading the textbook.",
+        "q": "___를 집에 두고 왔어요.",
+        "en": "I left my textbook at home.",
         "a": "교과서"
        },
        {
         "q": "회사에서 신입 사원 ___을 받아요.",
-        "en": "I receive new employee training at the company.",
+        "en": "I am receiving new employee training at the company.",
         "a": "교육"
        },
        {
-        "q": "한국어 ___를 하나씩 소리 내어 읽어요.",
-        "en": "I read Korean characters out loud one by one.",
+        "q": "한글은 ___가 배우기 쉬워요.",
+        "en": "The letters of Hangeul are easy to learn.",
         "a": "글자"
        },
        {
-        "q": "그 사람의 전화번호가 ___에 없어요.",
-        "en": "That person's phone number is not in my memory.",
+        "q": "좋은 ___이 많아요.",
+        "en": "I have many good memories.",
         "a": "기억"
        }
       ],
@@ -36558,7 +36558,7 @@
       },
       {
        "q": "기억나다 →",
-       "a": "to remember; come to mind"
+       "a": "to remember; to come to mind"
       },
       {
        "q": "복습 →",
@@ -36566,7 +36566,7 @@
       },
       {
        "q": "예습 →",
-       "a": "preview; preparation for class"
+       "a": "preparing for class; preview"
       },
       {
        "q": "역사 →",
@@ -36587,11 +36587,11 @@
        "a": "글자"
       },
       {
-       "q": "problem →",
+       "q": "question →",
        "a": "문제"
       },
       {
-       "q": "grade →",
+       "q": "grades (at school) →",
        "a": "성적"
       },
       {
@@ -36648,8 +36648,8 @@
        "pos": "noun",
        "en": "international",
        "ex": {
-        "ko": "인천국제공항에서 비행기를 탔어요.",
-        "en": "I boarded the plane at Incheon International Airport."
+        "ko": "인천 국제공항에서 비행기를 탔어요.",
+        "en": "I took a plane at Incheon International Airport."
        },
        "lv": 2,
        "fq": 0
@@ -36657,10 +36657,10 @@
       {
        "ko": "서양",
        "pos": "noun",
-       "en": "the West; Western world",
+       "en": "the West",
        "ex": {
-        "ko": "서양 문화와 동양 문화는 서로 달라요.",
-        "en": "Western culture and Eastern culture are different from each other."
+        "ko": "서양 문화와 동양 문화는 달라요.",
+        "en": "Western culture and Eastern culture are different."
        },
        "lv": 2,
        "fq": 0
@@ -36668,10 +36668,10 @@
       {
        "ko": "세계",
        "pos": "noun",
-       "en": "world; globe",
+       "en": "world",
        "ex": {
-        "ko": "방학 동안 세계 여러 나라를 여행해요.",
-        "en": "I travel to various countries around the world during vacation."
+        "ko": "저는 세계 여러 나라를 여행했어요.",
+        "en": "I have traveled to many countries around the world."
        },
        "lv": 2,
        "fq": 0
@@ -36679,7 +36679,7 @@
       {
        "ko": "세상",
        "pos": "noun",
-       "en": "world; society",
+       "en": "world",
        "ex": {
         "ko": "이 세상에는 아름다운 곳이 참 많아요.",
         "en": "There are really many beautiful places in this world."
@@ -36692,8 +36692,8 @@
        "pos": "noun",
        "en": "citizen",
        "ex": {
-        "ko": "시민들이 공원에 모여 산책을 즐겨요.",
-        "en": "Citizens gather in the park to enjoy walks."
+        "ko": "시민들이 공원에서 쉬어요.",
+        "en": "People of the city are resting in the park."
        },
        "lv": 2,
        "fq": 0
@@ -36701,10 +36701,10 @@
       {
        "ko": "신분증",
        "pos": "noun",
-       "en": "ID card; identification",
+       "en": "ID card",
        "ex": {
-        "ko": "은행에서 업무를 볼 때 신분증을 보여요.",
-        "en": "I show my ID card when doing banking business."
+        "ko": "은행에 갈 때 신분증이 필요해요.",
+        "en": "You need your ID card when you go to the bank."
        },
        "lv": 2,
        "fq": 0
@@ -36712,10 +36712,10 @@
       {
        "ko": "안전",
        "pos": "noun",
-       "en": "safety; security",
+       "en": "safety",
        "ex": {
-        "ko": "공사장에서는 항상 안전이 중요해요.",
-        "en": "Safety is always important at construction sites."
+        "ko": "안전이 제일 중요해요.",
+        "en": "Safety is the most important thing."
        },
        "lv": 2,
        "fq": 0
@@ -36723,10 +36723,10 @@
       {
        "ko": "출입국",
        "pos": "noun",
-       "en": "immigration; entry and departure from a country",
+       "en": "immigration; entry and exit (of a country)",
        "ex": {
-        "ko": "출입국 관리소에 가요.",
-        "en": "I go to the immigration office."
+        "ko": "공항에서 출입국 심사를 받아요.",
+        "en": "I go through immigration at the airport."
        },
        "lv": 2,
        "fq": 0
@@ -36734,10 +36734,10 @@
       {
        "ko": "안내문",
        "pos": "noun",
-       "en": "letter of notice; notice; introduction",
+       "en": "notice; information sheet",
        "ex": {
-        "ko": "벽에 붙은 안내문을 자세히 읽어요.",
-        "en": "I carefully read the notice posted on the wall."
+        "ko": "벽에 붙은 안내문을 읽어요.",
+        "en": "I read the notice on the wall."
        },
        "lv": 2,
        "fq": 3
@@ -36745,10 +36745,10 @@
       {
        "ko": "금지",
        "pos": "noun",
-       "en": "ban",
+       "en": "ban; being prohibited",
        "ex": {
-        "ko": "공사장에 출입 금지 표지가 있어요.",
-        "en": "There is a 'No Entry' sign at the construction site."
+        "ko": "여기는 주차 금지예요.",
+        "en": "No parking here."
        },
        "lv": 2,
        "fq": 2
@@ -36758,8 +36758,8 @@
        "pos": "noun",
        "en": "police station",
        "ex": {
-        "ko": "지갑을 잃어버려 경찰서에 갔어요.",
-        "en": "I lost my wallet and went to the police station."
+        "ko": "지갑을 잃어버려서 경찰서에 갔어요.",
+        "en": "I lost my wallet, so I went to the police station."
        },
        "lv": 2,
        "fq": 0
@@ -36769,8 +36769,8 @@
        "pos": "noun",
        "en": "freedom",
        "ex": {
-        "ko": "모두에게 표현의 자유가 있어요.",
-        "en": "Everyone has freedom of expression."
+        "ko": "우리에게는 말할 자유가 있어요.",
+        "en": "We have the freedom to speak."
        },
        "lv": 2,
        "fq": 0
@@ -36780,8 +36780,8 @@
        "pos": "noun",
        "en": "self-introduction",
        "ex": {
-        "ko": "교실에서 짧게 자기소개를 해요.",
-        "en": "I do a short self-introduction in the classroom."
+        "ko": "새 친구들 앞에서 자기소개를 했어요.",
+        "en": "I introduced myself in front of my new friends."
        },
        "lv": 2,
        "fq": 3
@@ -36789,10 +36789,10 @@
       {
        "ko": "마중",
        "pos": "noun",
-       "en": "meeting; welcoming",
+       "en": "going out to meet someone (who is arriving)",
        "ex": {
         "ko": "공항으로 친구를 마중 나갔어요.",
-        "en": "I went out to the airport to meet my friend."
+        "en": "I went to the airport to meet my friend."
        },
        "lv": 2,
        "fq": 0
@@ -36802,8 +36802,8 @@
        "pos": "noun",
        "en": "applause; clapping",
        "ex": {
-        "ko": "공연이 끝나고 큰 박수를 쳤어요.",
-        "en": "After the performance ended, I clapped loudly."
+        "ko": "공연이 끝나고 박수를 쳤어요.",
+        "en": "We clapped when the performance ended."
        },
        "lv": 2,
        "fq": 0
@@ -36811,10 +36811,10 @@
       {
        "ko": "뵙다",
        "pos": "verb",
-       "en": "to see; meet (hon.)",
+       "en": "to see; to meet (humble)",
        "ex": {
-        "ko": "선생님을 오랜만에 찾아뵙고 인사해요.",
-        "en": "I visit and greet my teacher after a long time."
+        "ko": "오랜만에 선생님을 뵙고 인사드렸어요.",
+        "en": "I met my teacher after a long time and said hello."
        },
        "lv": 2,
        "fq": 0
@@ -36822,10 +36822,10 @@
       {
        "ko": "야",
        "pos": "interjection",
-       "en": "hey",
+       "en": "hey (casual)",
        "ex": {
         "ko": "야, 오늘 방과 후에 같이 놀자.",
-        "en": "Hey, let's hang out together after school today."
+        "en": "Hey, let's hang out after school today."
        },
        "lv": 2,
        "fq": 0
@@ -36833,10 +36833,10 @@
       {
        "ko": "어",
        "pos": "interjection",
-       "en": "uh / oh",
+       "en": "oh; uh",
        "ex": {
-        "ko": "어, 저기 친구가 걸어오고 있어요.",
-        "en": "Oh, that friend is walking over there."
+        "ko": "어, 저기 친구가 와요.",
+        "en": "Oh, there comes my friend."
        },
        "lv": 2,
        "fq": 0
@@ -36844,10 +36844,10 @@
       {
        "ko": "오래간만",
        "pos": "noun",
-       "en": "after a long time",
+       "en": "a long time (since the last time)",
        "ex": {
-        "ko": "오래간만에 친구를 만나요.",
-        "en": "I meet a friend after a long time."
+        "ko": "정말 오래간만이에요!",
+        "en": "It's been such a long time!"
        },
        "lv": 2,
        "fq": 0
@@ -36855,10 +36855,10 @@
       {
        "ko": "응",
        "pos": "interjection",
-       "en": "yes; yeah (informal)",
+       "en": "yes; yeah (casual)",
        "ex": {
         "ko": "응, 나도 알아.",
-        "en": "Yeah, I know too."
+        "en": "Yeah, I know, too."
        },
        "lv": 2,
        "fq": 0
@@ -36884,8 +36884,8 @@
        "citizen",
        "ID card",
        "to see",
-       "hey",
-       "uh / oh"
+       "hey (casual)",
+       "oh"
       ],
       "answer": [
        "d",
@@ -36898,23 +36898,23 @@
      "cloze": {
       "items": [
        {
-        "q": "___ 전화 요금이 많이 나왔어요.",
-        "en": "The international phone call bill came out high.",
+        "q": "부산에서 ___ 영화제가 열려요.",
+        "en": "An international film festival is held in Busan.",
         "a": "국제"
        },
        {
-        "q": "박물관에서 ___ 고전 명화를 관람해요.",
-        "en": "I view Western classical masterpieces at the museum.",
+        "q": "저는 ___ 음식을 자주 먹어요.",
+        "en": "I often eat Western food.",
         "a": "서양"
        },
        {
-        "q": "___ 평화를 위해 함께 노력해요.",
-        "en": "We strive together for world peace.",
+        "q": "이 가수는 ___에서 유명해요.",
+        "en": "This singer is famous all over the world.",
         "a": "세계"
        },
        {
-        "q": "모두가 행복한 ___을 꿈꿔요.",
-        "en": "I dream of a world where everyone is happy.",
+        "q": "___에서 제일 맛있는 음식이 뭐예요?",
+        "en": "What is the most delicious food in the world?",
         "a": "세상"
        }
       ],
@@ -36948,7 +36948,7 @@
         "위험"
        ],
        "kind": "contrast",
-       "note": "안전 means safety or security, while 위험 means danger or risk. (안전 벨트를 매요 / 위험하니까 조심하세요)"
+       "note": "안전 means safety or security, while 위험 means danger or risk. (안전벨트를 매요 / 위험하니까 조심하세요)"
       },
       {
        "words": [
@@ -36978,7 +36978,7 @@
       },
       {
        "q": "안내문 →",
-       "a": "letter of notice; notice; introduction"
+       "a": "notice; information sheet"
       },
       {
        "q": "자기소개 →",
@@ -36986,7 +36986,7 @@
       },
       {
        "q": "야 →",
-       "a": "hey"
+       "a": "hey (casual)"
       }
      ]
     },
@@ -36999,7 +36999,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "world; globe →",
+       "q": "world →",
        "a": "세계"
       },
       {
@@ -37015,7 +37015,7 @@
        "a": "박수"
       },
       {
-       "q": "after a long time →",
+       "q": "a long time (since the last time) →",
        "a": "오래간만"
       }
      ]
@@ -37064,8 +37064,8 @@
        "pos": "noun",
        "en": "welcome",
        "ex": {
-        "ko": "신입생을 따뜻하게 환영해요.",
-        "en": "We warmly welcome freshmen."
+        "ko": "한국에 온 것을 환영해요.",
+        "en": "Welcome to Korea."
        },
        "lv": 2,
        "fq": 0
@@ -37073,10 +37073,10 @@
       {
        "ko": "선택",
        "pos": "noun",
-       "en": "choice; selection",
+       "en": "choice",
        "ex": {
-        "ko": "점심 메뉴로 냉면을 선택했어요.",
-        "en": "I chose naengmyeon for lunch menu."
+        "ko": "좋은 선택이에요.",
+        "en": "That is a good choice."
        },
        "lv": 2,
        "fq": 4
@@ -37084,7 +37084,7 @@
       {
        "ko": "실수",
        "pos": "noun",
-       "en": "mistake; error",
+       "en": "mistake",
        "ex": {
         "ko": "시험에서 작은 실수를 했어요.",
         "en": "I made a small mistake on the exam."
@@ -37095,10 +37095,10 @@
       {
        "ko": "사실",
        "pos": "noun",
-       "en": "fact",
+       "en": "fact; actually",
        "ex": {
-        "ko": "친구에게 있는 그대로 사실을 말해요.",
-        "en": "I tell the fact as it is to my friend."
+        "ko": "그 이야기는 사실이에요.",
+        "en": "That story is true."
        },
        "lv": 2,
        "fq": 3
@@ -37106,10 +37106,10 @@
       {
        "ko": "뜻",
        "pos": "noun",
-       "en": "meaning; sense; intention",
+       "en": "meaning",
        "ex": {
         "ko": "이 단어의 뜻을 잘 모르겠어요.",
-        "en": "I don't really know the meaning of this word."
+        "en": "I'm not sure what this word means."
        },
        "lv": 2,
        "fq": 3
@@ -37120,7 +37120,7 @@
        "en": "to be similar",
        "ex": {
         "ko": "동생과 저는 얼굴이 비슷해요.",
-        "en": "My sibling and I have similar faces."
+        "en": "My younger sibling and I look alike."
        },
        "lv": 2,
        "fq": 3
@@ -37128,7 +37128,7 @@
       {
        "ko": "아무것",
        "pos": "noun",
-       "en": "anything",
+       "en": "anything; nothing (with a negative)",
        "ex": {
         "ko": "배가 불러서 아무것도 못 먹어요.",
         "en": "I'm full, so I can't eat anything."
@@ -37139,10 +37139,10 @@
       {
        "ko": "아무",
        "pos": "pronoun",
-       "en": "any; nobody",
+       "en": "any; anyone; no one (with a negative)",
        "ex": {
-        "ko": "궁금한 것은 아무 때나 물어보세요.",
-        "en": "Please ask anytime you are curious."
+        "ko": "방에 아무도 없어요.",
+        "en": "There is no one in the room."
        },
        "lv": 2,
        "fq": 3
@@ -37152,8 +37152,8 @@
        "pos": "noun",
        "en": "comparison",
        "ex": {
-        "ko": "두 제품의 가격을 꼼꼼히 비교해요.",
-        "en": "I carefully compare the prices of the two products."
+        "ko": "두 가게의 가격을 비교했어요.",
+        "en": "I compared the prices at the two stores."
        },
        "lv": 2,
        "fq": 3
@@ -37161,10 +37161,10 @@
       {
        "ko": "진짜",
        "pos": "noun",
-       "en": "authentic",
+       "en": "really; real",
        "ex": {
-        "ko": "이 옷은 진짜 가죽으로 만들었어요.",
-        "en": "This clothing is made of real leather."
+        "ko": "이 영화는 진짜 재미있어요.",
+        "en": "This movie is really fun."
        },
        "lv": 2,
        "fq": 3
@@ -37185,8 +37185,8 @@
        "pos": "adjective",
        "en": "to be exactly the same",
        "ex": {
-        "ko": "두 사람의 옷 모양이 똑같아요.",
-        "en": "The styles of the two people's clothes are identical."
+        "ko": "두 사람의 옷이 똑같아요.",
+        "en": "The two of them are wearing exactly the same clothes."
        },
        "lv": 2,
        "fq": 2
@@ -37194,10 +37194,10 @@
       {
        "ko": "알아보다",
        "pos": "verb",
-       "en": "to look into; to find out",
+       "en": "to look into; to find out; to recognize",
        "ex": {
         "ko": "인터넷으로 여행 정보를 알아봐요.",
-        "en": "I look into travel information on the internet."
+        "en": "I look up travel information on the internet."
        },
        "lv": 2,
        "fq": 2
@@ -37205,10 +37205,10 @@
       {
        "ko": "단순",
        "pos": "noun",
-       "en": "simpleness",
+       "en": "being simple (단순하다 = to be simple)",
        "ex": {
-        "ko": "이 일은 단순 반복 작업이에요.",
-        "en": "This work is simple, repetitive work."
+        "ko": "이 일은 아주 단순해요.",
+        "en": "This work is very simple."
        },
        "lv": 2,
        "fq": 1
@@ -37216,10 +37216,10 @@
       {
        "ko": "얘기",
        "pos": "noun",
-       "en": "story",
+       "en": "story; talk (short form of 이야기)",
        "ex": {
-        "ko": "친구와 카페에서 재미있는 얘기를 해요.",
-        "en": "I chat with a friend at a cafe about fun things."
+        "ko": "친구와 카페에서 얘기를 했어요.",
+        "en": "I talked with my friend at a cafe."
        },
        "lv": 2,
        "fq": 1
@@ -37227,10 +37227,10 @@
       {
        "ko": "의미",
        "pos": "noun",
-       "en": "meaning; sense",
+       "en": "meaning",
        "ex": {
-        "ko": "이 단어의 의미를 잘 모르겠어요.",
-        "en": "I do not know the meaning of this word well."
+        "ko": "이 단어의 의미를 모르겠어요.",
+        "en": "I don't know the meaning of this word."
        },
        "lv": 2,
        "fq": 1
@@ -37238,10 +37238,10 @@
       {
        "ko": "거짓말",
        "pos": "noun",
-       "en": "lie; falsehood",
+       "en": "lie",
        "ex": {
         "ko": "친구에게 거짓말을 하면 안 돼요.",
-        "en": "You must not tell a lie to your friend."
+        "en": "You must not lie to your friends."
        },
        "lv": 2,
        "fq": 0
@@ -37249,10 +37249,10 @@
       {
        "ko": "글쎄",
        "pos": "interjection",
-       "en": "well; hm",
+       "en": "well; hmm (casual, when not sure)",
        "ex": {
         "ko": "글쎄, 내 생각은 조금 달라.",
-        "en": "Well, my thoughts are a little different."
+        "en": "Well, I think a little differently."
        },
        "lv": 2,
        "fq": 0
@@ -37260,10 +37260,10 @@
       {
        "ko": "농담",
        "pos": "noun",
-       "en": "joke; kidding",
+       "en": "joke",
        "ex": {
-        "ko": "친구의 재미있는 농담에 크게 웃었어요.",
-        "en": "I laughed loudly at my friend's funny joke."
+        "ko": "친구의 농담에 크게 웃었어요.",
+        "en": "I laughed out loud at my friend's joke."
        },
        "lv": 2,
        "fq": 0
@@ -37271,10 +37271,10 @@
       {
        "ko": "답",
        "pos": "noun",
-       "en": "answer; response",
+       "en": "answer",
        "ex": {
-        "ko": "선생님의 질문에 바른 답을 해요.",
-        "en": "I give the correct answer to the teacher's question."
+        "ko": "이 문제의 답을 모르겠어요.",
+        "en": "I don't know the answer to this question."
        },
        "lv": 2,
        "fq": 0
@@ -37315,12 +37315,12 @@
       "items": [
        {
         "q": "___ 파티를 열었어요.",
-        "en": "We threw a welcome party.",
+        "en": "We had a welcome party.",
         "a": "환영"
        },
        {
-        "q": "여러 옷 중에서 좋은 ___을 해요.",
-        "en": "I make a good choice among several clothes.",
+        "q": "색깔은 두 가지 중에서 ___할 수 있어요.",
+        "en": "You can choose from two colors.",
         "a": "선택"
        },
        {
@@ -37330,7 +37330,7 @@
        },
        {
         "q": "___ 저는 매운 것을 잘 못 먹어요.",
-        "en": "Actually, I cannot eat spicy food well.",
+        "en": "Actually, I can't eat spicy food very well.",
         "a": "사실"
        }
       ],
@@ -37390,7 +37390,7 @@
       },
       {
        "q": "뜻 →",
-       "a": "meaning; sense; intention"
+       "a": "meaning"
       },
       {
        "q": "비교 →",
@@ -37398,11 +37398,11 @@
       },
       {
        "q": "알아보다 →",
-       "a": "to look into; to find out"
+       "a": "to look into; to find out; to recognize"
       },
       {
        "q": "거짓말 →",
-       "a": "lie; falsehood"
+       "a": "lie"
       }
      ]
     },
@@ -37478,10 +37478,10 @@
       {
        "ko": "만약",
        "pos": "noun",
-       "en": "supposing",
+       "en": "if (with -(으)면)",
        "ex": {
-        "ko": "만약 비가 오면 약속을 미뤄요.",
-        "en": "If it rains, we will postpone the appointment."
+        "ko": "만약 비가 오면 집에 있을 거예요.",
+        "en": "If it rains, I will stay home."
        },
        "lv": 2,
        "fq": 0
@@ -37492,7 +37492,7 @@
        "en": "if; in case",
        "ex": {
         "ko": "만일 시간이 없으면 내일 만나요.",
-        "en": "In case you don't have time, let's meet tomorrow."
+        "en": "If you don't have time, let's meet tomorrow."
        },
        "lv": 2,
        "fq": 0
@@ -37503,7 +37503,7 @@
        "en": "of course",
        "ex": {
         "ko": "물론 저도 그 모임에 갈게요.",
-        "en": "Of course I will go to that gathering too."
+        "en": "Of course, I will go to the gathering, too."
        },
        "lv": 2,
        "fq": 0
@@ -37513,8 +37513,8 @@
        "pos": "adjective",
        "en": "to be clear; to be certain",
        "ex": {
-        "ko": "그 학생은 한국어 발음이 분명해요.",
-        "en": "That student's Korean pronunciation is distinct."
+        "ko": "선생님은 발음이 분명하세요.",
+        "en": "The teacher's pronunciation is clear."
        },
        "lv": 2,
        "fq": 0
@@ -37522,10 +37522,10 @@
       {
        "ko": "비밀",
        "pos": "noun",
-       "en": "secret; covertness",
+       "en": "secret",
        "ex": {
-        "ko": "친구와 둘만의 소중한 비밀을 나눠요.",
-        "en": "I share a precious secret between the two of us."
+        "ko": "이것은 우리 둘만의 비밀이에요.",
+        "en": "This is a secret just between the two of us."
        },
        "lv": 2,
        "fq": 0
@@ -37533,9 +37533,9 @@
       {
        "ko": "생각나다",
        "pos": "verb",
-       "en": "to come to mind; remember",
+       "en": "to come to mind; to remember",
        "ex": {
-        "ko": "좋은 아이디어가 갑자기 생각났어요.",
+        "ko": "갑자기 좋은 방법이 생각났어요.",
         "en": "A good idea suddenly came to mind."
        },
        "lv": 2,
@@ -37544,10 +37544,10 @@
       {
        "ko": "소식",
        "pos": "noun",
-       "en": "news; word",
+       "en": "news",
        "ex": {
-        "ko": "오랜만에 친구의 반가운 소식을 들었어요.",
-        "en": "I heard welcome news of my friend after a long time."
+        "ko": "친구에게서 반가운 소식을 들었어요.",
+        "en": "I heard some good news from my friend."
        },
        "lv": 2,
        "fq": 0
@@ -37555,7 +37555,7 @@
       {
        "ko": "아니",
        "pos": "interjection",
-       "en": "no",
+       "en": "no (casual); oh, what",
        "ex": {
         "ko": "아니, 나는 그렇게 생각하지 않아.",
         "en": "No, I do not think so."
@@ -37566,10 +37566,10 @@
       {
        "ko": "아마",
        "pos": "adverb",
-       "en": "maybe; likely",
+       "en": "probably; maybe",
        "ex": {
-        "ko": "아마 내일은 비가 그칠 거예요.",
-        "en": "Maybe the rain will stop tomorrow."
+        "ko": "내일은 아마 비가 올 거예요.",
+        "en": "It will probably rain tomorrow."
        },
        "lv": 2,
        "fq": 0
@@ -37577,10 +37577,10 @@
       {
        "ko": "안되다",
        "pos": "verb",
-       "en": "to go poorly; pitiful",
+       "en": "to not go well; to feel sorry for (안됐다)",
        "ex": {
-        "ko": "공부가 잘 안돼서 머리를 식혀요.",
-        "en": "Study isn't going well, so I take a breather."
+        "ko": "요즘 가게 일이 잘 안돼요.",
+        "en": "Business at the shop is not going well these days."
        },
        "lv": 2,
        "fq": 0
@@ -37588,10 +37588,10 @@
       {
        "ko": "어떠하다",
        "pos": "adjective",
-       "en": "to be how; what like",
+       "en": "to be how; to be what kind of (formal for 어떻다)",
        "ex": {
-        "ko": "그 영화 내용이 어떠했는지 말해 줘요.",
-        "en": "Tell me what that movie's content was like."
+        "ko": "요즘 건강은 어떠하십니까?",
+        "en": "How is your health these days?"
        },
        "lv": 2,
        "fq": 0
@@ -37599,10 +37599,10 @@
       {
        "ko": "역시",
        "pos": "adverb",
-       "en": "also; as well; as expected",
+       "en": "as expected; also",
        "ex": {
-        "ko": "역시 여기가 맛있어요.",
-        "en": "As expected, this place is delicious."
+        "ko": "역시 이 식당이 제일 맛있어요.",
+        "en": "As expected, this restaurant is the best."
        },
        "lv": 2,
        "fq": 0
@@ -37612,8 +37612,8 @@
        "pos": "adjective",
        "en": "to be right; to be correct",
        "ex": {
-        "ko": "그 생각이 옳아요.",
-        "en": "That thought is right."
+        "ko": "그 말이 옳아요.",
+        "en": "What you said is right."
        },
        "lv": 2,
        "fq": 0
@@ -37621,10 +37621,10 @@
       {
        "ko": "이해",
        "pos": "noun",
-       "en": "understanding; comprehension",
+       "en": "understanding",
        "ex": {
-        "ko": "설명을 듣고 이해했어요.",
-        "en": "I understood after listening to the explanation."
+        "ko": "이 문장은 이해가 안 돼요.",
+        "en": "I don't understand this sentence."
        },
        "lv": 2,
        "fq": 0
@@ -37632,10 +37632,10 @@
       {
        "ko": "자랑",
        "pos": "noun",
-       "en": "boast; brag; showing off",
+       "en": "boasting; pride",
        "ex": {
-        "ko": "친구에게 새 옷을 자랑해요.",
-        "en": "I show off my new clothes to a friend."
+        "ko": "동생이 새 옷을 자랑해요.",
+        "en": "My younger sibling is showing off their new clothes."
        },
        "lv": 2,
        "fq": 0
@@ -37643,10 +37643,10 @@
       {
        "ko": "전하다",
        "pos": "verb",
-       "en": "to convey; to pass on",
+       "en": "to pass on; to tell; to deliver",
        "ex": {
-        "ko": "안부 인사를 전해요.",
-        "en": "I pass along my greetings."
+        "ko": "부모님께 안부를 전해 주세요.",
+        "en": "Please give my regards to your parents."
        },
        "lv": 2,
        "fq": 0
@@ -37656,8 +37656,8 @@
        "pos": "noun",
        "en": "praise; compliment",
        "ex": {
-        "ko": "선생님께 칭찬을 들었어요.",
-        "en": "I received compliments from the teacher."
+        "ko": "선생님께 칭찬을 받았어요.",
+        "en": "I was praised by my teacher."
        },
        "lv": 2,
        "fq": 0
@@ -37665,10 +37665,10 @@
       {
        "ko": "큰소리",
        "pos": "noun",
-       "en": "loud voice; shout; boast",
+       "en": "loud voice; shouting",
        "ex": {
-        "ko": "밖에서 큰소리가 들려요.",
-        "en": "I hear a loud voice outside."
+        "ko": "옆집에서 큰소리가 들려요.",
+        "en": "I can hear shouting from next door."
        },
        "lv": 2,
        "fq": 0
@@ -37676,10 +37676,10 @@
       {
        "ko": "답장",
        "pos": "noun",
-       "en": "reply; answer",
+       "en": "reply",
        "ex": {
-        "ko": "친구의 문자 메시지에 답장을 보내요.",
-        "en": "I send a reply to my friend's text message."
+        "ko": "친구의 메시지에 답장을 보냈어요.",
+        "en": "I replied to my friend's message."
        },
        "lv": 2,
        "fq": 3
@@ -37687,10 +37687,10 @@
       {
        "ko": "연락",
        "pos": "noun",
-       "en": "communication",
+       "en": "contact; getting in touch",
        "ex": {
-        "ko": "도착하면 저에게 연락을 주세요.",
-        "en": "Please give me a call when you arrive."
+        "ko": "도착하면 연락 주세요.",
+        "en": "Please contact me when you arrive."
        },
        "lv": 2,
        "fq": 2
@@ -37713,9 +37713,9 @@
       ],
       "options": [
        "to come to mind",
-       "no",
-       "maybe",
-       "to go poorly",
+       "no (casual)",
+       "probably",
+       "to not go well",
        "news",
        "to be clear"
       ],
@@ -37730,23 +37730,23 @@
      "cloze": {
       "items": [
        {
-        "q": "___ 도움이 필요하면 꼭 연락하세요.",
-        "en": "In case you need help, definitely contact me.",
+        "q": "___ 도움이 필요하면 연락하세요.",
+        "en": "If you need help, please contact me.",
         "a": "만약"
        },
        {
-        "q": "___의 사태에 대비해 준비해요.",
-        "en": "We prepare in case of unforeseen situations.",
+        "q": "___ 늦으면 전화해 주세요.",
+        "en": "If you are going to be late, please call me.",
         "a": "만일"
        },
        {
-        "q": "네, ___ 도와드릴 수 있어요.",
-        "en": "Yes, of course I can help you.",
+        "q": "\"도와줄 수 있어요?\" \"___이에요.\"",
+        "en": "\"Can you help me?\" \"Of course.\"",
         "a": "물론"
        },
        {
-        "q": "이 이야기는 꼭 ___로 지켜 주세요.",
-        "en": "Please make sure to keep this story a secret.",
+        "q": "이 이야기는 ___로 해 주세요.",
+        "en": "Please keep this a secret.",
         "a": "비밀"
        }
       ],
@@ -37802,15 +37802,15 @@
      "items": [
       {
        "q": "만약 →",
-       "a": "supposing"
+       "a": "if (with -(으)면)"
       },
       {
        "q": "비밀 →",
-       "a": "secret; covertness"
+       "a": "secret"
       },
       {
        "q": "아마 →",
-       "a": "maybe; likely"
+       "a": "probably; maybe"
       },
       {
        "q": "옳다 →",
@@ -37843,7 +37843,7 @@
        "a": "어떠하다"
       },
       {
-       "q": "boast →",
+       "q": "boasting →",
        "a": "자랑"
       },
       {
@@ -37905,7 +37905,7 @@
       {
        "ko": "연락처",
        "pos": "noun",
-       "en": "contact information",
+       "en": "contact information; phone number",
        "ex": {
         "ko": "연락처를 남겨 주세요.",
         "en": "Please leave your contact information."
@@ -37927,10 +37927,10 @@
       {
        "ko": "통화",
        "pos": "noun",
-       "en": "phone conversation; call",
+       "en": "phone call",
        "ex": {
-        "ko": "친구와 오래 통화했어요.",
-        "en": "I talked on the phone with a friend for a long time."
+        "ko": "친구와 오래 통화를 했어요.",
+        "en": "I talked on the phone with my friend for a long time."
        },
        "lv": 2,
        "fq": 0
@@ -37940,8 +37940,8 @@
        "pos": "verb",
        "en": "to make noise; to chatter",
        "ex": {
-        "ko": "도서관에서 크게 떠들지 마세요.",
-        "en": "Please do not make loud noise in the library."
+        "ko": "도서관에서 떠들지 마세요.",
+        "en": "Please don't make noise in the library."
        },
        "lv": 2,
        "fq": 3
@@ -37949,10 +37949,10 @@
       {
        "ko": "올림",
        "pos": "noun",
-       "en": "Sincerely yours; Yours very truly",
+       "en": "sincerely; from (after your name at the end of a letter)",
        "ex": {
-        "ko": "편지 끝에 제 이름과 올림을 적어요.",
-        "en": "I write my name and 'sincerely' at the end of the letter."
+        "ko": "편지 끝에 \"김민수 올림\"이라고 썼어요.",
+        "en": "I wrote \"Sincerely, Kim Minsu\" at the end of the letter."
        },
        "lv": 2,
        "fq": 3
@@ -37960,10 +37960,10 @@
       {
        "ko": "거절",
        "pos": "noun",
-       "en": "refusal; rejection; denial",
+       "en": "refusal; turning down",
        "ex": {
-        "ko": "어려운 부탁을 정중하게 거절했어요.",
-        "en": "I politely declined the difficult request."
+        "ko": "친구의 부탁을 거절했어요.",
+        "en": "I turned down my friend's request."
        },
        "lv": 2,
        "fq": 0
@@ -37971,10 +37971,10 @@
       {
        "ko": "부치다",
        "pos": "verb",
-       "en": "to send; to mail; to fry (pancakes)",
+       "en": "to mail; to send; to fry (pancakes)",
        "ex": {
         "ko": "우체국에 가서 편지를 부쳤어요.",
-        "en": "I went to the post office and sent a letter."
+        "en": "I went to the post office and mailed a letter."
        },
        "lv": 2,
        "fq": 0
@@ -37982,10 +37982,10 @@
       {
        "ko": "소포",
        "pos": "noun",
-       "en": "parcel; package",
+       "en": "package; parcel",
        "ex": {
-        "ko": "우체국에서 고향으로 소포를 부쳤어요.",
-        "en": "I sent a parcel to my hometown from the post office."
+        "ko": "고향에 소포를 보냈어요.",
+        "en": "I sent a package to my hometown."
        },
        "lv": 2,
        "fq": 0
@@ -37995,8 +37995,8 @@
        "pos": "verb",
        "en": "to ask (humble)",
        "ex": {
-        "ko": "선생님께 여쭈었어요.",
-        "en": "I asked the teacher."
+        "ko": "선생님께 여쭙고 싶은 것이 있어요.",
+        "en": "There is something I would like to ask you, teacher."
        },
        "lv": 2,
        "fq": 0
@@ -38004,10 +38004,10 @@
       {
        "ko": "혹시",
        "pos": "adverb",
-       "en": "by any chance; maybe",
+       "en": "by any chance",
        "ex": {
         "ko": "혹시 시간이 있으세요?",
-        "en": "By any chance, do you have time?"
+        "en": "Do you have time, by any chance?"
        },
        "lv": 2,
        "fq": 0
@@ -38015,10 +38015,10 @@
       {
        "ko": "휴대폰",
        "pos": "noun",
-       "en": "mobile phone; cellular phone",
+       "en": "cell phone",
        "ex": {
-        "ko": "책상 위의 휴대폰을 충전해요.",
-        "en": "I charge the mobile phone on the desk."
+        "ko": "휴대폰을 집에 두고 왔어요.",
+        "en": "I left my cell phone at home."
        },
        "lv": 2,
        "fq": 4
@@ -38028,8 +38028,8 @@
        "pos": "noun",
        "en": "connection",
        "ex": {
-        "ko": "인터넷 연결이 갑자기 끊겼어요.",
-        "en": "The internet connection suddenly cut off."
+        "ko": "인터넷 연결이 안 돼요.",
+        "en": "The internet connection isn't working."
        },
        "lv": 2,
        "fq": 3
@@ -38039,8 +38039,8 @@
        "pos": "verb",
        "en": "to press; to push",
        "ex": {
-        "ko": "원하는 층의 버튼을 누르고 기다려요.",
-        "en": "I press the button for the desired floor and wait."
+        "ko": "엘리베이터 버튼을 눌러요.",
+        "en": "I press the elevator button."
        },
        "lv": 2,
        "fq": 2
@@ -38048,10 +38048,10 @@
       {
        "ko": "메일",
        "pos": "noun",
-       "en": "mail; email",
+       "en": "email",
        "ex": {
         "ko": "선생님께 감사 메일을 보냈어요.",
-        "en": "I sent a thank-you email to the teacher."
+        "en": "I sent a thank-you email to my teacher."
        },
        "lv": 2,
        "fq": 0
@@ -38059,10 +38059,10 @@
       {
        "ko": "전화기",
        "pos": "noun",
-       "en": "telephone; phone device",
+       "en": "telephone",
        "ex": {
-        "ko": "전화기 벨소리가 울려요.",
-        "en": "The telephone ring rings."
+        "ko": "전화기가 고장 났어요.",
+        "en": "The telephone is broken."
        },
        "lv": 2,
        "fq": 0
@@ -38072,8 +38072,8 @@
        "pos": "noun",
        "en": "electricity",
        "ex": {
-        "ko": "전기 밥솥을 새로 샀어요.",
-        "en": "I bought a new electric rice cooker."
+        "ko": "비가 많이 와서 전기가 나갔어요.",
+        "en": "It rained a lot, and the electricity went out."
        },
        "lv": 2,
        "fq": 0
@@ -38081,10 +38081,10 @@
       {
        "ko": "항공",
        "pos": "noun",
-       "en": "aviation; flight; airline",
+       "en": "airline; aviation",
        "ex": {
-        "ko": "한국 항공사를 이용해요.",
-        "en": "I use a Korean airline."
+        "ko": "이번에는 다른 항공 회사를 이용했어요.",
+        "en": "I used a different airline this time."
        },
        "lv": 2,
        "fq": 0
@@ -38092,10 +38092,10 @@
       {
        "ko": "항공권",
        "pos": "noun",
-       "en": "airline ticket; plane ticket",
+       "en": "plane ticket",
        "ex": {
         "ko": "제주도 가는 항공권을 샀어요.",
-        "en": "I bought an airline ticket to Jeju Island."
+        "en": "I bought a plane ticket to Jeju Island."
        },
        "lv": 2,
        "fq": 0
@@ -38105,8 +38105,8 @@
        "pos": "noun",
        "en": "center",
        "ex": {
-        "ko": "도움을 받으러 주민 센터에 가요.",
-        "en": "I go to the community center to get help."
+        "ko": "고객 센터에 전화했어요.",
+        "en": "I called the customer service center."
        },
        "lv": 2,
        "fq": 3
@@ -38130,9 +38130,9 @@
       "options": [
        "by any chance",
        "to press",
-       "Sincerely yours",
+       "sincerely",
        "to make noise",
-       "to send",
+       "to mail",
        "to ask (humble)"
       ],
       "answer": [
@@ -38146,13 +38146,13 @@
      "cloze": {
       "items": [
        {
-        "q": "___를 확인하고 바로 답장해요.",
-        "en": "I check the message and reply immediately.",
+        "q": "___를 읽고 바로 답장했어요.",
+        "en": "I read the message and replied right away.",
         "a": "메시지"
        },
        {
-        "q": "___를 적었어요.",
-        "en": "I wrote down my contact information.",
+        "q": "___가 어떻게 되세요?",
+        "en": "Could I have your contact information?",
         "a": "연락처"
        },
        {
@@ -38161,8 +38161,8 @@
         "a": "엽서"
        },
        {
-        "q": "지금 ___ 괜찮으세요?",
-        "en": "Are you okay to talk on the phone now?",
+        "q": "지금은 ___ 중이에요.",
+        "en": "The line is busy now.",
         "a": "통화"
        }
       ],
@@ -38204,7 +38204,7 @@
         "묻다"
        ],
        "kind": "synonym",
-       "note": "Both mean to ask; 여쭙다 is the honorific polite form used towards elders. (선생님께 질문을 여쭤요 / 길을 물어요)"
+       "note": "Both mean to ask; 여쭙다 is the humble form used when you ask an elder. (선생님께 질문을 여쭤요 / 길을 물어요)"
       }
      ]
     },
@@ -38226,7 +38226,7 @@
       },
       {
        "q": "소포 →",
-       "a": "parcel; package"
+       "a": "package; parcel"
       },
       {
        "q": "연결 →",
@@ -38259,11 +38259,11 @@
        "a": "혹시"
       },
       {
-       "q": "mail →",
+       "q": "email →",
        "a": "메일"
       },
       {
-       "q": "airline ticket →",
+       "q": "plane ticket →",
        "a": "항공권"
       }
      ]
@@ -38312,8 +38312,8 @@
        "pos": "verb",
        "en": "to be blocked; to be clogged",
        "ex": {
-        "ko": "퇴근 시간에 도로가 심하게 막혀요.",
-        "en": "The road is heavily congested during rush hour."
+        "ko": "퇴근 시간에는 길이 많이 막혀요.",
+        "en": "The roads are jammed at the end of the workday."
        },
        "lv": 2,
        "fq": 3
@@ -38321,10 +38321,10 @@
       {
        "ko": "입구",
        "pos": "noun",
-       "en": "entrance; entry",
+       "en": "entrance",
        "ex": {
-        "ko": "지하철역 일번 입구에서 만나요.",
-        "en": "Let's meet at subway Exit 1."
+        "ko": "지하철역 입구에서 만나요.",
+        "en": "Let's meet at the entrance of the subway station."
        },
        "lv": 2,
        "fq": 3
@@ -38332,10 +38332,10 @@
       {
        "ko": "거리",
        "pos": "noun",
-       "en": "distance; street",
+       "en": "street; distance",
        "ex": {
-        "ko": "주말에는 명동 거리에 사람이 많아요.",
-        "en": "On weekends, there are many people on Myeongdong street."
+        "ko": "주말에는 거리에 사람이 많아요.",
+        "en": "There are many people on the streets on weekends."
        },
        "lv": 2,
        "fq": 0
@@ -38343,10 +38343,10 @@
       {
        "ko": "광주",
        "pos": "noun",
-       "en": "Gwangju",
+       "en": "Gwangju (city)",
        "ex": {
-        "ko": "케이티엑스를 타고 광주에 다녀왔어요.",
-        "en": "I went to Gwangju taking the KTX."
+        "ko": "기차를 타고 광주에 갔어요.",
+        "en": "I went to Gwangju by train."
        },
        "lv": 2,
        "fq": 0
@@ -38356,7 +38356,7 @@
        "pos": "noun",
        "en": "Daegu (city)",
        "ex": {
-        "ko": "대구는 여름에 날씨가 무척 더워요.",
+        "ko": "대구는 여름에 아주 더워요.",
         "en": "Daegu is very hot in summer."
        },
        "lv": 2,
@@ -38365,7 +38365,7 @@
       {
        "ko": "대전",
        "pos": "noun",
-       "en": "Daejeon",
+       "en": "Daejeon (city)",
        "ex": {
         "ko": "기차를 타고 서울에서 대전까지 가요.",
         "en": "I take a train from Seoul to Daejeon."
@@ -38378,8 +38378,8 @@
        "pos": "noun",
        "en": "city",
        "ex": {
-        "ko": "서울은 인구가 많은 큰 도시예요.",
-        "en": "Seoul is a large city with a big population."
+        "ko": "서울은 아주 큰 도시예요.",
+        "en": "Seoul is a very big city."
        },
        "lv": 2,
        "fq": 0
@@ -38387,10 +38387,10 @@
       {
        "ko": "동네",
        "pos": "noun",
-       "en": "neighborhood; village",
+       "en": "neighborhood",
        "ex": {
-        "ko": "동네 골목길을 조용히 산책해요.",
-        "en": "I quietly take a walk along neighborhood alleys."
+        "ko": "저녁에 동네를 산책해요.",
+        "en": "I take a walk around my neighborhood in the evening."
        },
        "lv": 2,
        "fq": 0
@@ -38400,8 +38400,8 @@
        "pos": "noun",
        "en": "village; town",
        "ex": {
-        "ko": "조용하고 평화로운 시골 마을이에요.",
-        "en": "It is a quiet and peaceful countryside village."
+        "ko": "할머니는 작은 마을에 사세요.",
+        "en": "My grandmother lives in a small village."
        },
        "lv": 2,
        "fq": 0
@@ -38409,10 +38409,10 @@
       {
        "ko": "빌딩",
        "pos": "noun",
-       "en": "building",
+       "en": "(tall) building",
        "ex": {
-        "ko": "도심에 높은 고층 빌딩이 많아요.",
-        "en": "There are many high skyscraper buildings downtown."
+        "ko": "시내에 높은 빌딩이 많아요.",
+        "en": "There are many tall buildings downtown."
        },
        "lv": 2,
        "fq": 0
@@ -38420,10 +38420,10 @@
       {
        "ko": "시골",
        "pos": "noun",
-       "en": "countryside; rural area",
+       "en": "countryside",
        "ex": {
-        "ko": "방학에 시골 외할머니 댁에 가요.",
-        "en": "I go to my maternal grandmother's countryside home during vacation."
+        "ko": "방학에 시골 할머니 댁에 가요.",
+        "en": "I go to my grandmother's house in the countryside during vacation."
        },
        "lv": 2,
        "fq": 0
@@ -38433,8 +38433,8 @@
        "pos": "noun",
        "en": "downtown",
        "ex": {
-        "ko": "주말에 친구와 시내 중심가에 나가요.",
-        "en": "I go out to downtown with my friend on the weekend."
+        "ko": "주말에 친구와 시내에 가요.",
+        "en": "I go downtown with my friend on the weekend."
        },
        "lv": 2,
        "fq": 0
@@ -38442,10 +38442,10 @@
       {
        "ko": "울산",
        "pos": "noun",
-       "en": "Ulsan",
+       "en": "Ulsan (city)",
        "ex": {
-        "ko": "울산에 공장이 많아요.",
-        "en": "There are many factories in Ulsan."
+        "ko": "울산에는 큰 공장이 많아요.",
+        "en": "There are many big factories in Ulsan."
        },
        "lv": 2,
        "fq": 0
@@ -38455,8 +38455,8 @@
        "pos": "noun",
        "en": "parking lot",
        "ex": {
-        "ko": "지하 주차장에 차를 세워요.",
-        "en": "I park the car in the basement parking lot."
+        "ko": "주차장에 차를 세웠어요.",
+        "en": "I parked the car in the parking lot."
        },
        "lv": 2,
        "fq": 0
@@ -38464,10 +38464,10 @@
       {
        "ko": "지하도",
        "pos": "noun",
-       "en": "underground walkway; underpass",
+       "en": "underpass",
        "ex": {
         "ko": "지하도로 길을 건너요.",
-        "en": "Cross the street through the underpass."
+        "en": "I cross the street through the underpass."
        },
        "lv": 2,
        "fq": 0
@@ -38477,8 +38477,8 @@
        "pos": "noun",
        "en": "exit",
        "ex": {
-        "ko": "이 번 출구로 나가세요.",
-        "en": "Please exit through Exit 2."
+        "ko": "이 번 출구로 나오세요.",
+        "en": "Please come out of Exit 2."
        },
        "lv": 2,
        "fq": 0
@@ -38486,10 +38486,10 @@
       {
        "ko": "출입",
        "pos": "noun",
-       "en": "access; entry and exit",
+       "en": "entry; going in and out",
        "ex": {
-        "ko": "외부인 출입을 금지해요.",
-        "en": "Entry by outsiders is prohibited."
+        "ko": "이곳은 출입 금지예요.",
+        "en": "No entry here."
        },
        "lv": 2,
        "fq": 0
@@ -38497,10 +38497,10 @@
       {
        "ko": "횡단보도",
        "pos": "noun",
-       "en": "crosswalk; pedestrian crossing",
+       "en": "crosswalk",
        "ex": {
-        "ko": "초록 불에 횡단보도를 건너요.",
-        "en": "Cross the crosswalk on the green light."
+        "ko": "횡단보도로 길을 건너요.",
+        "en": "I cross the street at the crosswalk."
        },
        "lv": 2,
        "fq": 0
@@ -38510,8 +38510,8 @@
        "pos": "verb",
        "en": "to pass by; to go by",
        "ex": {
-        "ko": "바쁜 하루가 빠르게 지나갔어요.",
-        "en": "A busy day passed by quickly."
+        "ko": "버스가 방금 지나갔어요.",
+        "en": "The bus just went by."
        },
        "lv": 2,
        "fq": 3
@@ -38521,8 +38521,8 @@
        "pos": "verb",
        "en": "to walk; to go on foot",
        "ex": {
-        "ko": "집에서 가까운 학교에 걸어가요.",
-        "en": "I walk to school which is close to home."
+        "ko": "저는 학교에 걸어가요.",
+        "en": "I walk to school."
        },
        "lv": 2,
        "fq": 2
@@ -38548,7 +38548,7 @@
        "to be blocked",
        "to pass by",
        "to walk",
-       "Daejeon",
+       "Daejeon (city)",
        "city"
       ],
       "answer": [
@@ -38562,18 +38562,18 @@
      "cloze": {
       "items": [
        {
-        "q": "건물 ___에 안내 데스크가 있어요.",
-        "en": "There is an information desk at the building entrance.",
+        "q": "식당 ___가 어디예요?",
+        "en": "Where is the entrance to the restaurant?",
         "a": "입구"
        },
        {
-        "q": "집에서 역까지 ___가 가까워요.",
-        "en": "The distance from home to the station is close.",
+        "q": "집에서 회사까지 ___가 멀어요.",
+        "en": "It is a long distance from my home to work.",
         "a": "거리"
        },
        {
-        "q": "___에는 맛있는 음식이 참 많아요.",
-        "en": "There is really a lot of delicious food in Gwangju.",
+        "q": "___에는 맛있는 음식이 많아요.",
+        "en": "There is a lot of delicious food in Gwangju.",
         "a": "광주"
        },
        {
@@ -38646,11 +38646,11 @@
       },
       {
        "q": "울산 →",
-       "a": "Ulsan"
+       "a": "Ulsan (city)"
       },
       {
        "q": "출입 →",
-       "a": "access; entry and exit"
+       "a": "entry; going in and out"
       }
      ]
     },
@@ -38663,7 +38663,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "distance →",
+       "q": "street →",
        "a": "거리"
       },
       {
@@ -38675,7 +38675,7 @@
        "a": "시골"
       },
       {
-       "q": "underground walkway →",
+       "q": "underpass →",
        "a": "지하도"
       },
       {
@@ -38726,10 +38726,10 @@
       {
        "ko": "지도",
        "pos": "noun",
-       "en": "map; guidance",
+       "en": "map",
        "ex": {
-        "ko": "스마트폰으로 지도를 보며 길을 찾아요.",
-        "en": "I find the way while looking at a map on my smartphone."
+        "ko": "지도를 보고 길을 찾아요.",
+        "en": "I look at a map to find the way."
        },
        "lv": 2,
        "fq": 2
@@ -38737,10 +38737,10 @@
       {
        "ko": "건너가다",
        "pos": "verb",
-       "en": "to cross over; go across",
+       "en": "to cross over; to go across",
        "ex": {
-        "ko": "초록 불에 횡단보도를 건너가요.",
-        "en": "I cross the crosswalk on the green light."
+        "ko": "횡단보도로 건너가세요.",
+        "en": "Please go across at the crosswalk."
        },
        "lv": 2,
        "fq": 0
@@ -38750,8 +38750,8 @@
        "pos": "verb",
        "en": "to cross; to go across",
        "ex": {
-        "ko": "차를 조심하며 길을 건너요.",
-        "en": "I cross the street while watching out for cars."
+        "ko": "차를 조심하면서 길을 건너요.",
+        "en": "I cross the street, watching out for cars."
        },
        "lv": 2,
        "fq": 0
@@ -38759,10 +38759,10 @@
       {
        "ko": "걸어오다",
        "pos": "verb",
-       "en": "to walk here; come on foot",
+       "en": "to come on foot; to walk (here)",
        "ex": {
-        "ko": "날씨가 좋아서 역에서 걸어왔어요.",
-        "en": "The weather was nice, so I walked from the station."
+        "ko": "역에서 집까지 걸어왔어요.",
+        "en": "I walked home from the station."
        },
        "lv": 2,
        "fq": 0
@@ -38781,10 +38781,10 @@
       {
        "ko": "남쪽",
        "pos": "noun",
-       "en": "south; southward",
+       "en": "south",
        "ex": {
-        "ko": "남쪽 지방은 겨울에도 날씨가 따뜻해요.",
-        "en": "The southern region has warm weather even in winter."
+        "ko": "제주도는 한국의 남쪽에 있어요.",
+        "en": "Jeju Island is in the south of Korea."
        },
        "lv": 2,
        "fq": 0
@@ -38792,7 +38792,7 @@
       {
        "ko": "내려가다",
        "pos": "verb",
-       "en": "to go down; to head down",
+       "en": "to go down",
        "ex": {
         "ko": "계단을 조심해서 천천히 내려가세요.",
         "en": "Please go down the stairs carefully and slowly."
@@ -38805,8 +38805,8 @@
        "pos": "verb",
        "en": "to come down",
        "ex": {
-        "ko": "산꼭대기에서 아래로 내려왔어요.",
-        "en": "I came down from the mountain top to below."
+        "ko": "산에서 천천히 내려왔어요.",
+        "en": "I came down the mountain slowly."
        },
        "lv": 2,
        "fq": 0
@@ -38814,10 +38814,10 @@
       {
        "ko": "도로",
        "pos": "noun",
-       "en": "road; street",
+       "en": "road",
        "ex": {
-        "ko": "도로에 차들이 빽빽하게 서 있어요.",
-        "en": "Cars are densely stopped on the road."
+        "ko": "도로에 차가 많아요.",
+        "en": "There are many cars on the road."
        },
        "lv": 2,
        "fq": 0
@@ -38825,10 +38825,10 @@
       {
        "ko": "돌다",
        "pos": "verb",
-       "en": "to turn; to spin",
+       "en": "to turn; to go around",
        "ex": {
         "ko": "사거리에서 오른쪽으로 도세요.",
-        "en": "Please turn to the right at the intersection."
+        "en": "Please turn right at the intersection."
        },
        "lv": 2,
        "fq": 0
@@ -38836,10 +38836,10 @@
       {
        "ko": "돌리다",
        "pos": "verb",
-       "en": "to turn; to spin",
+       "en": "to turn (something); to run (a machine)",
        "ex": {
-        "ko": "주말에 세탁기를 돌려 빨래해요.",
-        "en": "I run the washing machine to do laundry on the weekend."
+        "ko": "의자를 창문 쪽으로 돌려요.",
+        "en": "I turn my chair toward the window."
        },
        "lv": 2,
        "fq": 0
@@ -38847,10 +38847,10 @@
       {
        "ko": "동쪽",
        "pos": "noun",
-       "en": "east; eastward",
+       "en": "east",
        "ex": {
-        "ko": "해는 아침에 동쪽에서 떠요.",
-        "en": "The sun rises from the east in the morning."
+        "ko": "해는 동쪽에서 떠요.",
+        "en": "The sun rises in the east."
        },
        "lv": 2,
        "fq": 0
@@ -38858,7 +38858,7 @@
       {
        "ko": "뒤쪽",
        "pos": "noun",
-       "en": "back; rear",
+       "en": "the back; rear",
        "ex": {
         "ko": "건물 뒤쪽에 주차장이 있어요.",
         "en": "There is a parking lot at the back of the building."
@@ -38871,8 +38871,8 @@
        "pos": "verb",
        "en": "to drop by; to stop by",
        "ex": {
-        "ko": "퇴근길에 마트에 잠시 들렀어요.",
-        "en": "I dropped by the mart on the way home from work."
+        "ko": "퇴근길에 마트에 들렀어요.",
+        "en": "I stopped by the supermarket on my way home from work."
        },
        "lv": 2,
        "fq": 0
@@ -38882,8 +38882,8 @@
        "pos": "verb",
        "en": "to fall; to drop",
        "ex": {
-        "ko": "가을이 되자 나뭇잎이 바닥에 떨어져요.",
-        "en": "As autumn comes, tree leaves fall to the ground."
+        "ko": "가을에는 나뭇잎이 떨어져요.",
+        "en": "In autumn, leaves fall."
        },
        "lv": 2,
        "fq": 0
@@ -38893,8 +38893,8 @@
        "pos": "adverb",
        "en": "straight; upright",
        "ex": {
-        "ko": "이 길을 따라 앞으로 똑바로 가세요.",
-        "en": "Please go straight ahead along this street."
+        "ko": "이 길로 똑바로 가세요.",
+        "en": "Go straight along this road."
        },
        "lv": 2,
        "fq": 0
@@ -38902,10 +38902,10 @@
       {
        "ko": "뛰어가다",
        "pos": "verb",
-       "en": "to run; dash",
+       "en": "to run (to a place)",
        "ex": {
-        "ko": "늦어서 지하철역으로 급히 뛰어갔어요.",
-        "en": "I was late, so I dashed urgently to the subway station."
+        "ko": "늦어서 지하철역으로 뛰어갔어요.",
+        "en": "I was late, so I ran to the subway station."
        },
        "lv": 2,
        "fq": 0
@@ -38915,8 +38915,8 @@
        "pos": "adverb",
        "en": "far; far away",
        "ex": {
-        "ko": "집에서 멀리 떨어진 곳으로 여행 가요.",
-        "en": "I travel to a place far away from home."
+        "ko": "친구는 여기서 멀리 살아요.",
+        "en": "My friend lives far from here."
        },
        "lv": 2,
        "fq": 0
@@ -38926,8 +38926,8 @@
        "pos": "verb",
        "en": "to stop",
        "ex": {
-        "ko": "빨간 불에는 차를 멈추어야 해요.",
-        "en": "You must stop the car on the red light."
+        "ko": "빨간 불에는 멈춰야 해요.",
+        "en": "You have to stop at a red light."
        },
        "lv": 2,
        "fq": 0
@@ -38935,7 +38935,7 @@
       {
        "ko": "미끄러지다",
        "pos": "verb",
-       "en": "to slip; slide",
+       "en": "to slip; to slide",
        "ex": {
         "ko": "눈길에서 미끄러지지 않게 조심하세요.",
         "en": "Be careful not to slip on the snowy road."
@@ -38961,7 +38961,7 @@
       ],
       "options": [
        "to cross",
-       "to walk here",
+       "to come on foot",
        "to appear",
        "to go down",
        "to come down",
@@ -38978,23 +38978,23 @@
      "cloze": {
       "items": [
        {
-        "q": "선생님의 따뜻한 ___를 받았어요.",
-        "en": "I received warm guidance from the teacher.",
+        "q": "휴대폰으로 ___를 봐요.",
+        "en": "I look at the map on my phone.",
         "a": "지도"
        },
        {
-        "q": "학교에서 ___으로 십 분 걸어가요.",
-        "en": "Walk south from school for ten minutes.",
+        "q": "학교에서 ___으로 십 분 걸어가세요.",
+        "en": "Walk south from the school for ten minutes.",
         "a": "남쪽"
        },
        {
-        "q": "___를 건널 때는 주위를 잘 살피세요.",
-        "en": "Look around carefully when crossing the road.",
+        "q": "___에서 놀면 안 돼요.",
+        "en": "You must not play on the road.",
         "a": "도로"
        },
        {
         "q": "역에서 ___으로 오 분만 걸으세요.",
-        "en": "Walk only five minutes east from the station.",
+        "en": "Walk east from the station for just five minutes.",
         "a": "동쪽"
        }
       ],
@@ -39050,7 +39050,7 @@
      "items": [
       {
        "q": "지도 →",
-       "a": "map; guidance"
+       "a": "map"
       },
       {
        "q": "나타나다 →",
@@ -39058,15 +39058,15 @@
       },
       {
        "q": "도로 →",
-       "a": "road; street"
+       "a": "road"
       },
       {
        "q": "뒤쪽 →",
-       "a": "back; rear"
+       "a": "the back; rear"
       },
       {
        "q": "뛰어가다 →",
-       "a": "to run; dash"
+       "a": "to run (to a place)"
       }
      ]
     },
@@ -39087,7 +39087,7 @@
        "a": "내려가다"
       },
       {
-       "q": "to turn; to spin →",
+       "q": "to turn (something) →",
        "a": "돌리다"
       },
       {
@@ -39144,8 +39144,8 @@
        "pos": "noun",
        "en": "north",
        "ex": {
-        "ko": "나침반 바늘이 항상 북쪽을 가리켜요.",
-        "en": "The compass needle always points north."
+        "ko": "우리 집은 역의 북쪽에 있어요.",
+        "en": "My house is north of the station."
        },
        "lv": 2,
        "fq": 0
@@ -39153,10 +39153,10 @@
       {
        "ko": "빠지다",
        "pos": "verb",
-       "en": "to fall into; to escape",
+       "en": "to fall into; to be crazy about; to come out (tooth, hair)",
        "ex": {
-        "ko": "재미있는 소설책에 푹 빠졌어요.",
-        "en": "I was deeply absorbed in the interesting novel."
+        "ko": "휴대폰이 물에 빠졌어요.",
+        "en": "My phone fell into the water."
        },
        "lv": 2,
        "fq": 0
@@ -39164,10 +39164,10 @@
       {
        "ko": "사거리",
        "pos": "noun",
-       "en": "crossroads; intersection",
+       "en": "four-way intersection",
        "ex": {
-        "ko": "사거리 신호등 앞에서 차를 세워요.",
-        "en": "I stop the car in front of the intersection traffic light."
+        "ko": "사거리에서 차를 세워 주세요.",
+        "en": "Please stop the car at the intersection."
        },
        "lv": 2,
        "fq": 0
@@ -39177,8 +39177,8 @@
        "pos": "noun",
        "en": "three-way intersection",
        "ex": {
-        "ko": "삼거리 모퉁이에 작은 편의점이 있어요.",
-        "en": "There is a small convenience store on the corner of the three-way intersection."
+        "ko": "삼거리에 편의점이 있어요.",
+        "en": "There is a convenience store at the three-way intersection."
        },
        "lv": 2,
        "fq": 0
@@ -39188,8 +39188,8 @@
        "pos": "noun",
        "en": "west",
        "ex": {
-        "ko": "해가 저녁에 서쪽으로 져요.",
-        "en": "The sun sets in the west in the evening."
+        "ko": "해는 서쪽으로 져요.",
+        "en": "The sun sets in the west."
        },
        "lv": 2,
        "fq": 0
@@ -39197,10 +39197,10 @@
       {
        "ko": "세우다",
        "pos": "verb",
-       "en": "to stop (a car); to stand; to establish",
+       "en": "to stop (a car); to stand (something) up; to make (a plan)",
        "ex": {
-        "ko": "길가에 차를 안전하게 세워요.",
-        "en": "I stop the car safely on the roadside."
+        "ko": "저기에 차를 세워 주세요.",
+        "en": "Please stop the car over there."
        },
        "lv": 2,
        "fq": 0
@@ -39210,8 +39210,8 @@
        "pos": "noun",
        "en": "signal; sign",
        "ex": {
-        "ko": "초록색 신호가 켜지면 길을 건너요.",
-        "en": "Cross the street when the green signal turns on."
+        "ko": "초록색 신호에 길을 건너요.",
+        "en": "I cross the street on the green light."
        },
        "lv": 2,
        "fq": 0
@@ -39221,8 +39221,8 @@
        "pos": "noun",
        "en": "traffic light",
        "ex": {
-        "ko": "횡단보도 앞에서 신호등을 기다려요.",
-        "en": "I wait for the traffic light in front of the crosswalk."
+        "ko": "신호등이 빨간색이에요.",
+        "en": "The traffic light is red."
        },
        "lv": 2,
        "fq": 0
@@ -39230,10 +39230,10 @@
       {
        "ko": "올라오다",
        "pos": "verb",
-       "en": "to come up; climb up",
+       "en": "to come up",
        "ex": {
-        "ko": "산꼭대기에 올라왔어요.",
-        "en": "I came up to the mountain peak."
+        "ko": "지금 삼 층으로 올라오세요.",
+        "en": "Please come up to the third floor now."
        },
        "lv": 2,
        "fq": 0
@@ -39241,10 +39241,10 @@
       {
        "ko": "육교",
        "pos": "noun",
-       "en": "pedestrian overpass; footbridge",
+       "en": "pedestrian overpass",
        "ex": {
-        "ko": "육교를 건너서 가요.",
-        "en": "Cross the pedestrian bridge to go."
+        "ko": "육교로 길을 건너요.",
+        "en": "I cross the road by the overpass."
        },
        "lv": 2,
        "fq": 0
@@ -39266,7 +39266,7 @@
        "en": "train ticket",
        "ex": {
         "ko": "부산 가는 기차표를 예매했어요.",
-        "en": "I reserved a train ticket to Busan."
+        "en": "I booked a train ticket to Busan."
        },
        "lv": 2,
        "fq": 3
@@ -39274,10 +39274,10 @@
       {
        "ko": "관광",
        "pos": "noun",
-       "en": "tourism",
+       "en": "sightseeing; tourism",
        "ex": {
-        "ko": "제주도 명소를 관광하러 가요.",
-        "en": "I go to tour scenic spots in Jeju Island."
+        "ko": "제주도로 관광을 가요.",
+        "en": "I go sightseeing on Jeju Island."
        },
        "lv": 2,
        "fq": 0
@@ -39285,10 +39285,10 @@
       {
        "ko": "관광객",
        "pos": "noun",
-       "en": "tourist; sightseer",
+       "en": "tourist",
        "ex": {
         "ko": "명동에 외국인 관광객이 아주 많아요.",
-        "en": "There are very many foreign tourists in Myeongdong."
+        "en": "There are many foreign tourists in Myeong-dong."
        },
        "lv": 2,
        "fq": 0
@@ -39296,7 +39296,7 @@
       {
        "ko": "관광지",
        "pos": "noun",
-       "en": "tourist attraction; sightseeing spot",
+       "en": "tourist attraction",
        "ex": {
         "ko": "경주는 한국의 유명한 관광지예요.",
         "en": "Gyeongju is a famous tourist spot in Korea."
@@ -39307,10 +39307,10 @@
       {
        "ko": "소풍",
        "pos": "noun",
-       "en": "trip; picnic; outing",
+       "en": "picnic; outing",
        "ex": {
         "ko": "날씨가 맑아서 공원으로 소풍을 가요.",
-        "en": "The weather is sunny so I go on a picnic to the park."
+        "en": "The weather is nice, so I go on a picnic to the park."
        },
        "lv": 2,
        "fq": 0
@@ -39320,8 +39320,8 @@
        "pos": "noun",
        "en": "travel destination",
        "ex": {
-        "ko": "인기 있는 여행지예요.",
-        "en": "It is a popular travel destination."
+        "ko": "제주도는 인기 있는 여행지예요.",
+        "en": "Jeju Island is a popular travel destination."
        },
        "lv": 2,
        "fq": 0
@@ -39329,10 +39329,10 @@
       {
        "ko": "찾아가다",
        "pos": "verb",
-       "en": "to visit; go to see",
+       "en": "to go to visit; to go to see",
        "ex": {
-        "ko": "선생님을 찾아가요.",
-        "en": "I go to see the teacher."
+        "ko": "어제 선생님을 찾아갔어요.",
+        "en": "I went to see my teacher yesterday."
        },
        "lv": 2,
        "fq": 0
@@ -39340,10 +39340,10 @@
       {
        "ko": "해외",
        "pos": "noun",
-       "en": "foreign country; overseas; abroad",
+       "en": "overseas; abroad",
        "ex": {
-        "ko": "해외로 유학을 떠나요.",
-        "en": "I leave for study abroad."
+        "ko": "해외에 있는 친구에게 전화해요.",
+        "en": "I call my friend who lives overseas."
        },
        "lv": 2,
        "fq": 0
@@ -39351,10 +39351,10 @@
       {
        "ko": "해외여행",
        "pos": "noun",
-       "en": "overseas travel; trip abroad",
+       "en": "overseas trip",
        "ex": {
         "ko": "여름휴가 때 해외여행을 가요.",
-        "en": "I go on an overseas trip during summer vacation."
+        "en": "I go on an overseas trip during my summer vacation."
        },
        "lv": 2,
        "fq": 0
@@ -39377,7 +39377,7 @@
       ],
       "options": [
        "to leave",
-       "to visit",
+       "to go to visit",
        "signal",
        "to fall into",
        "to stop (a car)",
@@ -39394,23 +39394,23 @@
      "cloze": {
       "items": [
        {
-        "q": "___ 지방은 겨울에 눈이 많이 와요.",
-        "en": "The northern region gets a lot of snow in winter.",
+        "q": "___ 지방은 겨울에 아주 추워요.",
+        "en": "The northern region is very cold in winter.",
         "a": "북쪽"
        },
        {
-        "q": "___에서 왼쪽으로 꺾으세요.",
-        "en": "Please turn left at the crossroads.",
+        "q": "___에서 왼쪽으로 가세요.",
+        "en": "Go left at the intersection.",
         "a": "사거리"
        },
        {
         "q": "___에서 오른쪽 길로 가세요.",
-        "en": "Please take the right road at the three-way intersection.",
+        "en": "Take the road on the right at the three-way intersection.",
         "a": "삼거리"
        },
        {
-        "q": "___ 하늘이 붉게 물들고 있어요.",
-        "en": "The western sky is glowing red.",
+        "q": "공원은 학교의 ___에 있어요.",
+        "en": "The park is to the west of the school.",
         "a": "서쪽"
        }
       ],
@@ -39474,11 +39474,11 @@
       },
       {
        "q": "올라오다 →",
-       "a": "to come up; climb up"
+       "a": "to come up"
       },
       {
        "q": "관광 →",
-       "a": "tourism"
+       "a": "sightseeing; tourism"
       },
       {
        "q": "여행지 →",
@@ -39495,7 +39495,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "crossroads →",
+       "q": "four-way intersection →",
        "a": "사거리"
       },
       {
@@ -39511,7 +39511,7 @@
        "a": "관광지"
       },
       {
-       "q": "foreign country →",
+       "q": "overseas →",
        "a": "해외"
       }
      ]
@@ -39558,10 +39558,10 @@
       {
        "ko": "이용",
        "pos": "noun",
-       "en": "use; utilization",
+       "en": "use",
        "ex": {
-        "ko": "대중교통 이용이 아주 편리해요.",
-        "en": "Using public transit is very convenient."
+        "ko": "지하철은 이용이 편리해요.",
+        "en": "The subway is convenient to use."
        },
        "lv": 2,
        "fq": 4
@@ -39571,8 +39571,8 @@
        "pos": "noun",
        "en": "train",
        "ex": {
-        "ko": "부산행 고속 열차를 타요.",
-        "en": "I take the express train to Busan."
+        "ko": "부산에 가는 열차를 탔어요.",
+        "en": "I took a train to Busan."
        },
        "lv": 2,
        "fq": 3
@@ -39582,8 +39582,8 @@
        "pos": "noun",
        "en": "truck",
        "ex": {
-        "ko": "큰 파란색 트럭이 짐을 싣고 가요.",
-        "en": "A large blue truck carries cargo and goes."
+        "ko": "트럭에 이삿짐을 실었어요.",
+        "en": "We loaded our things onto the truck."
        },
        "lv": 2,
        "fq": 2
@@ -39593,8 +39593,8 @@
        "pos": "verb",
        "en": "to drive",
        "ex": {
-        "ko": "조심해서 안전하게 운전하세요.",
-        "en": "Please drive carefully and safely."
+        "ko": "비가 오니까 조심해서 운전하세요.",
+        "en": "It's raining, so please drive carefully."
        },
        "lv": 2,
        "fq": 1
@@ -39604,8 +39604,8 @@
        "pos": "noun",
        "en": "express bus",
        "ex": {
-        "ko": "부산에 가려고 고속버스를 탔어요.",
-        "en": "I took an express bus to go to Busan."
+        "ko": "고속버스를 타고 부산에 갔어요.",
+        "en": "I went to Busan by express bus."
        },
        "lv": 2,
        "fq": 0
@@ -39615,7 +39615,7 @@
        "pos": "noun",
        "en": "traffic accident",
        "ex": {
-        "ko": "비 오는 날에는 교통사고를 조심해요.",
+        "ko": "비가 오는 날에는 교통사고를 조심하세요.",
         "en": "Be careful of traffic accidents on rainy days."
        },
        "lv": 2,
@@ -39637,8 +39637,8 @@
        "pos": "verb",
        "en": "to load",
        "ex": {
-        "ko": "트럭에 무거운 짐을 가득 실었어요.",
-        "en": "We loaded heavy cargo fully onto the truck."
+        "ko": "트럭에 짐을 실었어요.",
+        "en": "We loaded the luggage onto the truck."
        },
        "lv": 2,
        "fq": 0
@@ -39646,10 +39646,10 @@
       {
        "ko": "전철",
        "pos": "noun",
-       "en": "subway; electric railway",
+       "en": "subway; metro",
        "ex": {
         "ko": "전철을 타고 출근해요.",
-        "en": "I commute by subway."
+        "en": "I take the subway to work."
        },
        "lv": 2,
        "fq": 0
@@ -39657,7 +39657,7 @@
       {
        "ko": "정거장",
        "pos": "noun",
-       "en": "station; stop",
+       "en": "stop; station",
        "ex": {
         "ko": "버스 정거장에서 기다려요.",
         "en": "I wait at the bus stop."
@@ -39670,8 +39670,8 @@
        "pos": "noun",
        "en": "parking",
        "ex": {
-        "ko": "여기에 차를 주차해요.",
-        "en": "I park the car here."
+        "ko": "여기에 주차를 하면 안 돼요.",
+        "en": "You must not park here."
        },
        "lv": 2,
        "fq": 0
@@ -39679,10 +39679,10 @@
       {
        "ko": "공장",
        "pos": "noun",
-       "en": "factory; plant",
+       "en": "factory",
        "ex": {
         "ko": "삼촌은 자동차 공장에서 일해요.",
-        "en": "My uncle works at an automobile factory."
+        "en": "My uncle works at a car factory."
        },
        "lv": 2,
        "fq": 3
@@ -39692,8 +39692,8 @@
        "pos": "noun",
        "en": "cook; chef",
        "ex": {
-        "ko": "유명한 요리사가 만든 음식이에요.",
-        "en": "It is food made by a famous chef."
+        "ko": "그 식당의 요리사는 아주 유명해요.",
+        "en": "The chef at that restaurant is very famous."
        },
        "lv": 2,
        "fq": 0
@@ -39701,10 +39701,10 @@
       {
        "ko": "운전사",
        "pos": "noun",
-       "en": "driver; chauffeur",
+       "en": "driver (as a job)",
        "ex": {
-        "ko": "친절한 택시 운전사예요.",
-        "en": "He is a kind taxi driver."
+        "ko": "택시 운전사가 아주 친절했어요.",
+        "en": "The taxi driver was very kind."
        },
        "lv": 2,
        "fq": 0
@@ -39712,10 +39712,10 @@
       {
        "ko": "취직",
        "pos": "noun",
-       "en": "getting a job; employment",
+       "en": "getting a job",
        "ex": {
-        "ko": "좋은 회사에 취직했어요.",
-        "en": "I got a job at a good company."
+        "ko": "취직을 하고 싶어요.",
+        "en": "I want to get a job."
        },
        "lv": 2,
        "fq": 0
@@ -39725,8 +39725,8 @@
        "pos": "verb",
        "en": "to quit; to stop doing",
        "ex": {
-        "ko": "아르바이트를 다음 달에 그만둬요.",
-        "en": "I quit my part-time job next month."
+        "ko": "다음 달에 아르바이트를 그만둘 거예요.",
+        "en": "I will quit my part-time job next month."
        },
        "lv": 2,
        "fq": 3
@@ -39734,10 +39734,10 @@
       {
        "ko": "휴게실",
        "pos": "noun",
-       "en": "lounge; resting room; break room",
+       "en": "break room; lounge",
        "ex": {
-        "ko": "휴게실에서 편히 쉬어요.",
-        "en": "Rest comfortably in the lounge."
+        "ko": "휴게실에서 커피를 마셔요.",
+        "en": "I drink coffee in the break room."
        },
        "lv": 2,
        "fq": 0
@@ -39745,10 +39745,10 @@
       {
        "ko": "수고",
        "pos": "noun",
-       "en": "trouble; effort",
+       "en": "trouble; effort; hard work",
        "ex": {
         "ko": "오늘 하루도 수고 많았어요.",
-        "en": "Thank you for your hard work today as well."
+        "en": "Thank you for your hard work today."
        },
        "lv": 2,
        "fq": 1
@@ -39758,8 +39758,8 @@
        "pos": "verb",
        "en": "to work hard; to take the trouble",
        "ex": {
-        "ko": "오늘 늦게까지 정말 수고하셨어요.",
-        "en": "Thank you so much for your hard work late today."
+        "ko": "오늘도 수고하셨습니다.",
+        "en": "Thank you for your hard work today."
        },
        "lv": 2,
        "fq": 1
@@ -39767,10 +39767,10 @@
       {
        "ko": "능력",
        "pos": "noun",
-       "en": "ability; capability",
+       "en": "ability",
        "ex": {
-        "ko": "외국어 능력을 키우려고 공부해요.",
-        "en": "I study to develop foreign language capability."
+        "ko": "저는 외국어 능력을 키우고 싶어요.",
+        "en": "I want to improve my foreign language ability."
        },
        "lv": 2,
        "fq": 0
@@ -39810,23 +39810,23 @@
      "cloze": {
       "items": [
        {
-        "q": "도서관 시설을 무료로 ___해요.",
-        "en": "I use the library facilities for free.",
+        "q": "도서관 ___ 시간은 여섯 시까지예요.",
+        "en": "The library is open until six.",
         "a": "이용"
        },
        {
-        "q": "___가 승강장으로 들어와요.",
-        "en": "The train enters the platform.",
+        "q": "___가 곧 들어옵니다.",
+        "en": "The train is coming in soon.",
         "a": "열차"
        },
        {
-        "q": "___ 운전자가 안전하게 후진해요.",
-        "en": "The truck driver backs up safely.",
+        "q": "아버지는 ___을 운전하세요.",
+        "en": "My father drives a truck.",
         "a": "트럭"
        },
        {
-        "q": "___로 세 시간쯤 걸려요.",
-        "en": "It takes about three hours by express bus.",
+        "q": "___로 네 시간쯤 걸려요.",
+        "en": "It takes about four hours by express bus.",
         "a": "고속버스"
        }
       ],
@@ -39860,7 +39860,7 @@
         "지하철"
        ],
        "kind": "synonym",
-       "note": "Both refer to the electric subway/rail transit system. (전철을 타고 출근해요 / 지하철 역이 가까워요)"
+       "note": "Both refer to the electric subway/rail transit system. (전철을 타고 출근해요 / 지하철역이 가까워요)"
       },
       {
        "words": [
@@ -39882,7 +39882,7 @@
      "items": [
       {
        "q": "이용 →",
-       "a": "use; utilization"
+       "a": "use"
       },
       {
        "q": "고속버스 →",
@@ -39890,7 +39890,7 @@
       },
       {
        "q": "전철 →",
-       "a": "subway; electric railway"
+       "a": "subway; metro"
       },
       {
        "q": "요리사 →",
@@ -39898,7 +39898,7 @@
       },
       {
        "q": "휴게실 →",
-       "a": "lounge; resting room; break room"
+       "a": "break room; lounge"
       }
      ]
     },
@@ -39974,10 +39974,10 @@
       {
        "ko": "사업",
        "pos": "noun",
-       "en": "business; project",
+       "en": "business",
        "ex": {
-        "ko": "아버지께서는 무역 사업을 하세요.",
-        "en": "My father runs a trading business."
+        "ko": "아버지는 작은 사업을 하세요.",
+        "en": "My father runs a small business."
        },
        "lv": 2,
        "fq": 0
@@ -39987,8 +39987,8 @@
        "pos": "noun",
        "en": "success",
        "ex": {
-        "ko": "꾸준한 노력 끝에 시험에 성공했어요.",
-        "en": "I succeeded on the exam after steady effort."
+        "ko": "성공을 하려면 노력해야 해요.",
+        "en": "To succeed, you have to make an effort."
        },
        "lv": 2,
        "fq": 0
@@ -39998,8 +39998,8 @@
        "pos": "noun",
        "en": "failure",
        "ex": {
-        "ko": "실패를 두려워하지 말고 도전하세요.",
-        "en": "Do not fear failure and take on challenges."
+        "ko": "실패를 걱정하지 마세요.",
+        "en": "Don't worry about failure."
        },
        "lv": 2,
        "fq": 0
@@ -40009,8 +40009,8 @@
        "pos": "noun",
        "en": "workplace; job",
        "ex": {
-        "ko": "새 직장을 구했어요.",
-        "en": "I got a new workplace."
+        "ko": "새 직장을 찾고 있어요.",
+        "en": "I am looking for a new job."
        },
        "lv": 2,
        "fq": 0
@@ -40018,10 +40018,10 @@
       {
        "ko": "출근",
        "pos": "noun",
-       "en": "going to work; arriving at work",
+       "en": "going to work",
        "ex": {
-        "ko": "아침 여덟 시에 출근해요.",
-        "en": "I go to work at 8 a.m."
+        "ko": "저는 아침 여덟 시에 출근을 해요.",
+        "en": "I go to work at eight in the morning."
        },
        "lv": 2,
        "fq": 0
@@ -40031,8 +40031,8 @@
        "pos": "noun",
        "en": "business trip",
        "ex": {
-        "ko": "부산으로 출장을 가요.",
-        "en": "I go on a business trip to Busan."
+        "ko": "다음 주에 부산으로 출장을 가요.",
+        "en": "I am going on a business trip to Busan next week."
        },
        "lv": 2,
        "fq": 0
@@ -40042,7 +40042,7 @@
        "pos": "noun",
        "en": "commuting (to and from work)",
        "ex": {
-        "ko": "지하철로 출퇴근해요.",
+        "ko": "저는 지하철로 출퇴근을 해요.",
         "en": "I commute by subway."
        },
        "lv": 2,
@@ -40053,8 +40053,8 @@
        "pos": "noun",
        "en": "monthly salary; paycheck",
        "ex": {
-        "ko": "매달 정해진 날에 월급을 받아요.",
-        "en": "I receive my monthly salary on a fixed day each month."
+        "ko": "월급은 매달 이십오 일에 받아요.",
+        "en": "I get my salary on the 25th of every month."
        },
        "lv": 2,
        "fq": 3
@@ -40064,8 +40064,8 @@
        "pos": "noun",
        "en": "safety helmet; hard hat",
        "ex": {
-        "ko": "공사장에서 노란 안전모를 써요.",
-        "en": "I wear a yellow safety helmet at the construction site."
+        "ko": "공장에서는 안전모를 써야 해요.",
+        "en": "You have to wear a safety helmet in the factory."
        },
        "lv": 2,
        "fq": 3
@@ -40073,10 +40073,10 @@
       {
        "ko": "위험",
        "pos": "noun",
-       "en": "danger; risk",
+       "en": "danger",
        "ex": {
-        "ko": "길에 위험이 도사려요.",
-        "en": "Danger lurks on the road."
+        "ko": "바다에서는 항상 위험을 조심하세요.",
+        "en": "Always watch out for danger at sea."
        },
        "lv": 2,
        "fq": 0
@@ -40084,10 +40084,10 @@
       {
        "ko": "조심",
        "pos": "noun",
-       "en": "caution; carefulness",
+       "en": "caution; care",
        "ex": {
-        "ko": "차를 조심해서 타세요.",
-        "en": "Be careful when getting in cars."
+        "ko": "차 조심하세요!",
+        "en": "Watch out for cars!"
        },
        "lv": 2,
        "fq": 0
@@ -40127,23 +40127,23 @@
      "cloze": {
       "items": [
        {
-        "q": "새 ___을 시작하려고 계획을 세워요.",
-        "en": "I make a plan to start a new business.",
+        "q": "새 ___을 시작했어요.",
+        "en": "I started a new business.",
         "a": "사업"
        },
        {
-        "q": "새 프로젝트를 ___으로 이끌었어요.",
-        "en": "I led the new project to success.",
+        "q": "이번 사업은 큰 ___이었어요.",
+        "en": "This business was a great success.",
         "a": "성공"
        },
        {
-        "q": "___를 겪으며 많은 것을 배웠어요.",
-        "en": "I learned a lot while experiencing failure.",
+        "q": "___를 해도 다시 시작할 수 있어요.",
+        "en": "Even if you fail, you can start again.",
         "a": "실패"
        },
        {
-        "q": "___에서 열심히 일해요.",
-        "en": "I work hard at my job.",
+        "q": "___에서 아홉 시까지 일해요.",
+        "en": "I work at my workplace until nine.",
         "a": "직장"
        }
       ],
@@ -40199,11 +40199,11 @@
      "items": [
       {
        "q": "사업 →",
-       "a": "business; project"
+       "a": "business"
       },
       {
        "q": "출근 →",
-       "a": "going to work; arriving at work"
+       "a": "going to work"
       },
       {
        "q": "안전모 →",

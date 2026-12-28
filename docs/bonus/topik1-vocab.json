@@ -15100,7 +15100,7 @@
    "cards": [
     {
      "ko": "초",
-     "en": "candle; second; beginning (noun)"
+     "en": "candle; second (time) (noun)"
     },
     {
      "ko": "테이블",
@@ -15152,7 +15152,7 @@
     },
     {
      "ko": "놀이",
-     "en": "play; game (noun)"
+     "en": "game; play (noun)"
     },
     {
      "ko": "장난감",
@@ -15168,7 +15168,7 @@
     },
     {
      "ko": "독서",
-     "en": "reading (noun)"
+     "en": "reading (books) (noun)"
     },
     {
      "ko": "바이올린",
@@ -15189,7 +15189,7 @@
       "basement"
      ],
      "a": 1,
-     "why": "초 means candle; second; beginning. 1분은 60초예요. (One minute is 60 seconds.)"
+     "why": "초 means candle; second (time). 일 분은 육십 초예요. (One minute is sixty seconds.)"
     },
     {
      "q": "Which Korean word means \"to be narrow\"?",
@@ -15227,13 +15227,13 @@
     {
      "q": "What does 침실 mean?",
      "opts": [
-      "reading",
+      "reading (books)",
       "bedroom",
       "moving (to a new home)",
       "to build"
      ],
      "a": 1,
-     "why": "침실 means bedroom. 침실을 깨끗하게 청소해요. (I clean the bedroom.)"
+     "why": "침실 means bedroom. 우리 집에는 침실이 두 개 있어요. (There are two bedrooms in my house.)"
     },
     {
      "q": "Which Korean word means \"guitar\"?",
@@ -15244,7 +15244,7 @@
       "지하"
      ],
      "a": 2,
-     "why": "기타 means guitar. 노래를 부르며 기타를 쳤어요. (I played the guitar while singing a song.)"
+     "why": "기타 means guitar. 저는 기타를 칠 수 있어요. (I can play the guitar.)"
     }
    ],
    "fill": [
@@ -15271,7 +15271,7 @@
     },
     {
      "q": "\"candle\" in Korean: ___",
-     "en": "candle; second; beginning",
+     "en": "candle; second (time)",
      "a": [
       "초"
      ]
@@ -15296,7 +15296,7 @@
    "cards": [
     {
      "ko": "인형",
-     "en": "doll; puppet; stuffed animal (noun)"
+     "en": "doll; stuffed animal (noun)"
     },
     {
      "ko": "즐기다",
@@ -15304,11 +15304,11 @@
     },
     {
      "ko": "방송",
-     "en": "broadcasting (noun)"
+     "en": "broadcast; program (noun)"
     },
     {
      "ko": "미술관",
-     "en": "art museum; art gallery (noun)"
+     "en": "art museum (noun)"
     },
     {
      "ko": "잡지",
@@ -15316,19 +15316,19 @@
     },
     {
      "ko": "광고",
-     "en": "advertisement; commercial (noun)"
+     "en": "advertisement (noun)"
     },
     {
      "ko": "만화",
-     "en": "comics; manga; cartoon (noun)"
+     "en": "comics; cartoon (noun)"
     },
     {
      "ko": "매표소",
-     "en": "ticket office; box office (noun)"
+     "en": "ticket office (noun)"
     },
     {
      "ko": "방송국",
-     "en": "broadcasting station (noun)"
+     "en": "broadcasting station; TV station (noun)"
     },
     {
      "ko": "비디오",
@@ -15336,7 +15336,7 @@
     },
     {
      "ko": "소설",
-     "en": "novel; fiction (noun)"
+     "en": "novel (noun)"
     },
     {
      "ko": "앨범",
@@ -15360,11 +15360,11 @@
     },
     {
      "ko": "입장권",
-     "en": "admission ticket; entrance ticket (noun)"
+     "en": "admission ticket (noun)"
     },
     {
      "ko": "차다",
-     "en": "to kick; to wear (a watch) (verb)"
+     "en": "to kick; to be cold; to wear (a watch) (verb)"
     },
     {
      "ko": "경기",
@@ -15372,7 +15372,7 @@
     },
     {
      "ko": "공",
-     "en": "ball; zero (noun)"
+     "en": "ball (noun)"
     }
    ],
    "quiz": [
@@ -15385,7 +15385,7 @@
       "album"
      ],
      "a": 1,
-     "why": "인형 means doll; puppet; stuffed animal. 방에 인형이 많이 있어요. (There are many dolls in the room.)"
+     "why": "인형 means doll; stuffed animal. 방에 인형이 많아요. (There are many dolls in the room.)"
     },
     {
      "q": "Which Korean word means \"art museum\"?",
@@ -15396,7 +15396,7 @@
       "인기"
      ],
      "a": 2,
-     "why": "미술관 means art museum; art gallery. 미술관 안에서는 사진을 못 찍어요. (You cannot take photos inside the art museum.)"
+     "why": "미술관 means art museum. 미술관 안에서는 사진을 못 찍어요. (You cannot take photos inside the art museum.)"
     },
     {
      "q": "What does 만화 mean?",
@@ -15407,7 +15407,7 @@
       "comics"
      ],
      "a": 3,
-     "why": "만화 means comics; manga; cartoon. 어릴 때 텔레비전 만화를 자주 봤어요. (I often watched TV cartoons when I was little.)"
+     "why": "만화 means comics; cartoon. 어릴 때 텔레비전 만화를 자주 봤어요. (I often watched cartoons on TV when I was little.)"
     },
     {
      "q": "Which Korean word means \"video\"?",
@@ -15418,18 +15418,18 @@
       "미술관"
      ],
      "a": 0,
-     "why": "비디오 means video. 한국어 학습 비디오를 보며 따라 해요. (I watch and follow Korean learning videos.)"
+     "why": "비디오 means video. 친구가 여행 비디오를 보여 줬어요. (My friend showed me a travel video.)"
     },
     {
      "q": "What does 연예인 mean?",
      "opts": [
       "to kick",
       "celebrity",
-      "broadcasting",
+      "broadcast",
       "ticket office"
      ],
      "a": 1,
-     "why": "연예인 means celebrity; entertainer. 좋아하는 연예인이에요. (He is my favorite entertainer.)"
+     "why": "연예인 means celebrity; entertainer. 좋아하는 연예인이 있어요? (Do you have a favorite celebrity?)"
     },
     {
      "q": "Which Korean word means \"popularity\"?",
@@ -15440,34 +15440,34 @@
       "앨범"
      ],
      "a": 2,
-     "why": "인기 means popularity. 그 노래가 인기를 끌어요. (That song is gaining popularity.)"
+     "why": "인기 means popularity. 이 노래가 요즘 인기 있어요. (This song is popular these days.)"
     }
    ],
    "fill": [
     {
-     "q": "신제품 출시 ___가 거리에 붙었어요.",
-     "en": "Ads for the new product launch were posted on the street.",
+     "q": "신문에 새 휴대폰 ___가 나왔어요.",
+     "en": "There is an ad for a new cell phone in the newspaper.",
      "a": [
       "광고"
      ]
     },
     {
      "q": "어릴 때 텔레비전 ___를 자주 봤어요.",
-     "en": "I often watched TV cartoons when I was little.",
+     "en": "I often watched cartoons on TV when I was little.",
      "a": [
       "만화"
      ]
     },
     {
-     "q": "___ 앞에 줄이 길게 늘어서 있어요.",
-     "en": "A line is standing long in front of the ticket office.",
+     "q": "___ 앞에 줄이 길어요.",
+     "en": "There is a long line in front of the ticket office.",
      "a": [
       "매표소"
      ]
     },
     {
      "q": "\"doll\" in Korean: ___",
-     "en": "doll; puppet; stuffed animal",
+     "en": "doll; stuffed animal",
      "a": [
       "인형"
      ]
@@ -15480,8 +15480,8 @@
      ]
     },
     {
-     "q": "\"broadcasting\" in Korean: ___",
-     "en": "broadcasting",
+     "q": "\"broadcast\" in Korean: ___",
+     "en": "broadcast; program",
      "a": [
       "방송"
      ]
@@ -15496,11 +15496,11 @@
     },
     {
      "ko": "대회",
-     "en": "competition; contest (noun)"
+     "en": "contest; competition (noun)"
     },
     {
      "ko": "던지다",
-     "en": "to throw; cast (verb)"
+     "en": "to throw (verb)"
     },
     {
      "ko": "뛰다",
@@ -15524,11 +15524,11 @@
     },
     {
      "ko": "올림픽",
-     "en": "Olympic Games; Olympics (noun)"
+     "en": "the Olympics (noun)"
     },
     {
      "ko": "이기다",
-     "en": "to win; beat (verb)"
+     "en": "to win; to beat (verb)"
     },
     {
      "ko": "지다",
@@ -15552,11 +15552,11 @@
     },
     {
      "ko": "소",
-     "en": "cow; cattle (noun)"
+     "en": "cow (noun)"
     },
     {
      "ko": "기르다",
-     "en": "to raise; to cultivate (verb)"
+     "en": "to raise; to grow (verb)"
     },
     {
      "ko": "날다",
@@ -15564,7 +15564,7 @@
     },
     {
      "ko": "닭",
-     "en": "chicken / hen / rooster (noun)"
+     "en": "chicken; hen; rooster (noun)"
     },
     {
      "ko": "동물",
@@ -15575,13 +15575,13 @@
     {
      "q": "What does 달리기 mean?",
      "opts": [
-      "competition",
+      "contest",
       "running",
       "ski resort",
       "soccer ball"
      ],
      "a": 1,
-     "why": "달리기 means running. 달리기 시합에서 일등을 했어요. (I won first place in the running race.)"
+     "why": "달리기 means running. 달리기 대회에서 일등을 했어요. (I won first place in a running race.)"
     },
     {
      "q": "Which Korean word means \"to run\"?",
@@ -15592,7 +15592,7 @@
       "소"
      ],
      "a": 2,
-     "why": "뛰다 means to run; to jump. 기쁜 소식에 가슴이 두근두근 뛰었어요. (My heart beat thumping at the joyful news.)"
+     "why": "뛰다 means to run; to jump. 아이들이 운동장에서 뛰어요. (The children are running around on the sports field.)"
     },
     {
      "q": "What does 스키장 mean?",
@@ -15603,7 +15603,7 @@
       "ski resort"
      ],
      "a": 3,
-     "why": "스키장 means ski resort. 스키장에서 하루 종일 스키를 탔어요. (I skied all day long at the ski resort.)"
+     "why": "스키장 means ski resort. 스키장에 사람이 아주 많았어요. (There were a lot of people at the ski resort.)"
     },
     {
      "q": "Which Korean word means \"to win\"?",
@@ -15614,7 +15614,7 @@
       "뛰다"
      ],
      "a": 0,
-     "why": "이기다 means to win; beat. 우리 팀이 이겼어요. (Our team won.)"
+     "why": "이기다 means to win; to beat. 우리 팀이 삼 대 일로 이겼어요. (Our team won three to one.)"
     },
     {
      "q": "What does 테니스장 mean?",
@@ -15625,7 +15625,7 @@
       "sports"
      ],
      "a": 1,
-     "why": "테니스장 means tennis court. 새로 지은 테니스장이에요. (It is a newly built tennis court.)"
+     "why": "테니스장 means tennis court. 학교 안에 테니스장이 있어요. (There is a tennis court at the school.)"
     },
     {
      "q": "Which Korean word means \"cow\"?",
@@ -15636,29 +15636,29 @@
       "축구공"
      ],
      "a": 2,
-     "why": "소 means cow; cattle. 만두 안에 맛있는 고기 소를 넣어요. (I put delicious meat filling inside the dumpling.)"
+     "why": "소 means cow. 소가 풀을 먹어요. (The cow is eating grass.)"
     }
    ],
    "fill": [
     {
-     "q": "___에서 하루 종일 스키를 탔어요.",
-     "en": "I skied all day long at the ski resort.",
+     "q": "___에 사람이 아주 많았어요.",
+     "en": "There were a lot of people at the ski resort.",
      "a": [
       "스키장"
      ]
     },
     {
-     "q": "텔레비전으로 ___ 중계를 보았어요.",
-     "en": "I watched sports broadcast on TV.",
+     "q": "텔레비전으로 ___ 경기를 봐요.",
+     "en": "I watch sports on TV.",
      "a": [
       "스포츠"
      ]
     },
     {
-     "q": "___을 세게 차요.",
-     "en": "Kick the soccer ball hard.",
+     "q": "그 선수는 ___에서 금메달을 땄어요.",
+     "en": "That athlete won a gold medal at the Olympics.",
      "a": [
-      "축구공"
+      "올림픽"
      ]
     },
     {
@@ -15669,15 +15669,15 @@
      ]
     },
     {
-     "q": "\"competition\" in Korean: ___",
-     "en": "competition; contest",
+     "q": "\"contest\" in Korean: ___",
+     "en": "contest; competition",
      "a": [
       "대회"
      ]
     },
     {
      "q": "\"to throw\" in Korean: ___",
-     "en": "to throw; cast",
+     "en": "to throw",
      "a": [
       "던지다"
      ]
@@ -16864,11 +16864,11 @@
    "cards": [
     {
      "ko": "입학",
-     "en": "admission to school; entrance (noun)"
+     "en": "entering a school; admission (noun)"
     },
     {
      "ko": "중학교",
-     "en": "middle school; junior high school (noun)"
+     "en": "middle school (noun)"
     },
     {
      "ko": "중학생",
@@ -16876,7 +16876,7 @@
     },
     {
      "ko": "지각",
-     "en": "being late; tardiness (noun)"
+     "en": "being late (for school or work) (noun)"
     },
     {
      "ko": "초등학교",
@@ -16888,15 +16888,15 @@
     },
     {
      "ko": "출석",
-     "en": "attendance; presence (noun)"
+     "en": "attendance (noun)"
     },
     {
      "ko": "학기",
-     "en": "semester; academic term (noun)"
+     "en": "semester (noun)"
     },
     {
      "ko": "학년",
-     "en": "school year; grade level (noun)"
+     "en": "grade; year (in school) (noun)"
     },
     {
      "ko": "외우다",
@@ -16904,11 +16904,11 @@
     },
     {
      "ko": "학원",
-     "en": "academy; private institute (noun)"
+     "en": "private academy; private institute (noun)"
     },
     {
      "ko": "글씨",
-     "en": "handwriting; lettering (noun)"
+     "en": "handwriting; letters (noun)"
     },
     {
      "ko": "지우다",
@@ -16924,7 +16924,7 @@
     },
     {
      "ko": "일기",
-     "en": "diary; journal (noun)"
+     "en": "diary (noun)"
     },
     {
      "ko": "유학",
@@ -16940,7 +16940,7 @@
     },
     {
      "ko": "결과",
-     "en": "result; outcome (noun)"
+     "en": "result (noun)"
     }
    ],
    "quiz": [
@@ -16948,15 +16948,15 @@
      "q": "What does 입학 mean?",
      "opts": [
       "middle school",
-      "admission to school",
+      "entering a school",
       "attendance",
       "handwriting"
      ],
      "a": 1,
-     "why": "입학 means admission to school; entrance. 입학 축하 선물을 줘요. (I give an admission congratulatory gift.)"
+     "why": "입학 means entering a school; admission. 입학 선물로 가방을 받았어요. (I got a bag as a gift for starting school.)"
     },
     {
-     "q": "Which Korean word means \"being late\"?",
+     "q": "Which Korean word means \"being late (for school or work)\"?",
      "opts": [
       "초등학생",
       "학원",
@@ -16964,7 +16964,7 @@
       "일기"
      ],
      "a": 2,
-     "why": "지각 means being late; tardiness. 지각하지 않게 서둘러요. (Hurry up so as not to be late.)"
+     "why": "지각 means being late (for school or work). 지각이 많으면 안 돼요. (You shouldn't be late so often.)"
     },
     {
      "q": "What does 출석 mean?",
@@ -16975,7 +16975,7 @@
       "attendance"
      ],
      "a": 3,
-     "why": "출석 means attendance; presence. 모든 수업에 출석했어요. (I attended all classes.)"
+     "why": "출석 means attendance. 출석이 아주 중요해요. (Attendance is very important.)"
     },
     {
      "q": "Which Korean word means \"to memorize\"?",
@@ -16997,7 +16997,7 @@
       "semester"
      ],
      "a": 1,
-     "why": "지우다 means to erase. 지우개로 잘못 쓴 글자를 지웠어요. (I erased the misspelled letter with an eraser.)"
+     "why": "지우다 means to erase. 틀린 글자를 지우개로 지웠어요. (I erased the wrong letter with an eraser.)"
     },
     {
      "q": "Which Korean word means \"diary\"?",
@@ -17008,41 +17008,41 @@
       "글씨"
      ],
      "a": 2,
-     "why": "일기 means diary; journal. 한국어로 짧은 일기를 써요. (I write a short diary entry in Korean.)"
+     "why": "일기 means diary. 한국어로 짧은 일기를 써요. (I write a short diary entry in Korean.)"
     }
    ],
    "fill": [
     {
-     "q": "집 근처 ___에 다녀요.",
-     "en": "I attend an elementary school near my house.",
+     "q": "저는 집 근처 ___를 졸업했어요.",
+     "en": "I graduated from an elementary school near my house.",
      "a": [
       "초등학교"
      ]
     },
     {
-     "q": "___들이 운동장에서 놀아요.",
-     "en": "Elementary students play on the playground.",
+     "q": "이 책은 ___이 읽기 좋아요.",
+     "en": "This book is good for elementary school students.",
      "a": [
       "초등학생"
      ]
     },
     {
-     "q": "모든 수업에 ___했어요.",
-     "en": "I attended all classes.",
+     "q": "___이 아주 중요해요.",
+     "en": "Attendance is very important.",
      "a": [
       "출석"
      ]
     },
     {
-     "q": "\"admission to school\" in Korean: ___",
-     "en": "admission to school; entrance",
+     "q": "\"entering a school\" in Korean: ___",
+     "en": "entering a school; admission",
      "a": [
       "입학"
      ]
     },
     {
      "q": "\"middle school\" in Korean: ___",
-     "en": "middle school; junior high school",
+     "en": "middle school",
      "a": [
       "중학교"
      ]
@@ -17072,11 +17072,11 @@
     },
     {
      "ko": "기억",
-     "en": "memory; remembrance (noun)"
+     "en": "memory (noun)"
     },
     {
      "ko": "기억나다",
-     "en": "to remember; come to mind (verb)"
+     "en": "to remember; to come to mind (verb)"
     },
     {
      "ko": "노트",
@@ -17084,11 +17084,11 @@
     },
     {
      "ko": "문제",
-     "en": "problem; issue (noun)"
+     "en": "question; problem (noun)"
     },
     {
      "ko": "받아쓰다",
-     "en": "to take dictation; write down (verb)"
+     "en": "to write down; to take dictation (verb)"
     },
     {
      "ko": "복습",
@@ -17100,7 +17100,7 @@
     },
     {
      "ko": "성적",
-     "en": "grade; academic record (noun)"
+     "en": "grades (at school) (noun)"
     },
     {
      "ko": "언어",
@@ -17108,11 +17108,11 @@
     },
     {
      "ko": "예습",
-     "en": "preview; preparation for class (noun)"
+     "en": "preparing for class; preview (noun)"
     },
     {
      "ko": "점수",
-     "en": "score; grade; mark (noun)"
+     "en": "score (noun)"
     },
     {
      "ko": "제목",
@@ -17132,7 +17132,7 @@
     },
     {
      "ko": "유학생",
-     "en": "international student; student studying abroad (noun)"
+     "en": "international student (noun)"
     },
     {
      "ko": "국내",
@@ -17145,11 +17145,11 @@
      "opts": [
       "education",
       "textbook",
-      "problem",
+      "question",
       "language"
      ],
      "a": 1,
-     "why": "교과서 means textbook. 교과서를 읽으며 열심히 예습해요. (I prepare thoroughly while reading the textbook.)"
+     "why": "교과서 means textbook. 교과서를 집에 두고 왔어요. (I left my textbook at home.)"
     },
     {
      "q": "Which Korean word means \"memory\"?",
@@ -17160,7 +17160,7 @@
       "종이"
      ],
      "a": 2,
-     "why": "기억 means memory; remembrance. 그 사람의 전화번호가 기억에 없어요. (That person's phone number is not in my memory.)"
+     "why": "기억 means memory. 좋은 기억이 많아요. (I have many good memories.)"
     },
     {
      "q": "What does 문제 mean?",
@@ -17168,10 +17168,10 @@
       "prize",
       "title",
       "domestic",
-      "problem"
+      "question"
      ],
      "a": 3,
-     "why": "문제 means problem; issue. 문제가 생기면 바로 상의하세요. (If a problem arises, consult right away.)"
+     "why": "문제 means question; problem. 문제가 있으면 저에게 말해 주세요. (If there is a problem, please tell me.)"
     },
     {
      "q": "Which Korean word means \"prize\"?",
@@ -17182,18 +17182,18 @@
       "기억"
      ],
      "a": 0,
-     "why": "상 means prize; award. 저녁 식사를 위해 식탁 상을 차려요. (I set the dining table for dinner.)"
+     "why": "상 means prize; award. 제 동생은 상을 많이 받았어요. (My younger sibling has won many awards.)"
     },
     {
      "q": "What does 예습 mean?",
      "opts": [
       "graduate school",
-      "preview",
+      "preparing for class",
       "letter",
-      "to take dictation"
+      "to write down"
      ],
      "a": 1,
-     "why": "예습 means preview; preparation for class. 예습을 열심히 했어요. (I prepared hard for the lesson.)"
+     "why": "예습 means preparing for class; preview. 예습을 하면 수업이 더 쉬워요. (If you prepare in advance, the class is easier.)"
     },
     {
      "q": "Which Korean word means \"paper\"?",
@@ -17204,26 +17204,26 @@
       "언어"
      ],
      "a": 2,
-     "why": "종이 means paper. 종이 한 장만 주세요. (Please give me a sheet of paper.)"
+     "why": "종이 means paper. 종이 한 장만 주세요. (Just one sheet of paper, please.)"
     }
    ],
    "fill": [
     {
-     "q": "서점에서 두꺼운 스프링 ___를 샀어요.",
-     "en": "I bought a thick spiral notebook at the bookstore.",
+     "q": "서점에서 ___를 샀어요.",
+     "en": "I bought a notebook at the bookstore.",
      "a": [
       "노트"
      ]
     },
     {
-     "q": "___가 생기면 바로 상의하세요.",
-     "en": "If a problem arises, consult right away.",
+     "q": "___가 있으면 저에게 말해 주세요.",
+     "en": "If there is a problem, please tell me.",
      "a": [
       "문제"
      ]
     },
     {
-     "q": "매일 저녁에 한 시간씩 ___해요.",
+     "q": "저는 매일 저녁 한 시간씩 ___을 해요.",
      "en": "I review for an hour every evening.",
      "a": [
       "복습"
@@ -17260,15 +17260,15 @@
     },
     {
      "ko": "서양",
-     "en": "the West; Western world (noun)"
+     "en": "the West (noun)"
     },
     {
      "ko": "세계",
-     "en": "world; globe (noun)"
+     "en": "world (noun)"
     },
     {
      "ko": "세상",
-     "en": "world; society (noun)"
+     "en": "world (noun)"
     },
     {
      "ko": "시민",
@@ -17276,23 +17276,23 @@
     },
     {
      "ko": "신분증",
-     "en": "ID card; identification (noun)"
+     "en": "ID card (noun)"
     },
     {
      "ko": "안전",
-     "en": "safety; security (noun)"
+     "en": "safety (noun)"
     },
     {
      "ko": "출입국",
-     "en": "immigration; entry and departure from a country (noun)"
+     "en": "immigration; entry and exit (of a country) (noun)"
     },
     {
      "ko": "안내문",
-     "en": "letter of notice; notice; introduction (noun)"
+     "en": "notice; information sheet (noun)"
     },
     {
      "ko": "금지",
-     "en": "ban (noun)"
+     "en": "ban; being prohibited (noun)"
     },
     {
      "ko": "경찰서",
@@ -17308,7 +17308,7 @@
     },
     {
      "ko": "마중",
-     "en": "meeting; welcoming (noun)"
+     "en": "going out to meet someone (who is arriving) (noun)"
     },
     {
      "ko": "박수",
@@ -17316,23 +17316,23 @@
     },
     {
      "ko": "뵙다",
-     "en": "to see; meet (hon.) (verb)"
+     "en": "to see; to meet (humble) (verb)"
     },
     {
      "ko": "야",
-     "en": "hey (interjection)"
+     "en": "hey (casual) (interjection)"
     },
     {
      "ko": "어",
-     "en": "uh / oh (interjection)"
+     "en": "oh; uh (interjection)"
     },
     {
      "ko": "오래간만",
-     "en": "after a long time (noun)"
+     "en": "a long time (since the last time) (noun)"
     },
     {
      "ko": "응",
-     "en": "yes; yeah (informal) (interjection)"
+     "en": "yes; yeah (casual) (interjection)"
     }
    ],
    "quiz": [
@@ -17345,7 +17345,7 @@
       "freedom"
      ],
      "a": 1,
-     "why": "국제 means international. 국제 전화 요금이 많이 나왔어요. (The international phone call bill came out high.)"
+     "why": "국제 means international. 부산에서 국제 영화제가 열려요. (An international film festival is held in Busan.)"
     },
     {
      "q": "Which Korean word means \"world\"?",
@@ -17356,7 +17356,7 @@
       "야"
      ],
      "a": 2,
-     "why": "세상 means world; society. 모두가 행복한 세상을 꿈꿔요. (I dream of a world where everyone is happy.)"
+     "why": "세상 means world. 세상에서 제일 맛있는 음식이 뭐예요? (What is the most delicious food in the world?)"
     },
     {
      "q": "What does 안전 mean?",
@@ -17367,7 +17367,7 @@
       "safety"
      ],
      "a": 3,
-     "why": "안전 means safety; security. 자동차를 탈 때는 안전벨트를 매세요. (Please fasten your seatbelt when riding a car.)"
+     "why": "안전 means safety. 안전을 위해 천천히 운전하세요. (Drive slowly for safety.)"
     },
     {
      "q": "Which Korean word means \"ban\"?",
@@ -17378,18 +17378,18 @@
       "세상"
      ],
      "a": 0,
-     "why": "금지 means ban. 건물 안에서는 흡연이 금지예요. (Smoking is prohibited inside the building.)"
+     "why": "금지 means ban; being prohibited. 건물 안에서는 흡연 금지예요. (Smoking is prohibited inside the building.)"
     },
     {
      "q": "What does 자기소개 mean?",
      "opts": [
-      "uh / oh",
+      "oh",
       "self-introduction",
       "world",
       "immigration"
      ],
      "a": 1,
-     "why": "자기소개 means self-introduction. 한국어로 자기소개를 준비했어요. (I prepared a self-introduction in Korean.)"
+     "why": "자기소개 means self-introduction. 한국어로 자기소개를 준비했어요. (I prepared to introduce myself in Korean.)"
     },
     {
      "q": "Which Korean word means \"to see\"?",
@@ -17400,27 +17400,27 @@
       "자유"
      ],
      "a": 2,
-     "why": "뵙다 means to see; meet (hon.). 내일 연구실에서 교수님을 뵙겠습니다. (I will meet the professor in the office tomorrow.)"
+     "why": "뵙다 means to see; to meet (humble). 내일 교수님을 뵙기로 했어요. (I am going to see my professor tomorrow.)"
     }
    ],
    "fill": [
     {
-     "q": "모든 ___이 법을 잘 지켜야 해요.",
-     "en": "All citizens must obey the law well.",
+     "q": "이 도서관은 ___이면 누구나 이용할 수 있어요.",
+     "en": "Any citizen of the city can use this library.",
      "a": [
       "시민"
      ]
     },
     {
-     "q": "지갑 속에 ___을 항상 넣고 다녀요.",
-     "en": "I always carry my ID card in my wallet.",
+     "q": "___을 보여 주세요.",
+     "en": "Please show me your ID.",
      "a": [
       "신분증"
      ]
     },
     {
-     "q": "자동차를 탈 때는 ___벨트를 매세요.",
-     "en": "Please fasten your seatbelt when riding a car.",
+     "q": "___을 위해 천천히 운전하세요.",
+     "en": "Drive slowly for safety.",
      "a": [
       "안전"
      ]
@@ -17434,14 +17434,14 @@
     },
     {
      "q": "\"the West\" in Korean: ___",
-     "en": "the West; Western world",
+     "en": "the West",
      "a": [
       "서양"
      ]
     },
     {
      "q": "\"immigration\" in Korean: ___",
-     "en": "immigration; entry and departure from a country",
+     "en": "immigration; entry and exit (of a country)",
      "a": [
       "출입국"
      ]
@@ -17456,19 +17456,19 @@
     },
     {
      "ko": "선택",
-     "en": "choice; selection (noun)"
+     "en": "choice (noun)"
     },
     {
      "ko": "실수",
-     "en": "mistake; error (noun)"
+     "en": "mistake (noun)"
     },
     {
      "ko": "사실",
-     "en": "fact (noun)"
+     "en": "fact; actually (noun)"
     },
     {
      "ko": "뜻",
-     "en": "meaning; sense; intention (noun)"
+     "en": "meaning (noun)"
     },
     {
      "ko": "비슷하다",
@@ -17476,11 +17476,11 @@
     },
     {
      "ko": "아무것",
-     "en": "anything (noun)"
+     "en": "anything; nothing (with a negative) (noun)"
     },
     {
      "ko": "아무",
-     "en": "any; nobody (pronoun)"
+     "en": "any; anyone; no one (with a negative) (pronoun)"
     },
     {
      "ko": "비교",
@@ -17488,7 +17488,7 @@
     },
     {
      "ko": "진짜",
-     "en": "authentic (noun)"
+     "en": "really; real (noun)"
     },
     {
      "ko": "간단하다",
@@ -17500,35 +17500,35 @@
     },
     {
      "ko": "알아보다",
-     "en": "to look into; to find out (verb)"
+     "en": "to look into; to find out; to recognize (verb)"
     },
     {
      "ko": "단순",
-     "en": "simpleness (noun)"
+     "en": "being simple (단순하다 = to be simple) (noun)"
     },
     {
      "ko": "얘기",
-     "en": "story (noun)"
+     "en": "story; talk (short form of 이야기) (noun)"
     },
     {
      "ko": "의미",
-     "en": "meaning; sense (noun)"
+     "en": "meaning (noun)"
     },
     {
      "ko": "거짓말",
-     "en": "lie; falsehood (noun)"
+     "en": "lie (noun)"
     },
     {
      "ko": "글쎄",
-     "en": "well; hm (interjection)"
+     "en": "well; hmm (casual, when not sure) (interjection)"
     },
     {
      "ko": "농담",
-     "en": "joke; kidding (noun)"
+     "en": "joke (noun)"
     },
     {
      "ko": "답",
-     "en": "answer; response (noun)"
+     "en": "answer (noun)"
     }
    ],
    "quiz": [
@@ -17541,7 +17541,7 @@
       "to be exactly the same"
      ],
      "a": 1,
-     "why": "환영 means welcome. 환영 파티를 열었어요. (We threw a welcome party.)"
+     "why": "환영 means welcome. 환영 파티를 열었어요. (We had a welcome party.)"
     },
     {
      "q": "Which Korean word means \"fact\"?",
@@ -17552,21 +17552,21 @@
       "의미"
      ],
      "a": 2,
-     "why": "사실 means fact. 사실 저는 매운 것을 잘 못 먹어요. (Actually, I cannot eat spicy food well.)"
+     "why": "사실 means fact; actually. 사실 저는 매운 것을 잘 못 먹어요. (Actually, I can't eat spicy food very well.)"
     },
     {
      "q": "What does 아무것 mean?",
      "opts": [
-      "authentic",
+      "really",
       "story",
       "answer",
       "anything"
      ],
      "a": 3,
-     "why": "아무것 means anything. 점심은 아무것이나 다 좋아요. (Anything is fine for lunch.)"
+     "why": "아무것 means anything; nothing (with a negative). 저는 아무것도 몰라요. (I don't know anything.)"
     },
     {
-     "q": "Which Korean word means \"authentic\"?",
+     "q": "Which Korean word means \"really\"?",
      "opts": [
       "진짜",
       "단순",
@@ -17574,7 +17574,7 @@
       "사실"
      ],
      "a": 0,
-     "why": "진짜 means authentic. 그 이야기가 진짜예요? (Is that story real?)"
+     "why": "진짜 means really; real. 이 꽃은 진짜예요? (Is this flower real?)"
     },
     {
      "q": "What does 알아보다 mean?",
@@ -17585,7 +17585,7 @@
       "any"
      ],
      "a": 1,
-     "why": "알아보다 means to look into; to find out. 오랜만에 만난 친구를 알아봤어요. (I recognized my friend who I met after a long time.)"
+     "why": "알아보다 means to look into; to find out; to recognize. 오랜만에 만난 친구를 알아봤어요. (I recognized a friend I hadn't seen in a long time.)"
     },
     {
      "q": "Which Korean word means \"meaning\"?",
@@ -17596,27 +17596,27 @@
       "단순"
      ],
      "a": 2,
-     "why": "의미 means meaning; sense. 의미가 좋은 노래를 들었어요. (I listened to a song with a nice meaning.)"
+     "why": "의미 means meaning. 이 선물은 저에게 의미가 커요. (This gift means a lot to me.)"
     }
    ],
    "fill": [
     {
-     "q": "점심은 ___이나 다 좋아요.",
-     "en": "Anything is fine for lunch.",
+     "q": "저는 ___도 몰라요.",
+     "en": "I don't know anything.",
      "a": [
       "아무것"
      ]
     },
     {
-     "q": "남과 자신을 ___하지 마세요.",
-     "en": "Do not compare yourself with others.",
+     "q": "다른 사람과 ___를 하지 마세요.",
+     "en": "Don't compare yourself with others.",
      "a": [
       "비교"
      ]
     },
     {
-     "q": "그 이야기가 ___예요?",
-     "en": "Is that story real?",
+     "q": "이 꽃은 ___예요?",
+     "en": "Is this flower real?",
      "a": [
       "진짜"
      ]
@@ -17630,14 +17630,14 @@
     },
     {
      "q": "\"choice\" in Korean: ___",
-     "en": "choice; selection",
+     "en": "choice",
      "a": [
       "선택"
      ]
     },
     {
      "q": "\"mistake\" in Korean: ___",
-     "en": "mistake; error",
+     "en": "mistake",
      "a": [
       "실수"
      ]
@@ -17648,7 +17648,7 @@
    "cards": [
     {
      "ko": "만약",
-     "en": "supposing (noun)"
+     "en": "if (with -(으)면) (noun)"
     },
     {
      "ko": "만일",
@@ -17664,35 +17664,35 @@
     },
     {
      "ko": "비밀",
-     "en": "secret; covertness (noun)"
+     "en": "secret (noun)"
     },
     {
      "ko": "생각나다",
-     "en": "to come to mind; remember (verb)"
+     "en": "to come to mind; to remember (verb)"
     },
     {
      "ko": "소식",
-     "en": "news; word (noun)"
+     "en": "news (noun)"
     },
     {
      "ko": "아니",
-     "en": "no (interjection)"
+     "en": "no (casual); oh, what (interjection)"
     },
     {
      "ko": "아마",
-     "en": "maybe; likely (adverb)"
+     "en": "probably; maybe (adverb)"
     },
     {
      "ko": "안되다",
-     "en": "to go poorly; pitiful (verb)"
+     "en": "to not go well; to feel sorry for (안됐다) (verb)"
     },
     {
      "ko": "어떠하다",
-     "en": "to be how; what like (adjective)"
+     "en": "to be how; to be what kind of (formal for 어떻다) (adjective)"
     },
     {
      "ko": "역시",
-     "en": "also; as well; as expected (adverb)"
+     "en": "as expected; also (adverb)"
     },
     {
      "ko": "옳다",
@@ -17700,15 +17700,15 @@
     },
     {
      "ko": "이해",
-     "en": "understanding; comprehension (noun)"
+     "en": "understanding (noun)"
     },
     {
      "ko": "자랑",
-     "en": "boast; brag; showing off (noun)"
+     "en": "boasting; pride (noun)"
     },
     {
      "ko": "전하다",
-     "en": "to convey; to pass on (verb)"
+     "en": "to pass on; to tell; to deliver (verb)"
     },
     {
      "ko": "칭찬",
@@ -17716,15 +17716,15 @@
     },
     {
      "ko": "큰소리",
-     "en": "loud voice; shout; boast (noun)"
+     "en": "loud voice; shouting (noun)"
     },
     {
      "ko": "답장",
-     "en": "reply; answer (noun)"
+     "en": "reply (noun)"
     },
     {
      "ko": "연락",
-     "en": "communication (noun)"
+     "en": "contact; getting in touch (noun)"
     }
    ],
    "quiz": [
@@ -17732,12 +17732,12 @@
      "q": "What does 만약 mean?",
      "opts": [
       "if",
-      "supposing",
+      "if (with -(으)면)",
       "news",
-      "also"
+      "as expected"
      ],
      "a": 1,
-     "why": "만약 means supposing. 만약 도움이 필요하면 꼭 연락하세요. (In case you need help, definitely contact me.)"
+     "why": "만약 means if (with -(으)면). 만약 도움이 필요하면 연락하세요. (If you need help, please contact me.)"
     },
     {
      "q": "Which Korean word means \"to be clear\"?",
@@ -17748,21 +17748,21 @@
       "전하다"
      ],
      "a": 2,
-     "why": "분명하다 means to be clear; to be certain. 이유가 분명하니 안심하세요. (The reason is clear, so rest assured.)"
+     "why": "분명하다 means to be clear; to be certain. 분명한 이유가 있어요. (There is a clear reason.)"
     },
     {
      "q": "What does 소식 mean?",
      "opts": [
-      "to go poorly",
-      "boast",
-      "communication",
+      "to not go well",
+      "boasting",
+      "contact",
       "news"
      ],
      "a": 3,
-     "why": "소식 means news; word. 가족에게 자주 소식을 전해 주세요. (Please send news to your family often.)"
+     "why": "소식 means news. 소식을 자주 전해 주세요. (Please keep in touch often.)"
     },
     {
-     "q": "Which Korean word means \"to go poorly\"?",
+     "q": "Which Korean word means \"to not go well\"?",
      "opts": [
       "안되다",
       "이해",
@@ -17770,7 +17770,7 @@
       "분명하다"
      ],
      "a": 0,
-     "why": "안되다 means to go poorly; pitiful. 친구가 아프다니 참 안됐어요. (It is very unfortunate that my friend is sick.)"
+     "why": "안되다 means to not go well; to feel sorry for (안됐다). 친구가 시험에 떨어져서 안됐어요. (I feel sorry for my friend who failed the exam.)"
     },
     {
      "q": "What does 옳다 mean?",
@@ -17778,13 +17778,13 @@
       "loud voice",
       "to be right",
       "of course",
-      "no"
+      "no (casual)"
      ],
      "a": 1,
-     "why": "옳다 means to be right; to be correct. 옳은 판단을 했어요. (You made the right judgment.)"
+     "why": "옳다 means to be right; to be correct. 옳은 일을 하고 싶어요. (I want to do the right thing.)"
     },
     {
-     "q": "Which Korean word means \"to convey\"?",
+     "q": "Which Korean word means \"to pass on\"?",
      "opts": [
       "만일",
       "소식",
@@ -17792,34 +17792,34 @@
       "역시"
      ],
      "a": 2,
-     "why": "전하다 means to convey; to pass on. 선생님께 편지를 전했어요. (I handed the letter to the teacher.)"
+     "why": "전하다 means to pass on; to tell; to deliver. 친구에게 편지를 전했어요. (I delivered the letter to my friend.)"
     }
    ],
    "fill": [
     {
-     "q": "가족에게 자주 ___을 전해 주세요.",
-     "en": "Please send news to your family often.",
+     "q": "___을 자주 전해 주세요.",
+     "en": "Please keep in touch often.",
      "a": [
       "소식"
      ]
     },
     {
-     "q": "그 친구는 ___ 지금 집에 있을 거예요.",
-     "en": "That friend is probably at home now.",
+     "q": "친구는 ___ 집에 있을 거예요.",
+     "en": "My friend is probably at home.",
      "a": [
       "아마"
      ]
     },
     {
-     "q": "나 ___ 그렇게 봐요.",
-     "en": "I see it that way as well.",
+     "q": "저 ___ 그렇게 생각해요.",
+     "en": "I think so, too.",
      "a": [
       "역시"
      ]
     },
     {
-     "q": "\"supposing\" in Korean: ___",
-     "en": "supposing",
+     "q": "\"if (with -(으)면)\" in Korean: ___",
+     "en": "if (with -(으)면)",
      "a": [
       "만약"
      ]
@@ -17848,7 +17848,7 @@
     },
     {
      "ko": "연락처",
-     "en": "contact information (noun)"
+     "en": "contact information; phone number (noun)"
     },
     {
      "ko": "엽서",
@@ -17856,7 +17856,7 @@
     },
     {
      "ko": "통화",
-     "en": "phone conversation; call (noun)"
+     "en": "phone call (noun)"
     },
     {
      "ko": "떠들다",
@@ -17864,19 +17864,19 @@
     },
     {
      "ko": "올림",
-     "en": "Sincerely yours; Yours very truly (noun)"
+     "en": "sincerely; from (after your name at the end of a letter) (noun)"
     },
     {
      "ko": "거절",
-     "en": "refusal; rejection; denial (noun)"
+     "en": "refusal; turning down (noun)"
     },
     {
      "ko": "부치다",
-     "en": "to send; to mail; to fry (pancakes) (verb)"
+     "en": "to mail; to send; to fry (pancakes) (verb)"
     },
     {
      "ko": "소포",
-     "en": "parcel; package (noun)"
+     "en": "package; parcel (noun)"
     },
     {
      "ko": "여쭙다",
@@ -17884,11 +17884,11 @@
     },
     {
      "ko": "혹시",
-     "en": "by any chance; maybe (adverb)"
+     "en": "by any chance (adverb)"
     },
     {
      "ko": "휴대폰",
-     "en": "mobile phone; cellular phone (noun)"
+     "en": "cell phone (noun)"
     },
     {
      "ko": "연결",
@@ -17900,11 +17900,11 @@
     },
     {
      "ko": "메일",
-     "en": "mail; email (noun)"
+     "en": "email (noun)"
     },
     {
      "ko": "전화기",
-     "en": "telephone; phone device (noun)"
+     "en": "telephone (noun)"
     },
     {
      "ko": "전기",
@@ -17912,11 +17912,11 @@
     },
     {
      "ko": "항공",
-     "en": "aviation; flight; airline (noun)"
+     "en": "airline; aviation (noun)"
     },
     {
      "ko": "항공권",
-     "en": "airline ticket; plane ticket (noun)"
+     "en": "plane ticket (noun)"
     },
     {
      "ko": "센터",
@@ -17930,13 +17930,13 @@
       "contact information",
       "message",
       "refusal",
-      "mobile phone"
+      "cell phone"
      ],
      "a": 1,
-     "why": "메시지 means message. 메시지를 확인하고 바로 답장해요. (I check the message and reply immediately.)"
+     "why": "메시지 means message. 메시지를 읽고 바로 답장했어요. (I read the message and replied right away.)"
     },
     {
-     "q": "Which Korean word means \"phone conversation\"?",
+     "q": "Which Korean word means \"phone call\"?",
      "opts": [
       "올림",
       "혹시",
@@ -17944,18 +17944,18 @@
       "전화기"
      ],
      "a": 2,
-     "why": "통화 means phone conversation; call. 지금 통화 괜찮으세요? (Are you okay to talk on the phone now?)"
+     "why": "통화 means phone call. 지금은 통화 중이에요. (The line is busy now.)"
     },
     {
      "q": "What does 거절 mean?",
      "opts": [
       "to ask (humble)",
-      "mail",
+      "email",
       "center",
       "refusal"
      ],
      "a": 3,
-     "why": "거절 means refusal; rejection; denial. 친구의 제안을 거절하기 미안해요. (I feel sorry to decline my friend's suggestion.)"
+     "why": "거절 means refusal; turning down. 거절을 하는 것은 어려워요. (It is hard to say no.)"
     },
     {
      "q": "Which Korean word means \"to ask (humble)\"?",
@@ -17966,18 +17966,18 @@
       "통화"
      ],
      "a": 0,
-     "why": "여쭙다 means to ask (humble). 한 가지 여쭙고 싶어요. (I would like to ask one thing.)"
+     "why": "여쭙다 means to ask (humble). 할머니께 옛날이야기를 여쭈었어요. (I asked my grandmother about the old days.)"
     },
     {
      "q": "What does 연결 mean?",
      "opts": [
-      "aviation",
+      "airline",
       "connection",
       "postcard",
-      "to send"
+      "to mail"
      ],
      "a": 1,
-     "why": "연결 means connection. 컴퓨터와 모니터를 케이블로 연결해요. (I connect the computer and monitor with a cable.)"
+     "why": "연결 means connection. 전화 연결이 됐어요. (The call went through.)"
     },
     {
      "q": "Which Korean word means \"telephone\"?",
@@ -17988,27 +17988,27 @@
       "휴대폰"
      ],
      "a": 2,
-     "why": "전화기 means telephone; phone device. 새 전화기를 샀어요. (I bought a new telephone.)"
+     "why": "전화기 means telephone. 새 전화기를 샀어요. (I bought a new phone.)"
     }
    ],
    "fill": [
     {
-     "q": "선생님께, 김민수 ___.",
-     "en": "To Teacher, Sincerely yours, Min-soo Kim.",
+     "q": "선생님, 건강하세요. 김수미 ___.",
+     "en": "Please stay healthy. Sincerely, Kim Sumi.",
      "a": [
       "올림"
      ]
     },
     {
-     "q": "친구의 제안을 ___하기 미안해요.",
-     "en": "I feel sorry to decline my friend's suggestion.",
+     "q": "___을 하는 것은 어려워요.",
+     "en": "It is hard to say no.",
      "a": [
       "거절"
      ]
     },
     {
-     "q": "택배 기사님이 ___를 배달해 주셨어요.",
-     "en": "The delivery courier delivered the parcel.",
+     "q": "우체국에서 ___를 찾았어요.",
+     "en": "I picked up a package at the post office.",
      "a": [
       "소포"
      ]
@@ -18022,7 +18022,7 @@
     },
     {
      "q": "\"contact information\" in Korean: ___",
-     "en": "contact information",
+     "en": "contact information; phone number",
      "a": [
       "연락처"
      ]
@@ -18044,15 +18044,15 @@
     },
     {
      "ko": "입구",
-     "en": "entrance; entry (noun)"
+     "en": "entrance (noun)"
     },
     {
      "ko": "거리",
-     "en": "distance; street (noun)"
+     "en": "street; distance (noun)"
     },
     {
      "ko": "광주",
-     "en": "Gwangju (noun)"
+     "en": "Gwangju (city) (noun)"
     },
     {
      "ko": "대구",
@@ -18060,7 +18060,7 @@
     },
     {
      "ko": "대전",
-     "en": "Daejeon (noun)"
+     "en": "Daejeon (city) (noun)"
     },
     {
      "ko": "도시",
@@ -18068,7 +18068,7 @@
     },
     {
      "ko": "동네",
-     "en": "neighborhood; village (noun)"
+     "en": "neighborhood (noun)"
     },
     {
      "ko": "마을",
@@ -18076,11 +18076,11 @@
     },
     {
      "ko": "빌딩",
-     "en": "building (noun)"
+     "en": "(tall) building (noun)"
     },
     {
      "ko": "시골",
-     "en": "countryside; rural area (noun)"
+     "en": "countryside (noun)"
     },
     {
      "ko": "시내",
@@ -18088,7 +18088,7 @@
     },
     {
      "ko": "울산",
-     "en": "Ulsan (noun)"
+     "en": "Ulsan (city) (noun)"
     },
     {
      "ko": "주차장",
@@ -18096,7 +18096,7 @@
     },
     {
      "ko": "지하도",
-     "en": "underground walkway; underpass (noun)"
+     "en": "underpass (noun)"
     },
     {
      "ko": "출구",
@@ -18104,11 +18104,11 @@
     },
     {
      "ko": "출입",
-     "en": "access; entry and exit (noun)"
+     "en": "entry; going in and out (noun)"
     },
     {
      "ko": "횡단보도",
-     "en": "crosswalk; pedestrian crossing (noun)"
+     "en": "crosswalk (noun)"
     },
     {
      "ko": "지나가다",
@@ -18129,10 +18129,10 @@
       "downtown"
      ],
      "a": 1,
-     "why": "막히다 means to be blocked; to be clogged. 세면대 구멍이 머리카락으로 막혔어요. (The sink hole was clogged with hair.)"
+     "why": "막히다 means to be blocked; to be clogged. 감기에 걸려서 코가 막혔어요. (I have a cold, so my nose is stuffed up.)"
     },
     {
-     "q": "Which Korean word means \"Gwangju\"?",
+     "q": "Which Korean word means \"Gwangju (city)\"?",
      "opts": [
       "대전",
       "시골",
@@ -18140,21 +18140,21 @@
       "출구"
      ],
      "a": 2,
-     "why": "광주 means Gwangju. 광주에는 맛있는 음식이 참 많아요. (There is really a lot of delicious food in Gwangju.)"
+     "why": "광주 means Gwangju (city). 광주에는 맛있는 음식이 많아요. (There is a lot of delicious food in Gwangju.)"
     },
     {
      "q": "What does 도시 mean?",
      "opts": [
-      "building",
-      "underground walkway",
+      "(tall) building",
+      "underpass",
       "to walk",
       "city"
      ],
      "a": 3,
-     "why": "도시 means city. 복잡한 도시를 떠나 여행을 가요. (I leave the crowded city and go traveling.)"
+     "why": "도시 means city. 저는 도시에서 살고 싶어요. (I want to live in a city.)"
     },
     {
-     "q": "Which Korean word means \"building\"?",
+     "q": "Which Korean word means \"(tall) building\"?",
      "opts": [
       "빌딩",
       "주차장",
@@ -18162,18 +18162,18 @@
       "광주"
      ],
      "a": 0,
-     "why": "빌딩 means building. 회사 빌딩 로비에서 친구를 만나요. (I meet my friend in the lobby of the office building.)"
+     "why": "빌딩 means (tall) building. 우리 회사는 저 빌딩에 있어요. (My company is in that building over there.)"
     },
     {
      "q": "What does 울산 mean?",
      "opts": [
       "crosswalk",
-      "Ulsan",
-      "distance",
+      "Ulsan (city)",
+      "street",
       "neighborhood"
      ],
      "a": 1,
-     "why": "울산 means Ulsan. 기차를 타고 울산에 가요. (I go to Ulsan by train.)"
+     "why": "울산 means Ulsan (city). 울산은 부산에서 가까워요. (Ulsan is close to Busan.)"
     },
     {
      "q": "Which Korean word means \"exit\"?",
@@ -18184,27 +18184,27 @@
       "시내"
      ],
      "a": 2,
-     "why": "출구 means exit. 지하철 출구를 찾았어요. (I found the subway exit.)"
+     "why": "출구 means exit. 출구를 못 찾았어요. (I couldn't find the exit.)"
     }
    ],
    "fill": [
     {
-     "q": "___은 교통이 아주 편리한 도시예요.",
-     "en": "Daejeon is a city with very convenient transportation.",
+     "q": "___은 서울과 부산 사이에 있어요.",
+     "en": "Daejeon is between Seoul and Busan.",
      "a": [
       "대전"
      ]
     },
     {
-     "q": "복잡한 ___를 떠나 여행을 가요.",
-     "en": "I leave the crowded city and go traveling.",
+     "q": "저는 ___에서 살고 싶어요.",
+     "en": "I want to live in a city.",
      "a": [
       "도시"
      ]
     },
     {
-     "q": "우리 ___는 공기가 맑고 살기 좋아요.",
-     "en": "Our neighborhood has clean air and is nice to live in.",
+     "q": "우리 ___는 조용해요.",
+     "en": "My neighborhood is quiet.",
      "a": [
       "동네"
      ]
@@ -18218,14 +18218,14 @@
     },
     {
      "q": "\"entrance\" in Korean: ___",
-     "en": "entrance; entry",
+     "en": "entrance",
      "a": [
       "입구"
      ]
     },
     {
-     "q": "\"distance\" in Korean: ___",
-     "en": "distance; street",
+     "q": "\"street\" in Korean: ___",
+     "en": "street; distance",
      "a": [
       "거리"
      ]
@@ -18236,11 +18236,11 @@
    "cards": [
     {
      "ko": "지도",
-     "en": "map; guidance (noun)"
+     "en": "map (noun)"
     },
     {
      "ko": "건너가다",
-     "en": "to cross over; go across (verb)"
+     "en": "to cross over; to go across (verb)"
     },
     {
      "ko": "건너다",
@@ -18248,7 +18248,7 @@
     },
     {
      "ko": "걸어오다",
-     "en": "to walk here; come on foot (verb)"
+     "en": "to come on foot; to walk (here) (verb)"
     },
     {
      "ko": "나타나다",
@@ -18256,11 +18256,11 @@
     },
     {
      "ko": "남쪽",
-     "en": "south; southward (noun)"
+     "en": "south (noun)"
     },
     {
      "ko": "내려가다",
-     "en": "to go down; to head down (verb)"
+     "en": "to go down (verb)"
     },
     {
      "ko": "내려오다",
@@ -18268,23 +18268,23 @@
     },
     {
      "ko": "도로",
-     "en": "road; street (noun)"
+     "en": "road (noun)"
     },
     {
      "ko": "돌다",
-     "en": "to turn; to spin (verb)"
+     "en": "to turn; to go around (verb)"
     },
     {
      "ko": "돌리다",
-     "en": "to turn; to spin (verb)"
+     "en": "to turn (something); to run (a machine) (verb)"
     },
     {
      "ko": "동쪽",
-     "en": "east; eastward (noun)"
+     "en": "east (noun)"
     },
     {
      "ko": "뒤쪽",
-     "en": "back; rear (noun)"
+     "en": "the back; rear (noun)"
     },
     {
      "ko": "들르다",
@@ -18300,7 +18300,7 @@
     },
     {
      "ko": "뛰어가다",
-     "en": "to run; dash (verb)"
+     "en": "to run (to a place) (verb)"
     },
     {
      "ko": "멀리",
@@ -18312,7 +18312,7 @@
     },
     {
      "ko": "미끄러지다",
-     "en": "to slip; slide (verb)"
+     "en": "to slip; to slide (verb)"
     }
    ],
    "quiz": [
@@ -18325,10 +18325,10 @@
       "east"
      ],
      "a": 1,
-     "why": "지도 means map; guidance. 선생님의 따뜻한 지도를 받았어요. (I received warm guidance from the teacher.)"
+     "why": "지도 means map. 휴대폰으로 지도를 봐요. (I look at the map on my phone.)"
     },
     {
-     "q": "Which Korean word means \"to walk here\"?",
+     "q": "Which Korean word means \"to come on foot\"?",
      "opts": [
       "남쪽",
       "돌리다",
@@ -18336,7 +18336,7 @@
       "똑바로"
      ],
      "a": 2,
-     "why": "걸어오다 means to walk here; come on foot. 학교까지 천천히 걸어와요. (I walk slowly all the way to school.)"
+     "why": "걸어오다 means to come on foot; to walk (here). 저기 친구가 걸어와요. (My friend is walking over here.)"
     },
     {
      "q": "What does 내려가다 mean?",
@@ -18347,29 +18347,29 @@
       "to go down"
      ],
      "a": 3,
-     "why": "내려가다 means to go down; to head down. 엘리베이터를 타고 지하로 내려가요. (I take the elevator and go down to the basement.)"
+     "why": "내려가다 means to go down. 엘리베이터를 타고 일 층으로 내려가요. (I take the elevator down to the first floor.)"
     },
     {
      "q": "Which Korean word means \"to turn\"?",
      "opts": [
       "돌다",
-      "떨어지다",
-      "미끄러지다",
-      "나타나다"
+      "들르다",
+      "멈추다",
+      "걸어오다"
      ],
      "a": 0,
-     "why": "돌다 means to turn; to spin. 공원 주변을 한 바퀴 돌았어요. (I turned one round around the park.)"
+     "why": "돌다 means to turn; to go around. 공원을 한 바퀴 돌았어요. (I went around the park once.)"
     },
     {
      "q": "What does 뒤쪽 mean?",
      "opts": [
       "far",
-      "back",
+      "the back",
       "to cross",
       "to come down"
      ],
      "a": 1,
-     "why": "뒤쪽 means back; rear. 버스 뒤쪽 자리로 이동해 주세요. (Please move to the seats at the back of the bus.)"
+     "why": "뒤쪽 means the back; rear. 버스 뒤쪽에 자리가 있어요. (There are seats at the back of the bus.)"
     },
     {
      "q": "Which Korean word means \"straight\"?",
@@ -18380,41 +18380,41 @@
       "동쪽"
      ],
      "a": 2,
-     "why": "똑바로 means straight; upright. 의자에 허리를 펴고 똑바로 앉아요. (Sit upright on the chair with your back straight.)"
+     "why": "똑바로 means straight; upright. 의자에 똑바로 앉으세요. (Sit up straight in your chair.)"
     }
    ],
    "fill": [
     {
-     "q": "버스 ___ 자리로 이동해 주세요.",
-     "en": "Please move to the seats at the back of the bus.",
+     "q": "버스 ___에 자리가 있어요.",
+     "en": "There are seats at the back of the bus.",
      "a": [
       "뒤쪽"
      ]
     },
     {
-     "q": "의자에 허리를 펴고 ___ 앉아요.",
-     "en": "Sit upright on the chair with your back straight.",
+     "q": "의자에 ___ 앉으세요.",
+     "en": "Sit up straight in your chair.",
      "a": [
       "똑바로"
      ]
     },
     {
-     "q": "창밖으로 ___ 산이 보여요.",
-     "en": "Mountains are seen far away outside the window.",
+     "q": "___ 산이 보여요.",
+     "en": "I can see mountains far away.",
      "a": [
       "멀리"
      ]
     },
     {
      "q": "\"map\" in Korean: ___",
-     "en": "map; guidance",
+     "en": "map",
      "a": [
       "지도"
      ]
     },
     {
      "q": "\"to cross over\" in Korean: ___",
-     "en": "to cross over; go across",
+     "en": "to cross over; to go across",
      "a": [
       "건너가다"
      ]
@@ -18436,11 +18436,11 @@
     },
     {
      "ko": "빠지다",
-     "en": "to fall into; to escape (verb)"
+     "en": "to fall into; to be crazy about; to come out (tooth, hair) (verb)"
     },
     {
      "ko": "사거리",
-     "en": "crossroads; intersection (noun)"
+     "en": "four-way intersection (noun)"
     },
     {
      "ko": "삼거리",
@@ -18452,7 +18452,7 @@
     },
     {
      "ko": "세우다",
-     "en": "to stop (a car); to stand; to establish (verb)"
+     "en": "to stop (a car); to stand (something) up; to make (a plan) (verb)"
     },
     {
      "ko": "신호",
@@ -18464,11 +18464,11 @@
     },
     {
      "ko": "올라오다",
-     "en": "to come up; climb up (verb)"
+     "en": "to come up (verb)"
     },
     {
      "ko": "육교",
-     "en": "pedestrian overpass; footbridge (noun)"
+     "en": "pedestrian overpass (noun)"
     },
     {
      "ko": "떠나다",
@@ -18480,19 +18480,19 @@
     },
     {
      "ko": "관광",
-     "en": "tourism (noun)"
+     "en": "sightseeing; tourism (noun)"
     },
     {
      "ko": "관광객",
-     "en": "tourist; sightseer (noun)"
+     "en": "tourist (noun)"
     },
     {
      "ko": "관광지",
-     "en": "tourist attraction; sightseeing spot (noun)"
+     "en": "tourist attraction (noun)"
     },
     {
      "ko": "소풍",
-     "en": "trip; picnic; outing (noun)"
+     "en": "picnic; outing (noun)"
     },
     {
      "ko": "여행지",
@@ -18500,15 +18500,15 @@
     },
     {
      "ko": "찾아가다",
-     "en": "to visit; go to see (verb)"
+     "en": "to go to visit; to go to see (verb)"
     },
     {
      "ko": "해외",
-     "en": "foreign country; overseas; abroad (noun)"
+     "en": "overseas; abroad (noun)"
     },
     {
      "ko": "해외여행",
-     "en": "overseas travel; trip abroad (noun)"
+     "en": "overseas trip (noun)"
     }
    ],
    "quiz": [
@@ -18521,7 +18521,7 @@
       "train ticket"
      ],
      "a": 1,
-     "why": "북쪽 means north. 북쪽 지방은 겨울에 눈이 많이 와요. (The northern region gets a lot of snow in winter.)"
+     "why": "북쪽 means north. 북쪽 지방은 겨울에 아주 추워요. (The northern region is very cold in winter.)"
     },
     {
      "q": "Which Korean word means \"three-way intersection\"?",
@@ -18532,18 +18532,18 @@
       "소풍"
      ],
      "a": 2,
-     "why": "삼거리 means three-way intersection. 삼거리에서 오른쪽 길로 가세요. (Please take the right road at the three-way intersection.)"
+     "why": "삼거리 means three-way intersection. 삼거리에서 오른쪽 길로 가세요. (Take the road on the right at the three-way intersection.)"
     },
     {
      "q": "What does 신호 mean?",
      "opts": [
       "pedestrian overpass",
       "tourist attraction",
-      "overseas travel",
+      "overseas trip",
       "signal"
      ],
      "a": 3,
-     "why": "신호 means signal; sign. 빨간 신호에 차를 멈추었어요. (I stopped the car on the red signal.)"
+     "why": "신호 means signal; sign. 운전할 때는 신호를 잘 지켜야 해요. (You have to obey the traffic signals when you drive.)"
     },
     {
      "q": "Which Korean word means \"pedestrian overpass\"?",
@@ -18554,21 +18554,21 @@
       "삼거리"
      ],
      "a": 0,
-     "why": "육교 means pedestrian overpass; footbridge. 육교 계단을 올라가요. (Climb the steps of the overpass.)"
+     "why": "육교 means pedestrian overpass. 육교 위에서 사진을 찍었어요. (I took a picture on the overpass.)"
     },
     {
      "q": "What does 관광 mean?",
      "opts": [
-      "to visit",
-      "tourism",
-      "crossroads",
+      "to go to visit",
+      "sightseeing",
+      "four-way intersection",
       "traffic light"
      ],
      "a": 1,
-     "why": "관광 means tourism. 서울 시내 관광을 하루 동안 했어요. (I did sightseeing in downtown Seoul for a day.)"
+     "why": "관광 means sightseeing; tourism. 하루 동안 서울 관광을 했어요. (I went sightseeing in Seoul for a day.)"
     },
     {
-     "q": "Which Korean word means \"trip\"?",
+     "q": "Which Korean word means \"picnic\"?",
      "opts": [
       "빠지다",
       "신호",
@@ -18576,27 +18576,27 @@
       "기차표"
      ],
      "a": 2,
-     "why": "소풍 means trip; picnic; outing. 소풍 갈 때 김밥을 맛있게 싸요. (I pack kimbap deliciously when going on a picnic.)"
+     "why": "소풍 means picnic; outing. 소풍 갈 때 김밥을 싸요. (I pack gimbap when I go on a picnic.)"
     }
    ],
    "fill": [
     {
-     "q": "빨간 ___에 차를 멈추었어요.",
-     "en": "I stopped the car on the red signal.",
+     "q": "운전할 때는 ___를 잘 지켜야 해요.",
+     "en": "You have to obey the traffic signals when you drive.",
      "a": [
       "신호"
      ]
     },
     {
-     "q": "___이 바뀌자 차들이 출발해요.",
-     "en": "Cars depart as the traffic light changes.",
+     "q": "___이 바뀌면 건너세요.",
+     "en": "Cross when the traffic light changes.",
      "a": [
       "신호등"
      ]
     },
     {
-     "q": "___ 계단을 올라가요.",
-     "en": "Climb the steps of the overpass.",
+     "q": "___ 위에서 사진을 찍었어요.",
+     "en": "I took a picture on the overpass.",
      "a": [
       "육교"
      ]
@@ -18610,14 +18610,14 @@
     },
     {
      "q": "\"to fall into\" in Korean: ___",
-     "en": "to fall into; to escape",
+     "en": "to fall into; to be crazy about; to come out (tooth, hair)",
      "a": [
       "빠지다"
      ]
     },
     {
-     "q": "\"crossroads\" in Korean: ___",
-     "en": "crossroads; intersection",
+     "q": "\"four-way intersection\" in Korean: ___",
+     "en": "four-way intersection",
      "a": [
       "사거리"
      ]
@@ -18628,7 +18628,7 @@
    "cards": [
     {
      "ko": "이용",
-     "en": "use; utilization (noun)"
+     "en": "use (noun)"
     },
     {
      "ko": "열차",
@@ -18660,11 +18660,11 @@
     },
     {
      "ko": "전철",
-     "en": "subway; electric railway (noun)"
+     "en": "subway; metro (noun)"
     },
     {
      "ko": "정거장",
-     "en": "station; stop (noun)"
+     "en": "stop; station (noun)"
     },
     {
      "ko": "주차",
@@ -18672,7 +18672,7 @@
     },
     {
      "ko": "공장",
-     "en": "factory; plant (noun)"
+     "en": "factory (noun)"
     },
     {
      "ko": "요리사",
@@ -18680,11 +18680,11 @@
     },
     {
      "ko": "운전사",
-     "en": "driver; chauffeur (noun)"
+     "en": "driver (as a job) (noun)"
     },
     {
      "ko": "취직",
-     "en": "getting a job; employment (noun)"
+     "en": "getting a job (noun)"
     },
     {
      "ko": "그만두다",
@@ -18692,11 +18692,11 @@
     },
     {
      "ko": "휴게실",
-     "en": "lounge; resting room; break room (noun)"
+     "en": "break room; lounge (noun)"
     },
     {
      "ko": "수고",
-     "en": "trouble; effort (noun)"
+     "en": "trouble; effort; hard work (noun)"
     },
     {
      "ko": "수고하다",
@@ -18704,7 +18704,7 @@
     },
     {
      "ko": "능력",
-     "en": "ability; capability (noun)"
+     "en": "ability (noun)"
     }
    ],
    "quiz": [
@@ -18717,7 +18717,7 @@
       "factory"
      ],
      "a": 1,
-     "why": "이용 means use; utilization. 도서관 시설을 무료로 이용해요. (I use the library facilities for free.)"
+     "why": "이용 means use. 도서관 이용 시간은 여섯 시까지예요. (The library is open until six.)"
     },
     {
      "q": "Which Korean word means \"to drive\"?",
@@ -18728,21 +18728,21 @@
       "그만두다"
      ],
      "a": 2,
-     "why": "운전하다 means to drive. 주말에 차를 운전해서 바다에 가요. (I drive a car to the sea on weekends.)"
+     "why": "운전하다 means to drive. 저는 운전할 줄 몰라요. (I don't know how to drive.)"
     },
     {
      "q": "What does 기차역 mean?",
      "opts": [
-      "station",
+      "stop",
       "getting a job",
       "ability",
       "train station"
      ],
      "a": 3,
-     "why": "기차역 means train station. 기차역 대합실에서 열차를 기다려요. (I wait for the train in the station waiting room.)"
+     "why": "기차역 means train station. 기차역에서 친구를 기다려요. (I wait for my friend at the train station.)"
     },
     {
-     "q": "Which Korean word means \"station\"?",
+     "q": "Which Korean word means \"stop\"?",
      "opts": [
       "정거장",
       "운전사",
@@ -18750,7 +18750,7 @@
       "운전하다"
      ],
      "a": 0,
-     "why": "정거장 means station; stop. 다음 정거장에서 내려요. (I get off at the next stop.)"
+     "why": "정거장 means stop; station. 다음 정거장에서 내려요. (I get off at the next stop.)"
     },
     {
      "q": "What does 요리사 mean?",
@@ -18772,34 +18772,34 @@
       "공장"
      ],
      "a": 2,
-     "why": "그만두다 means to quit; to stop doing. 건강을 위해 일을 그만두었어요. (I stopped working for my health.)"
+     "why": "그만두다 means to quit; to stop doing. 언니는 작년에 회사를 그만뒀어요. (My older sister quit her job last year.)"
     }
    ],
    "fill": [
     {
-     "q": "도로에서 큰 ___가 났어요.",
-     "en": "A big car accident occurred on the road.",
+     "q": "어제 ___가 났어요.",
+     "en": "There was a traffic accident yesterday.",
      "a": [
       "교통사고"
      ]
     },
     {
-     "q": "___ 대합실에서 열차를 기다려요.",
-     "en": "I wait for the train in the station waiting room.",
+     "q": "___에서 친구를 기다려요.",
+     "en": "I wait for my friend at the train station.",
      "a": [
       "기차역"
      ]
     },
     {
-     "q": "___역에서 친구를 만나요.",
-     "en": "I meet a friend at the subway station.",
+     "q": "여기서 ___을 갈아타세요.",
+     "en": "Change trains here.",
      "a": [
       "전철"
      ]
     },
     {
      "q": "\"use\" in Korean: ___",
-     "en": "use; utilization",
+     "en": "use",
      "a": [
       "이용"
      ]
@@ -18824,7 +18824,7 @@
    "cards": [
     {
      "ko": "사업",
-     "en": "business; project (noun)"
+     "en": "business (noun)"
     },
     {
      "ko": "성공",
@@ -18840,7 +18840,7 @@
     },
     {
      "ko": "출근",
-     "en": "going to work; arriving at work (noun)"
+     "en": "going to work (noun)"
     },
     {
      "ko": "출장",
@@ -18860,11 +18860,11 @@
     },
     {
      "ko": "위험",
-     "en": "danger; risk (noun)"
+     "en": "danger (noun)"
     },
     {
      "ko": "조심",
-     "en": "caution; carefulness (noun)"
+     "en": "caution; care (noun)"
     }
    ],
    "quiz": [
@@ -18877,7 +18877,7 @@
       "monthly salary"
      ],
      "a": 1,
-     "why": "사업 means business; project. 새 사업을 시작하려고 계획을 세워요. (I make a plan to start a new business.)"
+     "why": "사업 means business. 새 사업을 시작했어요. (I started a new business.)"
     },
     {
      "q": "Which Korean word means \"workplace\"?",
@@ -18888,7 +18888,7 @@
       "사업"
      ],
      "a": 2,
-     "why": "직장 means workplace; job. 직장에서 열심히 일해요. (I work hard at my job.)"
+     "why": "직장 means workplace; job. 직장에서 아홉 시까지 일해요. (I work at my workplace until nine.)"
     },
     {
      "q": "What does 출퇴근 mean?",
@@ -18910,7 +18910,7 @@
       "안전모"
      ],
      "a": 0,
-     "why": "위험 means danger; risk. 위험을 미리 피해요. (Avoid danger in advance.)"
+     "why": "위험 means danger. 이 길은 사고 위험이 커요. (The risk of accidents is high on this road.)"
     },
     {
      "q": "What does 성공 mean?",
@@ -18921,7 +18921,7 @@
       "workplace"
      ],
      "a": 1,
-     "why": "성공 means success. 새 프로젝트를 성공으로 이끌었어요. (I led the new project to success.)"
+     "why": "성공 means success. 이번 사업은 큰 성공이었어요. (This business was a great success.)"
     },
     {
      "q": "Which Korean word means \"going to work\"?",
@@ -18932,20 +18932,20 @@
       "월급"
      ],
      "a": 2,
-     "why": "출근 means going to work; arriving at work. 출근 시간이 빨라졌어요. (My work arrival time became earlier.)"
+     "why": "출근 means going to work. 출근 시간에는 길이 막혀요. (The roads are jammed when people go to work.)"
     }
    ],
    "fill": [
     {
-     "q": "___ 시간이 빨라졌어요.",
-     "en": "My work arrival time became earlier.",
+     "q": "___ 시간에는 길이 막혀요.",
+     "en": "The roads are jammed when people go to work.",
      "a": [
       "출근"
      ]
     },
     {
-     "q": "___에서 돌아왔어요.",
-     "en": "I returned from the business trip.",
+     "q": "아버지는 지금 ___ 중이세요.",
+     "en": "My father is on a business trip now.",
      "a": [
       "출장"
      ]
@@ -18959,7 +18959,7 @@
     },
     {
      "q": "\"business\" in Korean: ___",
-     "en": "business; project",
+     "en": "business",
      "a": [
       "사업"
      ]
