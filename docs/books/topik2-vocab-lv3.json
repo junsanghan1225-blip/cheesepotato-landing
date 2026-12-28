@@ -688,15 +688,15 @@
        "d": 2
       },
       {
-       "ko": "낙태",
+       "ko": "마취",
        "pos": "noun",
-       "en": "abortion",
+       "en": "anesthesia",
        "ex": {
-        "ko": "나라마다 낙태에 관한 법이 달라요.",
-        "en": "Laws on abortion differ from country to country."
+        "ko": "수술하기 전에 마취를 했어요.",
+        "en": "I was given anesthesia before the surgery."
        },
        "lv": 6,
-       "fq": 3,
+       "fq": 2,
        "d": 2
       },
       {
@@ -951,9 +951,9 @@
         "a": "근시안"
        },
        {
-        "q": "___ 문제에 대해서는 의견이 나뉜다.",
-        "en": "Opinions are divided on the issue of abortion.",
-        "a": "낙태"
+        "q": "치과에서 ___를 해서 입에 감각이 없다.",
+        "en": "I got numbed at the dentist, so I cannot feel my mouth.",
+        "a": "마취"
        },
        {
         "q": "의사들은 ___ 판정을 신중하게 내린다.",
@@ -970,7 +970,7 @@
        "뇌사",
        "수분",
        "근시안",
-       "낙태"
+       "마취"
       ]
      }
     },
@@ -17227,15 +17227,15 @@
        "d": 2
       },
       {
-       "ko": "강간",
+       "ko": "만장일치",
        "pos": "noun",
-       "en": "rape",
+       "en": "unanimity; unanimous agreement",
        "ex": {
-        "ko": "강간은 아주 무거운 범죄예요.",
-        "en": "Rape is a very serious crime."
+        "ko": "모두 찬성해서 만장일치로 정했어요.",
+        "en": "Everyone was in favor, so the decision was unanimous."
        },
        "lv": 6,
-       "fq": 3,
+       "fq": 2,
        "d": 2
       },
       {
@@ -17429,13 +17429,13 @@
      "match": {
       "words": [
        "강제적",
-       "강간",
+       "만장일치",
        "강압",
        "검거",
        "검찰"
       ],
       "options": [
-       "rape",
+       "unanimity",
        "pressure",
        "arrest",
        "the prosecution",
@@ -17528,8 +17528,8 @@
        "a": "agreement; convention"
       },
       {
-       "q": "강간 →",
-       "a": "rape"
+       "q": "만장일치 →",
+       "a": "unanimity; unanimous agreement"
       },
       {
        "q": "검찰 →",

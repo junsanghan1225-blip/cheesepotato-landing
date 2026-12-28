@@ -25,6 +25,10 @@ const N_WORDS = 1000, PER = 20;
 /* 1,000개: 많이 나오는 순으로 뽑은 뒤, 책 안에서는 급 → 많이 나오는 순 */
 const picked = [...all].filter((w) => CFG.levels.includes(w.level) && w.examples.length >= 2).sort((a, b) => (b.freq - a.freq) || a.head.localeCompare(b.head, 'ko')).slice(0, N_WORDS)
   .sort((a, b) => (a.level - b.level) || String(a.topics?.[0] || '~').localeCompare(String(b.topics?.[0] || '~')) || (b.freq - a.freq) || a.head.localeCompare(b.head, 'ko'));
+/* 책에서 빼기로 한 낱말 → 같은 자리에 넣을 낱말(운영자 2026-12-28). 자리를 지켜 다른 단원 · 쪽 · QR 보너스가 안 밀린다 */
+const SWAP = { 강간: '만장일치', 낙태: '마취' };
+picked.forEach((w, i) => { if (SWAP[w.head]) picked[i] = all.find((x) => x.head === SWAP[w.head] && x.level === w.level); });
+if (picked.some((w) => !w) || new Set(picked).size !== picked.length) throw new Error('SWAP 낱말이 없거나 이미 책에 있다');
 if (picked.length < N_WORDS) throw new Error(`낱말이 ${picked.length}개뿐`);
 
 const POS = { 명사: 'noun', 동사: 'verb', 형용사: 'adjective', 부사: 'adverb', 관형사: 'determiner', '의존 명사': 'bound noun', 수사: 'numeral', 대명사: 'pronoun', 감탄사: 'interjection', 조사: 'particle' };
