@@ -237,7 +237,7 @@ const JS_TAGS = `<script src="/lesson-kit.js?v=${vOf('lesson-kit.js')}" defer></
 const PAGE_CSS = `<style>
 .ts-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .ts-btns button,.ts-btns a{font:600 14px/1 Pretendard,sans-serif;height:44px;display:inline-flex;align-items:center;border:1px solid rgba(27,21,18,.14);background:rgba(27,21,18,.06);color:var(--ink,#1B1512);border-radius:8px;padding:0 14px;cursor:pointer;text-decoration:none}
-.ts-btns .dark{background:var(--ink,#1B1512);border-color:var(--ink,#1B1512);color:#fff}
+.ts-btns .dark{background:var(--ink,#1B1512);border-color:var(--ink,#1B1512);color:var(--bg,#fff)}
 .lk-doc[data-doc="ans"]{display:none}
 details.ts-show{margin:6px 0 24px;border-top:1px solid var(--line,#d9d2c6)}
 details.ts-show>summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}

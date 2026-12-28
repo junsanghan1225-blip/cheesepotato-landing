@@ -17,6 +17,7 @@ export const SELLER = {
   email: 'cheesepotato@everykoreans.com',
 };
 
+import { T as both } from './site-header.mjs';
 const COLS = [
   ['배우기', 'Learn', [
     ['TOPIK 쓰기', 'TOPIK writing', '/topik-writing/'], ['TOPIK 읽기', 'TOPIK reading', '/topik-reading/'], ['TOPIK 듣기', 'TOPIK listening', '/topik-listening/'],
@@ -39,9 +40,9 @@ const COLS = [
 ];
 
 /* 폰 접기 제목은 <summary><span data-en> 으로 — <summary data-en> 이면 build-pages 의 /vi/ · /ja/ 첫 쪽이 자주 묻는 질문으로 잘못 읽는다(FAQ 찾기 패턴) */
-/* mode: 'ko' | 'en' — 그 말로 그린다. 'data-en' — 한국어로 그리고 data-en 에 영어를 단다(첫 화면 · 손 쪽: 화면 언어를 바꾸면 앱이 바꿔 끼운다) */
+/* mode: 'ko' | 'en' — 두 말을 다 넣고 고른 말만 보인다(site-header.mjs T · site-hd.js, 2026-12-28). 'data-en' — 한국어로 그리고 data-en 에 영어를 단다(첫 화면 · 손 쪽: 화면 언어를 바꾸면 앱이 바꿔 끼운다) */
 export function siteFooter({ mode = 'ko' } = {}) {
-  const T = (ko, en) => mode === 'en' ? en : ko;
+  const T = mode === 'data-en' ? (ko) => ko : both;
   const DE = (ko, en) => mode === 'data-en' && ko !== en ? ` data-en="${en.replace(/"/g, '&quot;')}"` : '';
   const link = ([ko, en, href]) => {
     const ext = href.startsWith('http') ? ' target="_blank" rel="noopener"' : '';

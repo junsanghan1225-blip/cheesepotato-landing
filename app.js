@@ -364,7 +364,7 @@ const PT = () => PT_SETS[ptLevel] || PT_SETS.normal;
    번역이 다 들어오기 전에는 메뉴에 안 보인다(빈 사전이면 영어만 나와 헷갈린다). 미리 보기는 주소 끝에 ?i18n=all. */
 const LANGS = [['ko', '한국어', 'KO', 1], ['en', 'English', 'EN', 1], ['vi', 'Tiếng Việt', 'VI', 1], ['ja', '日本語', '日', 1], ['zh', '中文（简体）', '中', 1], ['id', 'Bahasa Indonesia', 'ID', 1], ['ne', 'नेपाली', 'NE', 1], ['my', 'မြန်မာ', 'MY', 1], ['ru', 'Русский', 'RU', 1], ['mn', 'Монгол', 'MN', 1], ['pt', 'Português', 'PT', 1], ['uz', 'Oʻzbekcha', 'UZ', 1]];   // 0 = 번역이 끝나기 전에는 메뉴에 안 보인다(?i18n=all 로만)
 const langShown = () => LANGS.filter((x) => x[3] || /[?&]i18n=all/.test(location.search));
-const I18N_URL = { vi: './i18n-vi.js?v=35960654', ja: './i18n-ja.js?v=35960654', zh: './i18n-zh.js?v=35960654', id: './i18n-id.js?v=35960654', ne: './i18n-ne.js?v=35960654', my: './i18n-my.js?v=35960654', ru: './i18n-ru.js?v=35960654', mn: './i18n-mn.js?v=35960654', pt: './i18n-pt.js?v=35960654', uz: './i18n-uz.js?v=35960654' };
+const I18N_URL = { vi: './i18n-vi.js?v=ffa12911', ja: './i18n-ja.js?v=ffa12911', zh: './i18n-zh.js?v=ffa12911', id: './i18n-id.js?v=ffa12911', ne: './i18n-ne.js?v=ffa12911', my: './i18n-my.js?v=ffa12911', ru: './i18n-ru.js?v=ffa12911', mn: './i18n-mn.js?v=ffa12911', pt: './i18n-pt.js?v=ffa12911', uz: './i18n-uz.js?v=ffa12911' };
 const trMemo = new Map();
 window.cpTr = (en) => {
   const L = window.cpI18n, s = String(en ?? '');
@@ -1267,6 +1267,13 @@ ptId('langBtn').addEventListener('click', (ev) => {
   applyLang(I18N_URL[want] ? 'en' : want);
   if (I18N_URL[want]) window.cpLangChoose(want);
 })();
+/* 책 · 학습지 쪽에서 말 · 밝기를 바꾸고 「뒤로」로 돌아오면 브라우저가 옛 화면을 그대로 되살린다 → 지금 고른 값으로 맞춘다(2026-12-28) */
+addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  let l = null, th = null; try { l = localStorage.getItem('lang'); th = localStorage.getItem('theme'); } catch (x) {}
+  if (l && l !== ptLang) window.cpLangChoose(l);
+  applyTheme(th === 'dark' || th === 'light' ? th : null);
+});
 
 /* ── confirm() · alert() 대신 <dialog> ─────────────────────────
    window.confirm · window.alert 은 동기다. 뜨는 동안 자바스크립트가
