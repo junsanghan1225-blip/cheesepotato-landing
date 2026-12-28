@@ -6,7 +6,7 @@
     "눈"
    ],
    "kind": "homonym",
-   "note": "눈 means eye on your face (눈이 커요) and also snow falling from the sky (눈이 와요). Context tells the meaning."
+   "note": "눈 means the eye on your face (눈이 커요) and also snow falling from the sky (눈이 와요). Context tells the meaning."
   },
   {
    "words": [
@@ -48,7 +48,7 @@
     "끝나다"
    ],
    "kind": "contrast",
-   "note": "Opposites. 시작하다 means to begin an action (수업을 시작해요), while 끝나다 means to finish or end (영화가 끝나요)."
+   "note": "Opposites. 시작하다 means to begin something (수업을 시작해요), while 끝나다 means to end (영화가 끝나요)."
   }
  ],
  "ta-03": [
@@ -58,7 +58,7 @@
     "모두"
    ],
    "kind": "synonym",
-   "note": "Both mean all or everyone. 다 is an everyday adverb (숙제를 다 했어요), while 모두 can be used as a noun or adverb (친구가 모두 왔어요)."
+   "note": "Both mean \"all\". 다 is an everyday adverb (숙제를 다 했어요), while 모두 can also mean \"everyone\" (모두 왔어요)."
   },
   {
    "words": [
@@ -100,7 +100,7 @@
     "만"
    ],
    "kind": "homonym",
-   "note": "만 is the number ten thousand (만 원), and also a particle meaning only attached to nouns (물만 마셔요)."
+   "note": "만 is the number ten thousand (만 원). It is also a particle meaning \"only\", attached to a noun (물만 마셔요)."
   }
  ],
  "ta-05": [
@@ -126,7 +126,7 @@
     "삼"
    ],
    "kind": "contrast",
-   "note": "셋 is the native number three used with counters (사과 세 개), while 삼 is the Sino-Korean number used for dates and minutes (3월, 삼십 분)."
+   "note": "셋 is the native Korean three. It becomes 세 before a counter (사과 세 개). 삼 is the Sino-Korean three, used for dates and minutes (삼월, 삼십 분)."
   }
  ],
  "ta-06": [
@@ -144,7 +144,7 @@
     "안"
    ],
    "kind": "homonym",
-   "note": "안 means inside (가방 안), and also the negative word not placed before verbs (안 가요, 안 먹어요)."
+   "note": "안 means inside (가방 안). It is also the word \"not\", placed before a verb (안 가요, 안 먹어요)."
   },
   {
    "words": [
@@ -380,7 +380,7 @@
     "중"
    ],
    "kind": "homonym",
-   "note": "중 means in the middle of an action or among a group (수업 중, 세 명 중 한 명). The same sound is also a Buddhist monk, but 중 is not polite, so say 스님 for a monk."
+   "note": "중 means in the middle of an action or among a group (수업 중, 세 명 중 한 명). The same spelling is also an impolite word for a Buddhist monk, so say 스님 for a monk."
   }
  ],
  "ta-17": [
@@ -416,7 +416,7 @@
     "좋아하다"
    ],
    "kind": "contrast",
-   "note": "좋다 is an adjective taking 이/가 (음악이 좋아요), while 좋아하다 is an active verb taking 을/를 (음악을 좋아해요)."
+   "note": "좋다 is an adjective taking 이/가 (음악이 좋아요), while 좋아하다 is a verb taking 을/를 (음악을 좋아해요)."
   },
   {
    "words": [
@@ -450,7 +450,7 @@
     "싫어하다"
    ],
    "kind": "contrast",
-   "note": "싫다 is an adjective taking 이/가 (추위가 싫어요), while 싫어하다 is an active verb taking 을/를 (추위를 싫어해요)."
+   "note": "싫다 is an adjective taking 이/가 (추위가 싫어요), while 싫어하다 is a verb taking 을/를 (추위를 싫어해요)."
   },
   {
    "words": [
@@ -502,7 +502,7 @@
     "컵"
    ],
    "kind": "synonym",
-   "note": "Both mean cup. 잔 is used as a counter for cups or glasses of drinks (물 한 잔, 커피 두 잔), while 컵 refers to the cup object itself (종이 컵)."
+   "note": "Both mean cup. 잔 is used as a counter for cups or glasses of drinks (물 한 잔, 커피 두 잔), while 컵 refers to the cup object itself (종이컵)."
   },
   {
    "words": [
@@ -684,7 +684,7 @@
     "영화관"
    ],
    "kind": "synonym",
-   "note": "Both mean cinema or theater. 극장 also includes live performance stages (극장에서 연극을 봐요), while 영화관 specifically shows movies (영화관에 가요)."
+   "note": "Both mean cinema or theater. 극장 also means a theater for live performances (극장에서 연극을 봐요), while 영화관 specifically shows movies (영화관에 가요)."
   }
  ],
  "ta-29": [
@@ -824,7 +824,7 @@
     "쓰다"
    ],
    "kind": "homonym",
-   "note": "쓰다 means to write with a pen (편지를 써요), to wear a hat or use an item (모자를 써요), and to taste bitter (약이 써요)."
+   "note": "쓰다 means to write (편지를 써요), to use (컴퓨터를 써요), to wear on the head (모자를 써요), and to taste bitter (약이 써요)."
   },
   {
    "words": [
@@ -920,7 +920,7 @@
     "말"
    ],
    "kind": "homonym",
-   "note": "말 means speech or language (한국 말을 배워요), a horse animal (말을 타요), and also the end of a time period (월말)."
+   "note": "말 means speech or language (한국말을 배워요), a horse animal (말을 타요), and also the end of a time period (월말)."
   },
   {
    "words": [
@@ -946,7 +946,7 @@
     "묻다"
    ],
    "kind": "homonym",
-   "note": "묻다 means to ask a question (길을 물어봐요), to get stained on clothes (옷에 얼룩이 묻어요), and to bury in the ground."
+   "note": "묻다 means to ask a question (길을 물어요), to get stained on clothes (옷에 얼룩이 묻어요), and to bury something in the ground (땅에 묻어요)."
   },
   {
    "words": [
@@ -1050,7 +1050,7 @@
     "일"
    ],
    "kind": "homonym",
-   "note": "일 means work or a task (일을 해요), a calendar day (오늘 며칠이에요?), and the Sino-Korean number one."
+   "note": "일 means work or a task (일을 해요), a day in dates (오월 오 일), and the Sino-Korean number one (일 층)."
   },
   {
    "words": [
@@ -1068,7 +1068,7 @@
     "입다"
    ],
    "kind": "contrast",
-   "note": "Opposites. 입다 (or 신다/쓰다) means to put on clothes, while 벗다 means to take off clothes, shoes, or gloves (장갑을 벗어요)."
+   "note": "Opposites. 입다 (신다 for shoes, 쓰다 for hats) means to put on (옷을 입어요), while 벗다 means to take off clothes, shoes or gloves (장갑을 벗어요)."
   },
   {
    "words": [
@@ -1112,7 +1112,7 @@
     "뜨겁다"
    ],
    "kind": "contrast",
-   "note": "Opposites for temperature of things. 차갑다 means cold to touch (차가운 물), while 뜨겁다 means hot (뜨거운 차)."
+   "note": "Opposites for temperature of things. 차갑다 means cold to the touch (차가운 물), while 뜨겁다 means hot (뜨거운 차)."
   },
   {
    "words": [
@@ -1130,7 +1130,7 @@
     "새"
    ],
    "kind": "homonym",
-   "note": "새 means a flying bird (새가 노래해요), and also means new placed before a noun (새 옷을 입어요)."
+   "note": "새 means a bird (새가 노래해요), and also \"new\" before a noun (새 옷을 입어요)."
   },
   {
    "words": [
@@ -1164,7 +1164,7 @@
     "연세"
    ],
    "kind": "synonym",
-   "note": "Both mean age. 나이 is standard (나이가 몇 살이에요?), while 연세 is the respectful honorific word for elders (할머니 연세)."
+   "note": "Both mean age. 나이 is standard (나이가 어떻게 돼요?), while 연세 is the respectful honorific word for elders (할머니 연세)."
   },
   {
    "words": [

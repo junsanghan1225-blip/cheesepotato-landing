@@ -460,11 +460,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B0%80%EC%9D%84%EC%B2%A0.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EA%B0%80%EC%9E%85.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -1021,11 +1016,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EA%B0%90%EA%B8%B0%EC%95%BD.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B0%90%EB%82%98%EB%AC%B4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3961,11 +3951,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EA%B3%A0%ED%86%B5%EC%8A%A4%EB%9F%BD%EB%8B%A4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B3%A0%ED%92%88%EC%A7%88.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -7050,11 +7035,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B8%88%EC%A0%84%EC%A0%81.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EA%B8%88%EC%A7%80.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -7316,11 +7296,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EA%B8%B0%EB%8B%A4%EB%A6%AC%EB%8B%A4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EA%B8%B0%EB%8B%A4%EB%A6%BC.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -8891,11 +8866,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EB%82%98%EB%A6%84.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EB%82%98%EB%A7%8C.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -11775,11 +11745,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EB%8B%A8%EC%A7%9D.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EB%8B%A8%EC%B2%B4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -13900,11 +13865,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EB%8F%99%ED%98%B8%ED%9A%8C%EC%9B%90.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EB%8F%99%ED%99%94.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -15015,11 +14975,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EB%95%94%EA%B0%90.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EB%96%A0%EB%82%98%EA%B0%80%EB%8B%A4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -15571,11 +15526,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EB%A6%AC%ED%84%B0.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EB%A6%AC%ED%8A%AC.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -18650,11 +18600,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EB%AF%B8%EB%8B%B4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EB%AF%B8%EB%8D%95.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -20245,11 +20190,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EB%B0%A9%EC%9D%8C%EB%B2%BD.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EB%B0%A9%EC%A7%80.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -20571,11 +20511,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EB%B0%B1%EC%88%98.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EB%B0%B1%EC%9E%90.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -22685,11 +22620,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EB%B6%84%EC%9E%90.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EB%B6%84%EC%9F%81.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -22946,11 +22876,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EB%B6%88%EC%84%B1%EC%8B%A4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EB%B6%88%EC%88%9C%EB%AC%BC.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -25670,6 +25595,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/dictionary/%EC%83%89%EC%86%8C.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/dictionary/%EC%83%89%EC%B1%84.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -25801,11 +25731,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%83%9D%EB%B0%A9%EC%86%A1.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%83%9D%EB%B6%84%ED%95%B4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -26446,11 +26371,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%84%A0%ED%83%9D.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%84%A0%ED%83%9D%EC%A7%80.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -27950,11 +27870,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%86%94%EA%B8%B0.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%86%94%EA%B9%83%ED%95%98%EB%8B%A4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -28091,11 +28006,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%88%98%EA%B0%95.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%88%98%EA%B0%95%EB%A3%8C.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -28421,11 +28331,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%88%98%EC%8B%A0%EC%9E%90.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%88%98%EC%8B%AC.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -29465,11 +29370,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%8B%9C%EA%B3%A8%EC%A7%91.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%8B%9C%EA%B3%B5.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -30256,11 +30156,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%8B%A0%EC%84%A0.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%8B%A0%EC%84%A0%EB%8F%84.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -33555,6 +33450,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/dictionary/%EC%97%84%EA%B2%A9%ED%95%98%EB%8B%A4.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/dictionary/%EC%97%84%EA%B2%A9%ED%9E%88.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -34706,11 +34606,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%97%BC%EB%A0%A4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%97%BC%EB%B6%84.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -36645,11 +36540,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%9A%B0%EC%88%98%ED%95%98%EB%8B%A4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%9A%B0%EC%8A%A4%EA%BD%9D%EC%8A%A4%EB%9F%BD%EB%8B%A4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -37585,11 +37475,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%9C%A0%EA%B8%B0%EC%A0%81.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%9C%A0%EB%82%9C%EC%8A%A4%EB%9F%BD%EB%8B%A4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -38436,11 +38321,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%9D%98%EC%82%AC.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -41335,16 +41215,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%9E%A0%EC%9E%AC%EC%A0%81.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%9E%A0%EC%A0%95.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%9E%A1%EB%8B%A4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -41536,11 +41406,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%9E%A5%EB%A1%80%EC%8B%9D.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%9E%A5%EB%A1%B1.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -42145,11 +42010,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%A0%80%EC%88%98%EC%A7%80.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%A0%80%EC%8A%B9.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -42435,11 +42295,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%A0%84%EA%B8%B0%EB%B0%A5%EC%86%A5.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%A0%84%EA%B8%B0%EC%B0%A8.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -42601,11 +42456,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%A0%84%EB%B6%84.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%A0%84%EC%82%B0.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -43766,11 +43616,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%A0%9C%EB%8F%84%EC%A0%81.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%A0%9C%EB%8F%99.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -47535,11 +47380,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%B1%85%EA%BD%82%EC%9D%B4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%B1%85%EB%B3%B4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -47716,11 +47556,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%B2%9C%EB%A7%8C%EB%8B%A4%ED%96%89.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%B2%9C%EB%AC%B8%EB%8C%80.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -48426,11 +48261,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%EC%B4%8C%EC%8A%A4%EB%9F%BD%EB%8B%A4.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%EC%B4%98%EC%B4%98%ED%9E%88.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -49665,11 +49495,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%EC%BA%90%EC%B9%98%EB%B3%BC.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%EC%BA%A0%ED%8D%BC%EC%8A%A4.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -50616,11 +50441,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%ED%86%A0%EC%A7%80.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%ED%86%A0%EC%B0%A9.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -53985,11 +53805,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%ED%95%B4%EC%88%98.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%ED%95%B4%EC%88%98%EC%9A%95.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -55285,11 +55100,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/dictionary/%ED%99%94%EB%AC%BC%EC%B0%A8.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/dictionary/%ED%99%94%EB%B2%95.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -55791,11 +55601,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/dictionary/%ED%9A%8C%EA%B3%84.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/dictionary/%ED%9A%8C%EA%B4%80.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -57097,6 +56902,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/way.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/person.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -57134,6 +56945,12 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/same.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/the-same.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -57511,7 +57328,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/happen.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/come-out.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -57583,7 +57400,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/hang.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/put-on-gloves.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -58033,13 +57850,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/what-kind-of.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/guidance.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/guidance.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/what-kind-of.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -58093,7 +57910,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/protect.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/keep-a-promise.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -58147,13 +57964,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/prevent-from.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/unable-to.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/thousand.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/one-thousand.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -58237,12 +58060,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/way.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/night.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -58304,12 +58121,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/health.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/come-out.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -58417,7 +58228,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/moment-ago.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/little-while-ago.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -58447,12 +58258,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/fall.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/during.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -58465,7 +58270,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/stop.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/not-do.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -58543,12 +58348,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/jeju-do-province.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/convenience-store.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -58580,12 +58379,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/counter-for-books.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/volume.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -58801,12 +58594,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/rubbish.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/come-in.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -58838,6 +58625,12 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/serve.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/take-care-of.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -59011,12 +58804,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/walk.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/important.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -59083,19 +58870,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/move-house.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/talk.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/tell.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -59125,7 +58900,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/ask-for.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/sweet.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -59198,12 +58973,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/illness.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/disease.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -59330,6 +59099,12 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/tidy-up.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/walk.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -59599,7 +59374,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/dry-up.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/dry.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -59749,12 +59524,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/also.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/trip.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -59768,6 +59537,12 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/bus-stop.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/stop.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -59791,13 +59566,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/supermarket.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/crowded.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/complicated.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/happen.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -59893,6 +59674,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/deeply.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/once.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -59971,6 +59758,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/meantime.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/content.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -60002,12 +59795,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/member.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/request.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60074,12 +59861,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/soon.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/immediately.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60157,12 +59938,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/guk.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/urgent.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -60181,12 +59956,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/broadcasting.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/forget.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -60194,12 +59963,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/sheet.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/chapter.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60313,6 +60076,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/look.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/direction.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -60397,6 +60166,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/our-language.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/convenient.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -60428,12 +60203,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/dislike.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/hate.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60505,6 +60274,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/private-academy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/think.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -60559,19 +60334,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/like-that.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/depth.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/deeply.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60583,13 +60346,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/finish.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/get-well.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/complete.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/finish.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60637,7 +60400,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/proceed.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/host.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60757,7 +60520,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/set.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/counter-for-clothes.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60770,6 +60533,12 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/laundromat.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/laundry.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60817,7 +60586,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/frequently.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/again-and-again.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60841,6 +60610,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/vegetables.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/born.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -60848,12 +60623,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/usual.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/ordinary-times.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -60955,6 +60724,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/currency-exchange-office.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/regret.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -61009,6 +60784,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/this-way.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/eraser.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -61021,7 +60802,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/make-bloom.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/smoke.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61106,12 +60887,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/pass-by.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/pass.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61219,13 +60994,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/bank-account-book.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/broom.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/broom.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/complete.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61286,12 +61061,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/cigarette.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/tobacco.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61411,12 +61180,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/noodle.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/that-person.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -61477,12 +61240,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/clamor.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/or.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -61496,12 +61253,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/envious.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/stick-to.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61531,13 +61282,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/pleasantly-cool.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/dishwashing.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/dish-wash.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/washing-dishes.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61555,12 +61312,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/letter-of-notice.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/connection.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -61568,12 +61319,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/sincerely.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/sincerely-yours.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61615,13 +61360,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/authentic.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/parcel-delivery.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/parcel-delivery.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/package.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61657,13 +61402,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/watch.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/day-to-day.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/day-to-day.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/each-day.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/like-that.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61729,7 +61480,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/purchase-in-advance.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/buy-in-advance.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -61825,12 +61576,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/communication.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/concentrate.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -61916,18 +61661,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/envelope.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/laundry.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/washing.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62119,6 +61852,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/autumn-leaves.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/finally.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -62173,7 +61912,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/investigate.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/long-time.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62239,6 +61978,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/pair-shoes.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/truck.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -62251,6 +61996,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/solve.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/painter.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -62258,12 +62009,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/get-angry.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/foreign-exchange.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62311,6 +62056,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/hate.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/kick.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -62342,12 +62093,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/forgive.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/pardon.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62503,7 +62248,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://everykoreans.com/korean-word-for/point-at.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://everykoreans.com/korean-word-for/decision.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/resolution.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62515,7 +62272,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/simpleness.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/being-simple.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62569,7 +62326,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/couple.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/partner.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62582,6 +62339,12 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/hangang-river.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/han-river.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62623,12 +62386,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/take-the-trouble.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://everykoreans.com/korean-word-for/pill.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -62647,13 +62404,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/furniture.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/pass.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://everykoreans.com/korean-word-for/household.html</loc>
+    <loc>https://everykoreans.com/korean-word-for/furniture.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62750,12 +62507,6 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/tangerine.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://everykoreans.com/korean-word-for/if-so.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -62966,6 +62717,336 @@
   </url>
   <url>
     <loc>https://everykoreans.com/korean-word-for/not-tasty.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/taste-bad.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/day-after-tomorrow.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/bathhouse.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/mongolia.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/culture.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/united-states.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/being-sorry.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/sea.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/museum.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/hang.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/protect.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/prevent-from.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/moment-ago.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/fall.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/jeju-do-province.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/volume.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/rubbish.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/move-house.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/tell.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/ask-for.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/disease.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/dry-up.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/also.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/complicated.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/request.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/immediately.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/guk.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/broadcasting.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/chapter.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/proceed.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/set.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/frequently.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/ordinary-times.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/make-bloom.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/bank-account-book.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/tobacco.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/noodle.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/clamor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/stick-to.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/dish-wash.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/letter-of-notice.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/sincerely-yours.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/authentic.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/watch.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/purchase-in-advance.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/communication.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/washing.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/investigate.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/foreign-exchange.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/pardon.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/simpleness.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/couple.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/take-the-trouble.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/household.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everykoreans.com/korean-word-for/if-so.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
