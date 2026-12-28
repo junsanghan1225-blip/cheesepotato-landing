@@ -274,13 +274,13 @@ const LOCK = (p) => `<section class="ws-p ws-lock"><h2>연습 · 정답은 Pro �
 <p>이 문법 학습지의 <b>연습(바꿔 쓰기 · 빈칸 · 따라 쓰기 · 한국어로 쓰기)과 정답</b>은 치즈감자 Pro(반 학생은 무료)에서 열려요. 7일 무료 체험으로 먼저 써 볼 수 있어요.</p>
 <p lang="en">The practice pages and answer key for <b>${esc(p.name)}</b> are part of CheesePotato Pro (free for class students). Try Pro free for 7 days.</p>
 <div class="ws-acts"><a class="btn main" href="/?utm_source=worksheet&amp;utm_medium=pro_lock#pro">Pro 7일 무료로 시작 · Try Pro free</a><a class="btn sub" href="/worksheet/">무료 학습지 보기 · Free worksheets</a></div></section>`;
-const NAV = (p, pro) => `<nav class="ws-nav"><a href="/worksheet/${pro ? 'pro/' : ''}">← 문법 학습지 목록 · All worksheets</a> · <a href="/sentence/${p.id}.html">이 문법 자세히 · Grammar page</a></nav>`;
-const SIB = (p, pro) => { const g = MADE.filter((x) => x.lv === p.lv && x.cat.id === p.cat.id); return g.length > 1 ? `<section class="ws-box"><h3>같은 갈래 학습지<small>${esc(p.cat.ko)} · ${LV[p.lv][0]} ${g.length}개</small></h3><ul class="ws-go">${g.slice(0, 14).map((x) => `<li${x.id === p.id ? ' class="on" aria-current="page"' : ''}><a href="/worksheet/${pro && !FREE.has(x.id) ? 'pro/' : ''}${x.id}.html">${esc(x.name)}<small>${FREE.has(x.id) ? '무료' : 'Pro'}</small></a></li>`).join('')}</ul></section>` : ''; };
+const NAV = (p, pro) => `<nav class="ws-nav"><a href="/worksheet/${pro ? 'pro/' : ''}">${T('← 문법 학습지', '← Grammar worksheets')}</a> · <a href="/sentence/${p.id}.html">${T('이 문법 자세히', 'About this grammar')}</a></nav>`;
+const SIB = (p, pro) => { const g = MADE.filter((x) => x.lv === p.lv && x.cat.id === p.cat.id); return g.length > 1 ? `<section class="ws-box"><h3>${T('같은 갈래 학습지', 'Same topic')}<small>${p.cat.en ? T(esc(p.cat.ko), esc(p.cat.en)) : esc(p.cat.ko)} ${g.length}</small></h3><ul class="ws-go">${g.slice(0, 14).map((x) => `<li${x.id === p.id ? ' class="on" aria-current="page"' : ''}><a href="/worksheet/${pro && !FREE.has(x.id) ? 'pro/' : ''}${x.id}.html">${esc(x.name)}<small>${FREE.has(x.id) ? T('무료', 'Free') : 'Pro'}</small></a></li>`).join('')}</ul></section>` : ''; };
 const wrap = (p, body, pro) => `<div class="ws-lay"><div class="ws-doc">${NAV(p, pro)}
 ${body}
 </div>
-<aside class="ws-side"><section class="ws-box"><h3>이 학습지 받기<small>Print · PDF · Word</small></h3><div class="ws-bt"><button type="button" class="ws-pri" id="wsPrint">인쇄 · PDF 로 저장</button><button type="button" id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing">수업 모드 · Class mode</button><button type="button" id="wsDocx">Word (.docx)</button>${pro ? '<button type="button" id="wsAnsDocx">정답지 Word (.docx)</button>' : ''}</div><p class="ws-note">브라우저의 인쇄 → PDF 로 저장 · A4 3쪽(설명 · 연습 · 정답)</p></section>
-<section class="ws-box"><h3>화면에서 연습</h3><ul class="ws-go"><li><a href="/?utm_source=worksheet&amp;utm_medium=${p.id}#learn/sentence/${p.id}">이 문법 무료로 연습<small>→</small></a></li><li><a href="/sentence/${p.id}.html">이 문법 설명 쪽<small>→</small></a></li><li><a href="/worksheet/">문법 학습지 전체 ${MADE.length}개<small>→</small></a></li></ul></section>
+<aside class="ws-side"><section class="ws-box"><h3>${T('이 학습지 받기', 'Get this worksheet')}</h3><div class="ws-bt"><button type="button" class="ws-pri" id="wsPrint">${T('인쇄 · PDF 로 저장', 'Print or save as PDF')}</button><button type="button" id="wsClass" title="화면 공유용 — 한 장씩 크게, 정답은 숨김 · For screen sharing">${T('수업 모드', 'Class mode')}</button><button type="button" id="wsDocx">Word (.docx)</button>${pro ? `<button type="button" id="wsAnsDocx">${T('정답지 Word', 'Answers in Word')} (.docx)</button>` : ''}</div><p class="ws-note">${T('브라우저의 인쇄 → PDF 로 저장 · A4 3쪽(설명 · 연습 · 정답)', 'Print → Save as PDF · 3 A4 pages: explanation, practice, answers')}</p></section>
+<section class="ws-box"><h3>${T('화면에서 연습', 'Practise on screen')}</h3><ul class="ws-go"><li><a href="/?utm_source=worksheet&amp;utm_medium=${p.id}#learn/sentence/${p.id}">${T('이 문법 무료로 연습', 'Practise this grammar, free')}<small>→</small></a></li><li><a href="/sentence/${p.id}.html">${T('이 문법 설명 쪽', 'Grammar page')}<small>→</small></a></li><li><a href="/worksheet/">${T(`문법 학습지 전체 ${MADE.length}개`, `All ${MADE.length} grammar worksheets`)}<small>→</small></a></li></ul></section>
 ${SIB(p, pro)}</aside></div>
 <p class="ft">Made by a Korean teacher · <a href="/about.html">About</a> · <a href="/worksheet/">All grammar worksheets</a> · <a href="/privacy.html">Privacy</a></p>`;
 for (const p of POINTS) {
@@ -319,7 +319,7 @@ writeFileSync(join(OUT, 'index.html'), head(`Free Korean Grammar Worksheets (Pri
 ${list(false)}
 ` + foot);
 writeFileSync(join(OUT, 'pro', 'index.html'), head('Grammar worksheets (Pro) | CheesePotato', 'Pro grammar worksheets.', '/worksheet/pro/').replace('<meta name="referrer"', '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer"') + `
-<h1>문법 학습지 — Pro 전체 · All worksheets (Pro)</h1>
+<h1>${T('문법 학습지 Pro 전체', 'All grammar worksheets (Pro)')}</h1>
 <p>치즈감자 Pro · 반 학생용 전체 학습지(설명 + 연습 + 정답)예요. <a href="/worksheet/">무료 목록으로</a></p>
 ${list(true)}
 ` + foot);

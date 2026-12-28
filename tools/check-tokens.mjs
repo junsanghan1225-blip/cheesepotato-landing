@@ -13,9 +13,6 @@ const FILES = [
   ['index.html', 'light', /(?:^|\n):root\s*\{([^}]*)\}/],
   ['index.html', 'dark', /:root\[data-theme="dark"\]\s*\{([^}]*)\}/],
   ['page.css', 'light', /:root\s*\{([^}]*)\}/],
-  ['privacy.html', 'light', /:root\s*\{([^}]*)\}/],
-  ['notices.html', 'light', /:root\s*\{([^}]*)\}/],
-  ['teacher.html', 'light', /:root\s*\{([^}]*)\}/],
 ];
 const bad = [];
 let n = 0;

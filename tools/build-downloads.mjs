@@ -29,7 +29,7 @@ const GR = SB_CATS.flatMap((c) => c.points.map((p) => ({ p, cat: c }))).filter((
    로그인한 사람만 /download/ 에서 임시 주소를 받는다(db/add_downloads.sql). 낱말 원자료 자체(vocab/data)는 사이트 학습 화면이 쓰므로 공개 — 막는 것은 내려받기용 묶음 파일이다. */
 const FREE = new Set(['topik-vocabulary-basic']);   // 국립국어원 자료만 담은 기본 목록 — 누구나. 우리가 쓴 뜻 · 예문이 든 풍부한 목록은 전부 로그인(운영자 2026-10-19 「나누기」)
 const dl = (name, label) => (FREE.has(name) ? `<a href="/downloads/${name}${name.endsWith('-anki') ? '.txt' : '.csv'}" download>${label}</a>`
-  : `<a href="/download/?f=/downloads/${name}${name.endsWith('-anki') ? '.txt' : '.csv'}" rel="nofollow">${label} <small>· free account</small></a>`);
+  : `<a href="/download/?f=/downloads/${name}${name.endsWith('-anki') ? '.txt' : '.csv'}" rel="nofollow">${label}</a>`);
 const cell = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
 const clean = (s) => String(s ?? '').replace(/[\t\r\n]+/g, ' ').trim();
 const ex = (w) => w.examples?.[0] || {};

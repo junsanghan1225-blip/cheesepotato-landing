@@ -12,9 +12,10 @@
 <meta property="og:image" content="https://everykoreans.com/logo-256.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1c1915">
-<script src="/gtm.js?v=eeba74d3" async></script>
-<script src="/analytics.js?v=eeba74d3" defer></script>
-<link rel="stylesheet" href="/vendor/pretendard.css?v=eeba74d3">
+<script src="/site-hd.js"></script>
+<script src="/gtm.js?v=c053745d" async></script>
+<script src="/analytics.js?v=c053745d" defer></script>
+<link rel="stylesheet" href="/vendor/pretendard.css?v=c053745d">
 <style>
 /* 3D 시험장(운영자 2026-11-08 「교실처럼 시간이랑 띄우고 3D 로 아예 개별화면으로」) — 화면 전체가 3D 교실이고, 그 위에 시험 고르기 · 조작 줄만 얹는다. */
 :root { --ink:#1c1915; --paper:#f6f1e7; --line:#cfc6b4; --orange:#e4631f; }
@@ -75,6 +76,8 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
   .brand { font-size:13px; } .timer b { font-size:19px; }
   .paperv { padding:56px 6px 64px; } .opts { grid-template-columns:1fr; }
 }
+[data-ui=ko] .l-en,[data-ui=en] .l-ko{display:none!important}html:not([data-ui]) .l-en{display:none!important}
+.card h1{font-size:26px}
 </style>
 </head>
 <body>
@@ -107,21 +110,21 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
 </div>
 <div class="panel" id="panel">
   <div class="card" role="dialog" aria-labelledby="pTitle">
-    <h1 id="pTitle">TOPIK 3D 시험장 <small style="font-size:13px;font-weight:600;color:#6d655c">· Exam room</small></h1>
-    <p>교실에 앉은 것처럼 칠판의 남은 시간, 벽시계, 종소리로 시험 분위기를 연습해요. 문제는 책이나 사이트 모의고사에서 풀고, 이 화면은 시간을 재는 용도예요. <span lang="en">Solve on paper or in our mock tests; this room keeps the time.</span></p>
+    <h1 id="pTitle"><span class="l-ko">TOPIK 3D 시험장</span><span class="l-en">TOPIK 3D exam room</span></h1>
+    <p><span class="l-ko">교실에 앉은 것처럼 칠판의 남은 시간, 벽시계, 종소리로 시험 분위기를 연습해요. 문제는 책이나 사이트 모의고사에서 풀고, 이 화면은 시간을 재는 용도예요.</span><span class="l-en">Practise the feel of the exam: time left on the board, a wall clock and the bell. Solve on paper or in our mock tests; this room keeps the time.</span></p>
     <div class="opts" id="opts" role="group" aria-label="시험 고르기">
-      <button type="button" data-min="60" data-name="TOPIK I 읽기" aria-pressed="true"><b>TOPIK I 읽기</b><small>60분 · Reading 60 min</small></button>
-      <button type="button" data-min="40" data-name="TOPIK I 듣기" aria-pressed="false"><b>TOPIK I 듣기</b><small>40분 · Listening 40 min</small></button>
-      <button type="button" data-min="70" data-name="TOPIK II 읽기" aria-pressed="false"><b>TOPIK II 읽기</b><small>70분 · Reading 70 min</small></button>
-      <button type="button" data-min="50" data-name="TOPIK II 쓰기" aria-pressed="false"><b>TOPIK II 쓰기</b><small>50분 · Writing 50 min</small></button>
-      <button type="button" data-min="60" data-name="TOPIK II 듣기" aria-pressed="false"><b>TOPIK II 듣기</b><small>60분 · Listening 60 min</small></button>
-      <button type="button" data-min="custom" data-name="직접 정하기" aria-pressed="false"><b>직접 정하기</b><small>내가 정한 시간 · Custom</small></button>
+      <button type="button" data-min="60" data-name="TOPIK I 읽기" aria-pressed="true"><b>TOPIK I <span class="l-ko">읽기</span><span class="l-en">Reading</span></b><small><span class="l-ko">60분</span><span class="l-en">60 min</span></small></button>
+      <button type="button" data-min="40" data-name="TOPIK I 듣기" aria-pressed="false"><b>TOPIK I <span class="l-ko">듣기</span><span class="l-en">Listening</span></b><small><span class="l-ko">40분</span><span class="l-en">40 min</span></small></button>
+      <button type="button" data-min="70" data-name="TOPIK II 읽기" aria-pressed="false"><b>TOPIK II <span class="l-ko">읽기</span><span class="l-en">Reading</span></b><small><span class="l-ko">70분</span><span class="l-en">70 min</span></small></button>
+      <button type="button" data-min="50" data-name="TOPIK II 쓰기" aria-pressed="false"><b>TOPIK II <span class="l-ko">쓰기</span><span class="l-en">Writing</span></b><small><span class="l-ko">50분</span><span class="l-en">50 min</span></small></button>
+      <button type="button" data-min="60" data-name="TOPIK II 듣기" aria-pressed="false"><b>TOPIK II <span class="l-ko">듣기</span><span class="l-en">Listening</span></b><small><span class="l-ko">60분</span><span class="l-en">60 min</span></small></button>
+      <button type="button" data-min="custom" data-name="직접 정하기" aria-pressed="false"><b><span class="l-ko">직접 정하기</span><span class="l-en">Custom</span></b><small><span class="l-ko">내가 정한 시간</span><span class="l-en">Your own time</span></small></button>
     </div>
-    <div class="row" id="customRow"><label>시간(분) · Minutes <input type="number" id="customMin" min="1" max="180" value="60" inputmode="numeric"></label></div>
-    <button type="button" class="start" id="bStart">시험 시작 · Start</button>
-    <p class="fine">공식 시험 화면이 아니라 시간과 분위기를 연습하는 도구예요. 시험 시간은 TOPIK I 듣기 40분 · 읽기 60분, TOPIK II 듣기 60분 · 쓰기 50분 · 읽기 70분이에요. 감독관 안내 문구는 연습용으로 직접 쓴 것이에요. 끌어서 둘러볼 수 있고, 소리는 시작 단추를 누른 뒤에 나와요. <span lang="en">Not an official exam screen. Drag to look around; sound starts after you press Start.</span></p>
+    <div class="row" id="customRow"><label><span class="l-ko">시간(분)</span><span class="l-en">Minutes</span> <input type="number" id="customMin" min="1" max="180" value="60" inputmode="numeric"></label></div>
+    <button type="button" class="start" id="bStart"><span class="l-ko">시험 시작</span><span class="l-en">Start</span></button>
+    <p class="fine"><span class="l-ko">공식 시험 화면이 아니라 시간과 분위기를 연습하는 도구예요. 시험 시간은 TOPIK I 듣기 40분 · 읽기 60분, TOPIK II 듣기 60분 · 쓰기 50분 · 읽기 70분이에요. 감독관 안내 문구는 연습용으로 직접 쓴 것이에요. 끌어서 둘러볼 수 있고, 소리는 시작 단추를 누른 뒤에 나와요.</span><span class="l-en">Not an official exam screen; it is for practising time and mood. Times: TOPIK I listening 40, reading 60; TOPIK II listening 60, writing 50, reading 70 minutes. The invigilator lines are our own. Drag to look around; sound starts after you press Start.</span></p>
   </div>
 </div>
-<script type="module" src="/exam-room.js?v=eeba74d3"></script>
+<script type="module" src="/exam-room.js?v=c053745d"></script>
 </body>
 </html>

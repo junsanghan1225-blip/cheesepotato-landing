@@ -8471,3 +8471,16 @@ body #learnView.course-mode .pt-body { max-width:1200px !important; padding-left
   .sb-toc button { padding:6px 8px; }
   .sb-nat-2 { grid-template-columns:1fr; }
 }
+
+/* ══ 앱의 옛 큰 머리글(.pt-hero) → 화면 틀 A (운영자 2026-12-28 「페이지마다 통일성」) ══
+   문법 · 회화 · 길 화면마다 「오늘 아침에 한국어를 읽기 시작하세요」가 먼저 나와 제 이름이 아래로 밀렸다. 배우기에서는 빼고, 나머지는 제목 한 줄 + 설명 한 줄로. */
+#learnView.in-sec .pt-hero { display:none; }
+.pa-page { margin-left:0; }
+.pt-hero, body .pt-hero { background:none; border:0; padding:48px 0 0; }
+.pt-hero::before, .pt-hero .pt-badge { display:none; }
+.pt-hero > * { max-width:1200px; padding-left:40px; padding-right:40px; }
+.pt-hero h2 { font-size:44px; line-height:1.2; font-weight:800; letter-spacing:-.02em; margin-top:0; margin-bottom:6px; }
+.pt-hero p { font-size:16px; line-height:1.6; color:var(--ink-3); max-width:1200px; } .pt-hero p br { display:none; }
+body .pt-body, body #learnView .pt-body { max-width:1200px !important; padding-left:40px; padding-right:40px; padding-top:28px; }
+@media (max-width:900px) { .pt-hero h2 { font-size:36px; } }
+@media (max-width:600px) { .pt-hero { padding-top:28px; } .pt-hero > * { padding-left:16px; padding-right:16px; } .pt-hero h2 { font-size:30px; } body .pt-body, body #learnView .pt-body { padding-left:16px; padding-right:16px; } }
