@@ -10,8 +10,8 @@ export const GRAMMAR_NATIVE = {
     { book: '늦어서 미안해요.', say: '늦어서 죄송해요. / (친구에게) 늦어서 미안!', note: '사과 · 인사는 「-아서」로 굳어진 말이에요 — 「늦으니까 미안해요」는 쓰지 않아요.', en: 'Apologies and greetings are fixed with -아서.', ok: true },
   ],
   '51-4': [
-    /* 2026-12-28 운영자 검사: 「완전」 쌍 빼(젊은 말투), 5 좋아, 글 비교 쌍 바꿔 → 「그만」 쌍(검사 전) */
+    /* 2026-12-28 운영자 검사: 「완전」 쌍 빼(젊은 말투), 5 좋아, 글 비교 쌍 바꿔 → 「그만」 쌍(같은 날 「켜」) */
     { book: '알람이 울리지 않는 바람에 늦잠을 잤어요.', say: '알람이 안 울리는 바람에요…', note: '변명할 때는 뒤를 흐리고 「-는 바람에요」로 끝내기도 해요.', en: 'As an excuse, people often trail off with -는 바람에요.', ok: true },
-    { book: '발이 미끄러지는 바람에 넘어졌어요.', say: '발이 미끄러지는 바람에 그만 넘어졌어요.', note: '「그만」을 붙이면 「나도 모르게, 어쩔 수 없이」 그렇게 됐다는 느낌이 살아나요.', en: 'Adding 그만 gives the feeling that it happened before you could help it.' },
+    { book: '발이 미끄러지는 바람에 넘어졌어요.', say: '발이 미끄러지는 바람에 그만 넘어졌어요.', note: '「그만」을 붙이면 「나도 모르게, 어쩔 수 없이」 그렇게 됐다는 느낌이 살아나요.', en: 'Adding 그만 gives the feeling that it happened before you could help it.', ok: true },
   ],
 };
