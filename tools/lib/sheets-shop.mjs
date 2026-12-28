@@ -96,8 +96,8 @@ const SHOP_CSS = `<style>
 /* 상점 시안 S4-1(운영자 2026-11-22): 위 EVERYKOREANS 띠는 걷고(메뉴줄과 겹침) 차례는 책 · 묶음 · 무료 학습지 셋 */
 const shopHead = () => `<nav class="shop-nav"><a href="/shop/#books">Books · 책</a>${(SHOP.bundles || []).some((b) => b.status === 'on' && b.polar) ? '<a href="/shop/#bundles">Bundle · 묶음</a>' : ''}<a href="/worksheets/">Free worksheets · 무료 학습지</a></nav>`;
 const shopFoot = `<div class="next">
-  <h3>How buying works</h3>
-  <p>Payment is handled by Polar, our payment partner. Digital files download right after paying and arrive by email. Printed books will be sold through bookstores when published. See <a href="/refund.html">refunds</a> · <a href="/terms.html">terms</a>.</p>
+  <h3>${T('사는 방법', 'How buying works')}</h3>
+  <p>${T('결제는 판매 대행사 Polar 가 처리해요. PDF 는 결제하면 바로 받고, 메일로도 와요. <a href="/refund.html">환불 규정</a> · <a href="/terms.html">이용약관</a>', 'Payment is handled by Polar, our payment partner. PDFs download right after paying and arrive by email. See <a href="/refund.html">refunds</a> · <a href="/terms.html">terms</a>.')}</p>
 </div>
 `;
 
@@ -209,7 +209,11 @@ ${singles}` : ''}
 const heroColors = (k) => { try { const c = JSON.parse(fs.readFileSync(path.join(ROOT, `docs/books/${k.id}.json`), 'utf8')).coverLevel || {}; return [c.bg || k.color, c.bg2 || c.bg || k.color]; } catch { return [k.color || '#3B1F6E', k.color || '#2A1650']; } };
 /* 첫 구매자가 단어장 1~3권을 따로 사서 5.80달러를 더 냈다(2026-12-27) — 묶음이 폰의 책 쪽에는 아예 안 보였다 → 사기 단추 바로 아래로 */
 const bundleSum = (b) => b.books.reduce((a, id) => a + parseFloat(SHOP.books.find((k) => k.id === id).price), 0);
-const bundleLine = (k, b) => `<p class="pg2-bundle"><span><b>${b.books.length}권 묶음 $${esc(b.price)}</b> <s>$${bundleSum(b).toFixed(2)}</s><br><small>All ${b.books.length} books, save $${(bundleSum(b) - parseFloat(b.price)).toFixed(2)}</small></span><a class="btn sub" href="${esc(b.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-bundle">묶음 사기 · Buy all ${b.books.length}</a></p>`;
+const bundleLine = (k, b) => `<p class="pg2-bundle"><span><b>${T(`${b.books.length}권 묶음`, `All ${b.books.length} books`)} $${esc(b.price)}</b> <s>$${bundleSum(b).toFixed(2)}</s><br><small>${T(`따로 사는 것보다 $${(bundleSum(b) - parseFloat(b.price)).toFixed(2)} 싸요`, `Save $${(bundleSum(b) - parseFloat(b.price)).toFixed(2)}`)}</small></span><a class="btn sub" href="${esc(b.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-bundle">${T('묶음 사기', `Buy all ${b.books.length}`)}</a></p>`;
+/* { en, ko } → 고른 말. 「형태 · Format」 처럼 한 줄에 둘이 든 것은 tw 로 가른다 */
+const two = (o) => (o?.ko ? T(esc(o.ko), esc(o.en)) : esc(o?.en));
+const tw = (x) => { const m = String(x).match(/^([^가-힣]*[A-Za-z][^가-힣]*) · ([^·]*[가-힣].*)$/); return m ? T(esc(m[2]), esc(m[1])) : esc(x); };
+const pagesT = (k) => { const n = String(k.pages || '').replace(/\D.*$/, ''); return n ? T(`${n}쪽`, `${n} pages`) : ''; };
 const bundleOf = (k) => (SHOP.bundles || []).find((b) => b.status === 'on' && b.polar && b.books.includes(k.id));
 const stars0 = '<span class="stars">☆☆☆☆☆</span>';
 const BOOK_CSS = `<style>
@@ -284,24 +288,24 @@ function thanksPage() {
   const opts = SHOP.books.filter((b) => b.status === 'on').map((b) => `<option value="${esc(b.id)}">${esc(b.title.en)}</option>`).join('');
   return head('Thank you', 'Thank you for your purchase. How to download your files and how to leave a review.', '/shop/thanks/', '<meta name="robots" content="noindex">\n' + BOOK_CSS + SHOP_CSS + '<style>.rate{display:flex;gap:4px;margin:6px 0 12px}.rate button{font-size:34px;line-height:1;background:none;border:0;color:#E0A100;cursor:pointer;padding:2px}.rv-f label{display:block;font-weight:700;color:var(--ink);margin-top:12px}.rv-f select,.rv-f input[type=text],.rv-f textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:7px;font:inherit;background:var(--surface);color:var(--ink)}.rv-f textarea{min-height:110px}</style>\n') +
 `<div class="pg2"><div class="in" style="max-width:720px;padding-top:44px">
-<h1 style="font-size:34px;line-height:1.2">Thank you! · 감사합니다</h1>
-<p style="font-size:18px">Your purchase went through. Here is how to get your file.</p>
-<div class="pg2-steps" style="grid-template-columns:1fr"><div><b>1 · Download now</b>Use the download button on the payment confirmation page, or the link in the receipt email Polar sent you.</div><div><b>2 · Download again later</b>You can always get your files again from your <a href="https://polar.sh/everykoreans/portal" rel="noopener">Polar customer portal</a> (sign in with the email you paid with).</div><div><b>3 · Something wrong?</b>Write to <a href="mailto:cheesepotato@everykoreans.com">cheesepotato@everykoreans.com</a> with the email you paid with and we will sort it out.</div></div>
-<h2 style="margin-top:34px">Keep practising · 계속 공부해요</h2>
-<p>Each unit has a QR code to free practice on everykoreans.com. More free lessons, worksheets and TOPIK practice are on the <a href="/">home page</a>.</p>
-<section id="review" style="margin-top:34px"><h2>How is the book? · 책은 어땠나요?</h2>
-<p>A few honest words help other learners choose. We read every review before it appears on the book page.</p>
+<h1>${T('감사합니다', 'Thank you!')}</h1>
+<p style="font-size:18px">${T('결제가 끝났어요. 파일은 이렇게 받으세요.', 'Your purchase went through. Here is how to get your file.')}</p>
+<div class="pg2-steps" style="grid-template-columns:1fr"><div><b>1 · ${T('지금 받기', 'Download now')}</b>${T('결제 확인 화면의 내려받기 단추를 누르거나, Polar 가 보낸 영수증 메일의 링크를 누르세요.', 'Use the download button on the payment confirmation page, or the link in the receipt email Polar sent you.')}</div><div><b>2 · ${T('나중에 다시 받기', 'Download again later')}</b>${T('<a href="https://polar.sh/everykoreans/portal" rel="noopener">Polar 구매자 화면</a>에서 언제든 다시 받을 수 있어요. 결제한 이메일로 들어가세요.', 'You can always get your files again from your <a href="https://polar.sh/everykoreans/portal" rel="noopener">Polar customer portal</a> (sign in with the email you paid with).')}</div><div><b>3 · ${T('문제가 있나요?', 'Something wrong?')}</b>${T('결제한 이메일로 <a href="mailto:cheesepotato@everykoreans.com">cheesepotato@everykoreans.com</a> 에 알려 주세요. 바로 도와 드릴게요.', 'Write to <a href="mailto:cheesepotato@everykoreans.com">cheesepotato@everykoreans.com</a> with the email you paid with and we will sort it out.')}</div></div>
+<h2 style="margin-top:34px">${T('계속 공부해요', 'Keep practising')}</h2>
+<p>${T('단원마다 QR 을 찍으면 무료 연습이 열려요. 레슨 · 학습지 · TOPIK 연습은 <a href="/">첫 화면</a>에 있어요.', 'Each unit has a QR code to free practice on everykoreans.com. More free lessons, worksheets and TOPIK practice are on the <a href="/">home page</a>.')}</p>
+<section id="review" style="margin-top:34px"><h2>${T('책은 어땠나요?', 'How is the book?')}</h2>
+<p>${T('솔직한 한마디가 다른 학습자에게 도움이 돼요. 리뷰는 읽어 본 뒤 책 쪽에 올려요.', 'A few honest words help other learners choose. We read every review before it appears on the book page.')}</p>
 <form class="rv-f" data-review novalidate>
-  <label for="rvbook">Which book? · 어떤 책?</label><select id="rvbook" name="book">${opts}</select>
-  <label>Your rating · 별점</label><div class="rate">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${n}" aria-label="${n} star${n > 1 ? 's' : ''}" aria-pressed="false">☆</button>`).join('')}</div>
-  <label for="rvname">Name (optional, first name or initials) · 이름(선택)</label><input id="rvname" type="text" name="name" maxlength="40" autocomplete="given-name">
-  <label for="rvbody">Your review (optional) · 후기(선택)</label><textarea id="rvbody" name="body" maxlength="1500"></textarea>
+  <label for="rvbook">${T('어떤 책?', 'Which book?')}</label><select id="rvbook" name="book">${opts}</select>
+  <label>${T('별점', 'Your rating')}</label><div class="rate">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${n}" aria-label="${n} star${n > 1 ? 's' : ''}" aria-pressed="false">☆</button>`).join('')}</div>
+  <label for="rvname">${T('이름(선택)', 'Name (optional, first name or initials)')}</label><input id="rvname" type="text" name="name" maxlength="40" autocomplete="given-name">
+  <label for="rvbody">${T('후기(선택)', 'Your review (optional)')}</label><textarea id="rvbody" name="body" maxlength="1500"></textarea>
   <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="lead-hp">
-  <label class="lead-tips" style="font-weight:400"><input type="checkbox" name="ok"> <span>You may show my review (with the name above, if I typed one) on everykoreans.com · 리뷰를 사이트에 공개해도 좋아요</span></label>
-  <button class="btn" type="submit" style="margin-top:14px">Send my review</button>
+  <label class="lead-tips" style="font-weight:400"><input type="checkbox" name="ok"> <span>${T('리뷰(이름을 적었으면 이름도)를 사이트에 공개해도 좋아요', 'You may show my review (with the name above, if I typed one) on everykoreans.com')}</span></label>
+  <button class="btn" type="submit" style="margin-top:14px">${T('리뷰 보내기', 'Send my review')}</button>
   <p class="lead-msg" role="status" aria-live="polite"></p>
 </form></section>
-<p style="margin-top:30px"><a class="btn sub" href="/shop/">← Back to the shop</a></p></div></div>
+<p style="margin-top:30px"><a class="btn sub" href="/shop/">${T('← 책 목록', '← Back to the shop')}</a></p></div></div>
 <script src="/reviews.js" defer></script>` + foot;
 }
 function bookPage(k) {
@@ -314,64 +318,64 @@ function bookPage(k) {
   const level = k.level;
   const stDev = { en: k.pages ? '' : '' };
   const sample = k.sample ? `${base}#sample` : '';
-  const ctaMain = on ? `<a class="btn yel" href="${esc(k.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}" data-sale>PDF 사기 · <span data-px="${esc(k.price)}">$${esc(k.price)}</span></a>` : `<a class="btn yel" href="#notify">Tell me when it is out</a>`;
+  const ctaMain = on ? `<a class="btn yel" href="${esc(k.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}" data-sale>${T('PDF 사기', 'Buy the PDF')} · <span data-px="${esc(k.price)}">$${esc(k.price)}</span></a>` : `<a class="btn yel" href="#notify">${T('나오면 알려 주세요', 'Tell me when it is out')}</a>`;
   /* 샘플 단추는 누르면 바로 PDF 를 받는다(2026-11-14 운영자 「책 상세 쪽 샘플 · 구매 단추 고쳐줘」 — 책 클릭 18 · 샘플 0: 예전엔 아래 이메일 칸으로 내려가기만 했다).
      이메일 칸(#sample)은 아래에 그대로 둔다 — 소식을 받고 싶은 사람만 쓴다. 누른 자리는 data-ev-from 으로 가른다(hero · card · bar). */
   const sampleA = (where, label, cls) => k.sample ? `<a class="${cls}" href="/assets/books/${esc(k.id)}/sample.pdf" download data-ev="샘플받기" data-ev-from="${esc(k.id)}-${where}">${label}</a>` : '';
-  const ctaSub = sampleA('hero', `무료 샘플 ${k.sample?.pages || ''}쪽 받기`, 'btn ghost');
+  const ctaSub = sampleA('hero', T(`무료 샘플 ${k.sample?.pages || ''}쪽 받기`, `Free ${k.sample?.pages || ''}-page sample`), 'btn ghost');
   // 예스24 단추는 뺐다(운영자 2026-11-11 「이건 빼자」) — shop.json 의 yes24 주소는 그대로 둔다.
   const cp = (o) => o ? `${esc(o.en)}${o.ko ? ` <small>· ${esc(o.ko)}</small>` : ''}` : '';
   const pvN = (g.previews || []).length;
-  const pv = (g.previews || []).map((c, i) => `<a href="#pv${i + 1}"><img src="/assets/books/${esc(k.id)}/pv-${i + 1}.jpg" alt="${esc(c[0])} — ${esc(c[1])}" loading="lazy" width="1100" height="1554">${esc(c[0])} · ${esc(c[1])}</a>`).join('');
+  const pv = (g.previews || []).map((c, i) => `<a href="#pv${i + 1}"><img src="/assets/books/${esc(k.id)}/pv-${i + 1}.jpg" alt="${esc(c[0])} — ${esc(c[1])}" loading="lazy" width="1100" height="1554">${T(esc(c[1]), esc(c[0]))}</a>`).join('');
   const lb = (g.previews || []).map((c, i) => `<div class="lb" id="pv${i + 1}"><a class="lbx" href="#preview" aria-label="Close">×</a><img src="/assets/books/${esc(k.id)}/pv-${i + 1}.jpg" alt="${esc(c[0])}" loading="lazy" decoding="async" width="1100" height="1554"><div class="lbn"><a href="#pv${i === 0 ? pvN : i}">‹ Prev</a><span>${i + 1} / ${pvN}</span><a href="#pv${i + 2 > pvN ? 1 : i + 2}">Next ›</a></div></div>`).join('');
   const related = (g.related || []).map((id) => SHOP.books.find((b) => b.id === id)).filter((b) => b && b.page?.pick);
-  const cmp = related.length > 1 ? `<h3 style="margin:22px 0 4px;color:var(--ink)">Which book is right for you?</h3><table class="pg2-cmp"><tr><th>Book</th><th>Pick it if…</th></tr>${related.map((b) => `<tr${b.id === k.id ? ' class="me"' : ''}><td>${b.id === k.id ? esc(b.title.en) : `<a href="/shop/${b.id}/">${esc(b.title.en)}</a>`}<br><small>${esc(b.level)} · $${esc(b.price)}</small></td><td>${esc(b.page.pick)}</td></tr>`).join('')}</table>` : '';
-  const toc = (g.contents || []).map((c, i) => `<details class="toc"${i === 1 || (g.contents.length === 1) ? ' open' : ''}><summary><span>${esc(c.part.en)}${c.part.ko ? ` · ${esc(c.part.ko)}` : ''}</span><em>${c.items.length}</em></summary>${c.items.map(([t, p]) => `<div class="r"><span>${esc(t)}</span><em>p. ${esc(p)}</em></div>`).join('')}</details>`).join('');
-  const more = SHOP.books.filter((b) => b.id !== k.id && b.coverImg && b.status === 'on').slice(0, 4).map((b) => `<a href="/shop/${b.id}/"><img src="${esc(b.coverImg)}" alt="" loading="lazy" width="700" height="995"><b>${esc(b.title.en)}</b><br>$${esc(b.price)}</a>`).join('');
-  const notify = !on ? `<div class="lead-box" id="notify" style="margin:18px 0 0"><b>Tell me when it is out · 나오면 알려 주세요</b><p>Leave your email and we will write to you once when this book is available.</p><form data-lead="notify-${esc(k.id)}" novalidate><div class="lead-row"><input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="lead-hp"><input type="checkbox" name="tips" checked hidden><button class="btn main" type="submit">Notify me</button></div><p class="lead-msg" role="status" aria-live="polite"></p></form></div>` : '';
+  const cmp = related.length > 1 ? `<h3 style="margin:22px 0 4px;color:var(--ink)">${T('어떤 책이 맞을까요?', 'Which book is right for you?')}</h3><table class="pg2-cmp"><tr><th>${T('책', 'Book')}</th><th>${T('이럴 때 고르세요', 'Pick it if…')}</th></tr>${related.map((b) => `<tr${b.id === k.id ? ' class="me"' : ''}><td>${b.id === k.id ? two(b.title) : `<a href="/shop/${b.id}/">${two(b.title)}</a>`}<br><small>${esc(b.level)} · $${esc(b.price)}</small></td><td>${two({ ko: b.page.pickKo, en: b.page.pick })}</td></tr>`).join('')}</table>` : '';
+  const toc = (g.contents || []).map((c, i) => `<details class="toc"${i === 1 || (g.contents.length === 1) ? ' open' : ''}><summary><span>${two(c.part)}</span><em>${c.items.length}</em></summary>${c.items.map(([t, p]) => `<div class="r"><span>${esc(t)}</span><em>p. ${esc(p)}</em></div>`).join('')}</details>`).join('');
+  const more = SHOP.books.filter((b) => b.id !== k.id && b.coverImg && b.status === 'on').slice(0, 4).map((b) => `<a href="/shop/${b.id}/"><img src="${esc(b.coverImg)}" alt="" loading="lazy" width="700" height="995"><b>${two(b.title)}</b><br>$${esc(b.price)}</a>`).join('');
+  const notify = !on ? `<div class="lead-box" id="notify" style="margin:18px 0 0"><b>${T('나오면 알려 주세요', 'Tell me when it is out')}</b><p>${T('이메일을 남기면 책이 나왔을 때 한 번 알려 드려요.', 'Leave your email and we will write to you once when this book is available.')}</p><form data-lead="notify-${esc(k.id)}" novalidate><div class="lead-row"><input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="lead-hp"><input type="checkbox" name="tips" checked hidden><button class="btn main" type="submit">Notify me</button></div><p class="lead-msg" role="status" aria-live="polite"></p></form></div>` : '';
   const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: k.title.en, description: k.sub.en, sku: k.id, ...(k.coverImg ? { image: `https://everykoreans.com${k.coverImg}` } : {}), brand: { '@type': 'Brand', name: pub.en }, ...(isbn ? { isbn } : {}), ...(on ? { offers: { '@type': 'Offer', price: k.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `https://everykoreans.com${base}` } } : {}) })}</script>\n`;
-const proBox = (id, where) => `<div class="pg2-pro"><span class="ph">PRO · 연간 구독</span><b>Free with CheesePotato Pro (Yearly) · Pro 연간이면 무료</b><p>Subscribe to Pro Yearly ($39 a year) and download this book, and every other PDF book in the shop, at no extra cost, for as long as your subscription is active.</p><p style="color:var(--ink-3)">Pro 연간 구독($39/년) 중에는 이 책을 포함한 상점의 모든 PDF 책을 추가 비용 없이 받을 수 있어요.</p><small>Monthly Pro and the exam pass do not include books · 월간 Pro · 시험 패스에는 책이 포함되지 않아요.</small><a class="go" href="/#pro" data-ev="Pro클릭" data-ev-from="책쪽-${where}">See Pro Yearly · Pro 연간 보기 →</a></div>`;
+const proBox = (id, where) => `<div class="pg2-pro"><span class="ph">PRO · ${T('연간 구독', 'Yearly')}</span><b>${T('Pro 연간이면 무료', 'Free with Pro Yearly')}</b><p>${T('Pro 연간 구독($39/년) 중에는 이 책을 포함한 상점의 모든 PDF 책을 추가 비용 없이 받을 수 있어요.', 'Subscribe to Pro Yearly ($39 a year) and download this book, and every other PDF book in the shop, at no extra cost while your subscription is active.')}</p><small>${T('월간 Pro · 시험 패스에는 책이 포함되지 않아요.', 'Monthly Pro and the Exam Pass do not include books.')}</small><a class="go" href="/#pro" data-ev="Pro클릭" data-ev-from="책쪽-${where}">${T('Pro 연간 보기 →', 'See Pro Yearly →')}</a></div>`;
   /* 책 쪽 「이 책은 이렇게」 구간(운영자 2026-11-13 「메인사이트도 상세페이지처럼 · 일단 조사 워크북만」) — shop.json page.detail 이 있는 책만. 번호 · 큰 제목 · 책 화면 한 쌍(번호 라벨) · 색 칩 · 차례 */
   const dsec = (g.detail || []).map((d) => {
-    const imgs = d.images ? `<div class="dsp">${d.images.map(([n, c], i) => `<figure><figcaption><i>${String(i + 1).padStart(2, '0')}</i>${esc(c.en)} <small>· ${esc(c.ko)}</small></figcaption><img src="/assets/books/${esc(k.id)}/detail/${esc(n)}.jpg" alt="${esc(c.en)}" loading="lazy" width="820" height="${n === 'plan' ? 575 : 880}"></figure>`).join('')}</div>` : '';
+    const imgs = d.images ? `<div class="dsp">${d.images.map(([n, c], i) => `<figure><figcaption><i>${String(i + 1).padStart(2, '0')}</i>${two(c)}</figcaption><img src="/assets/books/${esc(k.id)}/detail/${esc(n)}.jpg" alt="${esc(c.en)}" loading="lazy" width="820" height="${n === 'plan' ? 575 : 880}"></figure>`).join('')}</div>` : '';
     const chips = d.chips ? `<div class="dch">${d.chips.map(([t, c]) => `<span style="background:${esc(c)}">${esc(t)}</span>`).join('')}</div>` : '';
-    const en = (x) => (x && typeof x === 'object' ? x.en : x);   // 길 칸 글은 글자 하나 또는 { en, ko }(ko 는 예스24 그림이 쓴다 — tools/yes24-images.mjs)
-    const road = d.road ? `<ol class="drd">${d.road.map(([a, b, c, e]) => `<li><b>${esc(a)} <small>· ${esc(b)}</small></b><span>${esc(en(c))}</span>${e ? `<em>${esc(en(e))}</em>` : ''}</li>`).join('')}</ol>` : '';
-    const ex = d.extras ? `<div class="dex">${d.extras.map(([t, x]) => `<div><b>${esc(t.en)} <small>· ${esc(t.ko)}</small></b><p>${esc(x.en)}</p><p class="ko">${esc(x.ko)}</p></div>`).join('')}</div>` : '';
-    return `<section class="pg2-sec pg2-det"><span class="dn">${esc(d.no)}</span><h2>${esc(d.h.en)} <small>· ${esc(d.h.ko)}</small></h2>${d.sub ? `<p class="dsub">${esc(d.sub.en)}</p><p class="dsub ko">${esc(d.sub.ko)}</p>` : ''}${chips}${imgs}${road}${ex}</section>`;
+    const rd = (x) => (x && typeof x === 'object' ? two(x) : esc(x));   // 길 칸 글은 글자 하나 또는 { en, ko }(ko 는 예스24 그림이 쓴다 — tools/yes24-images.mjs)
+    const road = d.road ? `<ol class="drd">${d.road.map(([a, b, c, e]) => `<li><b>${T(esc(b), esc(a))}</b><span>${rd(c)}</span>${e ? `<em>${rd(e)}</em>` : ''}</li>`).join('')}</ol>` : '';
+    const ex = d.extras ? `<div class="dex">${d.extras.map(([t, x]) => `<div><b>${two(t)}</b><p>${two(x)}</p></div>`).join('')}</div>` : '';
+    return `<section class="pg2-sec pg2-det"><span class="dn">${esc(d.no)}</span><h2>${two(d.h)}</h2>${d.sub ? `<p class="dsub">${two(d.sub)}</p>` : ''}${chips}${imgs}${road}${ex}</section>`;
   }).join('');
-  const steps = (g.detail || []).length >= 2 ? g.detail.slice(0, 3).map((d) => [d.h.ko || d.h.en, d.h.ko ? d.h.en : '']) : [];
+  const steps = (g.detail || []).length >= 2 ? g.detail.slice(0, 3).map((d) => two(d.h)) : [];
   const head2 = `${BOOK_CSS}<style>.pg2{--c1:${c1};--c2:${c2}}</style>\n${SHOP_CSS}${ld}`;
   const body = `<div class="pg2">
-<section class="pg2-hero pg2-a"><div class="in"><div class="crumb"><a href="/shop/">책 · Books</a> › ${esc(level)}</div><div class="pg2-ag">
+<section class="pg2-hero pg2-a"><div class="in"><div class="crumb"><a href="/shop/">${T('책', 'Books')}</a> › ${esc(level)}</div><div class="pg2-ag">
   <div class="pg2-acv">${k.coverImg ? `<img src="${esc(k.coverImg)}" alt="${esc(k.title.ko)}" width="700" height="995">` : cover(k, true)}</div>
-  <div><p class="pg2-ak">${esc(level)} · PDF${k.pages ? ` · ${esc(String(k.pages).replace(/\s*\(.*\)\s*$/, ''))}${/쪽|page/i.test(String(k.pages)) ? '' : '쪽'}` : ''} · 정답 포함${on ? '' : ' · 준비 중'}</p><h1>${esc(k.title.ko)}</h1><p class="pg2-aen">${esc(k.title.en)}</p>
-  ${steps.length ? `<ol class="pg2-steps">${steps.map(([a, b]) => `<li><b>${esc(a)}</b>${b ? `<small lang="en">${esc(b)}</small>` : ''}</li>`).join('')}</ol>` : `<p class="pg2-lead">${esc(g.headline?.en || k.sub.en)}</p>`}
+  <div><p class="pg2-ak">${esc(level)} · PDF${k.pages ? ` · ${pagesT(k)}` : ''} · ${T('정답 포함', 'answers included')}${on ? '' : ` · ${T('준비 중', 'coming soon')}`}</p><h1>${two(k.title)}</h1><p class="pg2-aen">${T(esc(k.title.en), esc(k.title.ko))}</p>
+  ${steps.length ? `<ol class="pg2-steps">${steps.map((x) => `<li><b>${x}</b></li>`).join('')}</ol>` : `<p class="pg2-lead">${two(g.headline || k.sub)}</p>`}
   <a class="rv-hero" href="#reviews" data-rv-hero hidden></a>
-  <div class="pg2-cta">${ctaMain}${ctaSub}</div><p class="pg2-one">바로 내려받기 · Instant download${on ? ' · Pro 연간이면 무료' : ''}</p>${bundle ? bundleLine(k, bundle) : ''}</div></div>
-  ${pvN ? `<div class="pg2-apv" id="preview"><h2>책 속 실제 쪽 <small>Look inside · 누르면 크게</small></h2><div class="pg2-pv">${pv}</div>${lb}</div>` : ''}
+  <div class="pg2-cta">${ctaMain}${ctaSub}</div><p class="pg2-one">${T('바로 내려받기', 'Instant download')}${on ? ` · ${T('Pro 연간이면 무료', 'free with Pro Yearly')}` : ''}</p>${bundle ? bundleLine(k, bundle) : ''}</div></div>
+  ${pvN ? `<div class="pg2-apv" id="preview"><h2>${T('책 속 실제 쪽 <small>누르면 크게</small>', 'Look inside <small>tap to enlarge</small>')}</h2><div class="pg2-pv">${pv}</div>${lb}</div>` : ''}
 </div></section>
 <div class="in"><div class="pg2-lay"><main class="pg2-main">
 ${notify}
-<section class="pg2-sec pg2-prob"><p>${esc(g.lead?.en || k.about.en)}</p><p class="ko">${esc(g.lead?.ko || k.about.ko)}</p></section>
+<section class="pg2-sec pg2-prob"><p>${two(g.lead || k.about)}</p></section>
 ${dsec}
 ${k.sample ? `<section class="pg2-sec">${sampleBox(k)}</section>` : ''}
 ${on ? `<section class="pg2-sec pg2-prom">${proBox(k.id, 'main')}</section>` : ''}
-<section class="pg2-sec"><h2>Who it is for · 이런 분께</h2><ul class="pg2-fl">${k.for.en.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-${toc ? `<section class="pg2-sec"><details class="pg2-toc"><summary>Contents · 목차</summary>${toc}<p style="color:var(--ink-3);font-size:13px">Page numbers are those printed in the book · 쪽 번호는 책에 인쇄된 번호입니다.</p></details></section>` : ''}
-${g.specs ? `<section class="pg2-sec"><h2>Book details · 책 정보</h2><table class="pg2-spec">${g.specs.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}<tr><th>Price · 가격</th><td><span data-px="${esc(k.price)}">$${esc(k.price)}</span></td></tr></table></section>` : ''}
-<section class="pg2-sec" id="reviews" data-reviews="${esc(k.id)}" hidden><h2>Reviews · 리뷰</h2><div class="rv-sum" data-rv-sum></div><div data-rv-list></div></section>
-${g.faq ? `<section class="pg2-sec"><h2>FAQ · 자주 묻는 질문</h2><div class="pg2-faq">${g.faq.map(([q, a]) => `<details><summary>${esc(q.en)} · ${esc(q.ko)}</summary><p>${esc(a.en)}</p><p style="color:var(--ink-3)">${esc(a.ko)}</p></details>`).join('')}</div></section>` : ''}
-${more ? `<section class="pg2-sec"><h2>More books · 다른 책</h2><div class="pg2-more">${more}</div><p style="margin-top:14px"><a class="btn sub" href="/shop/">← All books</a></p></section>` : ''}
+<section class="pg2-sec"><h2>${T('이런 분께', 'Who it is for')}</h2>${['ko', 'en'].map((l) => `<ul class="pg2-fl l-${l}">${(k.for[l] || k.for.en).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>
+${toc ? `<section class="pg2-sec"><details class="pg2-toc"><summary>${T('목차', 'Contents')}</summary>${toc}<p style="color:var(--ink-3);font-size:13px">${T('쪽 번호는 책에 인쇄된 번호예요.', 'Page numbers are those printed in the book.')}</p></details></section>` : ''}
+${g.specs ? `<section class="pg2-sec"><h2>${T('책 정보', 'Book details')}</h2><table class="pg2-spec">${g.specs.map(([a, b]) => `<tr><th>${tw(a)}</th><td>${tw(b)}</td></tr>`).join('')}<tr><th>${T('가격', 'Price')}</th><td><span data-px="${esc(k.price)}">$${esc(k.price)}</span></td></tr></table></section>` : ''}
+<section class="pg2-sec" id="reviews" data-reviews="${esc(k.id)}" hidden><h2>${T('리뷰', 'Reviews')}</h2><div class="rv-sum" data-rv-sum></div><div data-rv-list></div></section>
+${g.faq ? `<section class="pg2-sec"><h2>${T('자주 묻는 질문', 'Questions')}</h2><div class="pg2-faq">${g.faq.map(([q, a]) => `<details><summary>${two(q)}</summary><p>${two(a)}</p></details>`).join('')}</div></section>` : ''}
+${more ? `<section class="pg2-sec"><h2>${T('다른 책', 'More books')}</h2><div class="pg2-more">${more}</div><p style="margin-top:14px"><a class="btn sub" href="/shop/">${T('← 책 전체', '← All books')}</a></p></section>` : ''}
 ${shopFoot}
 </main>
 <aside class="pg2-card">
-  ${on ? `<div class="px"><span data-px="${esc(k.price)}">$${esc(k.price)}</span><small>PDF · instant download</small></div><a class="btn" href="${esc(k.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-card" data-sale>Buy the PDF</a>` : `<div class="px">Coming soon<small>${esc(level)}</small></div><a class="btn" href="#notify">Tell me when it is out</a>`}
-  ${sampleA('card', `↓ Free sample · ${k.sample?.pages || ''} pages PDF`, 'btn sub')}
-  <p class="pg2-one">Instant download · answer key included</p>
+  ${on ? `<div class="px"><span data-px="${esc(k.price)}">$${esc(k.price)}</span><small>PDF · ${T('바로 내려받기', 'instant download')}</small></div><a class="btn" href="${esc(k.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-card" data-sale>${T('PDF 사기', 'Buy the PDF')}</a>` : `<div class="px">${T('준비 중', 'Coming soon')}<small>${esc(level)}</small></div><a class="btn" href="#notify">${T('나오면 알려 주세요', 'Tell me when it is out')}</a>`}
+  ${sampleA('card', T(`↓ 무료 샘플 ${k.sample?.pages || ''}쪽`, `↓ Free ${k.sample?.pages || ''}-page sample`), 'btn sub')}
+  <p class="pg2-one">${T('정답 포함', 'Answer key included')}</p>
   ${on ? proBox(k.id, 'card') : ''}
 </aside></div></div>
-<div class="pg2-bar">${on ? `<b data-px="${esc(k.price)}">$${esc(k.price)}</b><a class="btn" href="${esc(k.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-bar" data-sale>Buy PDF</a>` : `<b>Soon</b><a class="btn" href="#notify">Notify me</a>`}${sampleA('bar', '↓ Sample', 'btn sub')}</div>
+<div class="pg2-bar">${on ? `<b data-px="${esc(k.price)}">$${esc(k.price)}</b><a class="btn" href="${esc(k.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="${esc(k.id)}-bar" data-sale>${T('PDF 사기', 'Buy PDF')}</a>` : `<b>${T('준비 중', 'Soon')}</b><a class="btn" href="#notify">${T('알림 받기', 'Notify me')}</a>`}${sampleA('bar', T('↓ 샘플', '↓ Sample'), 'btn sub')}</div>
 </div>
 <script src="/subscribe.js" defer></script><script src="/reviews.js" defer></script><script src="/bookflip.js" defer></script><script src="/sale.js" defer></script>`;
   return head(`${k.title.en} — ${pub.en}`, `${g.headline?.en || k.sub.en} ${k.sub.en}`.slice(0, 300), base, head2) + body + foot;
@@ -383,14 +387,14 @@ function sampleBox(k) {
   const f = `/assets/books/${k.id}/sample.pdf`;
   const mb = (fs.statSync(path.join(ROOT, f.slice(1))).size / 1048576).toFixed(1);
   return `<div class="lead-box" id="sample" style="margin:0">
-  <b>Free sample · 무료 샘플</b>
-  <p>The cover, contents and first units of the book (${k.sample.pages} pages, PDF ${mb} MB): see exactly what you get.</p>
+  <b>${T('무료 샘플', 'Free sample')}</b>
+  <p>${T(`책의 표지 · 차례 · 첫 단원이에요(${k.sample.pages}쪽, PDF ${mb} MB). 사기 전에 먼저 보세요.`, `The cover, contents and first units of the book (${k.sample.pages} pages, PDF ${mb} MB): see exactly what you get.`)}</p>
   <form data-lead="shop-${esc(k.id)}" novalidate>
-    <div class="lead-row"><input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="lead-hp"><button class="btn main" type="submit">Get the free sample</button></div>
-    <label class="lead-tips"><input type="checkbox" name="tips"> <span>Also send me study tips and new-book news (optional) · 학습 소식도 받기 (선택)</span></label>
+    <div class="lead-row"><input type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required><input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="lead-hp"><button class="btn main" type="submit">${T('샘플 받기', 'Get the free sample')}</button></div>
+    <label class="lead-tips"><input type="checkbox" name="tips"> <span>${T('학습 소식도 받기 (선택)', 'Also send me study tips and new-book news (optional)')}</span></label>
     <p class="lead-msg" role="status" aria-live="polite"></p>
   </form>
-  <a class="lead-dl" href="${f}" download data-ev="샘플받기" data-ev-from="${esc(k.id)}">↓ Download the sample now, no email needed · 이메일 없이 바로 받기</a>
+  <a class="lead-dl" href="${f}" download data-ev="샘플받기" data-ev-from="${esc(k.id)}">${T('↓ 이메일 없이 바로 받기', '↓ Download now, no email needed')}</a>
 </div>`;
 }
 

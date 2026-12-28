@@ -235,7 +235,7 @@ const FRAME_H1 = (sel = 'h1') => `${sel}{font-size:44px;line-height:1.15;letter-
   `@media(max-width:900px){${sel}{font-size:36px}}@media(max-width:600px){${sel}{font-size:30px}}`;
 const FRAME_WIDE = '@media(min-width:601px){.wrap{max-width:1200px;padding-left:40px;padding-right:40px}}';
 /* 목록 쪽은 모두 같은 틀: 넓은 폭 · 제목 44/36/30 · 제목 옆 작은 개수 · 소개 글 폭 720(2026-12-28) */
-const HUB_FRAME = FRAME_WIDE + FRAME_H1('.wrap h1') + '.wrap h1 small{font-size:20px;font-weight:600;color:var(--dim);margin-left:8px;letter-spacing:0;font-variant-numeric:tabular-nums}.wrap .lead{max-width:720px}';
+const HUB_FRAME = FRAME_WIDE + FRAME_H1('.wrap h1') + '.wrap h1 small{font-size:20px;font-weight:600;color:var(--dim);margin-left:8px;letter-spacing:0;font-variant-numeric:tabular-nums}.wrap .lead{max-width:720px}.wrap .lead,.wrap li,.wrap p,.wrap small{word-break:keep-all;overflow-wrap:anywhere}.wrap>.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;margin:18px 0 8px;font-size:15.5px}';
 const FRAME_BTN = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;box-shadow:none;box-sizing:border-box';
 const FRAME_BTN2 = 'border:1px solid rgba(var(--ink-rgb),.14);background:rgba(var(--ink-rgb),.06);color:var(--ink);font-weight:600';
 
@@ -1083,7 +1083,7 @@ const HUB_MODERN_CSS = '.wrap{max-width:1200px;padding-left:40px;padding-right:4
       '.tw-q{display:flex;flex-direction:column;gap:4px;min-height:170px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s}' +
       '.tw-q:hover{border-color:var(--ink)}' +
       '.tw-q b{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--cta,#C4561B)}.tw-q b::before{content:"Q"}' +
-      '.tw-q span{font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.25}' +
+      '.tw-q>span{font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.25}' +
       '.tw-q small{font-size:13.5px;color:var(--dim)}' +
       '.tw-q em{margin-top:auto;padding-top:12px;font-style:normal;font-size:14px;font-weight:600;color:var(--cta,#C4561B)}.tw-q em::after{content:" →"}' +
       '.tw-books{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--dim);margin:0 0 8px}.tw-books a{color:var(--ink);font-weight:600;text-decoration:none}.tw-books a:hover{color:var(--cta,#C4561B)}' +
@@ -1164,7 +1164,7 @@ function twHub(items) {
   const first = (q) => items.find((x) => x.q === q)?.id || '';
   const qpick = '<div class="tw-pick">' + TW_QS.map((g) =>
     `<a class="tw-q" href="/?utm_source=hub#learn/topik/II/writing/${esc(first(g.q))}"><b>${g.q}</b><span>${esc(g.ko.replace(/^\d+번 · /, ''))}</span>` +
-    `<small>${esc(g.en.replace(/^\d+ · /, ''))} · ${cnt(g.q)}문항 · ${g.pt}점${g.q >= 53 ? ' · AI 채점' : ''}</small><em>쓰기 시작</em></a>`).join('') + '</div>';
+    `<small>${cnt(g.q)}문항 · ${g.pt}점${g.q >= 53 ? ' · AI 채점' : ''}</small><em>쓰기 시작</em></a>`).join('') + '</div>';
   const bookLine = '<p class="tw-books">' + TT('책으로 풀기', 'Workbooks') + ': ' + ['topik2-writing-51-52', 'topik2-writing-53-54'].map((id) => {
     const b = SHOPJ.books.find((x) => x.id === id);
     return `<a href="/shop/${id}/?utm_source=hub&amp;utm_medium=page&amp;utm_content=tw_top">${esc(id.endsWith('51-52') ? '51~52번' : '53~54번')} <span data-px="${esc(b.price)}">$${esc(b.price)}</span></a>`;
@@ -2400,7 +2400,7 @@ function wordHub(heads) {
   /* 상위 4개와 같은 틀(운영자 2026-12-18 「사전 쪽도 같은 틀로」): 짧은 제목 · 왼쪽 찾기 + 자음 칸 + 목록 · 오른쪽 곁칸 */
   const side = '<aside class="dh-side">' +
     '<section><h3>급수별 낱말 <small>By level</small></h3><a class="dh-ln" href="/topik1-words/"><b>TOPIK I 낱말</b><small>1 · 2급 · 뜻 · 예문</small></a><a class="dh-ln" href="/topik2-words/"><b>TOPIK II 낱말</b><small>3 ~ 6급</small></a></section>' +
-    '<section><h3>외우기 <small>Practice</small></h3><a class="dh-ln" href="/?utm_source=dict-hub#words"><b>오늘의 낱말 10개</b><small>카드 · 게임 · 복습</small></a><a class="dh-ln" href="/korean-word-today/"><b>오늘의 한 낱말</b><small>Word of the day</small></a></section>' +
+    '<section><h3>외우기 <small>Practice</small></h3><a class="dh-ln" href="/?utm_source=dict-hub#words"><b>오늘의 낱말 10개</b><small>카드 · 게임 · 복습</small></a><a class="dh-ln" href="/korean-word-today/"><b>오늘의 한 낱말</b><small>날마다 하나</small></a></section>' +
     '<section><h3>내려받기 <small>Download</small></h3><a class="dh-ln" href="/topik-vocabulary-list/"><b>TOPIK 낱말 목록</b><small>CSV · Anki</small></a></section>' +
     '<p class="dh-src">뜻풀이 · 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR)</p></aside>';
   const body = [

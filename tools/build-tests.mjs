@@ -246,7 +246,7 @@ details.ts-show>summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:
 .ts-list a{display:grid;grid-template-columns:110px 1fr auto;gap:4px 14px;padding:12px 4px;text-decoration:none;color:var(--ink,#1B1512);align-items:baseline}
 .ts-list a:hover{background:rgba(0,0,0,.035)}.ts-list b{font-size:16px}.ts-list em{font-style:normal;color:var(--ink-3,#78674F);font-size:13px;display:block}
 .ts-list .tp{font-weight:700;font-size:13px;color:var(--ink-3,#78674F)}.ts-list .c{font-size:13px;color:var(--ink-3,#78674F);white-space:nowrap}
-.ts-jump{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px;font-size:14px}
+.ts-jump{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;font-size:14px}.ts-jump a{padding:7px 13px;border:1px solid var(--ink);border-radius:5px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;background:var(--surface)}.ts-jump a:hover{background:var(--ink);color:var(--bg)}
 @media(max-width:600px){.ts-list a{grid-template-columns:1fr auto}.ts-list .tp{grid-column:1 / -1}}
 ${PAPER_CSS}
 @media print{

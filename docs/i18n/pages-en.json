@@ -85,6 +85,14 @@
    "› Page $1"
   ],
   [
+   "(\\d+)문항 · (\\d+)점",
+   "$1 tasks · $2 points"
+  ],
+  [
+   "(\\d+)문항 · (\\d+)점 · AI 채점",
+   "$1 tasks · $2 points · AI scoring"
+  ],
+  [
    "(.+) 표현 (\\d+)가지",
    "{$1} · $2"
   ],
@@ -528,6 +536,12 @@
   "공유하기": "Share",
   "링크 복사": "Copy link",
   "책": "Books",
+  "날마다 하나": "One a day",
+  "낱말 찾기 · 한국어나 영어로": "Find a word in Korean or English",
+  "주제로 찾기 (예: 아르바이트, 도서관)": "Search in Korean (e.g. 도서관)",
+  "주제로 찾기 (예: 날씨, 회사, 환경)": "Search in Korean (e.g. 날씨)",
+  "대본 낱말로 찾기 (예: 병원, 회의, 주문)": "Search the script (e.g. 병원)",
+  "여기에 바로 써 보세요 · Write your answer here": "Write your answer here",
   "이 표현으로 문장 만들기": "Build a sentence with this",
   "새 글 받기 · RSS": "New posts · RSS",
   "목록 열기": "Open list",

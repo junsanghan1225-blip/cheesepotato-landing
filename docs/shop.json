@@ -218,7 +218,7 @@
     "notFor": [
      "Learners who already read Hangul fluently and want grammar depth (try the Particles workbook)"
     ],
-    "pick": "you are starting from zero or have just learned Hangul",
+    "pick": "you are starting from zero or have just learned Hangul", "pickKo": "처음부터 시작하거나 한글을 막 배웠을 때",
     "related": [
      "first-steps-workbook",
      "particles-workbook"
@@ -727,7 +727,7 @@
     "notFor": [
      "Complete beginners who cannot read Hangul yet (start with Korean First Steps)"
     ],
-    "pick": "you can read Hangul but mix up 은/는 vs 이/가, 에 vs 에서 and other particles",
+    "pick": "you can read Hangul but mix up 은/는 vs 이/가, 에 vs 에서 and other particles", "pickKo": "한글은 읽지만 은/는과 이/가, 에와 에서가 헷갈릴 때",
     "related": [
      "first-steps-workbook",
      "particles-workbook"
@@ -1285,7 +1285,7 @@
     "notFor": [
      "Learners who cannot yet read simple Korean sentences"
     ],
-    "pick": "you want timed TOPIK I reading practice",
+    "pick": "you want timed TOPIK I reading practice", "pickKo": "TOPIK I 읽기를 시간 재며 풀고 싶을 때",
     "related": [
      "topik1-reading-mock",
      "topik1-vocab"
@@ -1670,7 +1670,7 @@
     "notFor": [
      "Learners who need the long writing questions 53 and 54 (see the companion book)"
     ],
-    "pick": "you want to master the two fill-in questions, 51 and 52",
+    "pick": "you want to master the two fill-in questions, 51 and 52", "pickKo": "51 · 52번 빈칸 쓰기를 확실히 잡고 싶을 때",
     "related": [
      "topik2-writing-51-52",
      "topik2-writing-53-54"
@@ -2102,7 +2102,7 @@
      "Complete beginners who cannot read Hangul yet (start with Korean First Steps)",
      "Anyone looking for a grammar course: this is a vocabulary workbook"
     ],
-    "pick": "you are studying TOPIK II levels 3–4 words",
+    "pick": "you are studying TOPIK II levels 3–4 words", "pickKo": "TOPIK II 3~4급 낱말을 외울 때",
     "related": [
      "topik2-vocab-1000",
      "topik2-vocab-2000",
@@ -2648,7 +2648,7 @@
      "Learners who have not started Book 1 and want the most frequent words first",
      "Anyone looking for a grammar course: this is a vocabulary workbook"
     ],
-    "pick": "you are studying TOPIK II level 5 words",
+    "pick": "you are studying TOPIK II level 5 words", "pickKo": "TOPIK II 5급 낱말을 외울 때",
     "related": [
      "topik2-vocab-1000",
      "topik2-vocab-2000",
@@ -3194,7 +3194,7 @@
      "Complete beginners who cannot read Hangul yet (start with Korean First Steps)",
      "Anyone looking for a grammar course: this is a vocabulary workbook"
     ],
-    "pick": "you are studying TOPIK II level 6 words",
+    "pick": "you are studying TOPIK II level 6 words", "pickKo": "TOPIK II 6급 낱말을 외울 때",
     "related": [
      "topik2-vocab-1000",
      "topik2-vocab-2000",
@@ -3728,7 +3728,7 @@
     "notFor": [
      "Learners who need the two fill-in questions 51 and 52 (see the companion book)"
     ],
-    "pick": "you want to see exactly how 53 and 54 answers are scored",
+    "pick": "you want to see exactly how 53 and 54 answers are scored", "pickKo": "53 · 54번 답안이 어떻게 채점되는지 보고 싶을 때",
     "related": [
      "topik2-writing-51-52",
      "topik2-writing-53-54"
@@ -4148,7 +4148,7 @@
     "notFor": [
      "Learners aiming only at TOPIK II (see Vocabulary Workbooks 1–3)"
     ],
-    "pick": "you want the complete TOPIK I word list with practice",
+    "pick": "you want the complete TOPIK I word list with practice", "pickKo": "TOPIK I 낱말을 한 권으로 연습하며 외우고 싶을 때",
     "related": [
      "topik1-reading-mock",
      "topik1-vocab"
@@ -4908,7 +4908,7 @@
     "notFor": [
      "Complete beginners who cannot read Hangul yet (start with Korean First Steps)"
     ],
-    "pick": "you want to sound natural and understand idioms in TOPIK II readings",
+    "pick": "you want to sound natural and understand idioms in TOPIK II readings", "pickKo": "자연스럽게 말하고 TOPIK II 읽기 속 관용 표현을 알고 싶을 때",
     "related": [
      "korean-idioms"
     ],

@@ -113,10 +113,10 @@ function sheetPage(w) {
   const url = `/${w.id}-worksheet/`;
   const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LearningResource', name: w.title.en, url: `https://everykoreans.com${url}`, inLanguage: ['en', 'ko'], isAccessibleForFree: true, educationalLevel: w.level, learningResourceType: 'Worksheet' })}</script>\n`;
   const wsFile = `<meta name="ws-file" content="${esc('Cheesepotato_' + (w.level === 'all' ? 'All' : w.level) + '_' + w.title.en.replace(/[^0-9A-Za-z]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40))}">\n`;
-  return head(`${w.title.en} (Free PDF)`, w.desc.en, url, ld + wsFile + (ad ? BOOK_AD_CSS : '')) + `<h1>${esc(w.title.en)}</h1>
-<p>${esc(w.title.ko)} · ${esc(w.sub.en)} · print, save as PDF or Word · Free</p>
+  return head(`${w.title.en} (Free PDF)`, w.desc.en, url, ld + wsFile + (ad ? BOOK_AD_CSS : '')) + `<h1>${T(esc(w.title.ko), esc(w.title.en))}</h1>
+<p>${T(esc(w.sub.ko), esc(w.sub.en))}</p>
 <div class="box">
-  <div class="nw-bar no-print"><div class="nw-row"><span>Worksheet</span><button class="nw-b dark" id="nwPrint" type="button">Print / PDF</button><button class="nw-b" id="nwDocx" type="button">Word</button></div><div class="nw-row"><span>Answer key</span><button class="nw-b dark" id="nwAns" type="button">Print / PDF</button><button class="nw-b" id="nwAnsDocx" type="button">Word</button></div></div>
+  <div class="nw-bar no-print"><div class="nw-row"><span>${T('학습지', 'Worksheet')}</span><button class="nw-b dark" id="nwPrint" type="button">${T('인쇄 · PDF', 'Print / PDF')}</button><button class="nw-b" id="nwDocx" type="button">Word</button></div><div class="nw-row"><span>${T('정답지', 'Answer key')}</span><button class="nw-b dark" id="nwAns" type="button">${T('인쇄 · PDF', 'Print / PDF')}</button><button class="nw-b" id="nwAnsDocx" type="button">Word</button></div></div>
   <div class="nw-paper nw-work">
     <div class="nw-top"><span>Name: ______________________</span><span>Date: ____________</span></div>
     <div class="nw-h">${esc(w.title.en)} · ${esc(w.title.ko)}</div>
@@ -130,18 +130,17 @@ ${ans}    <div class="nw-foot">Free Korean lessons · everykoreans.com · 치즈
   </div>
 </div>
 <div class="no-print">
-<h2>How to use it</h2>
-<ul>
+<h2>${T('이렇게 쓰세요', 'How to use it')}</h2>
+<ul class="l-en">
 ${w.howto.map((x) => `  <li>${esc(x)}</li>`).join('\n')}
 </ul>
-<h2>한국어</h2>
-<p>${esc(w.koSummary)}</p>
+<p class="l-ko">${esc(w.koSummary)}</p>
 ${ad}<div class="next">
-  <h3>Keep learning Korean</h3>
-  <p>Free lessons, practice and games — start where you are.</p>
+  <h3>${T('이어서 공부하기', 'Keep learning Korean')}</h3>
+  <p>${T('무료 레슨 · 연습 · 게임이 있어요. 내 수준에서 시작하세요.', 'Free lessons, practice and games. Start where you are.')}</p>
   <div class="btns">
-    <a class="btn main" href="/?utm_source=tool&amp;utm_medium=worksheet_${w.id}#learn/path/basic">Start learning — free →</a>
-    <a class="btn sub" href="/worksheets/">More worksheets</a>
+    <a class="btn main" href="/?utm_source=tool&amp;utm_medium=worksheet_${w.id}#learn/path/basic">${T('무료로 시작하기 →', 'Start learning, free →')}</a>
+    <a class="btn sub" href="/worksheets/">${T('학습지 더 보기', 'More worksheets')}</a>
   </div>
 </div>
 </div>
@@ -205,7 +204,7 @@ function hubPage() {
     tests.length ? ['/tests/', 'test', '시험지', 'Tests', `${tests.length}편`, '수업 끝 문법 시험 · 정답 따로'] : null,
     ['#wl-list', 'sheet', '주제별 학습지', 'Topic worksheets', `${all.length}편`, '숫자 · 날짜 · 한글 · 생활 낱말'],
   ].filter(Boolean);
-  const tileHtml = `<div class="wl-tiles">${tiles.map(([u, k, ko, en, n, sub]) => `<a class="wl-tile" href="${u}">${ic(k)}<b>${T(ko, en)} <i>${n.replace(/[^\d,]/g, '')}</i></b><span class="l-ko">${sub}</span></a>`).join('')}</div>`;
+  const tileHtml = `<div class="wl-tiles">${tiles.map(([u, k, ko, en, n, sub]) => `<a class="wl-tile" href="${u}">${ic(k)}<b>${T(ko, en)} <i>${n.replace(/[^\d,]/g, '')}</i></b><span><span class="l-ko">${sub}</span></span></a>`).join('')}</div>`;
   const lvs = groups.filter(([k]) => cnt(k));
   const tabCss = lvs.map(([k]) => `#wl-${k}:checked~.wl-tabs label[for=wl-${k}]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}#wl-${k}:checked~.wl-rows .wl-card:not([data-lv=${k}]){display:none}`).join('');
   const LVN = Object.fromEntries(groups.map(([k, name]) => [k, name]));
