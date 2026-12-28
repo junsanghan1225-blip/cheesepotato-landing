@@ -7848,7 +7848,7 @@
    "cards": [
     {
      "ko": "실습",
-     "en": "practical training; practice (noun)"
+     "en": "practical training; hands-on practice (noun)"
     },
     {
      "ko": "지식",
@@ -7856,7 +7856,7 @@
     },
     {
      "ko": "과제",
-     "en": "task; challenge (noun)"
+     "en": "assignment; task (noun)"
     },
     {
      "ko": "수준",
@@ -7864,11 +7864,11 @@
     },
     {
      "ko": "교재",
-     "en": "teaching material; textbook (noun)"
+     "en": "textbook; teaching material (noun)"
     },
     {
      "ko": "응시",
-     "en": "taking an exam; gaze (noun)"
+     "en": "taking (an exam) (noun)"
     },
     {
      "ko": "초보자",
@@ -7876,7 +7876,7 @@
     },
     {
      "ko": "기록",
-     "en": "record; document (noun)"
+     "en": "record (noun)"
     },
     {
      "ko": "이론",
@@ -7884,11 +7884,11 @@
     },
     {
      "ko": "소비자",
-     "en": "consumer; customer (noun)"
+     "en": "consumer (noun)"
     },
     {
      "ko": "업체",
-     "en": "company; business (noun)"
+     "en": "company; business; vendor (noun)"
     },
     {
      "ko": "상승",
@@ -7916,7 +7916,7 @@
     },
     {
      "ko": "손해",
-     "en": "damage (noun)"
+     "en": "loss; damage (noun)"
     },
     {
      "ko": "신제품",
@@ -7924,7 +7924,7 @@
     },
     {
      "ko": "진출",
-     "en": "advance; entry into (noun)"
+     "en": "entering (a new market, field); advancing (noun)"
     }
    ],
    "quiz": [
@@ -7937,7 +7937,7 @@
       "investment"
      ],
      "a": 1,
-     "why": "실습 means practical training; practice. 직업 훈련원은 이론과 실습 교육을 병행한다. (The vocational institute combines theory and practical training.)"
+     "why": "실습 means practical training; hands-on practice. 요리 수업은 이론보다 실습 시간이 더 많다. (The cooking class has more hands-on practice than theory.)"
     },
     {
      "q": "Which Korean word means \"level\"?",
@@ -7948,18 +7948,18 @@
       "실습"
      ],
      "a": 2,
-     "why": "수준 means level; standard. 이 제품은 세계 최고 수준의 품질을 자랑한다. (This product boasts the world’s highest standard of quality.)"
+     "why": "수준 means level; standard. 이 나라는 교육 수준이 높다. (This country has a high level of education.)"
     },
     {
      "q": "What does 초보자 mean?",
      "opts": [
       "competition",
-      "advance",
-      "teaching material",
+      "entering (a new market, field)",
+      "textbook",
       "beginner"
      ],
      "a": 3,
-     "why": "초보자 means beginner; novice. 이 책은 컴퓨터 초보자를 위한 입문서이다. (This book is an introductory guide for computer beginners.)"
+     "why": "초보자 means beginner; novice. 이 책은 컴퓨터 초보자를 위한 책이다. (This book is for computer beginners.)"
     },
     {
      "q": "Which Korean word means \"consumer\"?",
@@ -7970,18 +7970,18 @@
       "이론"
      ],
      "a": 0,
-     "why": "소비자 means consumer; customer. 물가 상승으로 인해 소비자의 부담이 커지고 있다. (Due to rising prices, consumers' burden is growing.)"
+     "why": "소비자 means consumer. 가격이 오르면 소비자의 부담이 커진다. (When prices rise, the burden on consumers grows.)"
     },
     {
      "q": "What does 공급 mean?",
      "opts": [
-      "task",
+      "assignment",
       "supply",
       "record",
       "commerce"
      ],
      "a": 1,
-     "why": "공급 means supply; provision. 정부는 주택 공급을 늘리기 위한 대책을 세웠다. (The government devised measures to increase housing supply.)"
+     "why": "공급 means supply; provision. 공급이 많아지면 가격이 내려간다. (When supply increases, prices go down.)"
     },
     {
      "q": "Which Korean word means \"distribution\"?",
@@ -7992,34 +7992,34 @@
       "손해"
      ],
      "a": 2,
-     "why": "유통 means distribution; circulation. 정부는 농산물 유통 구조를 개선하여 가격을 안정시켰다. (The government improved produce distribution structure to stabilize prices.)"
+     "why": "유통 means distribution; circulation. 유통 과정이 짧으면 가격이 싸진다. (A shorter distribution process makes prices lower.)"
     }
    ],
    "fill": [
     {
-     "q": "어학당은 학습자의 수준에 맞춘 맞춤형 ___를 자체 개발했다.",
-     "en": "The language institute developed tailored teaching materials suited to learners’ levels.",
+     "q": "이 ___는 그림이 많아서 이해하기 쉽다.",
+     "en": "This textbook has lots of pictures, so it is easy to understand.",
      "a": [
       "교재"
      ]
     },
     {
-     "q": "올해 공무원 시험 ___자가 크게 늘었다.",
-     "en": "The number of applicants taking the civil service exam increased significantly this year.",
+     "q": "___ 인원은 작년보다 두 배로 늘었다.",
+     "en": "The number of people taking the exam has doubled since last year.",
      "a": [
       "응시"
      ]
     },
     {
-     "q": "이 책은 컴퓨터 ___를 위한 입문서이다.",
-     "en": "This book is an introductory guide for computer beginners.",
+     "q": "이 책은 컴퓨터 ___를 위한 책이다.",
+     "en": "This book is for computer beginners.",
      "a": [
       "초보자"
      ]
     },
     {
      "q": "\"practical training\" in Korean: ___",
-     "en": "practical training; practice",
+     "en": "practical training; hands-on practice",
      "a": [
       "실습"
      ]
@@ -8032,8 +8032,8 @@
      ]
     },
     {
-     "q": "\"task\" in Korean: ___",
-     "en": "task; challenge",
+     "q": "\"assignment\" in Korean: ___",
+     "en": "assignment; task",
      "a": [
       "과제"
      ]
@@ -8044,15 +8044,15 @@
    "cards": [
     {
      "ko": "대체",
-     "en": "replacement; substitution (noun)"
+     "en": "replacement; substitute (noun)"
     },
     {
      "ko": "영업",
-     "en": "business (noun)"
+     "en": "(doing) business; sales (noun)"
     },
     {
      "ko": "인하",
-     "en": "reduction; cut (noun)"
+     "en": "(price) cut; reduction (noun)"
     },
     {
      "ko": "장기적",
@@ -8060,7 +8060,7 @@
     },
     {
      "ko": "적자",
-     "en": "loss; being in the red (noun)"
+     "en": "deficit; loss (noun)"
     },
     {
      "ko": "경쟁력",
@@ -8068,7 +8068,7 @@
     },
     {
      "ko": "국산",
-     "en": "domestic product (noun)"
+     "en": "made in Korea; domestically produced (noun)"
     },
     {
      "ko": "금융",
@@ -8076,7 +8076,7 @@
     },
     {
      "ko": "보급",
-     "en": "distribution; popularization (noun)"
+     "en": "spread; supply (noun)"
     },
     {
      "ko": "수요",
@@ -8084,11 +8084,11 @@
     },
     {
      "ko": "재산",
-     "en": "asset; property (noun)"
+     "en": "property; wealth; asset (noun)"
     },
     {
      "ko": "주식",
-     "en": "stock; shares (noun)"
+     "en": "stock; shares; staple food (noun)"
     },
     {
      "ko": "가치",
@@ -8096,15 +8096,15 @@
     },
     {
      "ko": "혜택",
-     "en": "benefit; privilege (noun)"
+     "en": "benefit (noun)"
     },
     {
      "ko": "발생",
-     "en": "occurrence; generation (noun)"
+     "en": "occurrence; (발생하다) to happen (noun)"
     },
     {
      "ko": "위기",
-     "en": "crisis; danger (noun)"
+     "en": "crisis (noun)"
     },
     {
      "ko": "편의",
@@ -8120,20 +8120,20 @@
     },
     {
      "ko": "체계",
-     "en": "system; structure (noun)"
+     "en": "system (noun)"
     }
    ],
    "quiz": [
     {
      "q": "What does 대체 mean?",
      "opts": [
-      "domestic product",
+      "made in Korea",
       "replacement",
       "stock",
       "convenience"
      ],
      "a": 1,
-     "why": "대체 means replacement; substitution. 회사는 결근한 직원의 업무를 대체할 임시 인력을 투입했다. (The company deployed temporary manpower to substitute absent employees’ work.)"
+     "why": "대체 means replacement; substitute. 석유를 대신할 대체 에너지가 필요하다. (We need alternative energy to replace oil.)"
     },
     {
      "q": "Which Korean word means \"long-term\"?",
@@ -8144,18 +8144,18 @@
       "대체"
      ],
      "a": 2,
-     "why": "장기적 means long-term. 회사는 장기적 투자를 통해 경쟁력을 확보한다. (The company secures competitiveness through long-term investments.)"
+     "why": "장기적 means long-term. 장기적으로 보면 이 방법이 더 좋다. (In the long term, this way is better.)"
     },
     {
      "q": "What does 국산 mean?",
      "opts": [
       "occurrence",
       "system",
-      "loss",
-      "domestic product"
+      "deficit",
+      "made in Korea"
      ],
      "a": 3,
-     "why": "국산 means domestic product. 정부는 국산 부품의 사용을 적극적으로 권장한다. (The government actively encourages the use of domestic parts.)"
+     "why": "국산 means made in Korea; domestically produced. 요즘은 국산 화장품이 외국에서도 인기가 많다. (Korean-made cosmetics are popular abroad these days.)"
     },
     {
      "q": "Which Korean word means \"demand\"?",
@@ -8166,18 +8166,18 @@
       "보급"
      ],
      "a": 0,
-     "why": "수요 means demand. 가격은 시장의 수요와 공급 원리에 의해 결정된다. (Price is determined by the principles of demand and supply in the market.)"
+     "why": "수요 means demand. 가격은 수요와 공급에 따라 정해진다. (Prices are determined by supply and demand.)"
     },
     {
      "q": "What does 가치 mean?",
      "opts": [
-      "reduction",
+      "(price) cut",
       "value",
       "finance",
       "benefit"
      ],
      "a": 1,
-     "why": "가치 means value; worth. 전통 유산은 후손에게 물려주어야 할 높은 가치를 지닌다. (Traditional heritage holds high value that should be passed to descendants.)"
+     "why": "가치 means value; worth. 시간이 지나면서 그 그림의 가치가 올랐다. (The painting's value went up over time.)"
     },
     {
      "q": "Which Korean word means \"crisis\"?",
@@ -8188,48 +8188,48 @@
       "기반"
      ],
      "a": 2,
-     "why": "위기 means crisis; danger. 공동체의 단합된 노력을 통해 국가적 위기를 슬기롭게 극복했다. (The national crisis was wisely overcome through united efforts of the community.)"
+     "why": "위기 means crisis. 위기는 새로운 기회가 되기도 한다. (A crisis can also become a new opportunity.)"
     }
    ],
    "fill": [
     {
-     "q": "글로벌 시장에서 우위를 점하려면 기술 ___이 핵심이다.",
-     "en": "Technological competitiveness is core to gain an edge in global markets.",
+     "q": "회사는 ___을 키우기 위해 품질을 높였다.",
+     "en": "The company improved its quality to become more competitive.",
      "a": [
       "경쟁력"
      ]
     },
     {
-     "q": "정부는 ___ 부품의 사용을 적극적으로 권장한다.",
-     "en": "The government actively encourages the use of domestic parts.",
+     "q": "요즘은 ___ 화장품이 외국에서도 인기가 많다.",
+     "en": "Korean-made cosmetics are popular abroad these days.",
      "a": [
       "국산"
      ]
     },
     {
-     "q": "정부는 서민을 위한 ___ 지원 정책을 확대하기로 했다.",
-     "en": "The government decided to expand financial support policies for ordinary citizens.",
+     "q": "은행은 대표적인 ___ 기관이다.",
+     "en": "Banks are typical financial institutions.",
      "a": [
       "금융"
      ]
     },
     {
      "q": "\"replacement\" in Korean: ___",
-     "en": "replacement; substitution",
+     "en": "replacement; substitute",
      "a": [
       "대체"
      ]
     },
     {
-     "q": "\"business\" in Korean: ___",
-     "en": "business",
+     "q": "\"(doing) business\" in Korean: ___",
+     "en": "(doing) business; sales",
      "a": [
       "영업"
      ]
     },
     {
-     "q": "\"reduction\" in Korean: ___",
-     "en": "reduction; cut",
+     "q": "\"(price) cut\" in Korean: ___",
+     "en": "(price) cut; reduction",
      "a": [
       "인하"
      ]
@@ -8240,11 +8240,11 @@
    "cards": [
     {
      "ko": "적",
-     "en": "experience; time (noun)"
+     "en": "(-은 적이 있다) experience; time; enemy (noun)"
     },
     {
      "ko": "인류",
-     "en": "humanity; mankind (noun)"
+     "en": "humankind; humanity (noun)"
     },
     {
      "ko": "참여",
@@ -8252,27 +8252,27 @@
     },
     {
      "ko": "개선",
-     "en": "improvement; reform (noun)"
+     "en": "improvement (noun)"
     },
     {
      "ko": "갈등",
-     "en": "conflict; dispute (noun)"
+     "en": "conflict (noun)"
     },
     {
      "ko": "집단",
-     "en": "group; collective (noun)"
+     "en": "group (noun)"
     },
     {
      "ko": "대책",
-     "en": "countermeasure; plan (noun)"
+     "en": "measure (to deal with a problem) (noun)"
     },
     {
      "ko": "감소",
-     "en": "decrease; reduction (noun)"
+     "en": "decrease (noun)"
     },
     {
      "ko": "사설",
-     "en": "editorial; private (noun)"
+     "en": "editorial (in a newspaper); privately run (noun)"
     },
     {
      "ko": "편견",
@@ -8280,7 +8280,7 @@
     },
     {
      "ko": "개방",
-     "en": "opening; making open (noun)"
+     "en": "opening (to the public, a market) (noun)"
     },
     {
      "ko": "수용",
@@ -8288,11 +8288,11 @@
     },
     {
      "ko": "위협",
-     "en": "threat; menace (noun)"
+     "en": "threat (noun)"
     },
     {
      "ko": "차별",
-     "en": "discrimination; distinction (noun)"
+     "en": "discrimination (noun)"
     },
     {
      "ko": "공동체",
@@ -8300,15 +8300,15 @@
     },
     {
      "ko": "당하다",
-     "en": "undergo pain (verb)"
+     "en": "to suffer; to be subjected to (verb)"
     },
     {
      "ko": "무리",
-     "en": "group; crowd; flock (noun)"
+     "en": "group; crowd; flock; strain (noun)"
     },
     {
      "ko": "비상",
-     "en": "emergency; contingency (noun)"
+     "en": "emergency (noun)"
     },
     {
      "ko": "사태",
@@ -8316,20 +8316,20 @@
     },
     {
      "ko": "장애인",
-     "en": "person with disabilities (noun)"
+     "en": "person with a disability (noun)"
     }
    ],
    "quiz": [
     {
      "q": "What does 적 mean?",
      "opts": [
-      "countermeasure",
-      "experience",
+      "measure (to deal with a problem)",
+      "(-은 적이 있다) experience",
       "acceptance",
       "group"
      ],
      "a": 1,
-     "why": "적 means experience; time. 군대는 나라를 지키기 위해 적의 기습 공격을 빈틈없이 방어했다. (The military defended the enemy's surprise attack seamlessly to protect the country.)"
+     "why": "적 means (-은 적이 있다) experience; time; enemy. 군인들은 적의 공격을 막았다. (The soldiers held off the enemy's attack.)"
     },
     {
      "q": "Which Korean word means \"improvement\"?",
@@ -8340,18 +8340,18 @@
       "적"
      ],
      "a": 2,
-     "why": "개선 means improvement; reform. 기업은 근로 환경 개선을 통해 생산성과 직원 만족도를 동시에 높였다. (The company raised productivity and employee satisfaction via work environment improvements.)"
+     "why": "개선 means improvement. 식습관 개선은 건강에 큰 도움이 된다. (Improving your eating habits is a great help to your health.)"
     },
     {
      "q": "What does 대책 mean?",
      "opts": [
       "community",
-      "person with disabilities",
+      "person with a disability",
       "conflict",
-      "countermeasure"
+      "measure (to deal with a problem)"
      ],
      "a": 3,
-     "why": "대책 means countermeasure; plan. 정부는 저출산 문제를 극복하기 위한 종합 대책을 세웠다. (The government devised comprehensive countermeasures to overcome the low birth rate.)"
+     "why": "대책 means measure (to deal with a problem). 정부는 교통 문제에 대한 대책을 세웠다. (The government drew up measures to deal with traffic problems.)"
     },
     {
      "q": "Which Korean word means \"prejudice\"?",
@@ -8362,7 +8362,7 @@
       "사설"
      ],
      "a": 0,
-     "why": "편견 means prejudice; bias. 사회적 편견은 소수자의 권익을 침해하는 주요 원인이다. (Social prejudice is a major factor infringing upon minority rights.)"
+     "why": "편견 means prejudice; bias. 편견은 사람을 바르게 보지 못하게 한다. (Prejudice keeps us from seeing people as they are.)"
     },
     {
      "q": "What does 위협 mean?",
@@ -8373,10 +8373,10 @@
       "discrimination"
      ],
      "a": 1,
-     "why": "위협 means threat; menace. 환경오염은 인류의 생존에 큰 위협이 된다. (Environmental pollution poses a great threat to human survival.)"
+     "why": "위협 means threat. 환경 오염은 건강에 큰 위협이 된다. (Pollution is a great threat to our health.)"
     },
     {
-     "q": "Which Korean word means \"undergo pain\"?",
+     "q": "Which Korean word means \"to suffer\"?",
      "opts": [
       "대책",
       "수용",
@@ -8384,41 +8384,41 @@
       "비상"
      ],
      "a": 2,
-     "why": "당하다 means undergo pain. 억울한 일을 당한 시민이 경찰에 신고했다. (A citizen who suffered an unfair affair reported to the police.)"
+     "why": "당하다 means to suffer; to be subjected to. 그는 친구에게 사기를 당했다. (He was cheated by his friend.)"
     }
    ],
    "fill": [
     {
-     "q": "사회학자들은 ___ 내 의사소통 구조를 연구한다.",
-     "en": "Sociologists study the communication structure within groups.",
+     "q": "원숭이는 ___을 이루어 생활한다.",
+     "en": "Monkeys live in groups.",
      "a": [
       "집단"
      ]
     },
     {
-     "q": "정부는 저출산 문제를 극복하기 위한 종합 ___을 세웠다.",
-     "en": "The government devised comprehensive countermeasures to overcome the low birth rate.",
+     "q": "정부는 교통 문제에 대한 ___을 세웠다.",
+     "en": "The government drew up measures to deal with traffic problems.",
      "a": [
       "대책"
      ]
     },
     {
-     "q": "경기 침체로 인해 소비 심리가 위축되고 매출이 ___했다.",
-     "en": "Due to economic recession, consumer sentiment shrunk and sales decreased.",
+     "q": "인구 ___는 심각한 사회 문제이다.",
+     "en": "Population decline is a serious social problem.",
      "a": [
       "감소"
      ]
     },
     {
-     "q": "\"experience\" in Korean: ___",
-     "en": "experience; time",
+     "q": "\"(-은 적이 있다) experience\" in Korean: ___",
+     "en": "(-은 적이 있다) experience; time; enemy",
      "a": [
       "적"
      ]
     },
     {
-     "q": "\"humanity\" in Korean: ___",
-     "en": "humanity; mankind",
+     "q": "\"humankind\" in Korean: ___",
+     "en": "humankind; humanity",
      "a": [
       "인류"
      ]
@@ -8440,7 +8440,7 @@
     },
     {
      "ko": "권리",
-     "en": "right (entitlement) (noun)"
+     "en": "right (noun)"
     },
     {
      "ko": "정부",
@@ -8452,7 +8452,7 @@
     },
     {
      "ko": "강제",
-     "en": "compulsion; coercion (noun)"
+     "en": "force; compulsion (noun)"
     },
     {
      "ko": "법적",
@@ -8460,7 +8460,7 @@
     },
     {
      "ko": "절차",
-     "en": "procedure; process (noun)"
+     "en": "procedure (noun)"
     },
     {
      "ko": "제한",
@@ -8480,7 +8480,7 @@
     },
     {
      "ko": "질서",
-     "en": "order; public order (noun)"
+     "en": "order (noun)"
     },
     {
      "ko": "행정",
@@ -8488,11 +8488,11 @@
     },
     {
      "ko": "단속",
-     "en": "crackdown; control (noun)"
+     "en": "crackdown; enforcement (noun)"
     },
     {
      "ko": "면허",
-     "en": "license; permit (noun)"
+     "en": "license (noun)"
     },
     {
      "ko": "보장",
@@ -8500,19 +8500,19 @@
     },
     {
      "ko": "제약",
-     "en": "restriction; constraint (noun)"
+     "en": "restriction; limitation (noun)"
     },
     {
      "ko": "지정",
-     "en": "designation; appointment (noun)"
+     "en": "designation (noun)"
     },
     {
      "ko": "보도",
-     "en": "sidewalk; news report (noun)"
+     "en": "news report; sidewalk (noun)"
     },
     {
      "ko": "건네다",
-     "en": "to hand over; to pass (verb)"
+     "en": "to hand (over); to say (words) to (verb)"
     }
    ],
    "quiz": [
@@ -8525,7 +8525,7 @@
       "restriction"
      ],
      "a": 1,
-     "why": "제도 means system; institution. 정부는 출산율 제고를 위해 육아 휴직 제도를 개편했다. (The government reorganized the parental leave system to raise birth rates.)"
+     "why": "제도 means system; institution. 정부는 교육 제도를 바꾸기로 했다. (The government decided to change the education system.)"
     },
     {
      "q": "Which Korean word means \"policy\"?",
@@ -8536,18 +8536,18 @@
       "제도"
      ],
      "a": 2,
-     "why": "정책 means policy. 정부는 실업률 해소를 위한 종합적인 일자리 정책을 수립했다. (The government formulated comprehensive job policies to resolve unemployment.)"
+     "why": "정책 means policy. 이 정책은 청년들의 취업을 돕기 위한 것이다. (This policy is meant to help young people find jobs.)"
     },
     {
      "q": "What does 절차 mean?",
      "opts": [
       "license",
-      "to hand over",
-      "compulsion",
+      "to hand (over)",
+      "force",
       "procedure"
      ],
      "a": 3,
-     "why": "절차 means procedure; process. 공정한 행정 처리를 위해 정해진 법적 수속 절차를 준수해야 한다. (One must observe set legal procedures for fair administrative processing.)"
+     "why": "절차 means procedure. 정해진 절차에 따라 일을 처리한다. (We handle the work according to the set procedure.)"
     },
     {
      "q": "Which Korean word means \"act\"?",
@@ -8558,7 +8558,7 @@
       "규정"
      ],
      "a": 0,
-     "why": "행위 means act; action. 법령을 위반한 불법 건축 행위는 법에 따라 강력한 처벌을 받는다. (Illegal construction acts violating statutes receive strong punishment under law.)"
+     "why": "행위 means act; action. 음주 운전은 아주 위험한 행위이다. (Drunk driving is a very dangerous act.)"
     },
     {
      "q": "What does 행정 mean?",
@@ -8569,7 +8569,7 @@
       "crackdown"
      ],
      "a": 1,
-     "why": "행정 means administration. 디지털 기술의 도입으로 행정 서비스의 속도가 빨라졌다. (With the introduction of digital technology, the speed of administrative services accelerated.)"
+     "why": "행정 means administration. 인터넷 덕분에 행정 서비스가 편리해졌다. (Administrative services have become more convenient thanks to the internet.)"
     },
     {
      "q": "Which Korean word means \"guarantee\"?",
@@ -8580,27 +8580,27 @@
       "지정"
      ],
      "a": 2,
-     "why": "보장 means guarantee. 법률은 국민의 기본적 자유와 권리를 보장한다. (The law guarantees the fundamental freedom and rights of citizens.)"
+     "why": "보장 means guarantee. 이 제품은 품질 보장 기간이 일 년이다. (This product has a one-year quality guarantee.)"
     }
    ],
    "fill": [
     {
-     "q": "법령을 어긴 불법 시설물에 대해 법에 따른 ___ 철거를 집행했다.",
-     "en": "Forced demolition under law was executed for illegal facilities violating statutes.",
+     "q": "___ 노동은 법으로 금지되어 있다.",
+     "en": "Forced labor is prohibited by law.",
      "a": [
       "강제"
      ]
     },
     {
-     "q": "공정한 행정 처리를 위해 정해진 법적 수속 ___를 준수해야 한다.",
-     "en": "One must observe set legal procedures for fair administrative processing.",
+     "q": "정해진 ___에 따라 일을 처리한다.",
+     "en": "We handle the work according to the set procedure.",
      "a": [
       "절차"
      ]
     },
     {
-     "q": "체류 자격에 따른 취업 활동 ___ 규정을 반드시 확인해야 한다.",
-     "en": "One must confirm employment activity restriction rules under stay status.",
+     "q": "이 영화는 나이 ___이 있어서 아이들은 볼 수 없다.",
+     "en": "This movie has an age limit, so children can't see it.",
      "a": [
       "제한"
      ]
@@ -8613,8 +8613,8 @@
      ]
     },
     {
-     "q": "\"right (entitlement)\" in Korean: ___",
-     "en": "right (entitlement)",
+     "q": "\"right\" in Korean: ___",
+     "en": "right",
      "a": [
       "권리"
      ]
@@ -8636,15 +8636,15 @@
     },
     {
      "ko": "나서다",
-     "en": "come out; come forward (verb)"
+     "en": "to step forward; to set out (to do) (verb)"
     },
     {
      "ko": "달리",
-     "en": "differently; unlike (adverb)"
+     "en": "differently; (와/과 달리) unlike (adverb)"
     },
     {
      "ko": "아무런",
-     "en": "no such; any kind of (determiner)"
+     "en": "no; (not) any (determiner)"
     },
     {
      "ko": "찾아내다",
@@ -8656,7 +8656,7 @@
     },
     {
      "ko": "근본적",
-     "en": "fundamental; basic (determiner)"
+     "en": "fundamental (determiner)"
     },
     {
      "ko": "동의",
@@ -8664,7 +8664,7 @@
     },
     {
      "ko": "불구하다",
-     "en": "be not hindered by; disregard (verb)"
+     "en": "(-에도 불구하고) despite; in spite of (verb)"
     },
     {
      "ko": "손쉽다",
@@ -8680,7 +8680,7 @@
     },
     {
      "ko": "따지다",
-     "en": "question closely (verb)"
+     "en": "to argue (over); to weigh; to consider carefully (verb)"
     },
     {
      "ko": "명령",
@@ -8688,7 +8688,7 @@
     },
     {
      "ko": "방안",
-     "en": "plan; scheme (noun)"
+     "en": "plan; way (to solve something) (noun)"
     },
     {
      "ko": "사례",
@@ -8696,19 +8696,19 @@
     },
     {
      "ko": "주관적",
-     "en": "being subjective (determiner)"
+     "en": "subjective (determiner)"
     },
     {
      "ko": "항의",
-     "en": "protest; objection (noun)"
+     "en": "complaint; protest (noun)"
     },
     {
      "ko": "과연",
-     "en": "indeed; really (adverb)"
+     "en": "indeed; (I wonder if) really (adverb)"
     },
     {
      "ko": "기울이다",
-     "en": "tilt; devote (attention) (verb)"
+     "en": "to tilt; to devote (attention, effort) (verb)"
     }
    ],
    "quiz": [
@@ -8718,13 +8718,13 @@
       "fundamental",
       "reaction",
       "objective",
-      "being subjective"
+      "subjective"
      ],
      "a": 1,
-     "why": "반응 means reaction; response. 화학 실험 중 온도 변화에 따른 시약의 반응을 정밀히 관찰했다. (The reaction of the reagent according to temperature change was observed during the chemistry experiment.)"
+     "why": "반응 means reaction; response. 새 영화에 대한 관객들의 반응이 뜨겁다. (The audience's response to the new movie is enthusiastic.)"
     },
     {
-     "q": "Which Korean word means \"no such\"?",
+     "q": "Which Korean word means \"no\"?",
      "opts": [
       "요소",
       "사례",
@@ -8732,18 +8732,18 @@
       "반응"
      ],
      "a": 2,
-     "why": "아무런 means no such; any kind of. 피고인은 판결에 대해 아무런 이의를 제기하지 않았다. (The defendant raised no objection to the ruling.)"
+     "why": "아무런 means no; (not) any. 그는 아무런 말도 없이 나갔다. (He left without saying anything.)"
     },
     {
      "q": "What does 근본적 mean?",
      "opts": [
       "plan",
-      "tilt",
+      "to tilt",
       "to find out",
       "fundamental"
      ],
      "a": 3,
-     "why": "근본적 means fundamental; basic. 사회 갈등을 해소하려면 근본적 원인을 파악해야 한다. (To resolve social conflict, fundamental causes must be identified.)"
+     "why": "근본적 means fundamental. 두 사람의 생각은 근본적으로 다르다. (The two people think in fundamentally different ways.)"
     },
     {
      "q": "Which Korean word means \"to be easy\"?",
@@ -8754,18 +8754,18 @@
       "불구하다"
      ],
      "a": 0,
-     "why": "손쉽다 means to be easy; to be simple. 손쉬운 요리법을 따라 하면 누구나 맛있는 식사를 만든다. (Following a simple recipe, anyone can make a delicious meal.)"
+     "why": "손쉽다 means to be easy; to be simple. 이 요리는 누구나 손쉽게 만들 수 있다. (Anyone can make this dish easily.)"
     },
     {
      "q": "What does 따지다 mean?",
      "opts": [
       "differently",
-      "question closely",
+      "to argue (over)",
       "agreement",
       "order"
      ],
      "a": 1,
-     "why": "따지다 means question closely. 소비자들은 가격 대비 성능을 꼼꼼히 따져 보고 구매한다. (Consumers scrutinize performance relative to price and make purchases.)"
+     "why": "따지다 means to argue (over); to weigh; to consider carefully. 손님이 직원에게 큰 소리로 따졌다. (The customer argued loudly with the clerk.)"
     },
     {
      "q": "Which Korean word means \"case\"?",
@@ -8776,27 +8776,27 @@
       "항의"
      ],
      "a": 2,
-     "why": "사례 means case; example. 성공적인 경영 혁신 사례가 다른 기업들의 본보기가 되었다. (The successful management innovation case became a model for other companies.)"
+     "why": "사례 means case; example. 이 책에는 성공한 사람들의 사례가 많이 나온다. (This book has many examples of successful people.)"
     }
    ],
    "fill": [
     {
-     "q": "연구진은 기후 변화를 유발하는 핵심 ___를 분석했다.",
-     "en": "The research team analyzed key factors causing climate change.",
+     "q": "색은 디자인에서 빠질 수 없는 ___이다.",
+     "en": "Color is an essential element of design.",
      "a": [
       "요소"
      ]
     },
     {
-     "q": "군인은 지휘관의 정당한 ___에 복종할 의무가 있다.",
-     "en": "Soldiers have a duty to obey legitimate commands of commanders.",
+     "q": "부탁과 ___은 말투부터 다르다.",
+     "en": "Even the tone of voice is different for a request and an order.",
      "a": [
       "명령"
      ]
     },
     {
-     "q": "정부는 집값 안정을 위한 실효성 있는 대책 ___을 발표했다.",
-     "en": "The government announced effective policy measures for housing price stabilization.",
+     "q": "회사는 비용을 줄이기 위한 ___을 찾고 있다.",
+     "en": "The company is looking for ways to cut costs.",
      "a": [
       "방안"
      ]
@@ -8809,15 +8809,15 @@
      ]
     },
     {
-     "q": "\"come out\" in Korean: ___",
-     "en": "come out; come forward",
+     "q": "\"to step forward\" in Korean: ___",
+     "en": "to step forward; to set out (to do)",
      "a": [
       "나서다"
      ]
     },
     {
      "q": "\"differently\" in Korean: ___",
-     "en": "differently; unlike",
+     "en": "differently; (와/과 달리) unlike",
      "a": [
       "달리"
      ]
@@ -8828,7 +8828,7 @@
    "cards": [
     {
      "ko": "대처",
-     "en": "handling; response (noun)"
+     "en": "dealing with; response (noun)"
     },
     {
      "ko": "드러나다",
@@ -8852,11 +8852,11 @@
     },
     {
      "ko": "아예",
-     "en": "from the outset (adverb)"
+     "en": "(not) at all; altogether; from the start (adverb)"
     },
     {
      "ko": "아울러",
-     "en": "at the same time; in addition (adverb)"
+     "en": "in addition; as well (adverb)"
     },
     {
      "ko": "요구",
@@ -8864,11 +8864,11 @@
     },
     {
      "ko": "적절하다",
-     "en": "right; appropriate (adjective)"
+     "en": "to be appropriate; to be suitable (adjective)"
     },
     {
      "ko": "접하다",
-     "en": "to encounter; to contact (verb)"
+     "en": "to come across; to hear (news) (verb)"
     },
     {
      "ko": "흔히",
@@ -8876,15 +8876,15 @@
     },
     {
      "ko": "까닭",
-     "en": "reason; cause (noun)"
+     "en": "reason (noun)"
     },
     {
      "ko": "꼽히다",
-     "en": "to be selected; to be counted (verb)"
+     "en": "to be considered (one of); to rank among (verb)"
     },
     {
      "ko": "논의",
-     "en": "discussion; debate (noun)"
+     "en": "discussion (noun)"
     },
     {
      "ko": "받아들이다",
@@ -8892,7 +8892,7 @@
     },
     {
      "ko": "비판",
-     "en": "criticism; critical judgment; rebuke (noun)"
+     "en": "criticism (noun)"
     },
     {
      "ko": "사정",
@@ -8900,24 +8900,24 @@
     },
     {
      "ko": "십상",
-     "en": "very likely; bound to (noun)"
+     "en": "(-기 십상이다) to be bound to; to be likely to (noun)"
     },
     {
      "ko": "여부",
-     "en": "yes or no; whether or not (noun)"
+     "en": "whether or not (noun)"
     }
    ],
    "quiz": [
     {
      "q": "What does 대처 mean?",
      "opts": [
-      "from the outset",
-      "handling",
+      "(not) at all",
+      "dealing with",
       "often",
       "criticism"
      ],
      "a": 1,
-     "why": "대처 means handling; response. 정부는 자연재해에 효과적으로 대처하기 위한 매뉴얼을 정비했다. (The government revised manuals to effectively cope with natural disasters.)"
+     "why": "대처 means dealing with; response. 빠른 대처로 큰 사고를 막을 수 있었다. (A quick response prevented a major accident.)"
     },
     {
      "q": "Which Korean word means \"to be clear\"?",
@@ -8928,21 +8928,21 @@
       "대처"
      ],
      "a": 2,
-     "why": "명확하다 means to be clear; to be distinct. 연구자는 객관적 통계에 근거하여 명확한 결론을 도출했다. (The researcher derived a clear conclusion based on objective statistics.)"
+     "why": "명확하다 means to be clear; to be distinct. 두 제품의 차이가 명확하다. (The difference between the two products is clear.)"
     },
     {
      "q": "What does 아예 mean?",
      "opts": [
       "discussion",
-      "yes or no",
+      "whether or not",
       "to be desirable",
-      "from the outset"
+      "(not) at all"
      ],
      "a": 3,
-     "why": "아예 means from the outset. 그는 약속 장소에 아예 나타나지 않았다. (He did not appear at the meeting place at all.)"
+     "why": "아예 means (not) at all; altogether; from the start. 그는 휴대폰을 아예 꺼 버렸다. (He just turned his phone off altogether.)"
     },
     {
-     "q": "Which Korean word means \"right\"?",
+     "q": "Which Korean word means \"to be appropriate\"?",
      "opts": [
       "적절하다",
       "십상",
@@ -8950,18 +8950,18 @@
       "요구"
      ],
      "a": 0,
-     "why": "적절하다 means right; appropriate. 환자에게 적절한 휴식과 안정이 필요하다. (Appropriate rest and stability are needed for the patient.)"
+     "why": "적절하다 means to be appropriate; to be suitable. 환자에게는 적절한 운동이 필요하다. (Patients need a suitable amount of exercise.)"
     },
     {
      "q": "What does 까닭 mean?",
      "opts": [
       "friction",
       "reason",
-      "at the same time",
-      "to be selected"
+      "in addition",
+      "to be considered (one of)"
      ],
      "a": 1,
-     "why": "까닭 means reason; cause. 영문도 모르는 까닭에 사람들은 혼란에 빠졌다. (People fell into confusion without knowing the reason.)"
+     "why": "까닭 means reason. 그가 화를 내는 까닭을 모르겠다. (I don't know the reason he is angry.)"
     },
     {
      "q": "Which Korean word means \"to accept\"?",
@@ -8972,34 +8972,34 @@
       "사정"
      ],
      "a": 2,
-     "why": "받아들이다 means to accept; to embrace. 회사는 소비자의 불만을 적극적으로 받아들였다. (The company actively accepted consumer complaints.)"
+     "why": "받아들이다 means to accept; to embrace. 회사는 직원들의 의견을 받아들였다. (The company accepted the employees' opinions.)"
     }
    ],
    "fill": [
     {
-     "q": "정부는 복지 정책과 ___ 경제 지원을 편다.",
-     "en": "The government deploys economic support along with welfare policies.",
+     "q": "이 책은 재미와 ___ 감동도 준다.",
+     "en": "This book is not only fun but moving as well.",
      "a": [
       "아울러"
      ]
     },
     {
-     "q": "노조는 임금 인상을 회사에 ___했다.",
-     "en": "The labor union demanded a wage increase from the company.",
+     "q": "직원들은 회사에 월급 인상을 ___했다.",
+     "en": "The employees demanded a pay raise from the company.",
      "a": [
       "요구"
      ]
     },
     {
-     "q": "사람들은 ___ 실패를 두려워하여 도전을 꺼린다.",
-     "en": "People often fear failure and hesitate to take challenges.",
+     "q": "이런 실수는 초보자들이 ___ 한다.",
+     "en": "Beginners often make this kind of mistake.",
      "a": [
       "흔히"
      ]
     },
     {
-     "q": "\"handling\" in Korean: ___",
-     "en": "handling; response",
+     "q": "\"dealing with\" in Korean: ___",
+     "en": "dealing with; response",
      "a": [
       "대처"
      ]
@@ -9028,7 +9028,7 @@
     },
     {
      "ko": "의도",
-     "en": "intention; purpose; aim (noun)"
+     "en": "intention (noun)"
     },
     {
      "ko": "이른바",
@@ -9052,7 +9052,7 @@
     },
     {
      "ko": "이용자",
-     "en": "user; patron (noun)"
+     "en": "user (noun)"
     },
     {
      "ko": "진동",
@@ -9060,11 +9060,11 @@
     },
     {
      "ko": "작동",
-     "en": "operation (noun)"
+     "en": "operation; (작동하다) to work (noun)"
     },
     {
      "ko": "사용자",
-     "en": "user; consumer (noun)"
+     "en": "user (noun)"
     },
     {
      "ko": "최신",
@@ -9072,11 +9072,11 @@
     },
     {
      "ko": "저장",
-     "en": "storage (noun)"
+     "en": "saving (a file); storage (noun)"
     },
     {
      "ko": "조작",
-     "en": "operation; handling; fabrication (noun)"
+     "en": "operation (of a machine); fabrication (noun)"
     },
     {
      "ko": "기술",
@@ -9088,7 +9088,7 @@
     },
     {
      "ko": "물질",
-     "en": "matter; substance (noun)"
+     "en": "substance; matter (noun)"
     },
     {
      "ko": "현상",
@@ -9100,7 +9100,7 @@
     },
     {
      "ko": "지구",
-     "en": "Earth; globe (noun)"
+     "en": "the Earth (noun)"
     }
    ],
    "quiz": [
@@ -9110,10 +9110,10 @@
       "online",
       "factor",
       "the newest",
-      "matter"
+      "substance"
      ],
      "a": 1,
-     "why": "요인 means factor; cause. 꾸준한 연구 개발이 기업 성장의 결정적 요인이다. (Steady research and development is the decisive factor in corporate growth.)"
+     "why": "요인 means factor; cause. 스트레스는 여러 병의 요인이 된다. (Stress is a factor in many illnesses.)"
     },
     {
      "q": "Which Korean word means \"silence\"?",
@@ -9124,40 +9124,40 @@
       "요인"
      ],
      "a": 2,
-     "why": "침묵 means silence. 오랜 침묵 끝에 마침내 그가 입을 열었다. (After a long silence, he finally opened his mouth.)"
+     "why": "침묵 means silence. 긴 침묵 끝에 그가 입을 열었다. (He spoke after a long silence.)"
     },
     {
      "q": "What does 온라인 mean?",
      "opts": [
       "technology",
-      "Earth",
+      "the Earth",
       "judgment",
       "online"
      ],
      "a": 3,
-     "why": "온라인 means online. 대학은 원거리 학생들을 위해 다양한 온라인 강의를 개설했다. (The university opened various online lectures for long-distance students.)"
+     "why": "온라인 means online. 온라인 쇼핑을 하면 시간을 아낄 수 있다. (You can save time by shopping online.)"
     },
     {
      "q": "Which Korean word means \"operation\"?",
      "opts": [
       "작동",
-      "지구",
-      "판단",
-      "사용자"
+      "인공",
+      "침묵",
+      "진동"
      ],
      "a": 0,
-     "why": "작동 means operation. 정전으로 인해 모든 안전 시스템의 작동이 중단되었다. (Operation of all safety systems was suspended due to a blackout.)"
+     "why": "작동 means operation; (작동하다) to work. 이 기계는 작동 방법이 간단하다. (This machine is simple to operate.)"
     },
     {
      "q": "What does 저장 mean?",
      "opts": [
       "so-called",
-      "storage",
+      "saving (a file)",
       "user",
-      "operation"
+      "operation (of a machine)"
      ],
      "a": 1,
-     "why": "저장 means storage. 겨울철에 먹을 김치를 시원한 독에 저장했다. (Kimchi to eat during winter was stored in cool earthenware jars.)"
+     "why": "저장 means saving (a file); storage. 음식 저장 방법에 따라 맛이 달라진다. (Food tastes different depending on how it is stored.)"
     },
     {
      "q": "Which Korean word means \"development\"?",
@@ -9168,27 +9168,27 @@
       "현상"
      ],
      "a": 2,
-     "why": "개발 means development. 학생 시절부터 꾸준한 재능 개발이 중요하다. (Steady development of talents from student days is important.)"
+     "why": "개발 means development. 신제품 개발에 이 년이 걸렸다. (It took two years to develop the new product.)"
     }
    ],
    "fill": [
     {
-     "q": "순간의 그릇된 ___이 돌이킬 수 없는 실수를 낳았다.",
-     "en": "A momentary mistaken judgment produced an irreversible mistake.",
+     "q": "급할수록 바른 ___을 해야 한다.",
+     "en": "The more urgent it is, the more you need sound judgment.",
      "a": [
       "판단"
      ]
     },
     {
-     "q": "기업은 보안을 강화하기 위해 내부 전산 ___을 새롭게 개편했다.",
-     "en": "The company newly reorganized internal computer systems to strengthen security.",
+     "q": "컴퓨터 ___에 문제가 생겼다.",
+     "en": "There was a problem with the computer system.",
      "a": [
       "시스템"
      ]
     },
     {
-     "q": "대학은 원거리 학생들을 위해 다양한 ___ 강의를 개설했다.",
-     "en": "The university opened various online lectures for long-distance students.",
+     "q": "___ 쇼핑을 하면 시간을 아낄 수 있다.",
+     "en": "You can save time by shopping online.",
      "a": [
       "온라인"
      ]
@@ -9202,7 +9202,7 @@
     },
     {
      "q": "\"intention\" in Korean: ___",
-     "en": "intention; purpose; aim",
+     "en": "intention",
      "a": [
       "의도"
      ]
@@ -9220,7 +9220,7 @@
    "cards": [
     {
      "ko": "원리",
-     "en": "principle; fundamental truth (noun)"
+     "en": "principle (noun)"
     },
     {
      "ko": "도입",
@@ -9236,7 +9236,7 @@
     },
     {
      "ko": "건전지",
-     "en": "battery; dry cell (noun)"
+     "en": "battery (noun)"
     },
     {
      "ko": "과학적",
@@ -9248,11 +9248,11 @@
     },
     {
      "ko": "대기",
-     "en": "waiting; atmosphere (noun)"
+     "en": "waiting; the atmosphere (air) (noun)"
     },
     {
      "ko": "가로등",
-     "en": "streetlight; streetlamp (noun)"
+     "en": "streetlight (noun)"
     },
     {
      "ko": "충돌",
@@ -9260,15 +9260,15 @@
     },
     {
      "ko": "오가다",
-     "en": "come and go (verb)"
+     "en": "to come and go (verb)"
     },
     {
      "ko": "뚫리다",
-     "en": "to be pierced; to be opened (verb)"
+     "en": "to be opened up; to be pierced; to clear up (verb)"
     },
     {
      "ko": "대로",
-     "en": "broad avenue; main street (noun)"
+     "en": "main road; avenue (noun)"
     },
     {
      "ko": "발길",
@@ -9276,7 +9276,7 @@
     },
     {
      "ko": "차도",
-     "en": "roadway; driveway (noun)"
+     "en": "road (for cars) (noun)"
     },
     {
      "ko": "통행",
@@ -9296,7 +9296,7 @@
     },
     {
      "ko": "입장",
-     "en": "admission; entrance (noun)"
+     "en": "admission; entrance; position (on an issue) (noun)"
     }
    ],
    "quiz": [
@@ -9305,11 +9305,11 @@
      "opts": [
       "statistics",
       "principle",
-      "to be pierced",
+      "to be opened up",
       "to go up and down"
      ],
      "a": 1,
-     "why": "원리 means principle; fundamental truth. 과학자들은 자연 현상 속에 숨겨진 기본 원리를 발견하고자 한다. (Scientists seek to discover fundamental principles hidden in natural phenomena.)"
+     "why": "원리 means principle. 비행기가 나는 원리를 배웠다. (We learned the principle behind how airplanes fly.)"
     },
     {
      "q": "Which Korean word means \"pressure\"?",
@@ -9320,18 +9320,18 @@
       "원리"
      ],
      "a": 2,
-     "why": "압력 means pressure. 배관의 내부 압력이 기준치를 초과하면 위험하다. (It is dangerous if internal pressure of the pipe exceeds the standard.)"
+     "why": "압력 means pressure. 그는 주위의 압력 때문에 일을 그만두었다. (He quit because of pressure from those around him.)"
     },
     {
      "q": "What does 통계 mean?",
      "opts": [
-      "roadway",
+      "road (for cars)",
       "admission",
       "battery",
       "statistics"
      ],
      "a": 3,
-     "why": "통계 means statistics. 통계청 조사에 따르면 1인 가구 비율이 급증했다. (According to Statistics Korea surveys, the single-person household ratio surged.)"
+     "why": "통계 means statistics. 이 통계는 작년에 조사한 것이다. (These statistics are from a survey done last year.)"
     },
     {
      "q": "Which Korean word means \"collision\"?",
@@ -9342,18 +9342,18 @@
       "가로등"
      ],
      "a": 0,
-     "why": "충돌 means collision; clash. 빙판길에서는 감속 운전으로 충돌 사고를 예방해야 한다. (On icy roads, collision accidents must be prevented through reduced-speed driving.)"
+     "why": "충돌 means collision; clash. 두 사람은 의견 충돌이 잦다. (The two often clash over their opinions.)"
     },
     {
      "q": "What does 대로 mean?",
      "opts": [
       "action",
-      "broad avenue",
+      "main road",
       "waiting",
       "footsteps"
      ],
      "a": 1,
-     "why": "대로 means broad avenue; main street. 도심 중심 대로변에는 고층 빌딩들이 웅장하게 늘어서 있다. (Along the main street in downtown center, skyscrapers are magnificently lined up.)"
+     "why": "대로 means main road; avenue. 대로 옆에는 큰 건물이 많다. (There are many tall buildings along the avenue.)"
     },
     {
      "q": "Which Korean word means \"passage\"?",
@@ -9364,34 +9364,34 @@
       "지름길"
      ],
      "a": 2,
-     "why": "통행 means passage; traffic. 야간에는 안전을 위해 보행자의 통행을 통제한다. (At night, pedestrian passage is controlled for safety.)"
+     "why": "통행 means passage; traffic. 밤에는 이 다리의 통행을 막는다. (This bridge is closed to traffic at night.)"
     }
    ],
    "fill": [
     {
-     "q": "리모컨의 ___를 교체한 후 다시 전원을 켰다.",
-     "en": "After replacing the remote control battery, I turned on the power again.",
+     "q": "다 쓴 ___는 따로 모아서 버려야 한다.",
+     "en": "Used batteries must be collected separately.",
      "a": [
       "건전지"
      ]
     },
     {
-     "q": "___청 조사에 따르면 1인 가구 비율이 급증했다.",
-     "en": "According to Statistics Korea surveys, the single-person household ratio surged.",
+     "q": "이 ___는 작년에 조사한 것이다.",
+     "en": "These statistics are from a survey done last year.",
      "a": [
       "통계"
      ]
     },
     {
-     "q": "공장 매연과 자동차 배기가스로 인해 ___가 심각하게 오염되었다.",
-     "en": "The atmosphere was severely polluted due to factory smoke and car exhausts.",
+     "q": "자동차 때문에 ___가 오염된다.",
+     "en": "Cars pollute the air.",
      "a": [
       "대기"
      ]
     },
     {
      "q": "\"principle\" in Korean: ___",
-     "en": "principle; fundamental truth",
+     "en": "principle",
      "a": [
       "원리"
      ]
@@ -9416,11 +9416,11 @@
    "cards": [
     {
      "ko": "운행",
-     "en": "operation; service (noun)"
+     "en": "running (of buses, trains); service (noun)"
     },
     {
      "ko": "부딪히다",
-     "en": "to collide with; to bump into (verb)"
+     "en": "to bump into; to be hit (verb)"
     },
     {
      "ko": "시멘트",
@@ -9428,7 +9428,7 @@
     },
     {
      "ko": "생산",
-     "en": "production; manufacture (noun)"
+     "en": "production (noun)"
     },
     {
      "ko": "부품",
@@ -9440,15 +9440,15 @@
     },
     {
      "ko": "농촌",
-     "en": "rural area; farming village (noun)"
+     "en": "farming village; rural area (noun)"
     },
     {
      "ko": "농민",
-     "en": "farmer; peasant (noun)"
+     "en": "farmer (noun)"
     },
     {
      "ko": "농산물",
-     "en": "agricultural produce (noun)"
+     "en": "farm produce (noun)"
     },
     {
      "ko": "거두다",
@@ -9460,27 +9460,27 @@
     },
     {
      "ko": "자격증",
-     "en": "license; certificate (noun)"
+     "en": "certificate; license (noun)"
     },
     {
      "ko": "운영",
-     "en": "operation; management (noun)"
+     "en": "running (a business); management (noun)"
     },
     {
      "ko": "분야",
-     "en": "field; area (noun)"
+     "en": "field (noun)"
     },
     {
      "ko": "작업",
-     "en": "work; operation (noun)"
+     "en": "work; task (noun)"
     },
     {
      "ko": "노동",
-     "en": "labor; work (noun)"
+     "en": "labor (noun)"
     },
     {
      "ko": "다루다",
-     "en": "to deal with; to handle (verb)"
+     "en": "to handle; to deal with (verb)"
     },
     {
      "ko": "처리",
@@ -9488,24 +9488,24 @@
     },
     {
      "ko": "홍보",
-     "en": "promotion; public relations (noun)"
+     "en": "publicity; promotion (noun)"
     },
     {
      "ko": "성과",
-     "en": "result; outcome (noun)"
+     "en": "result; achievement (noun)"
     }
    ],
    "quiz": [
     {
      "q": "What does 운행 mean?",
      "opts": [
-      "rural area",
-      "operation",
-      "license",
-      "handling"
+      "farming village",
+      "running (of buses, trains)",
+      "certificate",
+      "to handle"
      ],
      "a": 1,
-     "why": "운행 means operation; service. 출퇴근 시간대 시민 편의를 위해 지하철 운행 간격을 단축했다. (Subway operation intervals were shortened for citizen convenience during rush hours.)"
+     "why": "운행 means running (of buses, trains); service. 지하철 운행 시간은 밤 열두 시까지이다. (The subway runs until midnight.)"
     },
     {
      "q": "Which Korean word means \"production\"?",
@@ -9516,7 +9516,7 @@
       "운행"
      ],
      "a": 2,
-     "why": "생산 means production; manufacture. 자동화 설비 도입으로 공장의 대량 생산 능력이 대폭 향상되었다. (The factory's mass production capacity improved greatly with automated equipment introduction.)"
+     "why": "생산 means production. 쌀 생산이 작년보다 줄었다. (Rice production is down from last year.)"
     },
     {
      "q": "What does 농촌 mean?",
@@ -9524,10 +9524,10 @@
       "work",
       "result",
       "part",
-      "rural area"
+      "farming village"
      ],
      "a": 3,
-     "why": "농촌 means rural area; farming village. 고령화로 인해 일손이 크게 부족한 농촌 지역에 자원봉사자들이 모였다. (Volunteers gathered in rural areas where labor is severely scarce due to aging.)"
+     "why": "농촌 means farming village; rural area. 농촌에는 일할 사람이 부족하다. (There aren't enough workers in rural areas.)"
     },
     {
      "q": "Which Korean word means \"to harvest\"?",
@@ -9538,18 +9538,18 @@
       "농산물"
      ],
      "a": 0,
-     "why": "거두다 means to harvest; to achieve. 선수단은 끊임없는 훈련 끝에 값진 승리를 거두었다. (The athlete team achieved a valuable victory after endless training.)"
+     "why": "거두다 means to harvest; to achieve. 우리 팀은 큰 승리를 거두었다. (Our team won a great victory.)"
     },
     {
      "q": "What does 운영 mean?",
      "opts": [
-      "part",
-      "operation",
-      "to harvest",
-      "labor"
+      "cement",
+      "running (a business)",
+      "farmer",
+      "field"
      ],
      "a": 1,
-     "why": "운영 means operation; management. 투명하고 효율적인 기업 운영은 지속 가능한 성장의 밑거름이다. (Transparent and efficient corporate management is the basis of sustainable growth.)"
+     "why": "운영 means running (a business); management. 이 도서관의 운영 시간은 여섯 시까지이다. (This library is open until six.)"
     },
     {
      "q": "Which Korean word means \"labor\"?",
@@ -9560,34 +9560,41 @@
       "처리"
      ],
      "a": 2,
-     "why": "노동 means labor; work. 근로자의 노동 환경을 개선하려는 노력이 필요하다. (Efforts to improve the working environment of laborers are necessary.)"
+     "why": "노동 means labor. 하루 노동 시간은 여덟 시간이다. (Working hours are eight hours a day.)"
     }
    ],
    "fill": [
     {
-     "q": "현대 기술을 접목한 스마트 ___이 새로운 미래 산업으로 꼽힌다.",
-     "en": "Smart agriculture combining modern technologies is cited as a new future industry.",
+     "q": "___은 날씨의 영향을 많이 받는다.",
+     "en": "Agriculture is greatly affected by the weather.",
      "a": [
       "농업"
      ]
     },
     {
-     "q": "고령화로 인해 일손이 크게 부족한 ___ 지역에 자원봉사자들이 모였다.",
-     "en": "Volunteers gathered in rural areas where labor is severely scarce due to aging.",
+     "q": "___에는 일할 사람이 부족하다.",
+     "en": "There aren't enough workers in rural areas.",
      "a": [
       "농촌"
      ]
     },
     {
-     "q": "극심한 가뭄으로 피해를 입은 ___들을 위한 긴급 지원이 이뤄졌다.",
-     "en": "Emergency support was provided for farmers affected by severe drought.",
+     "q": "비가 오자 ___들이 기뻐했다.",
+     "en": "The farmers were happy when it rained.",
      "a": [
       "농민"
      ]
     },
     {
-     "q": "\"to collide with\" in Korean: ___",
-     "en": "to collide with; to bump into",
+     "q": "\"running (of buses, trains)\" in Korean: ___",
+     "en": "running (of buses, trains); service",
+     "a": [
+      "운행"
+     ]
+    },
+    {
+     "q": "\"to bump into\" in Korean: ___",
+     "en": "to bump into; to be hit",
      "a": [
       "부딪히다"
      ]
@@ -9598,13 +9605,6 @@
      "a": [
       "시멘트"
      ]
-    },
-    {
-     "q": "\"production\" in Korean: ___",
-     "en": "production; manufacture",
-     "a": [
-      "생산"
-     ]
     }
    ]
   },
@@ -9612,11 +9612,11 @@
    "cards": [
     {
      "ko": "유지",
-     "en": "keeping; maintaining (noun)"
+     "en": "maintaining; keeping (noun)"
     },
     {
      "ko": "활용",
-     "en": "use; utilization (noun)"
+     "en": "(practical) use; making use of (noun)"
     },
     {
      "ko": "효율적",
@@ -9624,7 +9624,7 @@
     },
     {
      "ko": "경영",
-     "en": "management; administration (noun)"
+     "en": "management (of a business) (noun)"
     },
     {
      "ko": "현장",
@@ -9632,79 +9632,79 @@
     },
     {
      "ko": "사기",
-     "en": "morale; fighting spirit (noun)"
+     "en": "morale; fraud (noun)"
     },
     {
      "ko": "시도",
-     "en": "try; attempt (noun)"
+     "en": "attempt; try (noun)"
     },
     {
      "ko": "애쓰다",
-     "en": "try hard (verb)"
+     "en": "to try hard; to make an effort (verb)"
     },
     {
      "ko": "임시",
-     "en": "temporary; provisional (noun)"
+     "en": "temporary (noun)"
     },
     {
      "ko": "지시",
-     "en": "instruction; order; indication (noun)"
+     "en": "instructions; order (noun)"
     },
     {
      "ko": "최종",
-     "en": "the last; the final (noun)"
+     "en": "final (noun)"
     },
     {
      "ko": "해결책",
-     "en": "solution; remedy (noun)"
+     "en": "solution (noun)"
     },
     {
      "ko": "여건",
-     "en": "condition; circumstances (noun)"
+     "en": "conditions; circumstances (noun)"
     },
     {
      "ko": "지급",
-     "en": "payment; provision (noun)"
+     "en": "payment (noun)"
     },
     {
      "ko": "노동자",
-     "en": "worker; labourer (noun)"
+     "en": "worker; laborer (noun)"
     },
     {
      "ko": "소득",
-     "en": "income; earnings (noun)"
+     "en": "income (noun)"
     },
     {
      "ko": "경고",
-     "en": "warning; alert (noun)"
+     "en": "warning (noun)"
     },
     {
      "ko": "점검",
-     "en": "inspection; check (noun)"
+     "en": "check; inspection (noun)"
     },
     {
      "ko": "철저히",
-     "en": "perfectly; immaculately (adverb)"
+     "en": "thoroughly (adverb)"
     },
     {
      "ko": "위험성",
-     "en": "risk; danger (noun)"
+     "en": "danger; risk (noun)"
     }
    ],
    "quiz": [
     {
      "q": "What does 유지 mean?",
      "opts": [
-      "try",
-      "keeping",
+      "attempt",
+      "maintaining",
       "solution",
       "warning"
      ],
      "a": 1,
-     "why": "유지 means keeping; maintaining. 조직의 안정을 위해서는 공정한 규칙 유지가 필수적이다. (Maintaining fair rules is essential for organizational stability.)"
+     "why": "유지 means maintaining; keeping. 이 차는 유지 비용이 적게 든다. (This car costs little to maintain.)"
     },
     {
-     "q": "Which Korean word means \"management\"?",
+     "q": "Which Korean word means \"management (of a business)\"?",
      "opts": [
       "최종",
       "소득",
@@ -9712,21 +9712,21 @@
       "유지"
      ],
      "a": 2,
-     "why": "경영 means management; administration. 회사는 경영 혁신을 통해 위기를 극복하고 도약에 성공했다. (The company overcame crises and succeeded in leaping through management innovation.)"
+     "why": "경영 means management (of a business). 회사의 경영이 어려워졌다. (The company's business has run into difficulties.)"
     },
     {
      "q": "What does 시도 mean?",
      "opts": [
       "worker",
-      "risk",
+      "danger",
       "site",
-      "try"
+      "attempt"
      ],
      "a": 3,
-     "why": "시도 means try; attempt. 끊임없는 시도가 마침내 성공을 이끌어 냈다. (Incessant attempts finally brought about success.)"
+     "why": "시도 means attempt; try. 첫 번째 시도는 실패로 끝났다. (The first attempt ended in failure.)"
     },
     {
-     "q": "Which Korean word means \"instruction\"?",
+     "q": "Which Korean word means \"instructions\"?",
      "opts": [
       "지시",
       "철저히",
@@ -9734,18 +9734,18 @@
       "임시"
      ],
      "a": 0,
-     "why": "지시 means instruction; order; indication. 현장 관리자는 안전 수칙 준수를 지시했다. (The site manager instructed adherence to safety rules.)"
+     "why": "지시 means instructions; order. 직원들은 사장의 지시를 기다렸다. (The employees waited for the boss's instructions.)"
     },
     {
      "q": "What does 여건 mean?",
      "opts": [
       "efficient",
-      "condition",
-      "try hard",
+      "conditions",
+      "to try hard",
       "payment"
      ],
      "a": 1,
-     "why": "여건 means condition; circumstances. 근로자의 열악한 근무 여건을 개선할 필요가 있다. (There is a need to improve workers' poor working conditions.)"
+     "why": "여건 means conditions; circumstances. 여건이 되면 유학을 가고 싶다. (I want to study abroad if circumstances allow.)"
     },
     {
      "q": "Which Korean word means \"income\"?",
@@ -9756,41 +9756,41 @@
       "점검"
      ],
      "a": 2,
-     "why": "소득 means income; earnings. 정부는 저소득층 가구의 기본 소득을 보장하기로 했다. (The government decided to guarantee basic income for low-income households.)"
+     "why": "소득 means income. 세금은 소득에 따라 다르다. (Taxes vary according to income.)"
     }
    ],
    "fill": [
     {
-     "q": "응원은 선수들의 ___를 크게 높인다.",
-     "en": "Cheering greatly boosts the morale of the players.",
+     "q": "그는 인터넷에서 ___를 당했다.",
+     "en": "He was the victim of an online scam.",
      "a": [
       "사기"
      ]
     },
     {
-     "q": "끊임없는 ___가 마침내 성공을 이끌어 냈다.",
-     "en": "Incessant attempts finally brought about success.",
+     "q": "첫 번째 ___는 실패로 끝났다.",
+     "en": "The first attempt ended in failure.",
      "a": [
       "시도"
      ]
     },
     {
-     "q": "내일은 ___ 공휴일로 지정되었다.",
-     "en": "Tomorrow has been designated as a temporary public holiday.",
+     "q": "내일은 ___ 공휴일이다.",
+     "en": "Tomorrow is a temporary public holiday.",
      "a": [
       "임시"
      ]
     },
     {
-     "q": "\"keeping\" in Korean: ___",
-     "en": "keeping; maintaining",
+     "q": "\"maintaining\" in Korean: ___",
+     "en": "maintaining; keeping",
      "a": [
       "유지"
      ]
     },
     {
-     "q": "\"use\" in Korean: ___",
-     "en": "use; utilization",
+     "q": "\"(practical) use\" in Korean: ___",
+     "en": "(practical) use; making use of",
      "a": [
       "활용"
      ]
