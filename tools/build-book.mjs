@@ -703,7 +703,7 @@ const FRONT_LIST = B.front ? [['fm1', 'Exam overview', '시험 소개', fmExam],
 function partPage(p) {
   const many = p.sheets.length > 16;   // 단어장처럼 단원이 많으면 짧게 쓰고 두 줄로 나눠 부 표지 밖으로 넘치지 않게
   const list = p.sheets.map((s) => { const u = units.find((x) => x.id === s.id); return `Unit ${String(u.no).padStart(2, '0')} &nbsp; ${esc(many ? s.title.en.split(' · ')[0] : s.title.en)}`; }).join('<br>');
-  const lvRows = p.sheets.length <= 16 ? p.sheets.map((s) => { const u = units.find((x) => x.id === s.id); const [nm, lv] = s.title.en.split(' · '); return `<div class="ur"><b>${String(u.no).padStart(2, '0')}</b><span>${esc(s.title.ko.split(' · ')[0])}</span><em>${esc((lv || '').replace(/^Level\s*/i, 'Lv '))}</em></div>`; }).join('') : '';
+  const lvRows = p.sheets.length <= 16 ? p.sheets.map((s) => { const u = units.find((x) => x.id === s.id); const [nm, lv] = s.title.en.split(' · '); return `<div class="ur"><b>${String(u.no).padStart(2, '0')}</b><span>${esc(s.title.ko.split(' · ')[0])}</span><em>${esc((lv || '').replace(/Level\s*/gi, 'Lv '))}</em></div>`; }).join('') : '';
   /* 코드 편집기 모양 부 표지(운영자 2026-11-12 「우리 표지와 안 맞는다 · 코드 스타일로 예쁘게」) — 표지의 편집기 창과 같은 짙은 남색 · 세 점 · 줄 번호 */
   if (B.splitSections && LV && lvRows) { const nn = String(p.no).padStart(2, '0'); const rows = [];
     const L = (cls, h) => { rows.push(`<div class="cl ${cls}"><i>${rows.length + 1}</i><span>${h}</span></div>`); };

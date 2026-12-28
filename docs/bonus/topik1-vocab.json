@@ -549,10 +549,10 @@
    ],
    "fill": [
     {
-     "q": "고향에 계신 부모님께 전화를 ___ 드려요.",
-     "en": "I often call my parents in my hometown.",
+     "q": "새로 이사한 방이 ___ 넓고 깨끗해요.",
+     "en": "The room I just moved into is very spacious and clean.",
      "a": [
-      "자주"
+      "아주"
      ]
     },
     {
@@ -584,10 +584,10 @@
      ]
     },
     {
-     "q": "\"very\" in Korean: ___",
-     "en": "very",
+     "q": "\"a lot\" in Korean: ___",
+     "en": "a lot; much",
      "a": [
-      "아주"
+      "많이"
      ]
     }
    ]
@@ -11721,10 +11721,10 @@
    ],
    "fill": [
     {
-     "q": "이번 달 전화 ___이 많이 나왔어요.",
-     "en": "My phone bill is high this month.",
+     "q": "___로 커피를 마실 수 있어요.",
+     "en": "You can have coffee for free.",
      "a": [
-      "요금"
+      "무료"
      ]
     },
     {
@@ -17405,10 +17405,10 @@
    ],
    "fill": [
     {
-     "q": "이 도서관은 ___이면 누구나 이용할 수 있어요.",
-     "en": "Any citizen of the city can use this library.",
+     "q": "___에서 제일 맛있는 음식이 뭐예요?",
+     "en": "What is the most delicious food in the world?",
      "a": [
-      "시민"
+      "세상"
      ]
     },
     {
@@ -17797,10 +17797,10 @@
    ],
    "fill": [
     {
-     "q": "___을 자주 전해 주세요.",
-     "en": "Please keep in touch often.",
+     "q": "___ 늦으면 전화해 주세요.",
+     "en": "If you are going to be late, please call me.",
      "a": [
-      "소식"
+      "만일"
      ]
     },
     {
@@ -17825,17 +17825,17 @@
      ]
     },
     {
-     "q": "\"if\" in Korean: ___",
-     "en": "if; in case",
-     "a": [
-      "만일"
-     ]
-    },
-    {
      "q": "\"of course\" in Korean: ___",
      "en": "of course",
      "a": [
       "물론"
+     ]
+    },
+    {
+     "q": "\"to be clear\" in Korean: ___",
+     "en": "to be clear; to be certain",
+     "a": [
+      "분명하다"
      ]
     }
    ]

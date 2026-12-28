@@ -1019,7 +1019,7 @@
       "options": [
        "to become",
        "to be the same",
-       "nose",
+       "to start",
        "to be painful",
        "to be tired",
        "to be hungry"
@@ -1428,17 +1428,17 @@
       "words": [
        "다른",
        "잘",
+       "아주",
        "더",
-       "많다",
-       "자주"
+       "많다"
       ],
       "options": [
-       "too (much)",
+       "to do well",
        "different",
        "well",
+       "very",
        "more",
-       "to be many",
-       "often"
+       "to be many"
       ],
       "answer": [
        "b",
@@ -1456,11 +1456,6 @@
         "a": "정말"
        },
        {
-        "q": "새로 이사한 방이 ___ 넓고 깨끗해요.",
-        "en": "The room I just moved into is very spacious and clean.",
-        "a": "아주"
-       },
-       {
         "q": "건강을 위해 평소에 물을 ___ 마셔요.",
         "en": "I usually drink a lot of water for my health.",
         "a": "많이"
@@ -1469,13 +1464,18 @@
         "q": "한국어를 아직 ___밖에 못해요.",
         "en": "I can still speak only a little Korean.",
         "a": "조금"
+       },
+       {
+        "q": "고향에 계신 부모님께 전화를 ___ 드려요.",
+        "en": "I often call my parents in my hometown.",
+        "a": "자주"
        }
       ],
       "bank": [
-       "조금",
+       "자주",
        "정말",
-       "아주",
-       "많이"
+       "많이",
+       "조금"
       ]
      }
     },
@@ -4564,7 +4564,7 @@
       "options": [
        "to look for",
        "to be free",
-       "use",
+       "to buy",
        "to become inconvenient",
        "to promise",
        "to sleep (honorific)"
@@ -7044,7 +7044,7 @@
       "options": [
        "to be hot (weather)",
        "to become warm",
-       "rain",
+       "to blow",
        "to pass",
        "to be warm",
        "to be cold (weather)"
@@ -9111,16 +9111,16 @@
       "words": [
        "주문하다",
        "포장하다",
-       "시키다",
        "인분",
-       "맛있다"
+       "맛있다",
+       "맵다"
       ],
       "options": [
        "to wrap",
-       "to order (food)",
        "serving",
        "to be delicious",
-       "banana",
+       "to be spicy",
+       "to taste",
        "to order"
       ],
       "answer": [
@@ -9942,7 +9942,7 @@
        "그쪽"
       ],
       "options": [
-       "my",
+       "that over there",
        "because of",
        "this",
        "my (humble)",
@@ -11184,7 +11184,7 @@
        "그리다"
       ],
       "options": [
-       "door",
+       "to hear",
        "to open",
        "to close",
        "to sing",
@@ -12416,7 +12416,7 @@
        "씨"
       ],
       "options": [
-       "mountain",
+       "together",
        "counter for animals",
        "to be beautiful",
        "to smoke",
@@ -12826,16 +12826,16 @@
      "match": {
       "words": [
        "분",
-       "명",
        "우리",
        "여러분",
-       "친절하다"
+       "친절하다",
+       "친하다"
       ],
       "options": [
-       "person",
        "we",
        "everyone",
        "to be kind",
+       "to be close (friends)",
        "middle-aged man",
        "person (honorific)"
       ],
@@ -16986,7 +16986,7 @@
       "options": [
        "to go out",
        "to",
-       "road",
+       "to go back",
        "to go in",
        "to arrive",
        "to come out"
@@ -17395,17 +17395,17 @@
       "words": [
        "예약하다",
        "구경하다",
-       "예매하다",
        "타다",
-       "내리다"
+       "내리다",
+       "이용하다"
       ],
       "options": [
-       "arrival",
+       "to transfer (transit)",
        "to book",
        "to look around",
-       "to buy (a ticket) in advance",
        "to ride",
-       "to get off"
+       "to get off",
+       "to use"
       ],
       "answer": [
        "b",
@@ -18640,7 +18640,7 @@
        "두다"
       ],
       "options": [
-       "to put down",
+       "to decide",
        "to pay",
        "to gather",
        "to take (along)",
@@ -19052,7 +19052,7 @@
        "to be cold",
        "to get wet",
        "to wish",
-       "sun",
+       "just",
        "to put on (gloves, a ring)"
       ],
       "answer": [
@@ -21120,7 +21120,7 @@
        "변하다"
       ],
       "options": [
-       "sweat",
+       "to increase",
        "to get hurt",
        "to apply",
        "to be sick",
@@ -21532,7 +21532,7 @@
        "to go wrong",
        "to reduce",
        "to be strong",
-       "etc.",
+       "to be slow",
        "to raise"
       ],
       "answer": [
@@ -22360,7 +22360,7 @@
        "두세"
       ],
       "options": [
-       "each",
+       "second",
        "to exceed",
        "fourth",
        "fifth",
@@ -23194,7 +23194,7 @@
       "options": [
        "to be yellow",
        "to be white",
-       "middle",
+       "to be thin",
        "to be soft",
        "to be red",
        "to be dark"
@@ -24856,7 +24856,7 @@
        "잊다"
       ],
       "options": [
-       "fare",
+       "stop",
        "to earn",
        "to pay back",
        "to collect",
@@ -24889,16 +24889,16 @@
         "a": "교통비"
        },
        {
-        "q": "___로 커피를 마실 수 있어요.",
-        "en": "You can have coffee for free.",
-        "a": "무료"
+        "q": "이번 달 전화 ___이 많이 나왔어요.",
+        "en": "My phone bill is high this month.",
+        "a": "요금"
        }
       ],
       "bank": [
        "환전",
        "공짜",
        "교통비",
-       "무료"
+       "요금"
       ]
      }
     },
@@ -27756,7 +27756,7 @@
        "to freeze",
        "to believe",
        "to be urgent",
-       "fog",
+       "to go well",
        "to stop (rain, snow, crying)"
       ],
       "answer": [
@@ -28170,7 +28170,7 @@
       "options": [
        "to be surprised",
        "to fight",
-       "anger",
+       "to be glad",
        "to endure",
        "to be excellent",
        "to be scary"
@@ -28584,7 +28584,7 @@
        "바라보다"
       ],
       "options": [
-       "dream",
+       "to be shy",
        "to be annoying",
        "to miss",
        "to feel",
@@ -31064,7 +31064,7 @@
        "또는"
       ],
       "options": [
-       "order",
+       "however",
        "to be hot",
        "to be strong (coffee, scent)",
        "to be like this",
@@ -33138,7 +33138,7 @@
       "options": [
        "to lose (a game)",
        "to raise",
-       "ski resort",
+       "to fly",
        "to throw",
        "to run",
        "to win"
@@ -33972,7 +33972,7 @@
        "to die",
        "to grow",
        "to plant",
-       "leaf",
+       "that person (honorific)",
        "to flow"
       ],
       "answer": [
@@ -34386,7 +34386,7 @@
       "options": [
        "to suit",
        "to be kind",
-       "woman",
+       "to take (someone along)",
        "to be smart",
        "to be diligent",
        "by oneself"
@@ -35634,7 +35634,7 @@
       "options": [
        "to look like",
        "to be fat",
-       "style",
+       "to be ugly",
        "to grow old",
        "to be young",
        "to be slim"
@@ -36877,11 +36877,11 @@
        "야",
        "어",
        "응",
-       "시민"
+       "세상"
       ],
       "options": [
        "yes",
-       "citizen",
+       "world (the life around us)",
        "ID card",
        "to see",
        "hey (casual)",
@@ -36913,15 +36913,15 @@
         "a": "세계"
        },
        {
-        "q": "___에서 제일 맛있는 음식이 뭐예요?",
-        "en": "What is the most delicious food in the world?",
-        "a": "세상"
+        "q": "이 도서관은 ___이면 누구나 이용할 수 있어요.",
+        "en": "Any citizen of the city can use this library.",
+        "a": "시민"
        }
       ],
       "bank": [
        "서양",
        "세계",
-       "세상",
+       "시민",
        "국제"
       ]
      }
@@ -37296,7 +37296,7 @@
        "알아보다"
       ],
       "options": [
-       "anything",
+       "well",
        "to be similar",
        "any",
        "to be simple",
@@ -37716,7 +37716,7 @@
        "no (casual)",
        "probably",
        "to not go well",
-       "news",
+       "to be how",
        "to be clear"
       ],
       "answer": [
@@ -37735,11 +37735,6 @@
         "a": "만약"
        },
        {
-        "q": "___ 늦으면 전화해 주세요.",
-        "en": "If you are going to be late, please call me.",
-        "a": "만일"
-       },
-       {
         "q": "\"도와줄 수 있어요?\" \"___이에요.\"",
         "en": "\"Can you help me?\" \"Of course.\"",
         "a": "물론"
@@ -37748,13 +37743,18 @@
         "q": "이 이야기는 ___로 해 주세요.",
         "en": "Please keep this a secret.",
         "a": "비밀"
+       },
+       {
+        "q": "___을 자주 전해 주세요.",
+        "en": "Please keep in touch often.",
+        "a": "소식"
        }
       ],
       "bank": [
-       "비밀",
+       "소식",
        "만약",
-       "만일",
-       "물론"
+       "물론",
+       "비밀"
       ]
      }
     },
@@ -38954,17 +38954,17 @@
      "match": {
       "words": [
        "건너가다",
-       "건너다",
        "걸어오다",
        "나타나다",
-       "내려가다"
+       "내려가다",
+       "내려오다"
       ],
       "options": [
-       "to cross",
        "to come on foot",
        "to appear",
        "to go down",
        "to come down",
+       "to turn",
        "to cross over"
       ],
       "answer": [

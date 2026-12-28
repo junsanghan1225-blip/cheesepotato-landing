@@ -29,6 +29,10 @@ const POS = { 명사: 'noun', 동사: 'verb', 형용사: 'adjective', 부사: 'a
    1권은 2~5개, 2권은 1~2개가 많다. 한 단원 안에 여러 단계가 섞이도록 단원은 주제로 묶는다 */
 const fq = (f) => (f <= 0 ? 0 : f >= 30 ? 5 : f >= 12 ? 4 : f >= 6 ? 3 : f >= 3 ? 2 : 1);
 const glosses = (w) => String(w.en).split(';').map((x) => x.trim());
+const bare = (w) => glosses(w).map((x) => x.replace(/\s*\(.*\)/, ''));   // 괄호 설명을 뺀 뜻 — 만약 · 만일, 세계 · 세상처럼 빈칸에 둘 다 맞는 낱말을 가려낸다
+const key = (w) => (['수사', '관형사'].includes(w.pos) ? glosses(w) : bare(w));   // 숫자는 괄호(native · Sino)가 있어야 갈린다
+const syn = (a, b) => (a.rel?.syn || []).includes(b.head) || (b.rel?.syn || []).includes(a.head);
+const same = (a, b, f) => syn(a, b) || f(a).some((g) => f(b).includes(g));   // 뜻이 겹치거나 비슷한 말로 적힌 짝 — 한 문제에 같이 넣으면 답이 둘
 const first = (en) => String(en).split(';')[0].trim();
 const pick = (arr, f) => arr.filter((_, i) => f(i));
 const LV_KO = { 1: '1급', 2: '2급' };
@@ -97,10 +101,11 @@ for (let u = 0; u < UNITS; u++) {
   const firsts = ws.map((w) => first(w.en));
   /* 단원 점검(Checkup): 짝짓기 5 + 빈칸 4(낱말 상자). 빈칸 문장은 책에 실린 첫 예문이 아니라 둘째 예문 */
   const clozeW = ws.filter((w) => ['명사', '부사'].includes(w.pos) && w.head.length >= 2 && w.examples[1] && w.examples[1].ko.split(w.head).length === 2)
-    .filter((w, i, a) => !a.slice(0, i).some((x) => glosses(x).some((g) => glosses(w).includes(g)))).slice(0, 4);   // 뜻이 같은 낱말(그럼 · 그러면)이 낱말 상자에 같이 들어가면 답이 둘 — 하나만(검수 2026-12-28)
+    .filter((w, i, a) => !a.slice(0, i).some((x) => same(x, w, bare))).slice(0, 4);   // 뜻이 같은 낱말(그럼 · 그러면)이 낱말 상자에 같이 들어가면 답이 둘 — 하나만(검수 2026-12-28)
   const rest = ws.filter((w) => !clozeW.includes(w) && firsts.filter((x) => x === first(w.en)).length === 1);
-  const matchW = [...rest.filter((w) => w.pos !== '명사'), ...rest.filter((w) => w.pos === '명사')].slice(0, 5);
-  const decoy = rest.find((w) => !matchW.includes(w)) || ws.find((w) => !matchW.includes(w) && !clozeW.includes(w));
+  const mCand = [...rest.filter((w) => w.pos !== '명사'), ...rest.filter((w) => w.pos === '명사')].filter((w, i, a) => !a.slice(0, i).some((x) => same(x, w, key)));   // 뜻이 하나라도 같으면(건너다 · 건너가다) 짝짓기에 같이 넣지 않는다
+  const matchW = mCand.slice(0, 5);
+  const decoy = mCand[5] || rest.find((w) => !matchW.includes(w)) || ws.find((w) => !matchW.includes(w) && !clozeW.includes(w));
   const mean = (w) => { const f = first(w.en); return f.length > 32 ? f.replace(/\s*\([^)]*\)/g, '') : f; };   // 긴 괄호 설명은 짝짓기 보기에서 두 줄로 넘쳐 다음 줄과 겹친다(검수 2026-12-28)
   const rot = (arr, k) => arr.map((_, i) => arr[(i + k) % arr.length]);
   const mOpts = rot([...matchW, decoy], (u * 2 + 1) % 6);
