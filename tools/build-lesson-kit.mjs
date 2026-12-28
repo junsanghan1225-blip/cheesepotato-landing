@@ -378,7 +378,7 @@ const jsV = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, J
 const PAGE_CSS = `<style>
 .lk-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .lk-btns button,.lk-btns a{font:700 14px/1 Pretendard,sans-serif;border:1.5px solid var(--ink,#1B1512);background:var(--surface,#fff);color:var(--ink,#1B1512);border-radius:5px;padding:10px 13px;cursor:pointer;text-decoration:none}
-.lk-btns .dark{background:var(--ink,#1B1512);color:#fff}
+.lk-btns .dark{background:var(--ink,#1B1512);color:var(--bg,#fff)}
 .lk-docs h2{font-size:18px;margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink,#1B1512)}
 .lk-list{list-style:none;padding:0;margin:8px 0 0}.lk-list li{border-bottom:1px solid var(--line,#ddd)}
 .lk-list a{display:grid;grid-template-columns:70px 1fr;gap:4px 12px;padding:12px 4px;text-decoration:none;color:var(--ink,#1B1512)}

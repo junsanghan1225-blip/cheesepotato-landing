@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { T } from './site-header.mjs';   // 두 말을 다 넣고 고른 말만 보인다
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const esc = (x) => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -110,9 +111,9 @@ function bundlesHtml() {
     const sum = bundleSum(b);
     const se = (SHOP.series || []).find((g) => g.books.includes(b.books[0]));
     return `<div class="bs-bun"${i ? '' : ' id="bundles"'} data-s="${esc(se?.id || '')}"><div class="bs-bcv">${ks.map((k) => `<a href="/shop/${k.id}/"><img src="${esc(k.coverImg)}" alt="${esc(k.title.ko)}" width="700" height="995" loading="lazy"></a>`).join('')}</div>
-  <div><span class="bs-k">Bundle · ${ks.length}권 묶음</span><h2>${esc(b.title.en)}</h2><p class="bs-ko">${esc(b.title.ko)}</p>
-    <p class="bs-fpx">$${esc(b.price)} <small><s>$${sum.toFixed(2)}</s> · save $${(sum - parseFloat(b.price)).toFixed(2)} · ${ks.length} PDFs</small></p>
-    <div class="bs-btns"><a class="bs-go" href="${esc(b.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="shop-bundle">Buy all ${ks.length} · 묶음 사기</a></div></div></div>\n`;
+  <div><span class="bs-k">${T(`${ks.length}권 묶음`, `Bundle · ${ks.length} books`)}</span><h2>${T(esc(b.title.ko), esc(b.title.en))}</h2><p class="bs-ko">${T(esc(b.title.en), esc(b.title.ko))}</p>
+    <p class="bs-fpx">$${esc(b.price)} <small><s>$${sum.toFixed(2)}</s> · ${T(`$${(sum - parseFloat(b.price)).toFixed(2)} 싸요 · PDF ${ks.length}권`, `save $${(sum - parseFloat(b.price)).toFixed(2)} · ${ks.length} PDFs`)}</small></p>
+    <div class="bs-btns"><a class="bs-go" href="${esc(b.polar)}" rel="nofollow noopener" data-ev="책구매클릭" data-ev-from="shop-bundle">${T('묶음 사기', `Buy all ${ks.length}`)}</a></div></div></div>\n`;
   }).join('');
 }
 function shopPage() {
@@ -139,22 +140,22 @@ function shopPage() {
   const groups = (SHOP.series || []).map((g) => ({ g, n: onBooks.filter((x) => x.g === g).length })).filter((x) => x.n);
   const feat = onBooks[0];
   const px = (k) => `<span data-px="${esc(k.price)}">$${esc(k.price)}</span>`;
-  const tile = ({ k, g }) => `<a class="bs-item${feat && k === feat.k ? ' bs-dup' : ''}" data-s="${esc(g.id)}" href="/shop/${k.id}/"><span class="bs-cv">${k.coverImg ? `<img src="${esc(k.coverImg)}" alt="${esc(k.title.ko)} — ${esc(k.title.en)}" width="700" height="995" loading="lazy">` : cover(k)}</span><b>${esc(k.title.en)}</b><small>${esc(k.title.ko)}</small><span class="bs-px">${px(k)} · PDF</span></a>`;
+  const tile = ({ k, g }) => `<a class="bs-item${feat && k === feat.k ? ' bs-dup' : ''}" data-s="${esc(g.id)}" href="/shop/${k.id}/"><span class="bs-cv">${k.coverImg ? `<img src="${esc(k.coverImg)}" alt="${esc(k.title.ko)} — ${esc(k.title.en)}" width="700" height="995" loading="lazy">` : cover(k)}</span><b>${T(esc(k.title.ko), esc(k.title.en))}</b><small>${T(esc(k.title.en), esc(k.title.ko))}</small><span class="bs-px">${px(k)} · PDF</span></a>`;
   const tabCss = groups.map(({ g }) => `#bs-${g.id}:checked~.bs-tabs label[for=bs-${g.id}]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}#bs-${g.id}:checked~.bs-lay :is(.bs-item,.bs-bun):not([data-s=${g.id}]){display:none}`).join('');
-  const featHtml = feat ? `<div class="bs-feat"><a class="bs-fcv" href="/shop/${feat.k.id}/"><img src="${esc(feat.k.coverImg)}" alt="${esc(feat.k.title.ko)}" width="700" height="995"></a><div class="bs-fb"><span class="bs-k">${esc(feat.g.title.en)}</span><h2>${esc(feat.k.title.en)}</h2><p class="bs-ko">${esc(feat.k.title.ko)}</p><p>${esc(feat.k.about?.en || '')}</p><p class="bs-fpx">${px(feat.k)} <small>PDF · ${esc(String(feat.k.sample?.pages || ''))}${feat.k.sample?.pages ? '-page free sample' : ''}</small></p><div class="bs-btns"><a class="bs-go" href="/shop/${feat.k.id}/" data-ev="책클릭" data-ev-from="상점-대표">See the book</a>${feat.k.sample ? `<a class="bs-sub" href="/shop/${feat.k.id}/#sample" data-ev="책클릭" data-ev-from="상점-대표샘플">Free sample</a>` : ''}</div></div></div>` : '';
+  const featHtml = feat ? `<div class="bs-feat"><a class="bs-fcv" href="/shop/${feat.k.id}/"><img src="${esc(feat.k.coverImg)}" alt="${esc(feat.k.title.ko)}" width="700" height="995"></a><div class="bs-fb"><span class="bs-k">${T(esc(feat.g.title.ko), esc(feat.g.title.en))}</span><h2>${T(esc(feat.k.title.ko), esc(feat.k.title.en))}</h2><p class="bs-ko">${T(esc(feat.k.title.en), esc(feat.k.title.ko))}</p><p>${T(esc(feat.k.about?.ko || ''), esc(feat.k.about?.en || ''))}</p><p class="bs-fpx">${px(feat.k)} <small>PDF${feat.k.sample?.pages ? ` · ${T(`무료 샘플 ${feat.k.sample.pages}쪽`, `${feat.k.sample.pages}-page free sample`)}` : ''}</small></p><div class="bs-btns"><a class="bs-go" href="/shop/${feat.k.id}/" data-ev="책클릭" data-ev-from="상점-대표">${T('책 자세히 보기', 'See the book')}</a>${feat.k.sample ? `<a class="bs-sub" href="/shop/${feat.k.id}/#sample" data-ev="책클릭" data-ev-from="상점-대표샘플">${T('무료 샘플', 'Free sample')}</a>` : ''}</div></div></div>` : '';
   const IC = {
     gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg>',
     sheet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>',
     card: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>',
   };
   const side = `<aside class="bs-side">
-<div class="bs-box"><h3>${IC.gift}Try before you buy</h3><p>Every book has a free sample PDF — open a book and press <b>Free sample</b>.</p><a class="bs-ln" href="/worksheets/">${IC.sheet}<span>Free worksheets<small>무료 학습지 · print with answer keys</small></span></a></div>
-<div class="bs-box"><h3>${IC.card}How buying works</h3><ol class="bs-steps"><li>Pay with Polar, our payment partner.</li><li>The PDF downloads right away.</li><li>A copy arrives by email.</li></ol><p class="bs-sm"><a href="/refund.html">Refunds</a> · <a href="/terms.html">Terms</a></p></div>
-<p class="bs-note">TOPIK questions are newly written in the official format — not past papers. Independent study aids, not operated or endorsed by NIIED or the TOPIK Center.</p>
+<div class="bs-box"><h3>${IC.gift}${T('사기 전에 먼저 보기', 'Try before you buy')}</h3><p>${T('책마다 무료 샘플 PDF 가 있어요. 책을 열고 <b>무료 샘플</b>을 누르세요.', 'Every book has a free sample PDF. Open a book and press <b>Free sample</b>.')}</p><a class="bs-ln" href="/worksheets/">${IC.sheet}<span>${T('무료 학습지', 'Free worksheets')}<small>${T('인쇄용 · 정답지 포함', 'print with answer keys')}</small></span></a></div>
+<div class="bs-box"><h3>${IC.card}${T('사는 방법', 'How buying works')}</h3><ol class="bs-steps"><li>${T('결제 회사 Polar 에서 결제해요.', 'Pay with Polar, our payment partner.')}</li><li>${T('PDF 를 바로 내려받아요.', 'The PDF downloads right away.')}</li><li>${T('메일로도 보내 드려요.', 'A copy arrives by email.')}</li></ol><p class="bs-sm"><a href="/refund.html">${T('환불', 'Refunds')}</a> · <a href="/terms.html">${T('약관', 'Terms')}</a></p></div>
+<p class="bs-note">${T('TOPIK 문항은 시험 형식에 맞춰 새로 쓴 것이고 기출이 아니에요. 국립국제교육원 · TOPIK 센터와 관계없는 학습 자료예요.', 'TOPIK questions are newly written in the official format — not past papers. Independent study aids, not operated or endorsed by NIIED or the TOPIK Center.')}</p>
 </aside>`;
   const shopBody = `<div class="bs">
 ${groups.length > 1 ? `<input type="radio" name="bs" id="bs-all" class="bs-r" checked>${groups.map(({ g }) => `<input type="radio" name="bs" id="bs-${esc(g.id)}" class="bs-r">`).join('')}
-<div class="bs-tabs"><label for="bs-all">All <i>${onBooks.length}</i></label>${groups.map(({ g, n }) => `<label for="bs-${esc(g.id)}">${esc(g.title.en.replace(/ Series$/, ''))} <i>${n}</i></label>`).join('')}</div>` : ''}
+<div class="bs-tabs"><label for="bs-all">${T('전체', 'All')} <i>${onBooks.length}</i></label>${groups.map(({ g, n }) => `<label for="bs-${esc(g.id)}">${T(esc(g.title.ko.replace(/ 시리즈$/, '')), esc(g.title.en.replace(/ Series$/, '')))} <i>${n}</i></label>`).join('')}</div>` : ''}
 <div class="bs-lay"><div class="bs-main">
 ${featHtml}
 ${bundlesHtml()}<div class="bs-grid">
@@ -163,7 +164,7 @@ ${onBooks.map(tile).join('\n')}
 </div>
 ${side}</div></div>`;
   const BS_CSS = `<style>
-.bs-hd{margin-top:-24px}.bs-hd h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:0 0 4px}.bs-hd h1 small{font-size:20px;color:var(--ink-3);font-weight:600;margin-left:8px}.bs-hd p{margin:0 0 18px;color:var(--ink-3)}
+.bs-hd{margin-top:3px}.bs-hd h1{font-size:44px;line-height:1.15;letter-spacing:-.02em;margin:0 0 4px}.bs-hd h1 small{font-size:20px;color:var(--ink-3);font-weight:600;margin-left:8px}.bs-hd p{margin:0 0 18px;color:var(--ink-3)}
 .bs-r{position:absolute;opacity:0;pointer-events:none}
 .bs-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.bs-tabs label{cursor:pointer;padding:9px 14px;border:2px solid var(--line);border-radius:8px;font-weight:700;font-size:14.5px;background:var(--tint)}.bs-tabs label i{font-style:normal;color:var(--ink-3);font-weight:600;margin-left:4px}
 #bs-all:checked~.bs-tabs label[for=bs-all]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}
@@ -185,12 +186,12 @@ ${tabCss}
 .bs-box h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15.5px}.bs-box svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.bs-box p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink-2)}
 .bs-ln{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}.bs-ln:hover{border-color:var(--ink)}.bs-ln small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-3)}
 .bs-steps{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.7}.bs-steps.bs-steps li::marker{color:var(--ink-3);font-weight:700}.bs-sm{font-size:13px!important}.bs-sm a{color:var(--ink)}.bs-note{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-3)}
-@media(max-width:900px){.bs-lay{grid-template-columns:minmax(0,1fr)}.bs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.bs-hd{margin-top:-24px}.bs-hd h1{font-size:36px}.bs-lay{grid-template-columns:minmax(0,1fr)}.bs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.bs-hd h1{font-size:30px}.bs-bun{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.bs-bcv{max-width:240px}.bs-feat{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}.bs-fb h2{font-size:18px}.bs-fb p:not(.bs-ko):not(.bs-fpx){display:none}.bs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bs-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.bs-tabs label{flex:none;padding:8px 11px;font-size:13.5px}}
 </style>
 `;
   return head(`${pub.en} — Korean Books & Worksheet Shop`, 'Korean workbooks, TOPIK practice books and printable worksheet PDFs with answer keys — made by a Korean teacher.', '/shop/', SHOP_CSS + BS_CSS) +
-`<div class="bs-hd" id="books"><h1>Books <small>책</small></h1><p>Korean workbooks and TOPIK practice books by a Korean teacher — PDF, with answer keys.</p></div>
+`<div class="bs-hd" id="books"><h1>${T('책', 'Books')}</h1><p>${T('한국어 선생님이 만든 워크북과 TOPIK 연습 책. 모두 PDF 이고 정답이 들어 있어요.', 'Korean workbooks and TOPIK practice books by a Korean teacher. PDF, with answer keys.')}</p></div>
 ${shopBody}
 ${onPacks.length || anySingle ? `<details class="shop-later"><summary><span>Worksheet packs &amp; single sheets · 학습지 묶음 · 낱장</span></summary>
 ${onPacks.length ? `<h2 id="packs">Worksheet packs · 학습지 묶음</h2>
@@ -262,7 +263,7 @@ main{max-width:none;padding:0 0 70px}.hd-in{max-width:1120px}.pg2 table{min-widt
 
 .pg2-det{border-top:1px solid #d9d5ca;padding-top:34px}.pg2-det .dn{display:inline-block;font:800 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;border:1.5px solid var(--ink);padding:6px 9px;border-radius:5px;margin-bottom:12px}.pg2-det h2 small,.drd small,.dex small,.dsp figcaption small{font-weight:500;color:var(--ink-3)}.dsub{margin:0 0 6px;font-size:16px;line-height:1.7}.dsub.ko{color:var(--ink-3);font-size:14px;margin-bottom:16px}
 .dch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.dch span{color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:5px}
-.dsp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}.dsp figure{margin:0;min-width:0}.dsp figcaption{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:8px;line-height:1.3}.dsp figcaption i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:800 12px/28px ui-monospace,monospace;text-align:center}.dsp img{display:block;width:100%;height:auto;border:1px solid #d9d5ca;border-radius:8px;background:#fff}
+.dsp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}.dsp figure{margin:0;min-width:0}.dsp figcaption{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:8px;line-height:1.3}.dsp figcaption i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 12px/28px ui-monospace,monospace;text-align:center}.dsp img{display:block;width:100%;height:auto;border:1px solid #d9d5ca;border-radius:8px;background:#fff}
 .drd{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--ink)}.drd li{display:grid;grid-template-columns:170px 1fr;gap:4px 14px;padding:12px 2px;border-bottom:1px solid #d9d5ca;font-size:14px}.drd li b{font-size:15px}.drd li em{grid-column:2;font-style:normal;color:var(--c2,#c0501c);font-weight:800;font-size:12px}
 .dex{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.dex div{border:1px solid #d9d5ca;border-radius:8px;padding:14px;font-size:14px}.dex b{display:block;font-size:15px;margin-bottom:4px}.dex p{margin:0 0 4px;line-height:1.55}.dex p.ko{color:var(--ink-3);font-size:13px}
 @media(max-width:900px){.pg2-pv{display:flex;overflow-x:auto;gap:10px;padding-bottom:6px}.pg2-pv a{flex:0 0 110px;font-size:11px}}   /* 책 쪽 시안 B: 미리보기는 가로로 넘기는 작은 그림 줄 */

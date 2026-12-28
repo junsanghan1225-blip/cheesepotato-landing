@@ -7,6 +7,12 @@
   --orange:#FF914D; --orange-deep:#AE4710;   /* 글자 대비 3.9 → 4.9(2026-11-14 주간 점검) */
   --line:rgba(27,21,18,.11); --line-2:rgba(27,21,18,.06);
 }
+/* 어두운 모드(2026-12-28) — 이 쪽들만 늘 밝아서 메뉴를 누르면 화면이 하얗게 바뀌었다. 값은 tools/lib/tokens.mjs dark. 종이(인쇄할 쪽)는 화면에서도 흰 종이 그대로 */
+@media screen and (prefers-color-scheme:dark) {
+  :root { color-scheme:dark; --bg:#17130F; --surface:#221C17; --tint:#2E2015; --ink:#F2EAE0; --ink-2:#CBB8A6; --ink-3:#9C8973; --line:rgba(242,234,224,.16); --orange:#FF9E5C; --orange-deep:#FFA05E; }
+  :root .btn.main, :root .mk-g button.on, :root .pg2 .btn:not(.ghost) { color:#17130F !important; }
+  .ts-pg, .lk-pg, .ws-p, .nw-paper { color-scheme:light; --bg:#F2EEE4; --surface:#fff; --tint:#FDF0E2; --ink:#1B1512; --ink-2:#4E3E31; --ink-3:#78674F; --line:rgba(27,21,18,.11); --orange:#FF914D; --orange-deep:#AE4710; color:var(--ink); }
+}
 * { box-sizing:border-box; margin:0; padding:0; font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
 /* 제목은 Pretendard(글꼴 짝 「D」: 제목 Pretendard · 본문 IBM Plex Sans KR) */
 :is(h1,h2,h3,h4), :is(h1,h2,h3,h4) * { font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
@@ -78,7 +84,7 @@ tr:last-child td { border-bottom:none; }
 .stats span { font-size:13px; color:var(--ink-3); }
 .box { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:20px; margin:22px 0; }
 .box label { display:block; font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:6px; }
-.box input { width:100%; font:inherit; font-size:17px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+.box input { width:100%; font:inherit; font-size:17px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); }
 .out { margin-top:16px; }
 .out .big { font-size:clamp(40px,10vw,64px); font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.15; word-break:keep-all; }
 .out .sub { font-size:15px; color:var(--ink-3); }
@@ -98,7 +104,7 @@ ol { margin:14px 0 14px 4px; padding-left:20px; }
 ol li::marker { color:var(--orange-deep); font-weight:700; }
 /* 만들기 도구 — 띠 카드 · 속담 포춘쿠키(2026-10-10) */
 .zd-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; margin-top:14px; }
-.zd-grid button { display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 2px; border:1px solid var(--line); border-radius:8px; background:#fff; font:inherit; font-size:12.5px; font-weight:700; color:var(--ink-2); cursor:pointer; }
+.zd-grid button { display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 2px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font:inherit; font-size:12.5px; font-weight:700; color:var(--ink-2); cursor:pointer; }
 .zd-grid button span { font-size:26px; line-height:1.1; }
 .zd-grid button.on { border-color:var(--orange-deep); background:var(--tint); color:var(--orange-deep); }
 .zd-head { display:flex; align-items:center; gap:16px; }
@@ -118,7 +124,7 @@ ol li::marker { color:var(--orange-deep); font-weight:700; }
 .pv-ex small { display:block; color:var(--ink-3); }
 @media (max-width:600px) { .zd-grid { grid-template-columns:repeat(4, 1fr); } }
 .mk-g { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
-.mk-g button { padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; font:inherit; font-size:14px; font-weight:600; color:var(--ink-2); cursor:pointer; }
+.mk-g button { padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--surface); font:inherit; font-size:14px; font-weight:600; color:var(--ink-2); cursor:pointer; }
 .mk-g button.on { background:var(--orange-deep); border-color:var(--orange-deep); color:#fff; }
 .mk-mean { margin:8px 0 6px; font-size:20px; font-weight:800; color:var(--orange-deep); }
 .mk-hj { display:flex; gap:8px; flex-wrap:wrap; }
