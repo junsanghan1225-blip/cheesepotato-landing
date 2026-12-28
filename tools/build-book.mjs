@@ -437,7 +437,7 @@ const qLine = (q, forceOpen = false) => {
 const liCls = (q) => [isOpen(q) || isRewrite(q) || isChoice(q) || choiceParse(q) ? 'open' : '', /_{3}/.test(q) ? 'fill' : '', EN_TAIL.test(q) ? 'two' : ''].filter(Boolean).join(' ');
 
 function titlePage() {
-  return `<div class="blk plain"><div class="tp"><span class="ser">${esc(B.series.en)}</span><h1>${esc(B.title.ko)}</h1><h2>${esc(B.title.en)}</h2><div class="rule"></div><span class="by">${esc(B.author.ko)} · ${esc(B.author.en)}</span><span class="pub">${logoSvg({ fg: '#14264A', one: true, height: '5mm' })}</span></div></div>`;
+  return `<div class="blk plain"><div class="tp"><span class="ser">${esc(B.series.en)}</span><h1>${esc(B.title.ko).replace(/\([^()]*\)$/, '<span style="white-space:nowrap">$&</span>')}</h1><h2>${esc(B.title.en)}</h2><div class="rule"></div><span class="by">${esc(B.author.ko)} · ${esc(B.author.en)}</span><span class="pub">${logoSvg({ fg: '#14264A', one: true, height: '5mm' })}</span></div></div>`;
 }
 /* 출판사 신고(2026-10-20, 경기도 수원시 영통구청 — 운영자 「출판사 신고확인증」). 주소는 판권면에 적지 않는다(신고 주소가 집 주소라서 공개하지 않는다) */
 /* ISBN 이 승인된 책(책 틀 isbn · isbnPrice): 한국서지표준센터가 준 바코드(ISBN · 부가기호 · 값이 들어 있다)를 뒤표지에 넣는다 — assets/books/<책 id>/isbn-barcode.png */

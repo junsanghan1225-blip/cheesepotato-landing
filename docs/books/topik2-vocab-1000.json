@@ -224,6 +224,7 @@
  ],
  "noGuide": true,
  "noArrow": true,
+ "crWide": true,
  "inline": {
   "tv-01": {
    "id": "tv-01",
@@ -9903,7 +9904,7 @@
       "options": [
        "control",
        "to put off",
-       "to snore (코를 골다)",
+       "to snore",
        "to hold (in one's hand)",
        "posture",
        "breast milk"
@@ -9994,7 +9995,7 @@
        "a": "젖"
       },
       {
-       "q": "to snore (코를 골다) →",
+       "q": "to snore →",
        "a": "골다"
       },
       {
@@ -10834,7 +10835,7 @@
      "hint": "Cover the word list first, then write the Korean word.",
      "items": [
       {
-       "q": "to go through; to pass through [거○○] →",
+       "q": "to go through [거○○] →",
        "a": "거치다"
       },
       {
@@ -12446,7 +12447,7 @@
        "a": "추가"
       },
       {
-       "q": "(-기 일쑤이다) to do (something bad) often →",
+       "q": "to do (something bad) often →",
        "a": "일쑤"
       },
       {
@@ -16152,7 +16153,7 @@
       {
        "ko": "삼다",
        "pos": "verb",
-       "en": "to make (someone or something) one's ...; to take as",
+       "en": "to take (as); to make (someone) one's own ...",
        "ex": {
         "ko": "저는 취미 삼아 그림을 그려요.",
         "en": "I draw as a hobby."
@@ -16354,7 +16355,7 @@
       ],
       "options": [
        "to be confident",
-       "to make one's ...",
+       "to take (as)",
        "to be natural",
        "to be noticeable",
        "to open (a book)",
@@ -18414,7 +18415,7 @@
        "no",
        "to find out",
        "fundamental",
-       "despite (-에도 불구하고)"
+       "despite"
       ],
       "answer": [
        "b",
@@ -18944,7 +18945,7 @@
        "a": "논의"
       },
       {
-       "q": "(-기 십상이다) to be bound to →",
+       "q": "to be bound to →",
        "a": "십상"
       }
      ]

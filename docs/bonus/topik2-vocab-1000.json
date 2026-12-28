@@ -1270,7 +1270,7 @@
       "silver",
       "to hide",
       "time",
-      "Saturday (short for 토요일)"
+      "Saturday"
      ],
      "a": 1,
      "why": "숨다 means to hide. 아이들은 술래를 피해 벽장 속에 숨었다. (The children hid in the closet from the seeker.)"
@@ -7664,7 +7664,7 @@
     },
     {
      "ko": "삼다",
-     "en": "to make (someone or something) one's ...; to take as (verb)"
+     "en": "to take (as); to make (someone) one's own ... (verb)"
     },
     {
      "ko": "맞벌이",
@@ -7744,7 +7744,7 @@
      "why": "순수하다 means to be pure. 그는 순수한 마음으로 이웃을 도왔다. (He helped his neighbor with a pure heart.)"
     },
     {
-     "q": "Which Korean word means \"to make (someone or something) one's ...\"?",
+     "q": "Which Korean word means \"to take (as)\"?",
      "opts": [
       "아동",
       "매력",
@@ -7752,7 +7752,7 @@
       "순수하다"
      ],
      "a": 2,
-     "why": "삼다 means to make (someone or something) one's ...; to take as. 그는 친구의 아들을 사위로 삼았다. (He made his friend's son his son-in-law.)"
+     "why": "삼다 means to take (as); to make (someone) one's own .... 그는 친구의 아들을 사위로 삼았다. (He made his friend's son his son-in-law.)"
     },
     {
      "q": "What does 시절 mean?",

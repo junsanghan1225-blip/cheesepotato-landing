@@ -224,6 +224,7 @@
  ],
  "noGuide": true,
  "noArrow": true,
+ "crWide": true,
  "inline": {
   "tx-01": {
    "id": "tx-01",
@@ -7566,7 +7567,7 @@
        "a": "급급하다"
       },
       {
-       "q": "by all means; inevitably; at any cost [기○○] →",
+       "q": "by all means [기○○] →",
        "a": "기어이"
       },
       {
@@ -13201,7 +13202,7 @@
        "a": "어민"
       },
       {
-       "q": "old age; advanced age [고○] →",
+       "q": "old age [고○] →",
        "a": "고령"
       },
       {
@@ -16680,7 +16681,7 @@
        "a": "관행"
       },
       {
-       "q": "relief; aid; remedy [구○] →",
+       "q": "relief [구○] →",
        "a": "구제"
       },
       {
@@ -21908,7 +21909,7 @@
        "a": "게을리하다"
       },
       {
-       "q": "negotiation; bargaining [교○] →",
+       "q": "negotiation [교○] →",
        "a": "교섭"
       },
       {
