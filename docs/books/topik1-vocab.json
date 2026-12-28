@@ -1725,7 +1725,7 @@
       {
        "ko": "한",
        "pos": "determiner",
-       "en": "one; a (before a counter)",
+       "en": "one (before a counter)",
        "ex": {
         "ko": "시원한 생수 한 병을 가방에 넣고 산책을 나가요.",
         "en": "I put a bottle of cold mineral water in my bag and go out for a walk."
@@ -1976,7 +1976,7 @@
        "a": "제일"
       },
       {
-       "q": "one →",
+       "q": "one (before a counter) →",
        "a": "한"
       },
       {
@@ -10245,7 +10245,7 @@
       {
        "ko": "정리하다",
        "pos": "verb",
-       "en": "to tidy up; to organise",
+       "en": "to tidy up; to organize",
        "ex": {
         "ko": "공부 후에 책상을 정리해요.",
         "en": "I tidy up the desk after studying."
@@ -12010,9 +12010,9 @@
       "options": [
        "walking",
        "kick",
-       "jegichagi (Korean shuttlecock kicking game)",
+       "jegichagi",
        "to swim",
-       "to play (a racket or ball sport, an instrument)",
+       "to play",
        "slide (at a playground)"
       ],
       "answer": [
@@ -24028,7 +24028,7 @@
        "to tie",
        "to carry on one's shoulder",
        "king",
-       "yunnori (traditional Korean board game)",
+       "yunnori",
        "to be thick"
       ],
       "answer": [
@@ -26920,7 +26920,7 @@
        "이틀"
       ],
       "options": [
-       "a long time (since the last time)",
+       "a long time",
        "two days",
        "public holiday",
        "first (before a noun)",

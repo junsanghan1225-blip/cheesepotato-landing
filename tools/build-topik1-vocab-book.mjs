@@ -101,7 +101,7 @@ for (let u = 0; u < UNITS; u++) {
   const rest = ws.filter((w) => !clozeW.includes(w) && firsts.filter((x) => x === first(w.en)).length === 1);
   const matchW = [...rest.filter((w) => w.pos !== '명사'), ...rest.filter((w) => w.pos === '명사')].slice(0, 5);
   const decoy = rest.find((w) => !matchW.includes(w)) || ws.find((w) => !matchW.includes(w) && !clozeW.includes(w));
-  const mean = (w) => first(w.en);
+  const mean = (w) => { const f = first(w.en); return f.length > 32 ? f.replace(/\s*\([^)]*\)/g, '') : f; };   // 긴 괄호 설명은 짝짓기 보기에서 두 줄로 넘쳐 다음 줄과 겹친다(검수 2026-12-28)
   const rot = (arr, k) => arr.map((_, i) => arr[(i + k) % arr.length]);
   const mOpts = rot([...matchW, decoy], (u * 2 + 1) % 6);
   const cBank = rot(clozeW, (u + 1) % Math.max(clozeW.length, 1));

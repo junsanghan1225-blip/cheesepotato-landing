@@ -287,7 +287,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:-.01em}
 .toc h2{font-size:20pt;margin-bottom:4mm}.toc .pt{break-after:avoid;margin:3.6mm 0 1mm;font-size:9pt;font-weight:800;color:${ACC};letter-spacing:.06em;display:flex;gap:2mm}
 .toc .ln{display:flex;align-items:baseline;gap:2mm;padding:.45mm 0;font-size:9.3pt;line-height:1.35}.toc .ln .n{width:7mm;font-weight:800;color:#9a9288}.toc .ln .t{flex:0 1 auto}.toc .ln .t small{color:#8a8278;margin-left:2mm}
 .toc .ln .d{flex:1;border-bottom:.35mm dotted #b9b0a3;transform:translateY(-1mm)}.toc .ln .p{font-weight:700;font-variant-numeric:tabular-nums}
-.toc .ex{margin-top:2mm}
+.toc .ex{margin-top:2mm}.toc.tight .ln{padding:.25mm 0}
 /* 부 표지 */
 .pd{page:part;height:${H}mm;width:${W}mm;background:${ACC};color:#fff;position:relative;overflow:hidden;padding:60mm 22mm 0}
 .pd:before{content:'';position:absolute;right:-40mm;bottom:-40mm;width:150mm;height:150mm;border-radius:50%;background:rgba(255,255,255,.12)}
@@ -380,7 +380,7 @@ const hlSpan = (ko, w, pos) => {
   const forms = [...new Set([w, ...cj, ...(verb ? krForms(stem) : []), stem, ...(/..하다$/.test(w) ? [w.slice(0, -2)] : [])])].filter(Boolean).sort((a, b) => b.length - a.length);
   const at = (f, ok) => { const out = []; for (let i = ko.indexOf(f); i >= 0; i = ko.indexOf(f, i + 1)) if (ok(i, f)) out.push(i); return verb ? out.pop() : out[0]; };
   const han = (c) => !!c && /[가-힣]/.test(c), start = (i) => !han(ko[i - 1]), alone = (i, f) => start(i) && !han(ko[i + f.length]);
-  for (const ok of verb ? [start, () => true] : [alone, start, () => true]) for (const f of forms) { const i = at(f, ok); if (i !== undefined) return [i, i + f.length]; }
+  for (const ok of verb ? [start, () => true] : [alone, (i, f) => start(i) && /^(을|를|이|가|은|는|에|의|와|과|도|로|으로|만|부터|까지|예요|이에요)/.test(ko.slice(i + f.length)), start, () => true]) for (const f of forms) { const i = at(f, ok); if (i !== undefined) return [i, i + f.length]; }
   return [0, 0];
 };
 const krForms = (stem) => {
@@ -547,7 +547,7 @@ function guidePage() {
 <p style="margin-top:2.4mm;font-size:8.2pt;color:#2a3550;line-height:1.5"><b>번호 읽는 법 · Numbering</b>: 「핵심 정리 5-2」 = 5단원의 두 번째 칸. “Key Points 5-2” is the second block of Unit 5. ${STUDENT ? '찾아보기는 책 뒤쪽에 있습니다 · The Index is at the back.' : '정답과 찾아보기는 책 뒤쪽에 있습니다 · The Answer Key and Index are at the back.'}</p></div>`;
 }
 function tocPage(starts) {
-  let h = `<div class="blk plain"><div class="toc"><h2>Contents · 목차</h2>`;
+  let h = `<div class="blk plain"><div class="toc${units.length > 90 ? ' tight' : ''}"><h2>Contents · 목차</h2>`;
   const ln = (n, en, ko, p) => `<div class="ln"><span class="n">${n}</span><span class="t">${esc(en)}<small>${esc(ko)}</small></span><span class="d"></span><span class="p">${p ?? '··'}</span></div>`;
   h += ln('', B.authorBio ? 'Preface · About the author · How to use this book' : 'Preface · How to use this book', B.authorBio ? '머리말 · 저자 소개 · 쓰는 법' : '머리말 · 쓰는 법', starts?.preface);
   if (!B.noGuide) h += ln('', 'How this book is organized', '이 책의 구성 · 블록 읽는 법', starts?.guide);
