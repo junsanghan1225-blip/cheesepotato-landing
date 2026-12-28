@@ -1,0 +1,563 @@
+{
+ "patterns": [
+  [
+   "(\\d[\\d,]*)개",
+   "$1"
+  ],
+  [
+   "(\\d+)문항",
+   "$1 questions"
+  ],
+  [
+   "(\\d+)강",
+   "$1 lessons"
+  ],
+  [
+   "(\\d+)편",
+   "$1"
+  ],
+  [
+   "(\\d+)장",
+   "$1"
+  ],
+  [
+   "(\\d+)번",
+   "Q$1"
+  ],
+  [
+   "(초급|중급|고급) (\\d+)",
+   "{$1} $2"
+  ],
+  [
+   "코스 (\\d+) ·",
+   "Course $1 ·"
+  ],
+  [
+   "\\+ (\\d+)강 더",
+   "+ $1 more"
+  ],
+  [
+   "코스 (\\d+)개 · (\\d+)강",
+   "$1 courses · $2 lessons"
+  ],
+  [
+   "(초급|중급|고급) 코스 (\\d+)개 더 보기",
+   "Show $2 more {$1} courses"
+  ],
+  [
+   "(Practical text|Explanatory text|Describing data|Essay) · (\\d+)문항 · (\\d+)점( · AI) 채점",
+   "$2 tasks · $3 points · AI scoring"
+  ],
+  [
+   "(Practical text|Explanatory text|Describing data|Essay) · (\\d+)문항 · (\\d+)점",
+   "$2 tasks · $3 points"
+  ],
+  [
+   "(실용문 빈칸|설명문 빈칸|자료 설명|논술) · (\\d+)점(.*)",
+   "{$1} · $2 pts$3"
+  ],
+  [
+   "(\\d+)~(\\d+)번 유형 · (\\d+)문항 · 정답 · 해설",
+   "Q$1–$2 types · $3 questions · answers explained"
+  ],
+  [
+   "(\\d+)~(\\d+)번 유형 · (\\d+)문항 · 소리 · 대본 · 해설",
+   "Q$1–$2 types · $3 questions · audio · script · answers explained"
+  ],
+  [
+   "(\\d)~(\\d)급 · (\\d+)문항",
+   "Levels $1–$2 · $3 questions"
+  ],
+  [
+   "TOPIK (I|II) 읽기",
+   "TOPIK $1 reading"
+  ],
+  [
+   "TOPIK (I|II) 낱말 ([\\d,]+)개",
+   "TOPIK $1 words · $2"
+  ],
+  [
+   "무료 샘플 (\\d+)쪽( 받기)?",
+   "Free $1-page sample"
+  ],
+  [
+   "› (\\d+)쪽",
+   "› Page $1"
+  ],
+  [
+   "(\\d+)문항 · (\\d+)점",
+   "$1 tasks · $2 points"
+  ],
+  [
+   "(\\d+)문항 · (\\d+)점 · AI 채점",
+   "$1 tasks · $2 points · AI scoring"
+  ],
+  [
+   "(.+) 표현 (\\d+)가지",
+   "{$1} · $2"
+  ],
+  [
+   "쓰기 영역 연습문항 (\\S+) (\\d+)제 \\(TOPIK II 대비\\)",
+   "Writing Practice Q$1 · $2 tasks (for TOPIK II)"
+  ],
+  [
+   "(.+) · PDF (\\$[\\d.]+) · 무료 샘플 →",
+   "{$1} · PDF $2 · free sample →"
+  ],
+  [
+   "예문 (\\d+)",
+   "Examples $1"
+  ],
+  [
+   "내 한국어 레벨 재기 · (\\d+)분",
+   "Check my level · $1 min"
+  ],
+  [
+   "낱말 감자 게임 · (\\d+)분",
+   "Word Potatoes game · $1 min"
+  ],
+  [
+   "EPS 모의고사 · (\\d+)분",
+   "EPS mock test · $1 min"
+  ],
+  [
+   "TOPIK 낱말 ([\\d,]+)개 · CSV · Anki →",
+   "$1 TOPIK words · CSV · Anki →"
+  ],
+  [
+   "TOPIK II 3~6급 낱말 중 자주 나오는 ([\\d,]+)개 · 예문과 쓰기 연습 · PDF (.*)",
+   "$1 frequent TOPIK II words · examples and writing practice · PDF $2"
+  ],
+  [
+   "TOPIK I 필수 낱말 ([\\d,]+)개 · 예문과 쓰기 연습 · PDF (.*)",
+   "$1 essential TOPIK I words · examples and writing practice · PDF $2"
+  ],
+  [
+   "조사 (\\d+)개 · 헷갈리는 조사 가르기 · 문장으로 익히기 · PDF (.*)",
+   "$1 particles · telling similar ones apart · sentence practice · PDF $2"
+  ],
+  [
+   "레슨 (\\d+)강 · 약 (\\d+)분",
+   "$1 lessons · about $2 min"
+  ],
+  [
+   "(\\d+)강 · (\\d+)분",
+   "Lesson $1 · $2 min"
+  ],
+  [
+   "(\\d+)강 · 지금",
+   "Lesson $1 · now"
+  ],
+  [
+   "· (\\d+)강",
+   "· $1 lessons"
+  ],
+  [
+   "(\\d+)강부터 읽기 →",
+   "Read from lesson $1 →"
+  ],
+  [
+   "(\\d+)개 · 차례대로",
+   "$1 · in order"
+  ],
+  [
+   "(초급|중급|고급) · (Beginner|Intermediate|Advanced) · 코스 (\\d+) / (\\d+)",
+   "$2 · Course $3 of $4"
+  ],
+  [
+   "이 레슨에는 풀어 보는 문제가 (\\d+)개 있습니다. 앱에서 하나씩 맞히며 넘어갑니다.",
+   "This lesson has $1 questions. Answer them one by one in the app."
+  ],
+  [
+   "앱에서 이 레슨 풀기 · 문제 (\\d+)개 →",
+   "Do this lesson in the app · $1 questions →"
+  ],
+  [
+   "› (\\d+)번 · (.+)",
+   "› Q$1 · {$2}"
+  ],
+  [
+   "(초급|중급|고급) · (\\d+)번 · ([^·]+) · (\\d+)점",
+   "{$1} · Q$2 · {$3} · $4 points"
+  ],
+  [
+   "(\\d+)번 · ([^·]+) · (\\d+)문항",
+   "Q$1 · {$2} · $3 tasks"
+  ],
+  [
+   "TOPIK (I|II) (\\d+)번 · .+ · ([A-Z].*)",
+   "TOPIK $1 Q$2 · $3"
+  ],
+  [
+   "(\\d)급 수준 · (.+)",
+   "Level $1 · {$2}"
+  ],
+  [
+   "(읽기|듣기) (\\d+) · .+ · ([A-Z].*)",
+   "{$1} $2 · $3"
+  ],
+  [
+   "정답 ([①-⑤])",
+   "Answer $1"
+  ],
+  [
+   "자주 나오는 차례로 ([\\d,]+)개 — 낱말을 누르면 예문 · 활용 · 발음이 있어요.",
+   "$1 words, most frequent first. Tap a word for examples, forms and sound."
+  ],
+  [
+   "이 ([\\d,]+)개를 카드로 외우기 →",
+   "Learn these $1 with cards →"
+  ],
+  [
+   "TOPIK (I|II) · (\\d+)갈래",
+   "TOPIK $1 · $2 topics"
+  ],
+  [
+   "'(.+)' 카테고리 글 (\\d+)개",
+   "{$1}: $2 posts"
+  ],
+  [
+   "'(.+)' 카테고리의 다른 글",
+   "More in {$1}"
+  ],
+  [
+   "'(.+)' 글 (\\d+)개 모두 보기 →",
+   "All $2 posts in {$1} →"
+  ],
+  [
+   "(\\d+)분 레벨 테스트 →",
+   "$1-minute level test →"
+  ],
+  [
+   "([^·]+) · (\\d+)문항",
+   "{$1} · $2 questions"
+  ],
+  [
+   "([A-Z][^가-힣]*) · (초급|중급|고급)",
+   "$1 · {$2}"
+  ],
+  [
+   "Beginner · (\\d+)(편|갈래)",
+   "$1"
+  ],
+  [
+   "(Beginner|Intermediate|Advanced) · (\\d+)갈래",
+   "$2 groups"
+  ],
+  [
+   "문법 학습지 전체 (\\d+)개",
+   "All $1 grammar worksheets"
+  ],
+  [
+   "(20\\d\\d\\.\\d\\d\\.\\d\\d) · (\\d+)분",
+   "$1 · $2 min"
+  ]
+ ],
+ "words": {
+  "› 문법 표현": "› Grammar",
+  "› 갈래별 비교": "› Compare",
+  "› 코스": "› Courses",
+  "› 사전": "› Dictionary",
+  "› TOPIK 쓰기": "› TOPIK writing",
+  "› TOPIK 읽기": "› TOPIK reading",
+  "› TOPIK 듣기": "› TOPIK listening",
+  "› TOPIK I 낱말": "› TOPIK I words",
+  "› TOPIK II 낱말": "› TOPIK II words",
+  "› 블로그": "› Blog",
+  "블로그": "Blog",
+  "사전": "Dictionary",
+  "코스": "Courses",
+  "문법 표현": "Grammar",
+  "갈래별 비교": "Compare",
+  "TOPIK 쓰기": "TOPIK writing",
+  "TOPIK 읽기": "TOPIK reading",
+  "TOPIK 듣기": "TOPIK listening",
+  "초급": "Beginner",
+  "중급": "Intermediate",
+  "고급": "Advanced",
+  "예문 만들기 →": "Build sentences →",
+  "문법 표현 전체 보기": "All grammar points",
+  "처음이면 —": "New here?",
+  "3분 레벨 테스트": "Take the 3-minute level test",
+  "로 시작할 곳을 찾아요. 앱에서 레슨을 끝내면 여기에 진도가 보여요.": "to find your starting point. Lessons you finish in the app show up here.",
+  "앱에서 코스 열기 →": "Open courses in the app →",
+  "아직 시작 전": "Not started",
+  "첫 코스부터 →": "Start with course 1 →",
+  "찾기": "Find",
+  "낱말마다 뜻풀이 · 예문 · 발음 · 관련어": "Meanings, examples, sound and related words",
+  "급수별 낱말": "By level",
+  "1 · 2급 · 뜻 · 예문": "Levels 1–2 · meanings · examples",
+  "3 ~ 6급": "Levels 3–6",
+  "외우기": "Practice",
+  "오늘의 낱말 10개": "Today’s 10 words",
+  "카드 · 게임 · 복습": "Cards · games · review",
+  "오늘의 한 낱말": "Word of the day",
+  "내려받기": "Download",
+  "TOPIK 낱말 목록": "TOPIK word list",
+  "TOPIK 문법 목록": "TOPIK grammar list",
+  "TOPIK I 낱말": "TOPIK I words",
+  "TOPIK II 낱말": "TOPIK II words",
+  "뜻풀이 · 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR)": "Definitions: National Institute of Korean Language, Basic Korean Dictionary (CC BY-SA 2.0 KR)",
+  "실용문 빈칸": "Practical text",
+  "설명문 빈칸": "Explanatory text",
+  "자료 설명": "Describing data",
+  "논술": "Essay",
+  "쓰기 시작": "Start writing",
+  "읽기 시작": "Start reading",
+  "듣기 시작": "Start listening",
+  "51~52번": "Q51–52",
+  "53~54번": "Q53–54",
+  "앞뒤 문장에서 단서 찾기": "Find clues in the sentences around the blank",
+  "-습니다 · -(으)세요 같은 말투 맞추기": "Match the style: -습니다 or -(으)세요",
+  "빈칸 ㄱ · ㄴ 은 한 문장씩 짧게": "One short sentence for each blank",
+  "자세히 보기": "Read more",
+  "그러나 · 따라서 같은 이음말로 앞뒤 관계 보기": "Use linking words like 그러나 · 따라서",
+  "글말 「-다」 체로 맞추기": "Write in the plain -다 style",
+  "-기 때문에 · -(으)ㄹ 수 있다 같은 표현 쓰기": "Use patterns like -기 때문에 · -(으)ㄹ 수 있다",
+  "조사 대상 · 기관으로 시작": "Open with who was surveyed and by whom",
+  "늘었다 · 줄었다로 결과 비교": "Compare results with 늘었다 · 줄었다",
+  "원인이나 전망으로 마무리 · 200~300자": "End with a cause or outlook · 200–300 characters",
+  "서론: 주제를 한두 문장으로": "Intro: the topic in one or two sentences",
+  "본론: 문제의 물음에 차례로 답하기": "Body: answer each question in order",
+  "결론: 내 생각 정리 · 600~700자 · 「-다」 체": "Ending: your view · 600–700 characters · -다 style",
+  "번호를 누르면 그 번호 문항만 보여요. 칸 크기는 배점이에요.": "Tap a number to see only its tasks. Wider tabs are worth more points.",
+  "번호순": "By number",
+  "안 본 것": "Not seen",
+  "본 것": "Seen",
+  "무작위 한 문제": "Random task",
+  "쓰기": "Write",
+  "풀기": "Solve",
+  "듣기": "Listen",
+  "더 보기 ↓": "Show more ↓",
+  "맞는 문항이 없어요. 다른 낱말로 찾아보세요.": "Nothing found. Try another word.",
+  "책 보기": "See the book",
+  "초급 읽기": "Beginner reading",
+  "중 · 고급 읽기": "Intermediate–advanced reading",
+  "초급 듣기": "Beginner listening",
+  "중 · 고급 듣기": "Intermediate–advanced listening",
+  "TOPIK I · 1~2급": "TOPIK I · Levels 1–2",
+  "TOPIK II · 3~6급": "TOPIK II · Levels 3–6",
+  "빈칸에 알맞은 말": "Fill in the blank",
+  "빈칸 앞뒤 문장을 먼저 읽기": "Read the sentences around the blank first",
+  "그래서 · 하지만 같은 이음말로 앞뒤 관계 보기": "Follow linking words like 그래서 · 하지만",
+  "고른 답을 넣어 처음부터 다시 읽기": "Put your answer in and read it all again",
+  "중심 내용 · 화제": "Main idea · topic",
+  "첫 문장과 끝 문장에 주목하기": "Look at the first and last sentences",
+  "예로 든 이야기는 답이 아닐 때가 많다": "Examples are rarely the answer",
+  "「-아야 한다」처럼 글쓴이의 생각이 담긴 문장 찾기": "Find the opinion, often in -아야 한다",
+  "순서 배열": "Sentence order",
+  "「이 · 그」로 시작하지 않는 문장이 첫 문장 후보": "The opener rarely starts with 이 or 그",
+  "지시어 · 이음말로 바로 앞 문장 찾기": "Use pointers and linkers to find what comes before",
+  "다 정하면 처음부터 이어 읽어 확인": "Read it through once to check",
+  "일치하는 내용": "Matching details",
+  "보기를 먼저 읽고 지문에서 찾기": "Read the choices first, then search the text",
+  "숫자 · 날짜 · 장소를 꼼꼼히 맞춰 보기": "Check numbers, dates and places carefully",
+  "지문에 없는 말이 든 보기는 지우기": "Cross out choices the text never mentions",
+  "시험을 고르고, 유형을 누르면 그 유형만 보여요.": "Pick a test, then tap a type to filter.",
+  "전체": "All",
+  "이어지는 말 · 대답": "What comes next · replies",
+  "소리가 나오기 전에 보기를 먼저 읽기": "Read the choices before the audio starts",
+  "마지막 말이 질문인지 부탁인지 듣기": "Is the last line a question or a request?",
+  "높임말 · 때(과거 · 미래)가 맞는 보기 고르기": "Match politeness and tense",
+  "장소 · 화제": "Place · topic",
+  "손님 · 주문 · 표 같은 단서 낱말 듣기": "Listen for clue words like 손님 · 주문 · 표",
+  "낱말 하나보다 전체 상황으로 고르기": "Judge the whole situation, not one word",
+  "들은 낱말이 그대로 든 보기는 한 번 더 의심하기": "Be careful with choices that repeat a word you heard",
+  "들은 내용과 같은 것": "Same as what you heard",
+  "보기 네 개의 다른 점을 먼저 표시하기": "Mark how the four choices differ",
+  "남자 · 여자 중 누가 무엇을 하는지 가르기": "Track who does what",
+  "숫자 · 시간은 들으면서 짧게 적기": "Jot down numbers and times",
+  "중심 생각": "Main point",
+  "누구의 생각을 묻는지 먼저 확인하기": "Check whose opinion they ask for",
+  "생각은 끝부분에 많이 나온다": "Opinions often come near the end",
+  "「-아야 하다 · -는 게 좋다」 같은 말 듣기": "Listen for -아야 하다 · -는 게 좋다",
+  "하루 10개씩 무료로 외우기 →": "Learn 10 a day, free →",
+  "목록 더 보기": "More lists",
+  "CSV · Anki 로 내려받기": "Download CSV · Anki",
+  "책으로 이어서": "Keep going with a book",
+  "책 보기 →": "See the book →",
+  "무료": "Free",
+  "학습지 모음 Worksheets →": "All worksheets →",
+  "레슨 키트 Lesson kits →": "Lesson kits →",
+  "← 학습지 모음 Worksheets": "← All worksheets",
+  "← 시험지 Tests": "← Tests",
+  "← 레슨 키트 Lesson kits": "← Lesson kits",
+  "레슨 키트": "Lesson kits",
+  "시험지": "Tests",
+  "연결 어미 1": "Connectives 1",
+  "부정": "Negation",
+  "시제": "Tense",
+  "레슨 키트 갈래": "From lesson kits",
+  "38 갈래": "Group 38",
+  "카테고리": "Categories",
+  "전체 보기": "All posts",
+  "TOPIK 준비": "TOPIK prep",
+  "문법": "Grammar",
+  "한국 생활 · 진짜 한국어": "Life in Korea · real Korean",
+  "공부법": "Study tips",
+  "묻고 답하기": "Ask a question",
+  "한국어 글": "Korean posts",
+  "전체 글": "All posts",
+  "글": "Posts",
+  "글 제목 · 작성일": "Title · date",
+  "최근 글": "Latest",
+  "다음 →": "Next →",
+  "← 이전": "← Previous",
+  "말": "Language",
+  "이 학습지 받기": "Get this worksheet",
+  "인쇄 · PDF 로 저장": "Print · save as PDF",
+  "화면에서 연습": "Practise on screen",
+  "이 문법 무료로 연습": "Practise this grammar free",
+  "이 문법 설명 쪽": "Read about this grammar",
+  "같은 갈래 학습지": "More in this group",
+  "개": "items",
+  "가격": "Pricing",
+  "읽기": "Reading",
+  "그림 보고 낱말 고르기": "Picture → word",
+  "표지판 · 안내문": "Signs and notices",
+  "묻고 답하기 전체 →": "All questions →",
+  "궁금한 한국어를 물어보면 치즈감자가 답해요": "Ask anything about Korean. We answer.",
+  "질문하기": "Ask",
+  "화제 고르기": "Topic",
+  "맞지 않는 것": "What is not true",
+  "중심 내용": "Main idea",
+  "문장이 들어갈 자리": "Where the sentence goes",
+  "글을 쓴 이유": "Why it was written",
+  "글을 쓴 목적": "Purpose",
+  "비슷한 말 고르기": "Similar meaning",
+  "무엇에 대한 글": "What it is about",
+  "인물의 심정": "How the person feels",
+  "기사 제목 풀이": "News headlines",
+  "필자의 태도": "Writer’s attitude",
+  "알맞은 대답 고르기": "Best reply",
+  "이어지는 말 고르기": "What comes next",
+  "여기는 어디입니까": "Where are they?",
+  "무엇에 대해 말합니까": "What are they talking about?",
+  "중심 생각 고르기": "Main point",
+  "긴 담화 (두 문제)": "Long talk (two questions)",
+  "이어서 할 행동": "What they do next",
+  "치즈감자": "CheesePotato",
+  "뜻": "Meaning",
+  "꼴 · 주의": "Form and notes",
+  "꼴": "Form",
+  "주의": "Notes",
+  "예문": "Examples",
+  "대화": "Dialogue",
+  "함께 쓰는 말": "Often used with",
+  "주의할 점": "Watch out",
+  "한 쪽에서 견주어 보기 →": "Compare them on one page →",
+  "이 표현으로 더 하기": "Do more with this",
+  "문장 만들어 보기": "Build a sentence",
+  "인쇄용 학습지 · 정답": "Printable worksheet · answers",
+  "TOPIK 쓰기 연습 · AI 채점": "TOPIK writing · AI scoring",
+  "다음 표현 →": "Next →",
+  "← 앞 표현": "← Previous",
+  "이 낱말로 더 하기": "Do more with this word",
+  "낱말 목록 내려받기": "Download the word list",
+  "치즈감자 예문": "CheesePotato example",
+  "같은 주제 낱말": "Same topic",
+  "관련어": "Related words",
+  "비슷한 말": "Similar words",
+  "반대말": "Opposites",
+  "활용": "Conjugation",
+  "해요체": "Polite",
+  "현재": "Present",
+  "과거": "Past",
+  "미래": "Future",
+  "꾸미는 꼴": "Modifier",
+  "TOPIK 문항 문장은 치즈감자가 만든 연습 문항이에요 · 기출 아님": "TOPIK sentences come from our own practice questions, not past papers",
+  "TOPIK I 읽기 문항 →": "TOPIK I reading question →",
+  "TOPIK II 읽기 문항 →": "TOPIK II reading question →",
+  "TOPIK II 쓰기 문항 →": "TOPIK II writing task →",
+  "뜻풀이 · 국립국어원 한국어기초사전": "Definitions: Basic Korean Dictionary (NIKL)",
+  "이 코스 길": "In this course",
+  "앱에서 이 코스 열기 →": "Open this course in the app →",
+  "더 하기": "Do more",
+  "앱에서 코스 이어 하기": "Continue in the app",
+  "헷갈리는 표현 견주기": "Compare similar grammar",
+  "헷갈리는 표현 견주기 →": "Compare similar grammar →",
+  "다음 코스 →": "Next course →",
+  "← 앞 코스": "← Previous course",
+  "초급 코스": "Beginner courses",
+  "중급 코스": "Intermediate courses",
+  "고급 코스": "Advanced courses",
+  "초급 코스 전부 보기 →": "All beginner courses →",
+  "중급 코스 전부 보기 →": "All intermediate courses →",
+  "고급 코스 전부 보기 →": "All advanced courses →",
+  "연습": "Practice",
+  "코스 전체 보기 →": "All courses →",
+  "다음 레슨 →": "Next lesson →",
+  "← 앞 레슨": "← Previous lesson",
+  "초급 · Beginner": "Beginner",
+  "중급 · Intermediate": "Intermediate",
+  "고급 · Advanced": "Advanced",
+  "치즈감자 창작 문항 · 기출 아님": "Original question, not a past paper",
+  "문항": "Question",
+  "앱에서 이어 쓰기 · AI 채점 →": "Keep writing in the app · AI scoring →",
+  "쓴 글은 이 기기에만 저장되고, 앱에서 그대로 이어져요 · AI 채점은 Pro · Saved on this device and opens in the app": "Saved on this device only, and it opens in the app · AI scoring is Pro",
+  "정답 · 채점 포인트 보기": "Show the model answer and scoring",
+  "먼저 써 본 뒤에 · Model answer &amp; scoring": "Write yours first",
+  "흔한 감점 요인": "Common mistakes",
+  "같은 유형": "Same type",
+  "쓰기 문항 전부 보기 →": "All writing tasks →",
+  "읽기 문항 전부 보기 →": "All reading questions →",
+  "듣기 문항 전부 보기 →": "All listening questions →",
+  "EPS-TOPIK 문항 전부 보기 →": "All EPS-TOPIK questions →",
+  "더 풀기": "More practice",
+  "이 문항 앱에서 써 보기": "Write this one in the app",
+  "쓰기 점수 올리는 법 · 안내 글": "How to raise your writing score",
+  "TOPIK 시험장 · 실제 시간대로": "TOPIK exam room · real timing",
+  "다음 문제 →": "Next question →",
+  "← 앞 문제": "← Previous question",
+  "쓰면 이 기기에 저장돼요": "Saved on this device as you type",
+  "㉠ 모범답안": "㉠ Model answer",
+  "㉡ 모범답안": "㉡ Model answer",
+  "모범답안": "Model answer",
+  "다뤄야 할 것": "What to cover",
+  "무엇을 보는가": "What graders look at",
+  "내용 및 과제 수행": "Content and task",
+  "글의 전개 구조": "Organisation",
+  "언어 사용": "Language use",
+  "정답과 해설 보기": "Show the answer and explanation",
+  "앱에서 비슷한 문제 더 풀기 →": "More like this in the app →",
+  "이 유형 앱에서 이어 풀기": "Practise this type in the app",
+  "먼저 듣고 고르세요 · Listen first, then choose": "Listen first, then choose",
+  "대본 보기 · Script": "Show the script",
+  "› 읽기": "› Reading",
+  "› 듣기": "› Listening",
+  "낱말": "Word",
+  "품사": "Part of speech",
+  "CSV · Anki 로 내려받기 →": "Download CSV · Anki →",
+  "다른 주제": "Other topics",
+  "견주기": "Compare",
+  "다른 견주기 보기": "More comparisons",
+  "이 표현들로 문장 만들어 보기 →": "Build sentences with these →",
+  "표현": "Expression",
+  "공유하기": "Share",
+  "링크 복사": "Copy link",
+  "책": "Books",
+  "날마다 하나": "One a day",
+  "낱말 찾기 · 한국어나 영어로": "Find a word in Korean or English",
+  "주제로 찾기 (예: 아르바이트, 도서관)": "Search in Korean (e.g. 도서관)",
+  "주제로 찾기 (예: 날씨, 회사, 환경)": "Search in Korean (e.g. 날씨)",
+  "대본 낱말로 찾기 (예: 병원, 회의, 주문)": "Search the script (e.g. 병원)",
+  "여기에 바로 써 보세요 · Write your answer here": "Write your answer here",
+  "이 표현으로 문장 만들기": "Build a sentence with this",
+  "새 글 받기 · RSS": "New posts · RSS",
+  "목록 열기": "Open list",
+  "이 카테고리 글 모두 보기 →": "All posts in this category →",
+  "읽었으면, 이제 해 보기": "Now try it",
+  "댓글": "Comments",
+  "문법 표현 · 뜻 · 예문 · 대화 →": "Grammar points with examples →",
+  "← 이전 글": "← Previous post",
+  "다음 글 →": "Next post →",
+  "TOPIK 연습 문항 · 읽기 · 듣기 · 쓰기 →": "TOPIK practice: reading, listening, writing →",
+  "낱말 · 표현 공부 →": "Study words and phrases →",
+  "회화 연습 →": "Conversation practice →",
+  "보러 가기 →": "Take a look →",
+  "이 표현으로 문장 만들어 보기 →": "Build a sentence with this →",
+  "형태·주의할 점·예문 먼저 보기": "See form, notes and examples first",
+  "어휘 급수: 국립국어원 「국제 통용 한국어 표준 교육과정」(공공누리 1유형) · 예문: 치즈감자": "Levels: National Institute of Korean Language (KOGL Type 1) · examples: CheesePotato",
+  "· 어휘 급수: 국립국어원 「국제 통용 한국어 표준 교육과정」(공공누리 1유형) · 뜻 · 예문: 치즈감자": "· Levels: National Institute of Korean Language (KOGL Type 1) · meanings and examples: CheesePotato"
+ }
+}

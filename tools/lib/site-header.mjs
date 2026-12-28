@@ -83,7 +83,8 @@ export const SITE_HEADER_CSS =
   `.sh-go{padding:0 16px;border-radius:8px;background:${INK};color:${BG};font-size:14px;font-weight:700}.sh-go:hover{opacity:.9}` +
   `.sh-b{min-width:46px;padding:0 12px;border:1px solid ${LINE};border-radius:5px;background:none;color:${INK2};font:700 12px/1 ${FF};cursor:pointer}.sh-b:hover{color:${INK};border-color:${INK}}` +
   `.sh-inn,[data-in] .sh-out,.sh-sun,[data-dark="1"] .sh-moon{display:none}[data-in] .sh-inn{display:inline}[data-dark="1"] .sh-sun{display:block}` +
-  `[data-ui=ko] .l-en,[data-ui=en] .l-ko,html[lang=en]:not([data-ui]) .l-ko,html:not([lang=en]):not([data-ui]) .l-en{display:none}` +
+  `span.l-ko,span.l-en{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;padding:0!important;margin:0!important;border:0!important;background:none!important;min-width:0!important}` +   // 「.칸 span{…}」 같은 규칙이 두 말 칸에 걸리지 않게
+  `[data-ui=ko] .l-en,[data-ui=en] .l-ko,html[lang=en]:not([data-ui]) .l-ko,html:not([lang=en]):not([data-ui]) .l-en{display:none!important}` +
   /* ☰ 은 PC · 폰 모두 — 열면 머리글 아래로 다섯 칸(PC 다섯 줄 · 폰 두 줄) */
   `.sh-in{position:relative;gap:8px}` +
   `.sh-menu summary{list-style:none;cursor:pointer;width:44px;flex-direction:column;gap:6px;border:1px solid ${LINE};border-radius:5px}` +

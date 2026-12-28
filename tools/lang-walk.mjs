@@ -19,8 +19,11 @@ await Promise.all([['ko', 'ko-KR', 1280], ['en', 'en-US', 1280], ['ko', 'ko-KR',
     if (dark !== undefined && (parseInt(v.bg.match(/\d+/)[0], 10) < 90) !== dark) fail(at, '밝기', v.bg); };
   const go = async (u) => { await p.goto('about:blank'); await p.goto(O + u, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(700); };
   for (const u of ['/', '/#learn/topik', '/#words', '/shop/', '/worksheets/', '/dictionary/', '/blog/', '/about.html', '/#words']) { await go(u); await nav(l, false); }   // 아무것도 안 고른 사람
+  /* 큰 제목이 고른 말인지(한국어면 한글이 있고 영어면 한글이 없다) */
+  for (const u of ['/worksheet/', '/lesson-kit/', '/tests/', '/dictionary/', '/course/', '/topik1-words/', '/compare/', '/blog/', '/topik-vocabulary-list/', '/topik-grammar-list/', '/korean-age/', '/about.html', '/teacher.html', '/for-teachers.html', '/pricing.html', '/terms.html', '/privacy.html', '/notices.html', '/travel-guide.html', '/exam-room/', '/ox/', '/shop/topik1-vocab/', '/korean-particles-worksheet/']) {
+    await p.goto(O + u, { waitUntil: 'domcontentloaded' }); const h = await p.evaluate(() => [...document.querySelectorAll('h1')].find((e) => e.offsetWidth).innerText); if (/[가-힣]/.test(h) !== (l === 'ko')) fail(l, width, u, '제목 말', h); }
   await go('/shop/'); const o = l === 'ko' ? 'en' : 'ko'; await p.click('.sh-lb'); await p.click('.sh-tb'); await nav(o, true);   // 책 쪽에서 말 · 밝기를 바꾸면
   for (const u of ['/worksheets/', '/shop/topik1-vocab/', '/korean-particles-worksheet/', '/sentence/', '/#words', '/']) { await go(u); await nav(o, true); }   // 어디서나 그대로
 }));
 await b.close(); srv.close();
-console.log(bad ? `메뉴 걷기 — ${bad}곳 어긋남` : '메뉴 걷기 — 말 · 밝기 그대로(한 · 영 × PC · 폰, 64번)'); process.exit(bad ? 1 : 0);
+console.log(bad ? `메뉴 걷기 — ${bad}곳 어긋남` : '메뉴 걷기 — 말 · 밝기 그대로(한 · 영 × PC · 폰, 156번)'); process.exit(bad ? 1 : 0);

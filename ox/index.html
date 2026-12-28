@@ -12,9 +12,10 @@
 <meta property="og:image" content="https://everykoreans.com/logo-256.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1c1915">
-<script src="/gtm.js?v=ffa12911" async></script>
-<script src="/analytics.js?v=ffa12911" defer></script>
-<link rel="stylesheet" href="/vendor/pretendard.css?v=ffa12911">
+<script src="/site-hd.js"></script>
+<script src="/gtm.js?v=c053745d" async></script>
+<script src="/analytics.js?v=c053745d" defer></script>
+<link rel="stylesheet" href="/vendor/pretendard.css?v=c053745d">
 <style>
 /* OX 퀴즈(운영자 2026-11-09 「메타버스처럼 실시간 OX · 캐릭터는 햄스터」 1단계) — 화면 전체가 3D 운동장, 위에 문제 · 아래에 O / X 단추. */
 :root { --ink:#1c1915; --paper:#f6f1e7; --line:#cfc6b4; --orange:#e4631f; --o:#2f6fd6; --x:#d6452f; }
@@ -64,6 +65,8 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
 .nogl.on { display:block; }
 @media (min-width:900px) { .qbox { justify-content:flex-start; } .q { width:min(440px,36vw); } }
 @media (max-width:560px) { .q .qe { font-size:13px; } .joy { width:116px; height:116px; } }
+[data-ui=ko] .l-en,[data-ui=en] .l-ko{display:none!important}html:not([data-ui]) .l-en{display:none!important}
+.card h1{font-size:26px}
 </style>
 </head>
 <body>
@@ -90,28 +93,28 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
 
 <div class="panel" id="panel">
   <div class="card" role="dialog" aria-labelledby="pT">
-    <h1 id="pT">OX 퀴즈 <small style="font-size:13px;font-weight:600;color:#6d655c">· Korean OX quiz</small></h1>
-    <p>햄스터가 되어 낱말 뜻이 맞으면 <b style="color:var(--o)">O</b>, 틀리면 <b style="color:var(--x)">X</b> 쪽으로 달려가요. 시간이 끝나면 틀린 쪽 바닥이 꺼져요. <span lang="en">Run to O if the meaning is right, X if it is wrong.</span></p>
+    <h1 id="pT"><span class="l-ko">OX 퀴즈</span><span class="l-en">Korean O/X quiz</span></h1>
+    <p><span class="l-ko">햄스터가 되어 낱말 뜻이 맞으면 <b style="color:var(--o)">O</b>, 틀리면 <b style="color:var(--x)">X</b> 쪽으로 달려가요. 시간이 끝나면 틀린 쪽 바닥이 꺼져요.</span><span class="l-en">You are a hamster. Run to <b style="color:var(--o)">O</b> if the meaning is right, <b style="color:var(--x)">X</b> if it is wrong. When time is up, the wrong floor drops.</span></p>
     <ol>
-      <li>한 판에 15문제, 문제마다 12초예요.</li>
-      <li>오른쪽 아래 조이스틱을 끌어서 햄스터를 O나 X 쪽으로 걸어가게 해요(컴퓨터는 방향키 · WASD). 시간이 끝날 때 서 있는 쪽이 내 답이에요.</li>
-      <li>틀려서 떨어지면 옆 벤치에 앉아 다음 판을 기다려요. 맞힌 문제 수가 내 점수예요.</li>
+      <li><span class="l-ko">한 판에 15문제, 문제마다 12초예요.</span><span class="l-en">15 questions a round, 12 seconds each.</span></li>
+      <li><span class="l-ko">오른쪽 아래 조이스틱을 끌어서 햄스터를 O나 X 쪽으로 걸어가게 해요(컴퓨터는 방향키 · WASD). 시간이 끝날 때 서 있는 쪽이 내 답이에요.</span><span class="l-en">Drag the joystick at the bottom right to walk (arrow keys or WASD on a computer). Where you stand when time is up is your answer.</span></li>
+      <li><span class="l-ko">틀려서 떨어지면 옆 벤치에 앉아 다음 판을 기다려요. 맞힌 문제 수가 내 점수예요.</span><span class="l-en">If you fall, you wait on the bench for the next round. Your score is how many you got right.</span></li>
     </ol>
     <div class="who" id="who" role="group" aria-label="햄스터 고르기">
-      <button type="button" data-who="cheese" aria-pressed="true"><b><i style="background:#e0a04a"></i>치즈</b><small>첫째 · 노란 햄스터</small></button>
-      <button type="button" data-who="gamja" aria-pressed="false"><b><i style="background:#9a9a96"></i>감자</b><small>둘째 · 회색 햄스터</small></button>
+      <button type="button" data-who="cheese" aria-pressed="true"><b><i style="background:#e0a04a"></i><span class="l-ko">치즈</span><span class="l-en">Cheese</span></b><small><span class="l-ko">첫째 · 노란 햄스터</span><span class="l-en">The elder, yellow</span></small></button>
+      <button type="button" data-who="gamja" aria-pressed="false"><b><i style="background:#9a9a96"></i><span class="l-ko">감자</span><span class="l-en">Potato</span></b><small><span class="l-ko">둘째 · 회색 햄스터</span><span class="l-en">The younger, grey</span></small></button>
     </div>
-    <button type="button" class="go" id="bLive" style="background:#e4631f;color:#1c1915;margin-bottom:8px">함께 하기 · 실시간 · Live with others</button>
+    <button type="button" class="go" id="bLive" style="background:#e4631f;color:#1c1915;margin-bottom:8px"><span class="l-ko">함께 하기 (실시간)</span><span class="l-en">Play live with others</span></button>
     
-    <button type="button" class="go" id="bGo" style="background:#fff;color:#1c1915;border:1px solid var(--line)">혼자 연습 · Solo practice</button>
-    <p class="fine">낱말 뜻 · 품사 · 문법 · 속담 · 관용 표현 · 사자성어 한자 · 숫자 읽기 · 높임말이 한 판에 섞여 나와요(600여 문항). 「함께 하기」는 모두가 같은 시계로 같은 문제를 풀어요(16초마다 한 문제, 15문제가 한 판). 다른 접속자는 이름 없이 햄스터로만 보이고, 사람이 적으면 컴퓨터 햄스터가 함께 뛰어요. 「혼자 연습」은 컴퓨터 햄스터와 바로 시작해요. <a href="/about.html">치즈와 감자 이야기 →</a></p>
+    <button type="button" class="go" id="bGo" style="background:#fff;color:#1c1915;border:1px solid var(--line)"><span class="l-ko">혼자 연습</span><span class="l-en">Solo practice</span></button>
+    <p class="fine"><span class="l-ko">낱말 뜻 · 품사 · 문법 · 속담 · 관용 표현 · 사자성어 한자 · 숫자 읽기 · 높임말이 한 판에 섞여 나와요(600여 문항). 「함께 하기」는 모두가 같은 시계로 같은 문제를 풀어요(16초마다 한 문제, 15문제가 한 판). 다른 접속자는 이름 없이 햄스터로만 보이고, 사람이 적으면 컴퓨터 햄스터가 함께 뛰어요. 「혼자 연습」은 컴퓨터 햄스터와 바로 시작해요.</span><span class="l-en">600+ questions mix word meanings, grammar, proverbs, idioms, hanja, numbers and polite speech. In live play everyone solves the same question at the same time (one every 16 seconds, 15 a round). Other players appear as nameless hamsters, with computer hamsters joining when it is quiet.</span> <a href="/about.html"><span class="l-ko">치즈와 감자 이야기 →</span><span class="l-en">The story of Cheese and Potato →</span></a></p>
   </div>
 </div>
 <div class="panel" id="end" hidden>
   <div class="card" role="dialog" aria-labelledby="eT">
     <h1 id="eT">끝!</h1>
     <p class="res" id="eRes"></p>
-    <button type="button" class="go" id="bAgain">한 판 더 · Play again</button>
+    <button type="button" class="go" id="bAgain"><span class="l-ko">한 판 더</span><span class="l-en">Play again</span></button>
     <div class="links">
       <a href="/topik1-words/">TOPIK I 낱말 공부</a>
       <a href="/?lt=1">3분 레벨테스트</a>
@@ -119,6 +122,6 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
     </div>
   </div>
 </div>
-<script type="module" src="/ox.js?v=ffa12911"></script>
+<script type="module" src="/ox.js?v=c053745d"></script>
 </body>
 </html>

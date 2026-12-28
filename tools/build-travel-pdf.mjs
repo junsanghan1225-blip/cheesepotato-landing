@@ -14,7 +14,7 @@ fs.mkdirSync(path.join(ROOT, 'assets/travel'), { recursive: true });
 for (const old of fs.readdirSync(path.join(ROOT, 'assets/travel'))) if (/^korean-travel-pocket-guide-.*\.pdf$/.test(old)) fs.rmSync(path.join(ROOT, 'assets/travel', old));   // 옛 묶음 PDF 가 남지 않게
 const b = await chromium.launch();
 for (const c of [...TRAVEL_CATEGORIES, { id: 'all', out: 'full' }]) for (const [lvl, name] of [['std', 'standard'], ['all', 'all-tiers']]) {
-  const p = await b.newPage({ viewport: { width: 1100, height: 900 } });
+  const p = await b.newPage({ locale: 'ko-KR', viewport: { width: 1100, height: 900 } });
   await p.goto(`http://localhost:${port}/travel-guide.html?cat=${c.id}&lvl=${lvl}`);
   await p.waitForSelector('#tgBody .tg-sec');
   await p.emulateMedia({ media: 'print' });

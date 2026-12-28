@@ -94,7 +94,7 @@ ${siteFooterBlock({ mode: 'en' })}
 </html>
 `;
 // 폰에서 표가 옆으로 밀릴 때 키보드로도 스크롤하게(주간 점검 #701)
-const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-label="${esc(s.title?.en || s.cols.join(' · '))}"><table class="nw-t${s.cols.length === 4 ? ' nw-c' : ''}"><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>` +
+const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-label="${esc(s.title?.en || s.cols.join(' · '))}"><table class="nw-t"><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>` +
   s.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i === 0 ? 'k' : 'l'}">${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></div>\n';
 function sheetPage(w) {
   const ad = bookAd(w);
@@ -113,10 +113,10 @@ function sheetPage(w) {
   const url = `/${w.id}-worksheet/`;
   const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LearningResource', name: w.title.en, url: `https://everykoreans.com${url}`, inLanguage: ['en', 'ko'], isAccessibleForFree: true, educationalLevel: w.level, learningResourceType: 'Worksheet' })}</script>\n`;
   const wsFile = `<meta name="ws-file" content="${esc('Cheesepotato_' + (w.level === 'all' ? 'All' : w.level) + '_' + w.title.en.replace(/[^0-9A-Za-z]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40))}">\n`;
-  return head(`${w.title.en} (Free PDF)`, w.desc.en, url, ld + wsFile + (ad ? BOOK_AD_CSS : '')) + `<h1>${esc(w.title.en)}</h1>
-<p>${esc(w.title.ko)} · ${esc(w.sub.en)} · print, save as PDF or Word · Free</p>
+  return head(`${w.title.en} (Free PDF)`, w.desc.en, url, ld + wsFile + (ad ? BOOK_AD_CSS : '')) + `<h1>${T(esc(w.title.ko), esc(w.title.en))}</h1>
+<p>${T(esc(w.sub.ko), esc(w.sub.en))}</p>
 <div class="box">
-  <div class="nw-bar no-print"><div class="nw-row"><span>Worksheet</span><button class="nw-b dark" id="nwPrint" type="button">Print / PDF</button><button class="nw-b" id="nwDocx" type="button">Word</button></div><div class="nw-row"><span>Answer key</span><button class="nw-b dark" id="nwAns" type="button">Print / PDF</button><button class="nw-b" id="nwAnsDocx" type="button">Word</button></div></div>
+  <div class="nw-bar no-print"><div class="nw-row"><span>${T('학습지', 'Worksheet')}</span><button class="nw-b dark" id="nwPrint" type="button">${T('인쇄 · PDF', 'Print / PDF')}</button><button class="nw-b" id="nwDocx" type="button">Word</button></div><div class="nw-row"><span>${T('정답지', 'Answer key')}</span><button class="nw-b dark" id="nwAns" type="button">${T('인쇄 · PDF', 'Print / PDF')}</button><button class="nw-b" id="nwAnsDocx" type="button">Word</button></div></div>
   <div class="nw-paper nw-work">
     <div class="nw-top"><span>Name: ______________________</span><span>Date: ____________</span></div>
     <div class="nw-h">${esc(w.title.en)} · ${esc(w.title.ko)}</div>
@@ -130,18 +130,17 @@ ${ans}    <div class="nw-foot">Free Korean lessons · everykoreans.com · 치즈
   </div>
 </div>
 <div class="no-print">
-<h2>How to use it</h2>
-<ul>
+<h2>${T('이렇게 쓰세요', 'How to use it')}</h2>
+<ul class="l-en">
 ${w.howto.map((x) => `  <li>${esc(x)}</li>`).join('\n')}
 </ul>
-<h2>한국어</h2>
-<p>${esc(w.koSummary)}</p>
+<p class="l-ko">${esc(w.koSummary)}</p>
 ${ad}<div class="next">
-  <h3>Keep learning Korean</h3>
-  <p>Free lessons, practice and games — start where you are.</p>
+  <h3>${T('이어서 공부하기', 'Keep learning Korean')}</h3>
+  <p>${T('무료 레슨 · 연습 · 게임이 있어요. 내 수준에서 시작하세요.', 'Free lessons, practice and games. Start where you are.')}</p>
   <div class="btns">
-    <a class="btn main" href="/?utm_source=tool&amp;utm_medium=worksheet_${w.id}#learn/path/basic">Start learning — free →</a>
-    <a class="btn sub" href="/worksheets/">More worksheets</a>
+    <a class="btn main" href="/?utm_source=tool&amp;utm_medium=worksheet_${w.id}#learn/path/basic">${T('무료로 시작하기 →', 'Start learning, free →')}</a>
+    <a class="btn sub" href="/worksheets/">${T('학습지 더 보기', 'More worksheets')}</a>
   </div>
 </div>
 </div>
@@ -205,7 +204,7 @@ function hubPage() {
     tests.length ? ['/tests/', 'test', '시험지', 'Tests', `${tests.length}편`, '수업 끝 문법 시험 · 정답 따로'] : null,
     ['#wl-list', 'sheet', '주제별 학습지', 'Topic worksheets', `${all.length}편`, '숫자 · 날짜 · 한글 · 생활 낱말'],
   ].filter(Boolean);
-  const tileHtml = `<div class="wl-tiles">${tiles.map(([u, k, ko, en, n, sub]) => `<a class="wl-tile" href="${u}">${ic(k)}<b>${T(ko, en)} <i>${n.replace(/[^\d,]/g, '')}</i></b><span class="l-ko">${sub}</span></a>`).join('')}</div>`;
+  const tileHtml = `<div class="wl-tiles">${tiles.map(([u, k, ko, en, n, sub]) => `<a class="wl-tile" href="${u}">${ic(k)}<b>${T(ko, en)} <i>${n.replace(/[^\d,]/g, '')}</i></b><span><span class="l-ko">${sub}</span></span></a>`).join('')}</div>`;
   const lvs = groups.filter(([k]) => cnt(k));
   const tabCss = lvs.map(([k]) => `#wl-${k}:checked~.wl-tabs label[for=wl-${k}]{border-color:var(--ink);background:var(--surface,#fff);box-shadow:inset 0 -3px 0 var(--ink)}#wl-${k}:checked~.wl-rows .wl-card:not([data-lv=${k}]){display:none}`).join('');
   const LVN = Object.fromEntries(groups.map(([k, name]) => [k, name]));
@@ -216,7 +215,7 @@ function hubPage() {
 ${all.map((x) => `<a class="wl-card" data-lv="${x.lv}" href="${x.u}"><b>${T(esc(x.ko), esc(x.en))}</b><em>${T(esc(x.en), esc(x.ko))}</em><span>${lvT(LVN[x.lv] || x.lv)}</span></a>`).join('\n')}
 </div></div>`;
   const side = `<aside class="wl-side">
-<div class="wl-box"><h3>${ic('print')}${T('인쇄하는 법', 'How to print')}</h3><ol><li>${T('학습지를 열고 <b>Print / PDF</b> 를 눌러요.', 'Open a worksheet and press <b>Print / PDF</b>.')}</li><li>${T('정답지는 <b>Answer key</b> 에서 따로 뽑아요.', 'Print the answers from <b>Answer key</b>.')}</li><li>${T('Word 로 받아 고쳐 써도 돼요.', 'You can also download Word and edit it.')}</li></ol></div>
+<div class="wl-box"><h3>${ic('print')}${T('인쇄하는 법', 'How to print')}</h3><ol><li>${T('학습지를 열고 <b>인쇄 · PDF</b> 를 눌러요.', 'Open a worksheet and press <b>Print / PDF</b>.')}</li><li>${T('정답지는 <b>정답지</b> 에서 따로 뽑아요.', 'Print the answers from <b>Answer key</b>.')}</li><li>${T('Word 로 받아 고쳐 써도 돼요.', 'You can also download Word and edit it.')}</li></ol></div>
 <div class="wl-box"><h3>${ic('teach')}${T('선생님께', 'For teachers')}</h3><p>${T('없는 주제가 있으면 알려 주세요. 새 학습지를 계속 더하고 있어요.', 'Missing a topic? Tell us. We keep adding new worksheets.')}</p><a class="wl-ln" href="/for-teachers.html">${T('교사용 무료 수업 도구 →', 'Free teaching tools →')}</a></div>
 </aside>`;
   const WL2_CSS = `<style>

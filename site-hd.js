@@ -3,7 +3,8 @@
 (() => {
   const H = document.documentElement, get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const mq = matchMedia('(prefers-color-scheme: dark)'), dark = () => { const t = get('theme'); return t === 'dark' || (t !== 'light' && mq.matches); };
-  const lang = () => H.setAttribute('data-ui', (get('lang') || navigator.language || '').slice(0, 2).toLowerCase() === 'ko' ? 'ko' : 'en');
+  const lang = () => { const l = (get('lang') || navigator.language || '').slice(0, 2).toLowerCase() === 'ko' ? 'ko' : 'en'; H.setAttribute('data-ui', l);
+    document.querySelectorAll('[data-ph-en]').forEach((i) => { i.dataset.phKo ??= i.placeholder; i.placeholder = l === 'ko' ? i.dataset.phKo : i.dataset.phEn; }); };   // 찾기 칸 안내 글
   /* 만든 쪽 색은 기기 설정(prefers-color-scheme)만 본다 — 사람이 고른 값이 있으면 그 조건을 늘 참 · 늘 거짓으로 바꿔 끼운다 */
   const was = new Map();
   const walk = (rules) => { for (const r of rules) {
@@ -18,7 +19,7 @@
   /* 로그인해 있으면 「내 계정」 — Supabase 가 남긴 로그인 기록이 있는지만 본다 */
   try { if (Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k))) H.setAttribute('data-in', '1'); } catch (e) {}
   lang(); theme();
-  document.addEventListener('DOMContentLoaded', theme);
+  document.addEventListener('DOMContentLoaded', () => { lang(); theme(); });
   mq.addEventListener('change', theme);
   addEventListener('pageshow', () => { lang(); theme(); });   // 뒤로 가기로 돌아왔을 때도 지금 고른 말로
   document.addEventListener('click', (e) => {

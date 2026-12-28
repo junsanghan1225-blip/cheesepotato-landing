@@ -155,7 +155,7 @@
   if (q) inp.value = q.slice(0, 60);
   draw();
   $('nmCopy')?.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(big.textContent); $('nmCopy').textContent = 'Copied ✓'; } catch (e) {}
+    try { await navigator.clipboard.writeText(big.textContent); $('nmCopy').innerHTML = '<span class="l-ko">복사했어요 ✓</span><span class="l-en">Copied ✓</span>'; } catch (e) {}
   });
 
   /* ── 이름 도장 그림(운영자 2026-10-10 「판돈 4」 — 공유하고 싶게) ──

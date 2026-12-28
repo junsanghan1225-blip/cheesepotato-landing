@@ -24,7 +24,7 @@ function show(p) {
   $('pvEx').innerHTML = ex ? `${esc(ex[0])}<small>${esc(ex[1])}</small>` : '';
   $('pvEx').hidden = !ex;
   $('pvOut').hidden = false; $('pvAfter').hidden = true;
-  $('pvTip').textContent = 'Your cookie for today 🥠 — come back tomorrow for a new one.';
+  $('pvTip').innerHTML = '<span class="l-ko">오늘의 쿠키예요. 내일 또 새 것이 나와요.</span><span class="l-en">Your cookie for today. Come back tomorrow for a new one.</span>';
   draw(p);
 }
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
