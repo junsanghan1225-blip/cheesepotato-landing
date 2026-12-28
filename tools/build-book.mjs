@@ -53,6 +53,16 @@ if (!bookId) { console.error('사용: node tools/build-book.mjs <책 id> [--out 
 
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, `docs/books/${bookId}.json`), 'utf8'));
 if (YES24 && !USD) { B.isbnPrice = `${KRW}원`; if (B.back) B.back.price = `정가 ${KRW}원`; }   // 예스24판 — 정가를 원화로
+/* 구매자 코드(Pro 를 여는 열쇠)는 공개 저장소에 두지 않는다 — books-out/book-codes.json({"<책 id>": "CP-XX-XXXXXX"}, 저장소 밖). 없으면 파는 판은 멈춘다.
+   파일을 잃어버렸으면: 운영자가 가진 「책코드」 파일이나 Polar 에 올라간 PDF 의 메모 첫 쪽에 같은 코드가 있다. */
+if (B.bonus && !KDP) {
+  const cf = path.join(ROOT, 'books-out/book-codes.json');
+  B.bonus.code = fs.existsSync(cf) ? JSON.parse(fs.readFileSync(cf, 'utf8'))[bookId] : '';
+  if (!/^CP-[A-Z]{2}-[A-Z0-9]{6}$/.test(B.bonus.code || '')) {
+    if (!(REVIEW || STUDENT || PERUNIT)) { console.error(`멈춤: ${bookId} 의 구매자 코드가 없다 — books-out/book-codes.json 에 넣고 다시(이 파일은 저장소에 올리지 않는다)`); process.exit(1); }
+    B.bonus.code = 'CP-XX-XXXXXX';
+  }
+}
 if (KDP) {
   if (!B.kdp) throw new Error(`${bookId}: 책 틀에 kdp 칸이 없다(제목 · 부제 · 머리말 · 쓰는 법 · 저자의 말 — KDP 판 글)`);
   if (B.kdp.coverLevel) B.coverLevel = { ...B.coverLevel, ...B.kdp.coverLevel };
@@ -1122,7 +1132,7 @@ function indexBlock(entries) {
   return h + '</div></div>';
 }
 const reviewSheet = () => `<div class="blk plain rv"><h2>Review checklist · 검수 체크표</h2><div class="k">한 단원씩 훑고 ○ / ✕ 를 적으세요. 고칠 곳은 빨간 출처(예: greetings-self-introduction · §2)와 번호로 알려 주시면 됩니다.</div><table><thead><tr><th>Unit</th><th>사실 Facts</th><th>오타 Typos</th><th>번역 English</th><th>난이도 Level</th><th>정답 Answers</th><th>메모 Notes</th></tr></thead><tbody>${units.map((u) => `<tr><td>${String(u.no).padStart(2, '0')} ${esc(u.title.en)}</td><td class="c">☐</td><td class="c">☐</td><td class="c">☐</td><td class="c">☐</td><td class="c">☐</td><td></td></tr>`).join('')}</tbody></table></div>`;
-/* 책 구매자 혜택 — docs/books/<id>.json 의 bonus {code, days}. 메모 첫 쪽 맨 위에 QR + 코드 + 눌러지는 주소 */
+/* 책 구매자 혜택 — docs/books/<id>.json 의 bonus {days} + 코드(위 CODES). 메모 첫 쪽 맨 위에 QR + 코드 + 눌러지는 주소 */
 const bonusBox = () => {
   if (KDP || !B.bonus) return '';
   const url = `${SITE_URL}/?bk=${B.bonus.code}&utm_source=book&utm_medium=bonus&utm_campaign=${encodeURIComponent(B.id)}`;

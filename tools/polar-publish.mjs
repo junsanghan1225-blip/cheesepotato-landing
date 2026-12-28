@@ -6,6 +6,7 @@
 //   node tools/polar-publish.mjs <책 id> --pdf <PDF 경로> --apply    ← 진짜로 올림
 //   node tools/polar-publish.mjs <책 id> --pdf <PDF 경로> --apply --update <Polar 상품 번호 앞 8자리>
 //        ← 이미 있는 상품의 PDF 만 새 파일로 바꿈(ePub 같은 다른 파일 · 가격 · 링크는 그대로)
+//        ← 뒤에 --epub <ePub 경로> 를 더하면 ePub 도 바꿈
 //   node tools/polar-publish.mjs <책 id> --pdf <PDF 경로> --apply --sandbox   ← Polar 연습장(sandbox)에 올림(링크는 shop.json 에 안 적음)
 //
 // 비밀 값: 토큰은 환경 변수 POLAR_ACCESS_TOKEN 또는 환경 시크릿(api.polar.sh 로 가는 요청에 Authorization 헤더를 붙여 줌)으로만 쓴다. 코드 · 채팅 · 커밋에 적지 않는다(CLAUDE.md §3).
@@ -22,11 +23,13 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
-const id = args.find((a) => !a.startsWith('--') && a !== opt('--pdf') && a !== opt('--update'));
+const id = args.find((a) => !a.startsWith('--') && a !== opt('--pdf') && a !== opt('--update') && a !== opt('--epub'));
 const pdfPath = opt('--pdf');
 const APPLY = flag('--apply');
 const SANDBOX = flag('--sandbox');
 const UPDATE = opt('--update');
+const EPUB = opt('--epub');   // --update 와 같이: 상품에 든 옛 ePub 도 이 파일로 바꾼다(안 주면 ePub 은 그대로)
+if (EPUB && !(UPDATE && EPUB.endsWith('.epub') && fs.existsSync(EPUB))) { console.error('--epub 는 --update 와 함께, 있는 .epub 파일로'); process.exit(1); }
 const API = SANDBOX ? 'https://sandbox-api.polar.sh/v1' : 'https://api.polar.sh/v1';
 const PART = 10 * 1024 * 1024; // 올릴 때 10MB 씩 나눠 보낸다(S3 규칙: 마지막 조각 말고는 5MB 이상)
 
@@ -126,12 +129,14 @@ if (UPDATE) {
   }
   const byId = new Map(meta.map((f) => [f.id, f]));
   if (curIds.some((f) => !byId.has(f))) die('혜택의 파일 중 목록에서 못 찾은 것이 있다(안전하게 멈춤). 파일 읽기 권한(files:read)을 확인.');
-  const keep = curIds.filter((fid) => byId.get(fid).mime_type !== 'application/pdf');
+  const isEpub = (fid) => byId.get(fid).mime_type === 'application/epub+zip' || /\.epub$/i.test(byId.get(fid).name);
+  const keep = curIds.filter((fid) => byId.get(fid).mime_type !== 'application/pdf' && !(EPUB && isEpub(fid)));
   const drop = curIds.filter((fid) => !keep.includes(fid));
-  console.log(`상품: ${prod.name}\n  지금 파일: ${curIds.map((f) => `${byId.get(f)?.name || f}(${byId.get(f)?.mime_type || '?'})`).join(' · ')}\n  빼는 것(PDF): ${drop.length}개 · 두는 것: ${keep.length}개`);
+  console.log(`상품: ${prod.name}\n  지금 파일: ${curIds.map((f) => `${byId.get(f)?.name || f}(${byId.get(f)?.mime_type || '?'})`).join(' · ')}\n  빼는 것(PDF${EPUB ? ' · ePub' : ''}): ${drop.length}개 · 두는 것: ${keep.length}개`);
   console.log('① 새 PDF 올리는 중…');
   const nid = await upload(pdf, path.basename(pdfPath), 'application/pdf', 'downloadable');
-  await api('PATCH', `/benefits/${ben.id}`, { type: 'downloadables', properties: { files: [...keep, nid] } });
+  const eid = EPUB ? await upload(fs.readFileSync(EPUB), path.basename(EPUB), 'application/epub+zip', 'downloadable') : null;
+  await api('PATCH', `/benefits/${ben.id}`, { type: 'downloadables', properties: { files: [...keep, ...(eid ? [eid] : []), nid] } });
   await api('PATCH', `/products/${prod.id}`, { metadata: { ...(prod.metadata || {}), book_id: id } });
   console.log(`\n✔ 완료  「${prod.name}」 의 PDF 를 ${path.basename(pdfPath)} 로 바꿨다(이미 산 사람은 포털에서 새 파일을 받는다 — 옛 PDF 는 목록에서 빠짐).`);
   process.exit(0);
