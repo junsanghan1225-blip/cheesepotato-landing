@@ -354,7 +354,7 @@
     "끄다"
    ],
    "kind": "contrast",
-   "note": "Opposites. 틀다 means to turn on water or an appliance (물을 틀어요, 라디오를 틀어요), while 끄다 means to turn it off."
+   "note": "Opposites. 틀다 means to turn on (라디오를 틀어요, 물을 틀어요), while 끄다 means to turn off a light or machine (라디오를 꺼요)."
   }
  ],
  "tb-16": [
@@ -476,7 +476,7 @@
     "화"
    ],
    "kind": "homonym",
-   "note": "화 means anger or fury (화가 나요, 화를 내요), and also fire or disaster (화재)."
+   "note": "화 means anger (화가 나요, 화를 내요). In words like 화재 (a fire), 화 comes from the Chinese character for \"fire\"."
   },
   {
    "words": [
@@ -530,7 +530,7 @@
     "달걀"
    ],
    "kind": "synonym",
-   "note": "Both mean chicken egg. 달걀 is native Korean (달걀을 삶아요), while 계란 is Sino-Korean (계란을 풀어요). Both are completely interchangeable."
+   "note": "Both mean chicken egg. 달걀 is native Korean (달걀을 삶아요), while 계란 is Sino-Korean (계란을 풀어요). You can use either one."
   },
   {
    "words": [
@@ -572,7 +572,7 @@
     "양식"
    ],
    "kind": "contrast",
-   "note": "Opposites in cuisine. 한식 means Korean food (된장찌개와 밥), while 양식 means Western-style meals (스파게티와 샐러드)."
+   "note": "한식 means Korean food (비빔밥, 불고기), while 양식 means Western food (스파게티, 스테이크)."
   }
  ],
  "tb-25": [
@@ -624,7 +624,7 @@
     "소금"
    ],
    "kind": "contrast",
-   "note": "Opposites in seasoning. 설탕 is sweet sugar (설탕을 넣어요), while 소금 is salty salt (소금으로 간을 맞춰요)."
+   "note": "설탕 is sweet sugar (설탕을 넣어요), while 소금 is salty salt (소금으로 간을 맞춰요)."
   }
  ],
  "tb-27": [
