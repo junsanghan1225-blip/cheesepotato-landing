@@ -385,12 +385,15 @@ const hlSpan = (ko, w, pos) => {
 };
 const krForms = (stem) => {
   const c = [...stem], L = c.pop(), code = (L || '').charCodeAt(0) - 0xAC00;
-  if (!(code >= 0 && code < 11172) || code % 28) return [];
+  if (!(code >= 0 && code < 11172)) return [];
+  if (code % 28) { const open = code - code % 28, ch = (n) => c.join('') + String.fromCharCode(0xAC00 + n), j = code % 28;   // 받침이 바뀌는 말: 드러눕다 → 드러누웠 · 내젓다 → 내저었 · 되묻다 → 되물었 · 가엾다 → 가여워
+    if (!c.length) return [];
+    return j === 7 ? [ch(open + 8)] : j === 17 || j === 18 ? [ch(open) + '웠', ch(open) + '워', ch(open)] : j === 19 ? [ch(open) + '었', ch(open) + '어', ch(open)] : []; }
   const cho = Math.floor(code / 588), jung = Math.floor((code % 588) / 28), mk = (ch, ju, jo = 0) => String.fromCharCode(0xAC00 + ch * 588 + ju * 28 + jo), pre = c.join('');
   const out = [];
   if (cho === 18 && jung === 0) out.push(pre + mk(18, 1), pre + mk(18, 1, 20));
   else if (jung === 20) out.push(pre + mk(cho, 6), pre + mk(cho, 6, 20));
-  else if (jung === 11) out.push(pre + mk(cho, 10), pre + mk(cho, 10, 20));
+  else if (jung === 11) out.push(pre + mk(cho, 10), pre + mk(cho, 10, 20), pre + mk(cho, 11, 4));   // 그릇되다 → 그릇된
   else if (jung === 8) out.push(pre + mk(cho, 9), pre + mk(cho, 9, 20));
   else if (jung === 13) out.push(pre + mk(cho, 14), pre + mk(cho, 14, 20));
   else if (jung === 18) { const pv = c.length ? c[c.length - 1].charCodeAt(0) - 0xAC00 : -1, pj = pv >= 0 ? Math.floor((pv % 588) / 28) : -1, ju = cho !== 10 && (pj === 0 || pj === 8) ? 0 : 4;   // 쓰다 붙은 말은 늘 써(받아써요)
