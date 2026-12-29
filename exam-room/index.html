@@ -13,9 +13,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1c1915">
 <script src="/site-hd.js"></script>
-<script src="/gtm.js?v=b3b2c869" async></script>
-<script src="/analytics.js?v=b3b2c869" defer></script>
-<link rel="stylesheet" href="/vendor/pretendard.css?v=b3b2c869">
+<script src="/gtm.js?v=3311f4b7" async></script>
+<script src="/analytics.js?v=3311f4b7" defer></script>
+<link rel="stylesheet" href="/vendor/pretendard.css?v=3311f4b7">
 <style>
 /* 3D 시험장(운영자 2026-11-08 「교실처럼 시간이랑 띄우고 3D 로 아예 개별화면으로」) — 화면 전체가 3D 교실이고, 그 위에 시험 고르기 · 조작 줄만 얹는다. */
 :root { --ink:#1c1915; --paper:#f6f1e7; --line:#cfc6b4; --orange:#e4631f; }
@@ -85,26 +85,26 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
 <div class="nogl" id="noGl"><div><b id="noGlTime">00:00</b><p>이 기기에서는 3D 화면을 쓸 수 없어서 시계만 보여 드려요.<br>This device cannot show 3D, so only the clock is shown.</p></div></div>
 
 <div class="hud top">
-  <a class="brand" href="/" aria-label="시험장 나가기 · 치즈감자 첫 화면으로">← 나가기 · 치즈감자</a>
+  <a class="brand" href="/" aria-label="시험장 나가기 · 치즈감자 첫 화면으로">← <span class="l-ko">나가기 · 치즈감자</span><span class="l-en">Leave · CheesePotato</span></a>
   <div class="online" id="online" hidden></div>
-  <div class="timer" id="hudTimer" aria-live="off"><small id="hudLabel">시험을 고르세요</small><b id="hudTime">--:--</b></div>
+  <div class="timer" id="hudTimer" aria-live="off"><small id="hudLabel"><span class="l-ko">시험을 고르세요</span><span class="l-en">Choose an exam</span></small><b id="hudTime">--:--</b></div>
 </div>
 <div class="hud sub" aria-live="polite"><span id="subtitle"></span></div>
 <div class="hud bar" id="bar" hidden>
-  <button type="button" id="bPaper" class="go">시험지 풀기 · Open paper</button>
-  <button type="button" id="bSeat">자리 찾기 · Find a seat</button>
-  <button type="button" id="bHall">복도로 나가기 · Hallway</button>
-  <button type="button" id="bPause">일시정지 · Pause</button>
-  <button type="button" id="bSound" aria-pressed="true">종소리 켬 · Sound on</button>
-  <button type="button" id="bVoice" aria-pressed="false">감독관 음성 끔 · Voice off</button>
-  <button type="button" id="bFull">전체 화면 · Full screen</button>
-  <button type="button" id="bEnd">끝내기 · End</button>
+  <button type="button" id="bPaper" class="go"><span class="l-ko">시험지 풀기</span><span class="l-en">Open paper</span></button>
+  <button type="button" id="bSeat"><span class="l-ko">자리 찾기</span><span class="l-en">Find a seat</span></button>
+  <button type="button" id="bHall"><span class="l-ko">복도로 나가기</span><span class="l-en">Hallway</span></button>
+  <button type="button" id="bPause"><span class="l-ko">일시정지</span><span class="l-en">Pause</span></button>
+  <button type="button" id="bSound" aria-pressed="true"><span class="l-ko">종소리 켬</span><span class="l-en">Sound on</span></button>
+  <button type="button" id="bVoice" aria-pressed="false"><span class="l-ko">감독관 음성 끔</span><span class="l-en">Voice off</span></button>
+  <button type="button" id="bFull"><span class="l-ko">전체 화면</span><span class="l-en">Full screen</span></button>
+  <button type="button" id="bEnd"><span class="l-ko">끝내기</span><span class="l-en">End</span></button>
 </div>
 
 <div class="pad" id="pad" hidden role="application" aria-label="조이스틱 — 끌어서 걷기"><i id="padKnob"></i></div>
 <div class="paperv" id="paperV" hidden>
   <div class="paperv-card" role="dialog" aria-label="시험지">
-    <div class="paperv-top"><b id="paperT">시험지</b><span id="paperTime"></span><button type="button" id="paperClose">시험지 접기 · Close</button></div>
+    <div class="paperv-top"><b id="paperT"><span class="l-ko">시험지</span><span class="l-en">Test paper</span></b><span id="paperTime"></span><button type="button" id="paperClose"><span class="l-ko">시험지 접기</span><span class="l-en">Close</span></button></div>
     <iframe id="paperF" title="모의고사 시험지" referrerpolicy="same-origin"></iframe>
   </div>
 </div>
@@ -125,6 +125,6 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
     <p class="fine"><span class="l-ko">공식 시험 화면이 아니라 시간과 분위기를 연습하는 도구예요. 시험 시간은 TOPIK I 듣기 40분 · 읽기 60분, TOPIK II 듣기 60분 · 쓰기 50분 · 읽기 70분이에요. 감독관 안내 문구는 연습용으로 직접 쓴 것이에요. 끌어서 둘러볼 수 있고, 소리는 시작 단추를 누른 뒤에 나와요.</span><span class="l-en">Not an official exam screen; it is for practising time and mood. Times: TOPIK I listening 40, reading 60; TOPIK II listening 60, writing 50, reading 70 minutes. The invigilator lines are our own. Drag to look around; sound starts after you press Start.</span></p>
   </div>
 </div>
-<script type="module" src="/exam-room.js?v=b3b2c869"></script>
+<script type="module" src="/exam-room.js?v=3311f4b7"></script>
 </body>
 </html>

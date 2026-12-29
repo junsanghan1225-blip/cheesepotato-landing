@@ -44,11 +44,11 @@
   "preface": {
     "en": [
       "Particles are the small words that glue Korean together: they tell you who does what, where, when and with whom. Get them right and your sentences sound natural; get them wrong and even simple ideas are hard to follow.",
-      "Each unit takes one particle: its meaning, its form, six examples, the contexts where it is used, the trap to avoid, practice and a short self-check. The “Choose the right particle” part then puts the look-alikes side by side, 은/는 vs 이/가, 에 vs 에서, and more, and the review tests mix everything."
+      "Each unit takes one particle: its meaning, its form, six examples, the contexts where it is used, what to watch out for, and practice. The “Choose the right particle” part then puts the look-alikes side by side, 은/는 vs 이/가, 에 vs 에서, and more, and the review tests mix everything."
     ],
     "ko": [
       "조사는 한국어를 이어 붙이는 작은 말입니다. 누가 무엇을 어디서 언제 누구와 하는지를 알려 줍니다. 조사를 맞게 쓰면 문장이 자연스럽고, 틀리면 쉬운 말도 알아듣기 어렵습니다.",
-      "단원마다 조사 하나씩: 뜻 · 모양 · 예문 여섯 개 · 쓰이는 맥락 · 조심할 것 · 연습 · 스스로 점검입니다. 「헷갈리는 조사 가르기」에서 비슷한 조사를 나란히 놓고 고르는 연습을 하고, 종합 연습에서 모두 섞어 풀어 봅니다."
+      "단원마다 조사 하나씩: 뜻 · 모양 · 예문 여섯 개 · 쓰이는 맥락 · 조심할 것 · 연습입니다. 「헷갈리는 조사 가르기」에서 비슷한 조사를 나란히 놓고 고르는 연습을 하고, 종합 연습에서 모두 섞어 풀어 봅니다."
     ]
   },
   "howto": {
@@ -56,19 +56,19 @@
       "Read the tables aloud. Where the sound differs from the spelling, a “reading tip” shows how it is really pronounced.",
       "Cover the English column with a card and test yourself, then swap and cover the Korean.",
       "Write your answers on the lines. Use pencil: you will want to do the page again.",
-      "Check the Answer Key at the back. If you missed more than a few, re-read the tables and retry later.",
+      "Missed more than a few? Read the examples aloud again and redo the page the next day.",
       "Look up any word in the Index. It tells you which unit it appears in.",
       "Free lessons, games and more worksheets: everykoreans.com",
-      "Take charge of your own learning: tick the particle map before you start, write each rule in your own words in the \"My check\" box, come back after 1, 3 and 7 days, and log every mistake in the mistake log at the back."
+      "Tick the particle map before you start, tick the review boxes after 1, 3 and 7 days, and copy the sentences you missed into the mistake log."
     ],
     "ko": [
       "표를 소리 내 읽으세요. 소리가 글자와 다른 곳은 「읽기 팁」이 실제 발음을 보여 줍니다.",
       "카드로 영어 칸을 가리고 스스로 확인한 뒤, 이번엔 한국어 칸을 가려 보세요.",
       "답은 줄 위에 직접 쓰세요. 다시 풀고 싶어지니 연필로 쓰기를 권합니다.",
-      "뒤쪽 정답으로 확인하세요. 틀린 것이 많으면 표를 다시 읽고 나중에 다시 풀어 보세요.",
+      "많이 틀렸으면 예문을 다시 소리 내 읽고 다음 날 한 번 더 풀어 보세요.",
       "낱말이 궁금하면 찾아보기에서 찾으세요. 어느 단원에 나오는지 알려 줍니다.",
       "무료 레슨 · 게임 · 학습지 더 보기: everykoreans.com",
-      "내 공부는 내가 이끄세요. 시작 전에 「조사 지도」에 표시하고, 단원마다 「나의 점검」에 규칙을 내 말로 쓰고, 1일 · 3일 · 7일 뒤에 다시 보고, 틀린 문장은 뒤쪽 틀린 문장 기록에 남기세요."
+      "시작 전에 「조사 지도」에 표시하고, 1일 · 3일 · 7일 뒤에 복습 칸에 표시하세요. 틀린 문장은 틀린 문장 기록에 옮겨 적으세요."
     ]
   },
   "parts": [
@@ -320,7 +320,7 @@
             },
             {
               "ko": "정답 확인",
-              "en": "Answers are in the small upside-down box and at the back."
+              "en": "Check as soon as you finish. Redo the ones you missed."
             }
           ]
         },
@@ -401,7 +401,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun with final consonant + 이 / without final consonant + 가"
+          "text": "After a consonant 이: 학생이\nAfter a vowel 가: 친구가"
         },
         {
           "type": "table",
@@ -453,7 +453,7 @@
             "en": "Watch out",
             "ko": "조심할 것"
           },
-          "text": "While 저는 introduces yourself as the topic, 제가 specifically highlights you as the person who did the action."
+          "text": "저는 introduces you, while 제가 answers “who?”: 제가 했어요 (I did it)."
         },
         {
           "type": "practice",
@@ -529,16 +529,16 @@
               "a": "바다가 넓어요."
             },
             {
-              "q": "주방에서 구수한 찌개 냄새이 나요. →",
-              "a": "주방에서 구수한 찌개 냄새가 나요."
+              "q": "친구이 집에 왔어요. →",
+              "a": "친구가 집에 왔어요."
             },
             {
-              "q": "어린아이이 공원에서 밝게 웃으며 뛰어요. →",
-              "a": "어린아이가 공원에서 밝게 웃으며 뛰어요."
+              "q": "아이이 공원에서 놀아요. →",
+              "a": "아이가 공원에서 놀아요."
             },
             {
-              "q": "하늘에 떠 있는 별가 반짝여요. →",
-              "a": "하늘에 떠 있는 별이 반짝여요."
+              "q": "하늘에 별가 많아요. →",
+              "a": "하늘에 별이 많아요."
             }
           ]
         },
@@ -548,19 +548,18 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "My friend smiles.",
               "a": "친구가 웃어요."
             },
             {
-              "q": "Spring has come, and yellow forsythias have bloomed along the street.",
-              "a": "봄이 오니까 길가에 노란 개나리가 피었어요."
+              "q": "The weather is nice today.",
+              "a": "오늘 날씨가 좋아요."
             },
             {
-              "q": "Cool autumn wind blows, washing away the heat completely.",
-              "a": "시원한 가을바람이 불어와서 더위를 말끔히 씻어 줘요."
+              "q": "Who came? My younger sibling came.",
+              "a": "누가 왔어요? 동생이 왔어요."
             }
           ]
         },
@@ -570,15 +569,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 이/가. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What is in your room? Name two things. →",
+              "a": "(내 문장) 예: 방에 침대가 있어요. 책상이 있어요."
             },
             {
-              "q": "Write about what you did today, using 이/가. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Who is the funniest person you know? →",
+              "a": "(내 문장) 예: 제 동생이 제일 재미있어요."
             }
           ]
         }
@@ -609,7 +608,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun with final consonant + 은 / without final consonant + 는"
+          "text": "After a consonant 은: 학생은\nAfter a vowel 는: 친구는"
         },
         {
           "type": "table",
@@ -744,7 +743,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "This clothing is warm.",
@@ -774,15 +772,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 은/는. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Introduce yourself: your name, and your job or country. →",
+              "a": "(내 문장) 예: 저는 마리아예요. 저는 간호사예요."
             },
             {
-              "q": "Write about what you did today, using 은/는. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Say one food you like and one you do not. →",
+              "a": "(내 문장) 예: 김치는 좋아하는데 생선은 안 좋아해요."
             }
           ]
         }
@@ -813,7 +811,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun with final consonant + 을 / without final consonant + 를"
+          "text": "After a consonant 을: 밥을\nAfter a vowel 를: 커피를"
         },
         {
           "type": "table",
@@ -941,16 +939,16 @@
               "a": "창문을 닫아요."
             },
             {
-              "q": "주말마다 공원에서 산책로을 가볍게 걸어요. →",
-              "a": "주말마다 공원에서 산책로를 가볍게 걸어요."
+              "q": "공원에서 자전거을 타요. →",
+              "a": "공원에서 자전거를 타요."
             },
             {
-              "q": "저녁 식사 후에 달콤한 과일를 깎았어요. →",
-              "a": "저녁 식사 후에 달콤한 과일을 깎았어요."
+              "q": "식당에서 비빔밥를 먹었어요. →",
+              "a": "식당에서 비빔밥을 먹었어요."
             },
             {
-              "q": "친구에게 보낼 크리스마스 카드을 정성껏 썼어요. →",
-              "a": "친구에게 보낼 크리스마스 카드를 정성껏 썼어요."
+              "q": "친구에게 카드을 썼어요. →",
+              "a": "친구에게 카드를 썼어요."
             }
           ]
         },
@@ -960,19 +958,18 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "I wear a hat.",
               "a": "모자를 써요."
             },
             {
-              "q": "I cooked Korean food for my foreign friend.",
-              "a": "외국인 친구를 위해 한국 요리를 만들었어요."
+              "q": "I bought shoes.",
+              "a": "신발을 샀어요."
             },
             {
-              "q": "On the way from work, I stopped by the mart and bought fresh produce.",
-              "a": "퇴근길에 마트에 들러 싱싱한 채소와 과일을 샀어요."
+              "q": "I like Korean movies.",
+              "a": "한국 영화를 좋아해요."
             }
           ]
         },
@@ -982,15 +979,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 을/를. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What did you eat and drink yesterday? →",
+              "a": "(내 문장) 예: 어제 김밥을 먹었어요. 커피를 마셨어요."
             },
             {
-              "q": "Write about what you did today, using 을/를. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What did you buy recently? →",
+              "a": "(내 문장) 예: 지난주에 신발을 샀어요."
             }
           ]
         }
@@ -1021,7 +1018,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun + 의"
+          "text": "Noun + 의: 친구의 책\nShort forms in speech: 저의 → 제, 나의 → 내, 너의 → 네"
         },
         {
           "type": "table",
@@ -1138,7 +1135,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "Korea's spring is warm.",
@@ -1160,15 +1156,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 의. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What is your best friend's name? →",
+              "a": "(내 문장) 예: 제 친구의 이름은 지수예요."
             },
             {
-              "q": "Write about what you did today, using 의. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Describe something that belongs to someone in your family. →",
+              "a": "(내 문장) 예: 아버지의 차는 하얀색이에요."
             }
           ]
         }
@@ -1199,7 +1195,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun + 에"
+          "text": "Place + 에 있다: 집에 있어요\nTime + 에: 일곱 시에 (오늘, 어제, 내일 take no 에)"
         },
         {
           "type": "table",
@@ -1327,16 +1323,16 @@
               "a": "아침 여덟 시에 일어나요."
             },
             {
-              "q": "퇴근 후 저녁에서 동료들과 약속이 있어요. →",
-              "a": "퇴근 후 저녁에 동료들과 약속이 있어요."
+              "q": "오늘 저녁에서 약속이 있어요. →",
+              "a": "오늘 저녁에 약속이 있어요."
             },
             {
-              "q": "서랍에서 소중한 통장이 잘 들어 있어요. →",
-              "a": "서랍에 소중한 통장이 잘 들어 있어요."
+              "q": "열쇠가 서랍에서 있어요. →",
+              "a": "열쇠가 서랍에 있어요."
             },
             {
-              "q": "내일 정오에서 친구와 점심을 먹기로 했어요. →",
-              "a": "내일 정오에 친구와 점심을 먹기로 했어요."
+              "q": "열두 시에서 점심을 먹어요. →",
+              "a": "열두 시에 점심을 먹어요."
             }
           ]
         },
@@ -1346,19 +1342,18 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "The keys are in the bag.",
               "a": "열쇠가 가방에 있어요."
             },
             {
-              "q": "The train arrives at the station at 11:30 at night.",
-              "a": "기차는 밤 열한 시 삼십 분에 역에 도착해요."
+              "q": "The train arrives at eleven at night.",
+              "a": "기차는 밤 열한 시에 도착해요."
             },
             {
-              "q": "An all-staff meeting is held on the last Friday of every month.",
-              "a": "매월 마지막 주 금요일에 직원 전체 회의가 열려요."
+              "q": "I have a class on Monday.",
+              "a": "월요일에 수업이 있어요."
             }
           ]
         },
@@ -1368,15 +1363,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 에. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What time do you get up and go to bed? →",
+              "a": "(내 문장) 예: 일곱 시에 일어나요. 열한 시에 자요."
             },
             {
-              "q": "Write about what you did today, using 에. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Where is your phone right now? →",
+              "a": "(내 문장) 예: 휴대폰이 책상 위에 있어요."
             }
           ]
         }
@@ -1407,7 +1402,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun + 에"
+          "text": "Place + 에 가다 / 오다: 학교에 가요\nUnit + 에 + price or number: 한 개에 천 원"
         },
         {
           "type": "table",
@@ -1464,59 +1459,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 에",
+            "en": "Fill in the particle · 에 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "공항___ 버스를 타고 가요.  (I go to the airport by bus.)",
+              "q": "매일 회사___ 가요.  (I go to the office every day.)",
               "a": "에"
             },
             {
-              "q": "매일 회사___ 출근해요.  (I commute to the company every day.)",
+              "q": "공항___ 일찍 도착했어요.  (I arrived at the airport early.)",
               "a": "에"
             },
             {
-              "q": "한 송이___ 삼천 원이에요.  (It is 3,000 won for one bunch.)",
+              "q": "사과 한 개___ 천 원이에요.  (Apples are 1,000 won each.)",
               "a": "에"
             },
             {
-              "q": "일주일___ 두 번 운동해요.  (I exercise twice a week.)",
+              "q": "아침에 우유___ 마셔요.  (I drink milk in the morning.)",
+              "a": "를"
+            },
+            {
+              "q": "일주일___ 두 번 운동해요.  (I work out twice a week.)",
               "a": "에"
             },
             {
-              "q": "퇴근하고 곧바로 헬스클럽___ 가요.  (After work, I go straight to the gym.)",
+              "q": "버스___ 늦게 왔어요.  (The bus came late.)",
+              "a": "가"
+            },
+            {
+              "q": "약을 하루___ 세 번 먹어요.  (I take the medicine three times a day.)",
               "a": "에"
             },
             {
-              "q": "하루___ 물을 여덟 잔씩 마셔요.  (I drink eight glasses of water a day.)",
+              "q": "토요일에 친구___ 만나요.  (I meet a friend on Saturday.)",
+              "a": "를"
+            },
+            {
+              "q": "커피 두 잔___ 만 원이에요.  (It is 10,000 won for two coffees.)",
               "a": "에"
             },
             {
-              "q": "감기약을 하루___ 세 번 챙겨 먹어요.  (I take cold medicine three times a day.)",
+              "q": "주말에 도서관___ 가요.  (I go to the library on weekends.)",
               "a": "에"
             },
             {
-              "q": "주말마다 책을 빌리러 도서관___ 가요.  (Every weekend I go to the library to borrow books.)",
-              "a": "에"
+              "q": "이 길___ 아주 복잡해요.  (This road is very busy.)",
+              "a": "이"
             },
             {
-              "q": "신선한 토마토 한 상자___ 만 원이에요.  (It is 10,000 won for one box of fresh tomatoes.)",
-              "a": "에"
-            },
-            {
-              "q": "점심 뷔페를 한 사람___ 만 원씩 받아요.  (They charge 10,000 won per person for the lunch buffet.)",
-              "a": "에"
-            },
-            {
-              "q": "방학 때마다 스키를 배우러 겨울 산___ 자주 가요.  (Every vacation, I often go to the winter mountain to learn skiing.)",
-              "a": "에"
-            },
-            {
-              "q": "지방 출장을 위해 아침 일찍 고속버스터미널___ 도착했어요.  (For a business trip to the provinces, I arrived early at the express bus terminal.)",
+              "q": "한 시간___ 십 킬로미터를 달려요.  (I run ten kilometers an hour.)",
               "a": "에"
             }
-          ]
+          ],
+          "hint": "에 is not always the answer. Choose from 에 · 을/를 · 이/가."
         },
         {
           "type": "practice",
@@ -1524,7 +1520,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "I go to the post office in the afternoon.",
@@ -1546,15 +1541,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 에. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Where are you going this weekend? →",
+              "a": "(내 문장) 예: 이번 주말에 바다에 가요."
             },
             {
-              "q": "Write about what you did today, using 에. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "How many times a week do you study Korean? →",
+              "a": "(내 문장) 예: 일주일에 세 번 공부해요."
             }
           ]
         }
@@ -1585,7 +1580,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "N + 에서"
+          "text": "Place + 에서 + action: 집에서 쉬어요\nPlace + 에서 오다: 캐나다에서 왔어요"
         },
         {
           "type": "table",
@@ -1642,7 +1637,7 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 에서",
+            "en": "Fill in the particle · 에서 + review",
             "ko": "조사 채우기"
           },
           "items": [
@@ -1651,50 +1646,51 @@
               "a": "에서"
             },
             {
-              "q": "수영장___ 헤엄쳐요.  (I swim at the swimming pool.)",
+              "q": "카페___ 친구를 만나요.  (I meet a friend at a cafe.)",
               "a": "에서"
             },
             {
-              "q": "서점___ 책을 사요.  (I buy a book at the bookstore.)",
-              "a": "에서"
-            },
-            {
-              "q": "방___ 음악을 들어요.  (I listen to music in the room.)",
-              "a": "에서"
-            },
-            {
-              "q": "저는 회사___ 일해요.  (I work at a company.)",
-              "a": "에서"
+              "q": "친구가 카페___ 있어요.  (My friend is at the cafe.)",
+              "a": "에"
             },
             {
               "q": "시장___ 과일을 샀어요.  (I bought fruit at the market.)",
               "a": "에서"
             },
             {
-              "q": "따뜻한 찻집___ 차를 마시며 쉬었어요.  (I rested while drinking tea at a warm teahouse.)",
+              "q": "어제 시장___ 갔어요.  (I went to the market yesterday.)",
+              "a": "에"
+            },
+            {
+              "q": "저는 회사___ 일해요.  (I work at a company.)",
               "a": "에서"
             },
             {
-              "q": "백화점___ 마음에 드는 코트를 샀어요.  (I bought a coat I liked at the department store.)",
+              "q": "공원에서 자전거___ 타요.  (I ride a bicycle in the park.)",
+              "a": "를"
+            },
+            {
+              "q": "저는 캐나다___ 왔어요.  (I am from Canada.)",
               "a": "에서"
             },
             {
-              "q": "동생이 학원___ 피아노 연주를 배워요.  (My sibling learns to play piano at the academy.)",
+              "q": "책이 가방 안___ 있어요.  (The book is in the bag.)",
+              "a": "에"
+            },
+            {
+              "q": "방___ 음악을 들어요.  (I listen to music in my room.)",
               "a": "에서"
             },
             {
-              "q": "점심은 회사 앞 식당___ 먹어요.  (I eat lunch at the restaurant in front of my office.)",
-              "a": "에서"
+              "q": "여덟 시___ 일어나요.  (I get up at eight.)",
+              "a": "에"
             },
             {
-              "q": "주말에는 가족하고 공원___ 자전거를 타요.  (On weekends I ride bikes in the park with my family.)",
-              "a": "에서"
-            },
-            {
-              "q": "지난 주말에 미술관___ 유명 화가의 그림 전시회를 관람했어요.  (Last weekend I viewed a famous painter's exhibition at the art museum.)",
+              "q": "회사 앞 식당___ 점심을 먹어요.  (I eat lunch at a restaurant in front of the office.)",
               "a": "에서"
             }
-          ]
+          ],
+          "hint": "Is something happening there, or is it just there? Choose from 에서 · 에 · 을/를."
         },
         {
           "type": "practice",
@@ -1702,7 +1698,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "A guest came from America.",
@@ -1724,15 +1719,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 에서. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Where do you usually eat lunch? →",
+              "a": "(내 문장) 예: 회사 식당에서 점심을 먹어요."
             },
             {
-              "q": "Write about what you did today, using 에서. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Where are you from? →",
+              "a": "(내 문장) 예: 저는 브라질에서 왔어요."
             }
           ]
         }
@@ -1763,7 +1758,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Locations: 에서 ~ 까지 / Time: 부터 ~ 까지"
+          "text": "Place: 집에서 학교까지\nTime: 한 시부터 두 시까지"
         },
         {
           "type": "table",
@@ -1820,59 +1815,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 에서 / 부터",
+            "en": "Fill in the particle · 에서 / 부터 + review",
             "ko": "조사 채우기"
           },
           "items": [
+            {
+              "q": "집___ 학교까지 걸어가요.  (I walk from home to school.)",
+              "a": "에서"
+            },
             {
               "q": "아침___ 저녁까지 일해요.  (I work from morning to evening.)",
               "a": "부터"
             },
             {
-              "q": "공항___ 호텔까지 가요.  (I go from the airport to the hotel.)",
+              "q": "월요일부터 금요일___ 학교에 가요.  (I go to school from Monday to Friday.)",
+              "a": "까지"
+            },
+            {
+              "q": "공항___ 호텔까지 택시를 탔어요.  (I took a taxi from the airport to the hotel.)",
               "a": "에서"
             },
             {
-              "q": "일요일___ 화요일까지 쉬어요.  (I rest from Sunday to Tuesday.)",
+              "q": "서울에서 부산___ 세 시간 걸려요.  (It takes three hours from Seoul to Busan.)",
+              "a": "까지"
+            },
+            {
+              "q": "아홉 시___ 여섯 시까지 일해요.  (I work from nine to six.)",
               "a": "부터"
             },
             {
-              "q": "역___ 병원까지 걸어요.  (I walk from the station to the hospital.)",
+              "q": "역___ 병원까지 십 분 걸려요.  (It takes ten minutes from the station to the hospital.)",
               "a": "에서"
             },
             {
-              "q": "서울역___ 인천공항까지 버스로 가요.  (I go from Seoul Station to Incheon Airport by bus.)",
-              "a": "에서"
+              "q": "밤 열 시부터 아침 여섯 시___ 잤어요.  (I slept from ten at night to six in the morning.)",
+              "a": "까지"
             },
             {
-              "q": "도서관은 아침___ 저녁까지 열려요.  (The library is open from morning to evening.)",
+              "q": "일요일___ 화요일까지 쉬어요.  (I am off from Sunday to Tuesday.)",
               "a": "부터"
             },
             {
-              "q": "정문___ 운동장까지 십 분 걸려요.  (It takes ten minutes from the front gate to the playground.)",
-              "a": "에서"
+              "q": "우리 집에서 시청___ 버스를 타요.  (I take the bus from my house to City Hall.)",
+              "a": "까지"
             },
             {
-              "q": "월요일___ 목요일까지 학원에 다녀요.  (I attend the academy from Monday to Thursday.)",
+              "q": "월요일___ 수요일까지 시험이 있어요.  (I have exams from Monday to Wednesday.)",
               "a": "부터"
             },
             {
-              "q": "우리 집___ 시청까지 버스를 타요.  (I take the bus from our house to City Hall.)",
-              "a": "에서"
-            },
-            {
-              "q": "이번 주 월요일___ 수요일까지 시험이 있어요.  (There are exams from Monday to Wednesday this week.)",
-              "a": "부터"
-            },
-            {
-              "q": "부산___ 서울까지 KTX로 두 시간 반 걸려요.  (It takes two and a half hours from Busan to Seoul by KTX.)",
-              "a": "에서"
-            },
-            {
-              "q": "어젯밤 열 시___ 아침 여섯 시까지 잤어요.  (I slept from ten last night until six this morning.)",
-              "a": "부터"
+              "q": "책을 처음부터 끝___ 읽었어요.  (I read the book from beginning to end.)",
+              "a": "까지"
             }
-          ]
+          ],
+          "hint": "Place or time? Start or end? Choose from 에서 · 부터 · 까지."
         },
         {
           "type": "practice",
@@ -1880,7 +1876,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "We hang out from lunch to dinner.",
@@ -1902,15 +1897,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 에서 / 부터. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "When do you work or study, from when to when? →",
+              "a": "(내 문장) 예: 아홉 시부터 다섯 시까지 일해요."
             },
             {
-              "q": "Write about what you did today, using 에서 / 부터. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "How long does it take from home to school or work? →",
+              "a": "(내 문장) 예: 집에서 회사까지 삼십 분 걸려요."
             }
           ]
         }
@@ -1941,7 +1936,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "에게 (written) · 한테 (spoken) · 께 (honorific)"
+          "text": "친구에게 (written), 친구한테 (spoken)\n할머니께 (someone you honor)"
         },
         {
           "type": "table",
@@ -1998,59 +1993,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 에게 / 한테",
+            "en": "Fill in the particle · 에게 / 한테 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "언니___ 전화해요.  (I call my older sister.)",
+              "q": "동생___ 사탕을 줬어요.  (I gave my younger sibling candy.)",
               "a": "에게 / 한테"
             },
             {
-              "q": "친구___ 편지를 보내요.  (I send a letter to a friend.)",
+              "q": "친구___ 전화해요.  (I call a friend.)",
               "a": "에게 / 한테"
             },
             {
-              "q": "엄마___ 비밀을 말했어요.  (I told a secret to mom.)",
-              "a": "에게 / 한테"
+              "q": "회사___ 전화했어요.  (I called the office.)",
+              "a": "에"
             },
             {
-              "q": "동생___ 인형을 줬어요.  (I gave a doll to my sibling.)",
-              "a": "에게 / 한테"
-            },
-            {
-              "q": "고향에 계신 부모님___ 안부를 전해요.  (I send regards to my parents in my hometown.)",
+              "q": "할머니___ 차를 드렸어요.  (I gave my grandmother tea.)",
               "a": "께 / 에게 / 한테"
             },
             {
-              "q": "할머니___ 따뜻한 차를 드렸어요.  (I offered warm tea to my grandmother.)",
+              "q": "강아지___ 밥을 줘요.  (I feed the puppy.)",
+              "a": "에게 / 한테"
+            },
+            {
+              "q": "꽃___ 물을 줘요.  (I water the flowers.)",
+              "a": "에"
+            },
+            {
+              "q": "선생님___ 질문을 했어요.  (I asked the teacher a question.)",
               "a": "께 / 에게 / 한테"
             },
             {
-              "q": "아침마다 강아지___ 밥을 줘요.  (Every morning I feed the puppy.)",
+              "q": "어제 친구___ 만났어요.  (I met a friend yesterday.)",
+              "a": "를"
+            },
+            {
+              "q": "경찰관___ 길을 물었어요.  (I asked a police officer the way.)",
               "a": "에게 / 한테"
             },
             {
-              "q": "이웃집 아주머니___ 과일을 조금 드렸어요.  (I gave some fruit to the neighborhood aunt.)",
+              "q": "부모님___ 편지를 썼어요.  (I wrote a letter to my parents.)",
               "a": "께 / 에게 / 한테"
             },
             {
-              "q": "길을 물어보려고 행인___ 정중하게 다가갔어요.  (I approached a passerby politely to ask for directions.)",
-              "a": "에게 / 한테"
+              "q": "은행___ 전화를 걸었어요.  (I phoned the bank.)",
+              "a": "에"
             },
             {
-              "q": "어려운 문제를 만났을 때 선배___ 조언을 구했어요.  (When I faced a difficult problem, I asked my senior for advice.)",
-              "a": "에게 / 한테"
-            },
-            {
-              "q": "지수___ 생일 파티 초대장을 미리 보냈어요.  (I sent a birthday party invitation to Jisu in advance.)",
-              "a": "에게 / 한테"
-            },
-            {
-              "q": "길을 잃어버려서 지나가는 경찰관___ 길을 물었어요.  (I was lost, so I asked a passing police officer for directions.)",
+              "q": "민수 씨___ 선물을 보냈어요.  (I sent Minsu a present.)",
               "a": "에게 / 한테"
             }
-          ]
+          ],
+          "hint": "A person, an animal, or a thing? Choose from 에게/한테 · 께 · 에 · 을/를."
         },
         {
           "type": "practice",
@@ -2058,7 +2054,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "I asked after my uncle.",
@@ -2080,15 +2075,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 에게 / 한테. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Who did you last call or text? →",
+              "a": "(내 문장) 예: 엄마한테 전화했어요."
             },
             {
-              "q": "Write about what you did today, using 에게 / 한테. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What do you want to give a friend for their birthday? →",
+              "a": "(내 문장) 예: 친구에게 책을 주고 싶어요."
             }
           ]
         }
@@ -2119,7 +2114,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "와/과 (written) · 하고 (either) · (이)랑 (spoken)"
+          "text": "After a consonant: 빵과, 빵이랑, 빵하고\nAfter a vowel: 우유와, 우유랑, 우유하고"
         },
         {
           "type": "table",
@@ -2217,15 +2212,15 @@
               "a": "와 / 랑 / 하고"
             },
             {
-              "q": "친구___ 도서관에서 시험공부를 열심히 했어요.  (I studied hard for the exam with a friend at the library.)",
+              "q": "친구___ 도서관에서 공부했어요.  (I studied at the library with a friend.)",
               "a": "와 / 랑 / 하고"
             },
             {
-              "q": "어머니___ 함께 백화점에 가서 예쁜 옷을 골랐어요.  (I went to the department store with my mother and chose pretty clothes.)",
-              "a": "와 / 랑 / 하고"
+              "q": "빵___ 우유를 샀어요.  (I bought bread and milk.)",
+              "a": "과 / 이랑 / 하고"
             },
             {
-              "q": "방학 동안 친구___ 배낭여행을 떠나서 멋진 추억을 쌓았어요.  (During vacation, I went backpacking with a friend and made memories.)",
+              "q": "언니___ 커피를 마셨어요.  (I had coffee with my older sister.)",
               "a": "와 / 랑 / 하고"
             }
           ]
@@ -2236,7 +2231,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "I buy bananas and strawberries.",
@@ -2258,15 +2252,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 와/과 · 하고 · (이)랑. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Name two Korean foods you like. →",
+              "a": "(내 문장) 예: 떡볶이하고 김밥을 좋아해요."
             },
             {
-              "q": "Write about what you did today, using 와/과 · 하고 · (이)랑. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Who did you see last weekend, and what did you do together? →",
+              "a": "(내 문장) 예: 친구랑 영화를 봤어요."
             }
           ]
         }
@@ -2297,7 +2291,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun + 도"
+          "text": "Noun + 도: 물도\n은/는, 이/가 and 을/를 disappear: 저는 → 저도"
         },
         {
           "type": "table",
@@ -2354,31 +2348,52 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 도",
+            "en": "Fill in the particle · 도 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "내일___ 날씨가 맑아요.  (The weather is clear tomorrow too.)",
+              "q": "저는 학생이에요. 제 친구___ 학생이에요.  (I am a student. My friend is a student too.)",
               "a": "도"
             },
             {
-              "q": "포도___ 한 송이 샀어요.  (I bought a bunch of grapes too.)",
+              "q": "사과를 샀어요. 포도___ 샀어요.  (I bought apples. I bought grapes too.)",
               "a": "도"
             },
             {
-              "q": "동생___ 학교에 가요.  (My sibling goes to school too.)",
+              "q": "저는 커피를 좋아해요. 하지만 차___ 안 좋아해요.  (I like coffee. But I do not like tea.)",
+              "a": "는"
+            },
+            {
+              "q": "어제 비가 왔어요. 오늘___ 비가 와요.  (It rained yesterday. It is raining today too.)",
               "a": "도"
             },
             {
-              "q": "저___ 한국어를 배워요.  (I learn Korean too.)",
+              "q": "민수는 키가 커요. 하지만 동생___ 키가 작아요.  (Minsu is tall. But his younger sibling is short.)",
+              "a": "은"
+            },
+            {
+              "q": "밥을 먹었어요. 국___ 먹었어요.  (I ate rice. I had soup too.)",
               "a": "도"
             },
             {
-              "q": "바쁜 평일에는 아침밥___ 제대로 못 챙겨 먹어요.  (On busy weekdays, I cannot even eat breakfast properly.)",
+              "q": "언니는 서울에 살아요. 저___ 서울에 살아요.  (My sister lives in Seoul. I live in Seoul too.)",
+              "a": "도"
+            },
+            {
+              "q": "토요일에는 바빠요. 하지만 일요일에___ 시간이 있어요.  (I am busy on Saturday. But I have time on Sunday.)",
+              "a": "는"
+            },
+            {
+              "q": "한국어를 배워요. 일본어___ 배워요.  (I am learning Korean. I am learning Japanese too.)",
+              "a": "도"
+            },
+            {
+              "q": "물을 마셨어요. 주스___ 마셨어요.  (I drank water. I drank juice too.)",
               "a": "도"
             }
-          ]
+          ],
+          "hint": "Same again, or different? Choose from 도 · 은/는."
         },
         {
           "type": "practice",
@@ -2386,7 +2401,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "The wind blows refreshingly too.",
@@ -2408,15 +2422,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 도. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Name something you and a friend both like. →",
+              "a": "(내 문장) 예: 저는 고양이를 좋아해요. 제 친구도 고양이를 좋아해요."
             },
             {
-              "q": "Write about what you did today, using 도. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Say two things you did yesterday. →",
+              "a": "(내 문장) 예: 어제 운동을 했어요. 청소도 했어요."
             }
           ]
         }
@@ -2447,7 +2461,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun + 만"
+          "text": "Noun + 만: 물만\nIt follows 에 and 에서: 주말에만, 집에서만"
         },
         {
           "type": "table",
@@ -2504,59 +2518,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 만",
+            "en": "Fill in the particle · 만 + review",
             "ko": "조사 채우기"
           },
           "items": [
+            {
+              "q": "고기를 안 먹어요. 채소___ 먹어요.  (I do not eat meat. I eat only vegetables.)",
+              "a": "만"
+            },
+            {
+              "q": "잠깐___ 기다려 주세요.  (Please wait just a moment.)",
+              "a": "만"
+            },
+            {
+              "q": "빵을 먹었어요. 우유___ 마셨어요.  (I ate bread. I drank milk too.)",
+              "a": "도"
+            },
+            {
+              "q": "다른 사람은 다 갔어요. 저___ 남았어요.  (Everyone else left. Only I stayed.)",
+              "a": "만"
+            },
             {
               "q": "천 원___ 빌려주세요.  (Please lend me just 1,000 won.)",
               "a": "만"
             },
             {
-              "q": "물___ 한 잔 주세요.  (Please give me only a glass of water.)",
+              "q": "형은 의사예요. 누나___ 의사예요.  (My older brother is a doctor. My older sister is a doctor too.)",
+              "a": "도"
+            },
+            {
+              "q": "차는 안 마셔요. 커피___ 마셔요.  (I do not drink tea. I drink only coffee.)",
               "a": "만"
             },
             {
-              "q": "오렌지___ 두 개 골랐어요.  (I picked only two oranges.)",
+              "q": "오 분___ 쉬어요.  (Let's rest for just five minutes.)",
               "a": "만"
             },
             {
-              "q": "삼 분___ 기다려 주세요.  (Please wait for just three minutes.)",
+              "q": "어제 더웠어요. 오늘___ 더워요.  (It was hot yesterday. It is hot today too.)",
+              "a": "도"
+            },
+            {
+              "q": "우리 가족은 안경을 안 써요. 저___ 안경을 써요.  (My family do not wear glasses. Only I do.)",
               "a": "만"
             },
             {
-              "q": "그 사람은 자기 생각___ 고집해요.  (That person insists only on their own thoughts.)",
+              "q": "주말에___ 운동해요. 평일에는 시간이 없어요.  (I work out only on weekends. I have no time on weekdays.)",
               "a": "만"
             },
             {
-              "q": "주말에는 집에서 좋아하는 음악___ 들어요.  (On weekends, I listen only to my favorite music at home.)",
-              "a": "만"
-            },
-            {
-              "q": "오늘 아침에는 따뜻한 차___ 마셨어요.  (This morning I drank only warm tea.)",
-              "a": "만"
-            },
-            {
-              "q": "우리 가족 중에서 나___ 안경을 써요.  (Among our family members, only I wear glasses.)",
-              "a": "만"
-            },
-            {
-              "q": "다이어트 중이라 저녁에는 샐러드___ 먹어요.  (Being on a diet, I eat only salad in the evening.)",
-              "a": "만"
-            },
-            {
-              "q": "바쁜 점심시간에는 가까운 식당에서 빵___ 사요.  (During busy lunchtime, I buy only bread from a nearby eatery.)",
-              "a": "만"
-            },
-            {
-              "q": "동생은 반찬 중에서 달걀말이___ 쏙 골라 먹어요.  (My sibling picks out and eats only rolled omelet among side dishes.)",
-              "a": "만"
-            },
-            {
-              "q": "하루 종일 비가 내려서 방 안에서___ 지냈어요.  (Because it rained all day, I stayed only inside the room.)",
-              "a": "만"
+              "q": "한국 음식을 좋아해요. 한국 영화___ 좋아해요.  (I like Korean food. I like Korean movies too.)",
+              "a": "도"
             }
-          ]
+          ],
+          "hint": "Only that, or that too? Choose from 만 · 도."
         },
         {
           "type": "practice",
@@ -2564,7 +2579,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "I rest at home only on weekends.",
@@ -2586,15 +2600,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 만. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What is the one thing you always order at a cafe? →",
+              "a": "(내 문장) 예: 저는 아메리카노만 마셔요."
             },
             {
-              "q": "Write about what you did today, using 만. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What do you do only on weekends? →",
+              "a": "(내 문장) 예: 주말에만 늦게 일어나요."
             }
           ]
         }
@@ -2625,7 +2639,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "N + 밖에 + a negative"
+          "text": "Noun + 밖에 없다: 물밖에 없어요\nNoun + 밖에 + 안 / 못: 하나밖에 안 남았어요"
         },
         {
           "type": "table",
@@ -2682,59 +2696,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 밖에",
+            "en": "Fill in the particle · 밖에 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "너___ 없어요.  (I have only you.)",
+              "q": "물___ 없어요.  (There is nothing but water.)",
               "a": "밖에"
             },
             {
-              "q": "사과가 하나___ 없어요.  (There is only one apple.)",
+              "q": "물___ 있어요.  (There is only water.)",
+              "a": "만"
+            },
+            {
+              "q": "사과가 하나___ 안 남았어요.  (There is only one apple left.)",
               "a": "밖에"
             },
             {
-              "q": "삼천 원___ 안 남았어요.  (Only 3,000 won is left.)",
+              "q": "어제 네 시간___ 못 잤어요.  (I slept only four hours last night.)",
               "a": "밖에"
             },
             {
-              "q": "물 한 모금___ 없어요.  (There is only a sip of water.)",
+              "q": "어제 네 시간___ 잤어요.  (I slept just four hours last night.)",
+              "a": "만"
+            },
+            {
+              "q": "지갑에 천 원___ 없어요.  (I have only 1,000 won in my wallet.)",
               "a": "밖에"
             },
             {
-              "q": "시간이 십 분___ 안 남았어요.  (There are only ten minutes left.)",
+              "q": "학생이 세 명___ 안 왔어요.  (Only three students came.)",
               "a": "밖에"
             },
             {
-              "q": "아는 사람이 민수 씨___ 없어요.  (Minsu is the only person I know.)",
+              "q": "학생이 세 명___ 왔어요.  (Just three students came.)",
+              "a": "만"
+            },
+            {
+              "q": "저는 한국어___ 몰라요.  (Korean is the only language I know.)",
               "a": "밖에"
             },
             {
-              "q": "냉장고 안에 달걀 두 개___ 없어요.  (There are only two eggs inside the refrigerator.)",
+              "q": "빵 한 조각___ 못 먹었어요.  (I could eat only one piece of bread.)",
               "a": "밖에"
             },
             {
-              "q": "일이 바빠서 삼십 분___ 못 잤어요.  (Being busy with work, I could only sleep for thirty minutes.)",
-              "a": "밖에"
+              "q": "빵 한 조각___ 먹었어요.  (I ate just one piece of bread.)",
+              "a": "만"
             },
             {
-              "q": "지갑에 버스 카드 한 장___ 없어요.  (There is only one bus card in my wallet.)",
-              "a": "밖에"
-            },
-            {
-              "q": "바쁜 아침이라 빵 한 조각___ 못 먹었어요.  (Because it was a busy morning, I could only eat one slice of bread.)",
-              "a": "밖에"
-            },
-            {
-              "q": "교실에 아직 학생이 세 명___ 안 왔어요.  (Only three students have arrived in the classroom so far.)",
-              "a": "밖에"
-            },
-            {
-              "q": "도서관에 남아 있는 책이 이 책___ 없어요.  (This book is the only one remaining in the library.)",
+              "q": "시간이 십 분___ 없어요.  (We have only ten minutes.)",
               "a": "밖에"
             }
-          ]
+          ],
+          "hint": "Look at the verb first. Negative takes 밖에, positive takes 만."
         },
         {
           "type": "practice",
@@ -2742,7 +2757,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "It takes only five minutes.",
@@ -2764,15 +2778,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 밖에. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "How little did you sleep on your worst night this week? →",
+              "a": "(내 문장) 예: 네 시간밖에 못 잤어요."
             },
             {
-              "q": "Write about what you did today, using 밖에. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What is almost gone in your fridge? →",
+              "a": "(내 문장) 예: 달걀이 두 개밖에 없어요."
             }
           ]
         }
@@ -2803,7 +2817,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun with final consonant + 이나 / without final consonant + 나"
+          "text": "After a consonant 이나: 빵이나 밥\nAfter a vowel 나: 커피나 차"
         },
         {
           "type": "table",
@@ -2901,7 +2915,7 @@
               "a": "이나"
             },
             {
-              "q": "선물로 예쁜 꽃___ 맛있는 케이크를 사 가요.  (As a gift, I buy and bring pretty flowers or a tasty cake.)",
+              "q": "저녁에 책___ 신문을 읽어요.  (In the evening I read a book or the newspaper.)",
               "a": "이나"
             },
             {
@@ -2909,8 +2923,8 @@
               "a": "이나"
             },
             {
-              "q": "방학 동안 영어 회화___ 컴퓨터를 배울 생각이에요.  (During vacation, I plan to learn English conversation or computers.)",
-              "a": "나"
+              "q": "방학에 수영___ 요가를 배우고 싶어요.  (I want to learn swimming or yoga over the vacation.)",
+              "a": "이나"
             }
           ]
         },
@@ -2950,19 +2964,18 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "Please give me an apple or a banana.",
               "a": "사과나 바나나 주세요."
             },
             {
-              "q": "After work, I rest while doing light stretching or yoga.",
-              "a": "퇴근 후에는 가벼운 스트레칭이나 요가를 하며 쉬어요."
+              "q": "I drink coffee or tea in the morning.",
+              "a": "아침에 커피나 차를 마셔요."
             },
             {
-              "q": "During holidays, I enjoy yut nori or card games with relatives.",
-              "a": "명절에는 오랜만에 만난 친척들과 윷놀이나 카드놀이를 즐겨요."
+              "q": "I read a book or a newspaper on weekends.",
+              "a": "주말에 책이나 신문을 읽어요."
             }
           ]
         },
@@ -2972,15 +2985,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using (이)나. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What do you have for breakfast? Give two options. →",
+              "a": "(내 문장) 예: 아침에 빵이나 과일을 먹어요."
             },
             {
-              "q": "Write about what you did today, using (이)나. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Where do you want to go next? Give two places. →",
+              "a": "(내 문장) 예: 제주도나 부산에 가고 싶어요."
             }
           ]
         }
@@ -3011,7 +3024,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Number + (이)나"
+          "text": "After a consonant 이나: 두 시간이나\nAfter a vowel 나: 세 개나"
         },
         {
           "type": "table",
@@ -3068,59 +3081,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · (이)나",
+            "en": "Fill in the particle · (이)나 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "두 시간___ 기다렸어요.  (I waited for as long as two hours.)",
+              "q": "두 시간___ 기다렸어요. 너무 힘들었어요.  (I waited two whole hours. It was so tiring.)",
               "a": "이나"
             },
             {
-              "q": "다섯 그릇___ 비웠어요.  (I emptied as many as five bowls.)",
+              "q": "세 시간___ 못 잤어요.  (I slept only three hours.)",
+              "a": "밖에"
+            },
+            {
+              "q": "커피를 네 잔___ 마셨어요.  (I drank as many as four coffees.)",
               "a": "이나"
             },
             {
-              "q": "삼십 분___ 늦었어요.  (I was as much as thirty minutes late.)",
-              "a": "이나"
-            },
-            {
-              "q": "일곱 병___ 마셨어요.  (I drank as many as seven bottles.)",
-              "a": "이나"
-            },
-            {
-              "q": "책을 하루 만에 다섯 권___ 읽었어요.  (I read as many as five books in a single day.)",
-              "a": "이나"
-            },
-            {
-              "q": "콘서트에 만 명___ 모였어요.  (As many as ten thousand people gathered at the concert.)",
-              "a": "이나"
-            },
-            {
-              "q": "오늘 계단을 십 층___ 걸어 올라갔어요.  (Today I walked up as many as ten floors of stairs.)",
-              "a": "이나"
-            },
-            {
-              "q": "어제는 저녁을 두 그릇___ 먹었어요.  (Yesterday I ate as many as two bowls for dinner.)",
-              "a": "이나"
-            },
-            {
-              "q": "마트에서 신선한 귤을 세 상자___ 샀어요.  (I bought as many as three boxes of fresh tangerines at the mart.)",
+              "q": "사과를 다섯 개___ 먹었어요. 배가 불러요.  (I ate five whole apples. I am full.)",
               "a": "나"
             },
             {
-              "q": "비가 많이 와서 지하철을 세 번___ 갈아탔어요.  (Because it rained heavily, I transferred subways as many as three times.)",
+              "q": "집까지 오 분___ 안 걸려요.  (It takes only five minutes to get home.)",
+              "a": "밖에"
+            },
+            {
+              "q": "이번 주에 책을 세 권___ 읽었어요.  (I read as many as three books this week.)",
               "a": "이나"
             },
             {
-              "q": "새 프로젝트를 위해 자료를 백 장___ 준비했어요.  (I prepared as many as a hundred pages of materials for the new project.)",
+              "q": "친구가 열 명___ 왔어요. 의자가 없어요.  (As many as ten friends came. There are no chairs left.)",
               "a": "이나"
             },
             {
-              "q": "어제 할인 행사에서 옷을 일곱 벌___ 샀어요.  (I bought as many as seven pieces of clothing at the discount sale yesterday.)",
+              "q": "친구가 두 명___ 안 왔어요.  (Only two friends came.)",
+              "a": "밖에"
+            },
+            {
+              "q": "삼십 분___ 늦었어요.  (I was a whole thirty minutes late.)",
+              "a": "이나"
+            },
+            {
+              "q": "돈이 천 원___ 없어요.  (I have only 1,000 won.)",
+              "a": "밖에"
+            },
+            {
+              "q": "어제 옷을 일곱 벌___ 샀어요.  (I bought as many as seven pieces of clothing yesterday.)",
+              "a": "이나"
+            },
+            {
+              "q": "같은 영화를 세 번___ 봤어요.  (I watched the same movie three whole times.)",
               "a": "이나"
             }
-          ]
+          ],
+          "hint": "Is it a lot or a little? Choose from (이)나 · 밖에."
         },
         {
           "type": "practice",
@@ -3143,8 +3157,8 @@
               "a": "도서관에 재미있는 소설책이 천 권이나 있어요."
             },
             {
-              "q": "교통 체증으로 차에서 두 시간나 머물렀어요. →",
-              "a": "교통 체증으로 차에서 두 시간이나 머물렀어요."
+              "q": "차에서 두 시간나 기다렸어요. →",
+              "a": "차에서 두 시간이나 기다렸어요."
             },
             {
               "q": "민수는 오늘 골을 세 개이나 넣었어요. →",
@@ -3158,19 +3172,18 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "I checked as many as six times.",
               "a": "여섯 번이나 확인했어요."
             },
             {
-              "q": "Working overtime last night, I wrote as many as fifty pages of documents at the office.",
-              "a": "어젯밤에 야근하느라 회사에서 서류를 오십 장이나 작성했어요."
+              "q": "I drank as many as five cups of coffee.",
+              "a": "커피를 다섯 잔이나 마셨어요."
             },
             {
-              "q": "I practiced the same piece a hundred times for the competition.",
-              "a": "콩쿠르를 위해 같은 곡을 백 번이나 연습했어요."
+              "q": "I studied for ten whole hours.",
+              "a": "열 시간이나 공부했어요."
             }
           ]
         },
@@ -3180,15 +3193,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using (이)나. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What did you do far more than you planned? Use a number. →",
+              "a": "(내 문장) 예: 어제 드라마를 여섯 편이나 봤어요."
             },
             {
-              "q": "Write about what you did today, using (이)나. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What is the longest you have waited for something? →",
+              "a": "(내 문장) 예: 버스를 한 시간이나 기다렸어요."
             }
           ]
         }
@@ -3219,7 +3232,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun without final consonant or ending in ㄹ + 로 / other consonants + 으로"
+          "text": "After a vowel or ㄹ 로: 버스로, 지하철로\nAfter any other consonant 으로: 오른쪽으로"
         },
         {
           "type": "table",
@@ -3309,7 +3322,7 @@
               "a": "로"
             },
             {
-              "q": "따뜻한 털실___ 예쁜 목도리를 직접 떴어요.  (I knitted a pretty scarf myself with warm yarn.)",
+              "q": "지하철___ 학교에 가요.  (I go to school by subway.)",
               "a": "로"
             },
             {
@@ -3347,16 +3360,16 @@
               "a": "종이로 배를 접어요."
             },
             {
-              "q": "새로운 소식을 스마트폰 메신저으로 친구들에게 전했어요. →",
-              "a": "새로운 소식을 스마트폰 메신저로 친구들에게 전했어요."
+              "q": "메신저으로 이야기해요. →",
+              "a": "메신저로 이야기해요."
             },
             {
-              "q": "밀가루와 달걀으로 맛있는 팬케이크를 구웠어요. →",
-              "a": "밀가루와 달걀로 맛있는 팬케이크를 구웠어요."
+              "q": "달걀으로 요리해요. →",
+              "a": "달걀로 요리해요."
             },
             {
-              "q": "안내 표지판을 보고 남쪽 출구으로 걸어갔어요. →",
-              "a": "안내 표지판을 보고 남쪽 출구로 걸어갔어요."
+              "q": "버스으로 학교에 가요. →",
+              "a": "버스로 학교에 가요."
             }
           ]
         },
@@ -3366,19 +3379,18 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "Please turn to the left.",
               "a": "왼쪽으로 도세요."
             },
             {
-              "q": "I chat in Korean with my foreign friend every day on messenger.",
-              "a": "외국인 친구와 메신저로 매일 한국어로 대화해요."
+              "q": "I talk with my friend in Korean.",
+              "a": "친구하고 한국어로 이야기해요."
             },
             {
-              "q": "The teacher had the students make cards with colored paper and scissors.",
-              "a": "선생님께서 학생들에게 색종이와 가위로 카드를 만들게 하셨어요."
+              "q": "I go to school by bicycle.",
+              "a": "자전거로 학교에 가요."
             }
           ]
         },
@@ -3388,15 +3400,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using (으)로. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "How do you get to school or work? →",
+              "a": "(내 문장) 예: 지하철로 회사에 가요."
             },
             {
-              "q": "Write about what you did today, using (으)로. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What do you eat with chopsticks? And with a spoon? →",
+              "a": "(내 문장) 예: 젓가락으로 라면을 먹어요. 숟가락으로 밥을 먹어요."
             }
           ]
         }
@@ -3427,7 +3439,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "Noun + 쯤 (Similar: 정도, 약)"
+          "text": "Number + unit + 쯤: 세 시쯤, 열 개쯤\nTime word + 쯤: 내일쯤"
         },
         {
           "type": "table",
@@ -3484,59 +3496,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 쯤",
+            "en": "Fill in the particle · 쯤 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "내일 아침___ 도착해요.  (I arrive around tomorrow morning.)",
+              "q": "내일 세 시___ 만나요.  (Let's meet around three tomorrow.)",
               "a": "쯤"
             },
             {
-              "q": "오후 네 시___ 만나요.  (Let's meet around 4 p.m.)",
+              "q": "수업은 정각 세 시___ 시작해요.  (Class starts at exactly three.)",
+              "a": "에"
+            },
+            {
+              "q": "사탕이 열 개___ 남았어요.  (There are about ten candies left.)",
               "a": "쯤"
             },
             {
-              "q": "사탕 열 개___ 남았어요.  (About ten candies are left.)",
+              "q": "집까지 삼십 분___ 걸려요.  (It takes about thirty minutes to get home.)",
               "a": "쯤"
             },
             {
-              "q": "삼십 분___ 걸려요.  (It takes about thirty minutes.)",
+              "q": "집까지 삼십 분___ 안 걸려요.  (It takes only thirty minutes to get home.)",
+              "a": "밖에"
+            },
+            {
+              "q": "국수는 팔천 원___ 해요.  (Noodles cost about 8,000 won.)",
               "a": "쯤"
             },
             {
-              "q": "지하철역에서 백 미터___ 걸어가면 있어요.  (It is located about 100 meters on foot from the station.)",
+              "q": "토요일___ 친구를 만나요.  (I meet a friend on Saturday.)",
+              "a": "에"
+            },
+            {
+              "q": "사람이 서른 명___ 있어요.  (There are about thirty people.)",
               "a": "쯤"
             },
             {
-              "q": "점심시간이 지나서 두 시___ 전화할게요.  (I will call around 2 PM after lunch.)",
+              "q": "지금 천 원___ 없어요.  (I have only 1,000 won now.)",
+              "a": "밖에"
+            },
+            {
+              "q": "백 미터___ 가세요.  (Go about a hundred meters.)",
               "a": "쯤"
             },
             {
-              "q": "회의실에 사람들이 서른 명___ 모여 있어요.  (Around thirty people are gathered in the meeting room.)",
+              "q": "버스를 십오 분___ 기다렸어요.  (I waited about fifteen minutes for the bus.)",
               "a": "쯤"
             },
             {
-              "q": "국수는 한 그릇에 팔천 원___ 해요.  (Noodles are around 8,000 won per bowl.)",
-              "a": "쯤"
-            },
-            {
-              "q": "정류장에서 버스를 십오 분___ 기다렸어요.  (I waited about fifteen minutes for the bus at the stop.)",
-              "a": "쯤"
-            },
-            {
-              "q": "이번 축제에는 관객이 천 명___ 참석할 것 같아요.  (About a thousand spectators seem likely to attend this festival.)",
-              "a": "쯤"
-            },
-            {
-              "q": "퇴근 시간이라서 집까지 사십 분___ 더 걸려요.  (Because it is rush hour, it takes about 40 minutes longer to get home.)",
-              "a": "쯤"
-            },
-            {
-              "q": "어제 시험 문제는 전체에서 팔십 퍼센트___ 맞혔어요.  (I got about 80 percent of the questions right on yesterday's exam.)",
+              "q": "저녁 일곱 시___ 전화할게요.  (I will call around seven in the evening.)",
               "a": "쯤"
             }
-          ]
+          ],
+          "hint": "Read the English for “about”, “at” and “only”. Choose from 쯤 · 에 · 밖에."
         },
         {
           "type": "practice",
@@ -3544,7 +3557,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "It cost about 10,000 won.",
@@ -3566,15 +3578,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 쯤. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "About what time did you go to bed last night? →",
+              "a": "(내 문장) 예: 열두 시쯤 잤어요."
             },
             {
-              "q": "Write about what you did today, using 쯤. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "About how much is a coffee in your town? →",
+              "a": "(내 문장) 예: 커피 한 잔에 오천 원쯤 해요."
             }
           ]
         }
@@ -3605,7 +3617,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "N + 처럼 / 같이"
+          "text": "Noun + 처럼: 눈처럼\nNoun + 같이: 눈같이 (no space)"
         },
         {
           "type": "table",
@@ -3662,59 +3674,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 처럼 / 같이",
+            "en": "Fill in the particle · 처럼 / 같이 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "그림___ 아름다워요.  (It is beautiful like a painting.)",
+              "q": "눈___ 하얘요.  (It is white like snow.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "달___ 밝아요.  (It is bright like the moon.)",
+              "q": "바다___ 넓어요.  (It is wide like the sea.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "호랑이___ 용감해요.  (He is brave like a tiger.)",
+              "q": "동생___ 놀아요.  (I play with my younger sibling.)",
+              "a": "하고"
+            },
+            {
+              "q": "가수___ 노래를 잘해요.  (They sing well, like a singer.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "비단___ 부드러워요.  (It is soft like silk.)",
+              "q": "꽃___ 예뻐요.  (It is pretty like a flower.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "어린이___ 맑고 순수한 마음이에요.  (It is a clear and pure heart like a child.)",
+              "q": "빵___ 우유를 샀어요.  (I bought bread and milk.)",
+              "a": "하고"
+            },
+            {
+              "q": "오늘은 여름___ 더워요.  (Today is hot like summer.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "구름___ 부드러운 솜사탕을 먹었어요.  (I ate cotton candy soft like a cloud.)",
+              "q": "친구___ 영화를 봤어요.  (I watched a movie with a friend.)",
+              "a": "하고"
+            },
+            {
+              "q": "얼음___ 차가워요.  (It is cold like ice.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "맑은 가을 하늘이 바다___ 푸르고 높아요.  (The clear autumn sky is blue and high like the sea.)",
+              "q": "새___ 날고 싶어요.  (I want to fly like a bird.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "어린아이의 미소가 천사___ 순수하고 아름다워요.  (The child's smile is pure and beautiful like an angel.)",
+              "q": "아기___ 잘 잤어요.  (I slept well, like a baby.)",
               "a": "처럼 / 같이"
             },
             {
-              "q": "민수는 거북이___ 느리지만 끈기 있게 걸어요.  (Minsu is slow like a turtle, but walks tenaciously.)",
-              "a": "처럼 / 같이"
-            },
-            {
-              "q": "거울___ 맑은 호수에 푸른 산이 비쳐요.  (The blue mountain is reflected on the lake clear like a mirror.)",
-              "a": "처럼 / 같이"
-            },
-            {
-              "q": "비행기___ 빠르게 달리는 고속열차를 탔어요.  (I rode a high-speed train that runs fast like an airplane.)",
-              "a": "처럼 / 같이"
-            },
-            {
-              "q": "어머니의 품___ 포근하고 아늑한 방이에요.  (It is a cozy room warm like a mother's embrace.)",
-              "a": "처럼 / 같이"
+              "q": "언니___ 시장에 갔어요.  (I went to the market with my older sister.)",
+              "a": "하고"
             }
-          ]
+          ],
+          "hint": "“Like” or “with / and”? Choose from 처럼/같이 · 하고."
         },
         {
           "type": "practice",
@@ -3722,7 +3735,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "She smiles brightly like a flower.",
@@ -3744,15 +3756,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 처럼 / 같이. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What animal are you like in the morning? →",
+              "a": "(내 문장) 예: 저는 아침에 거북이처럼 느려요."
             },
             {
-              "q": "Write about what you did today, using 처럼 / 같이. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Who do you want to be like? →",
+              "a": "(내 문장) 예: 저는 할머니처럼 살고 싶어요."
             }
           ]
         }
@@ -3783,7 +3795,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "N + 보다 (+ 더)"
+          "text": "Noun + 보다: 저보다\nWith 더 for emphasis: 저보다 더 커요"
         },
         {
           "type": "table",
@@ -3840,59 +3852,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 보다",
+            "en": "Fill in the particle · 보다 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "여름___ 겨울이 좋아요.  (I like winter better than summer.)",
+              "q": "형이 저___ 키가 커요.  (My older brother is taller than me.)",
               "a": "보다"
             },
             {
-              "q": "낮___ 밤이 시원해요.  (Night is cooler than day.)",
+              "q": "여름___ 겨울이 좋아요.  (I like winter more than summer.)",
               "a": "보다"
             },
             {
-              "q": "꽃___ 사람이 아름다워요.  (People are more beautiful than flowers.)",
+              "q": "오늘은 겨울___ 추워요.  (Today is cold like winter.)",
+              "a": "처럼"
+            },
+            {
+              "q": "지하철이 버스___ 빨라요.  (The subway is faster than the bus.)",
               "a": "보다"
             },
             {
-              "q": "말___ 실천이 중요해요.  (Action is more important than words.)",
+              "q": "오늘이 어제___ 더워요.  (Today is hotter than yesterday.)",
               "a": "보다"
             },
             {
-              "q": "한국어 말하기가 쓰기___ 조금 쉬워요.  (Speaking Korean is a little easier than writing.)",
+              "q": "그 사람은 가수___ 노래해요.  (That person sings like a singer.)",
+              "a": "처럼"
+            },
+            {
+              "q": "수박이 사과___ 커요.  (Watermelons are bigger than apples.)",
               "a": "보다"
             },
             {
-              "q": "동생이 형___ 아침에 일찍 일어나요.  (The younger sibling wakes up earlier in the morning than the older brother.)",
+              "q": "말하기가 쓰기___ 쉬워요.  (Speaking is easier than writing.)",
               "a": "보다"
             },
             {
-              "q": "지하철이 시내버스___ 훨씬 빨라요.  (The subway is much faster than a city bus.)",
+              "q": "동생이 형___ 일찍 일어나요.  (The younger one gets up earlier than the older one.)",
               "a": "보다"
             },
             {
-              "q": "이 가방은 디자인___ 실용성이 더 돋보여요.  (This bag stands out more for practicality than design.)",
+              "q": "아이가 토끼___ 뛰어요.  (The child hops like a rabbit.)",
+              "a": "처럼"
+            },
+            {
+              "q": "비행기가 기차___ 비싸요.  (Planes are more expensive than trains.)",
               "a": "보다"
             },
             {
-              "q": "형은 축구___ 농구를 훨씬 더 잘해요.  (My brother plays basketball much better than soccer.)",
-              "a": "보다"
-            },
-            {
-              "q": "비행기가 다른 교통수단___ 요금이 비싸요.  (Airplanes have more expensive fares than other transportation.)",
-              "a": "보다"
-            },
-            {
-              "q": "아침 운동이 저녁 운동___ 상쾌한 기분을 줘요.  (Morning exercise gives a more refreshing feeling than evening exercise.)",
-              "a": "보다"
-            },
-            {
-              "q": "소설책을 읽는 것이 영화를 보는 것___ 흥미로워요.  (Reading novels is more exciting than watching movies.)",
+              "q": "저는 축구___ 농구를 더 좋아해요.  (I like basketball more than soccer.)",
               "a": "보다"
             }
-          ]
+          ],
+          "hint": "“Than” or “like”? Choose from 보다 · 처럼."
         },
         {
           "type": "practice",
@@ -3900,7 +3913,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "Fruit is sweeter than candy.",
@@ -3922,15 +3934,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 보다. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Compare yourself with a friend or someone in your family. →",
+              "a": "(내 문장) 예: 저는 언니보다 키가 커요."
             },
             {
-              "q": "Write about what you did today, using 보다. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "Coffee or tea? Sea or mountains? Say which you like more. →",
+              "a": "(내 문장) 예: 저는 커피보다 차를 더 좋아해요."
             }
           ]
         }
@@ -3961,7 +3973,7 @@
             "en": "Form",
             "ko": "모양"
           },
-          "text": "N + 마다"
+          "text": "Noun + 마다: 나라마다\nTime + 마다: 아침마다, 십 분마다"
         },
         {
           "type": "table",
@@ -4018,59 +4030,60 @@
         {
           "type": "practice",
           "title": {
-            "en": "Fill in the particle · 마다",
+            "en": "Fill in the particle · 마다 + review",
             "ko": "조사 채우기"
           },
           "items": [
             {
-              "q": "집___ 태극기가 있어요.  (Every house has a Korean flag.)",
+              "q": "아침___ 운동해요.  (I exercise every morning.)",
               "a": "마다"
             },
             {
-              "q": "시간___ 알람이 울려요.  (An alarm rings every hour.)",
+              "q": "오늘 아침___ 운동했어요.  (I exercised this morning.)",
+              "a": "에"
+            },
+            {
+              "q": "나라___ 문화가 달라요.  (Every country has a different culture.)",
               "a": "마다"
             },
             {
-              "q": "골목___ 가로등이 켜져요.  (Streetlights turn on in every alley.)",
+              "q": "토요일___ 축구를 해요.  (I play soccer every Saturday.)",
               "a": "마다"
             },
             {
-              "q": "달___ 월급을 받아요.  (I receive salary every month.)",
+              "q": "이번 토요일___ 축구를 해요.  (I am playing soccer this Saturday.)",
+              "a": "에"
+            },
+            {
+              "q": "지하철이 삼 분___ 와요.  (The subway comes every three minutes.)",
               "a": "마다"
             },
             {
-              "q": "수요일___ 도서관에 가서 책을 빌려요.  (I go to the library and borrow books every Wednesday.)",
+              "q": "사람___ 생각이 달라요.  (Every person thinks differently.)",
               "a": "마다"
             },
             {
-              "q": "가게___ 파는 물건의 가격이 조금씩 달라요.  (The prices of items sold in each store vary slightly.)",
+              "q": "삼 분___ 기다렸어요.  (I waited about three minutes.)",
+              "a": "쯤"
+            },
+            {
+              "q": "방___ 창문이 있어요.  (There is a window in every room.)",
               "a": "마다"
             },
             {
-              "q": "토요일___ 동호회 사람들과 축구를 즐겨요.  (Every Saturday, I enjoy soccer with club members.)",
+              "q": "역___ 안내 방송이 나와요.  (There is an announcement at every station.)",
               "a": "마다"
             },
             {
-              "q": "이 지하철은 삼 분___ 역에 들어와요.  (This subway enters the station every three minutes.)",
+              "q": "방학___ 할머니 댁에 가요.  (I go to my grandmother's every vacation.)",
               "a": "마다"
             },
             {
-              "q": "집집___ 마당에 예쁜 화분을 내놓았어요.  (Every house put pretty flowerpots in the yard.)",
-              "a": "마다"
-            },
-            {
-              "q": "역___ 안내 방송이 한국어와 영어로 나와요.  (At every station, announcements are made in Korean and English.)",
-              "a": "마다"
-            },
-            {
-              "q": "새해___ 새로운 목표를 세우고 실천하려고 해요.  (Every new year, I set new goals and try to practice them.)",
-              "a": "마다"
-            },
-            {
-              "q": "지역___ 고유한 전통 축제와 행사가 열려요.  (Traditional festivals and events unique to each region are held.)",
-              "a": "마다"
+              "q": "두 시___ 오세요.  (Please come around two.)",
+              "a": "쯤"
             }
-          ]
+          ],
+          "hint": "“Every”, “at / on” or “about”? Choose from 마다 · 에 · 쯤."
         },
         {
           "type": "practice",
@@ -4078,7 +4091,6 @@
             "en": "Say it in Korean",
             "ko": "한국어로 말하기"
           },
-          "hint": "Model answers are in the Answer Key.",
           "items": [
             {
               "q": "There is a window in every room.",
@@ -4100,15 +4112,15 @@
             "en": "Your turn",
             "ko": "내 문장 쓰기"
           },
-          "hint": "Use the particle in true sentences about your own life. Say each one aloud.",
+          "hint": "Write what is true for you.",
           "items": [
             {
-              "q": "Write about your family or friends, using 마다. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What do you do every weekend? →",
+              "a": "(내 문장) 예: 주말마다 등산을 가요."
             },
             {
-              "q": "Write about what you did today, using 마다. →",
-              "a": "(Your own sentence · 내 문장)"
+              "q": "What is different in every country? →",
+              "a": "(내 문장) 예: 나라마다 인사가 달라요."
             }
           ]
         }
@@ -5198,7 +5210,7 @@
             "en": "Two questions to ask",
             "ko": "먼저 물어볼 두 가지"
           },
-          "text": "1) Is the listener already aware of this thing, or is it new or just noticed? Known: 은/는. New or just noticed: 이/가.\n2) Is the sentence an answer to “who / what”, or does it set up a contrast? Answer to who / what: 이/가. Contrast, or a general fact: 은/는.\n1) 듣는 사람이 이미 아는 것이면 은/는, 새로 나왔거나 방금 본 것이면 이/가. 2) 「누가 · 뭐가」의 답이면 이/가, 둘을 견주거나 일반적인 사실이면 은/는."
+          "text": "Does the listener already know it? Known: 은/는. New or just noticed: 이/가. Does the sentence answer “who” or “what”? Then 이/가. Does it contrast two things or state a general fact? Then 은/는.\n듣는 사람이 이미 아는 것이면 은/는, 새로 나왔거나 방금 본 것이면 이/가. 「누가 · 뭐가」의 답이면 이/가, 둘을 견주거나 일반적인 사실이면 은/는."
         },
         {
           "type": "table",
@@ -6981,5 +6993,7 @@
     }
   ],
   "crWide": true,
-  "akInOrder": true
+  "akInOrder": true,
+  "plain": true,
+  "noArrow": true
 }
