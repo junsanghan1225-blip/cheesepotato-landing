@@ -4,10 +4,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Which fits better?",
-        "ko": "생각해 보기 · 어느 쪽이 더 맞을까요?"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Sometimes more than one is possible. Choose, then say why.",
       "items": [
         {
           "q": "누가 학생이에요?  (Who is the student?)   (a) 저는 학생이에요.   (b) 제가 학생이에요.",
@@ -28,10 +27,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Which fits better?",
-        "ko": "생각해 보기 · 어느 쪽이 더 맞을까요?"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Sometimes more than one is possible. Choose, then say why.",
       "items": [
         {
           "q": "처음 만난 사람에게 자신을 소개할 때:  (Introducing yourself to someone for the first time:)   (a) 제가 마이클이에요.   (b) 저는 마이클이에요.",
@@ -52,10 +50,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Which fits better?",
-        "ko": "생각해 보기 · 어느 쪽이 더 맞을까요?"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Sometimes more than one is possible. Choose, then say why.",
       "items": [
         {
           "q": "식당에서 음식을 주문할 때:  (Ordering food at a restaurant:)   (a) 김밥을 주세요.   (b) 김밥이 주세요.",
@@ -76,10 +73,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Which fits better?",
-        "ko": "생각해 보기 · 어느 쪽이 더 맞을까요?"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Sometimes more than one is possible. Choose, then say why.",
       "items": [
         {
           "q": "친구에게 내 책을 가리킬 때:  (Pointing to your own book to a friend:)   (a) 이것은 나의 책이에요.   (b) 이것은 내 책이에요.",
@@ -100,10 +96,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Which fits better?",
-        "ko": "생각해 보기 · 어느 쪽이 더 맞을까요?"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Sometimes more than one is possible. Choose, then say why.",
       "items": [
         {
           "q": "친구가 지금 어디에 있는지 말할 때:  (Saying where a friend is right now:)   (a) 친구가 도서관에 있어요.   (b) 친구가 도서관에서 있어요.",
@@ -124,10 +119,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Which fits better?",
-        "ko": "생각해 보기 · 어느 쪽이 더 맞을까요?"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Sometimes more than one is possible. Choose, then say why.",
       "items": [
         {
           "q": "시장에서 사과 가격을 물을 때:  (Asking the price of apples at the market:)   (a) 한 개에 얼마예요?   (b) 한 개로 얼마예요?",
@@ -148,10 +142,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Which fits better?",
-        "ko": "생각해 보기 · 어느 쪽이 더 맞을까요?"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Sometimes more than one is possible. Choose, then say why.",
       "items": [
         {
           "q": "카페에서 친구를 만나요. / 카페에 친구를 만나요.  Which one is correct, and why?  (I meet a friend at the cafe.)",
@@ -168,10 +161,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Start and end points",
-        "ko": "생각해 보기 · 시작과 끝"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "에서 pairs with locations, while 부터 pairs with time.",
       "items": [
         {
           "q": "회의 시간을 말할 때:  (Talking about meeting hours:)   (a) 두 시에서 네 시까지 회의를 해요.   (b) 두 시부터 네 시까지 회의를 해요.",
@@ -192,10 +184,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Who receives the action?",
-        "ko": "생각해 보기 · 누구에게 주는 행동일까요?"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Use 에게 or 한테 for people and animals, but 에 for inanimate objects.",
       "items": [
         {
           "q": "꽃에 물을 줄 때:  (Giving water to a flower:)   (a) 꽃한테 물을 줘요.   (b) 꽃에 물을 줘요.",
@@ -212,10 +203,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Connecting people and things",
-        "ko": "생각해 보기 · 사람과 사물 잇기"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Choose between written and conversational style, and watch out for final consonants.",
       "items": [
         {
           "q": "친구와 편하게 이야기할 때:  (Chatting casually with a close friend:)   (a) 사과와 바나나를 샀어요.   (b) 사과랑 바나나를 샀어요.",
@@ -236,10 +226,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Adding also or too",
-        "ko": "생각해 보기 · 도 로 더하기"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "도 replaces subject and object particles or attaches to other particles.",
       "items": [
         {
           "q": "다른 사람에 이어 나도 같은 음료를 주문할 때:  (Ordering the same drink after someone:)   (a) 저는 커피를 마셔요.   (b) 저도 커피를 마셔요.",
@@ -260,10 +249,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Setting limits with only",
-        "ko": "생각해 보기 · 만 으로 한정하기"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "만 singles out one item and excludes others.",
       "items": [
         {
           "q": "모두 떠나고 민수 혼자 남았을 때:  (When everyone left and only Minsu remained:)   (a) 민수는 남았어요.   (b) 민수만 남았어요.",
@@ -284,10 +272,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Nothing but with negative endings",
-        "ko": "생각해 보기 · 부정과 어울리는 밖에"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "밖에 must always end with a negative verb or adjective.",
       "items": [
         {
           "q": "돈이 천 원뿐일 때:  (When you have only 1,000 won left:)   (a) 천 원밖에 있어요.   (b) 천 원밖에 없어요.",
@@ -308,10 +295,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Choosing either option",
-        "ko": "생각해 보기 · 둘 중 하나 고르기"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "(이)나 means or when choosing between nouns.",
       "items": [
         {
           "q": "카페에서 주문을 고민할 때:  (Deciding between coffee and juice:)   (a) 커피나 주스를 마실래요.   (b) 커피와 주스를 마실래요.",
@@ -332,10 +318,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Surprise at a large amount",
-        "ko": "생각해 보기 · 많은 양에 놀라기"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "(이)나 attached to quantity words indicates more than expected.",
       "items": [
         {
           "q": "친구가 책을 10권이나 읽어서 놀랐을 때:  (Surprised that a friend read 10 books:)   (a) 책을 열 권 읽었어요!   (b) 책을 열 권이나 읽었어요!",
@@ -356,10 +341,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Means and directions",
-        "ko": "생각해 보기 · 수단과 방향"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "로 follows vowels and the consonant ㄹ. 으로 follows other consonants.",
       "items": [
         {
           "q": "지하철을 타고 갈 때:  (Going by subway:)   (a) 지하철으로 가요.   (b) 지하철로 가요.",
@@ -380,10 +364,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Estimating amounts with about",
-        "ko": "생각해 보기 · 쯤 으로 어림하기"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "쯤 attaches directly to numbers or time expressions without a space.",
       "items": [
         {
           "q": "대략 몇 시에 만날지 이야기할 때:  (Suggesting an approximate meeting time:)   (a) 세 시에 만나요.   (b) 세 시쯤 만나요.",
@@ -404,10 +387,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Similes with like or as",
-        "ko": "생각해 보기 · 처럼 과 같이 로 비유하기"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "Both mean like or as, comparing something to another noun.",
       "items": [
         {
           "q": "친구가 가수와 거의 같은 수준으로 노래할 때:  (Your friend sings at about the level of a professional singer:)   (a) 가수처럼 노래를 잘해요.   (b) 가수보다 노래를 잘해요.",
@@ -428,10 +410,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Comparing two things",
-        "ko": "생각해 보기 · 보다 로 견주기"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "보다 attaches to the standard of comparison (than X).",
       "items": [
         {
           "q": "여름이 겨울보다 더 더울 때:  (Comparing summer and winter:)   (a) 겨울보다 여름이 더워요.   (b) 여름보다 겨울이 더워요.",
@@ -452,10 +433,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Think it through · Every single one",
-        "ko": "생각해 보기 · 빠짐없이 마다"
+        "en": "Think it through",
+        "ko": "생각해 보기"
       },
-      "hint": "마다 means every or each without exception.",
       "items": [
         {
           "q": "매일 아침 운동하는 습관을 말할 때:  (Talking about an everyday morning habit:)   (a) 아침마다 운동해요.   (b) 아침에 운동해요.",
@@ -480,10 +460,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · Topic vs Subject",
-        "ko": "차이를 설명해 보세요 · 은/는과 이/가"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "Contrast context, known information, and question answers.",
       "items": [
         {
           "q": "누가 빵을 먹었어요?  (Who ate the bread?)   (a) 민수는 먹었어요.   (b) 민수가 먹었어요.",
@@ -504,10 +483,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · Context decides",
-        "ko": "차이를 설명해 보세요 · 맥락이 정해요"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "First mention takes 이/가, repeated mention takes 은/는.",
       "items": [
         {
           "q": "옛날에 한 왕___ 살았어요. 그 왕___ 착했어요.  (Fill in the story opening: 이/은 or 은/이)",
@@ -532,10 +510,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · Place of existence vs Action",
-        "ko": "차이를 설명해 보세요 · 에와 에서"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "에 is for existence (있다/없다) and arrival. 에서 is for dynamic actions.",
       "items": [
         {
           "q": "도서관에서 책이 있어요. / 도서관에 책이 있어요.  Which is correct, and why?  (There are books in the library.)",
@@ -560,10 +537,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · People vs Inanimate things",
-        "ko": "차이를 설명해 보세요 · 사람과 사물"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "To people: 에게/한테/께. To places/plants/things: 에.",
       "items": [
         {
           "q": "화분에 물을 줬어요. / 화분한테 물을 줬어요.  Which is natural, and why?",
@@ -588,10 +564,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · Direction/Means vs Target",
-        "ko": "차이를 설명해 보세요 · (으)로와 에"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "로 indicates heading/means. 에 indicates arrival/static point.",
       "items": [
         {
           "q": "오른쪽에 도세요. / 오른쪽으로 도세요.  Which one is correct for turning?",
@@ -612,10 +587,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · Three ways to say and or with",
-        "ko": "차이를 설명해 보세요 · 함께하는 세 가지 말"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "와/과 is formal/written, 하고 is versatile, (이)랑 is casual/spoken.",
       "items": [
         {
           "q": "보고서나 뉴스에서 자연스러운 표현:  (In a written report or formal text:)   (a) 정부와 국민   (b) 정부랑 국민",
@@ -640,10 +614,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · Also, Only, Nothing but",
-        "ko": "차이를 설명해 보세요 · 도, 만, 밖에"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "도 adds, 만 restricts (positive/negative), 밖에 requires negative.",
       "items": [
         {
           "q": "사과밖에 있어요. / 사과밖에 없어요.  Which sentence is grammatical, and why?",
@@ -664,10 +637,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · Choice vs Surprising amount",
-        "ko": "차이를 설명해 보세요 · 선택과 놀라운 양"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "Between nouns = or. After numbers/time = as many as.",
       "items": [
         {
           "q": "책 세 권이나 / 책 세 권나  Which is correct, and why?",
@@ -688,10 +660,9 @@
     {
       "type": "practice",
       "title": {
-        "en": "Explain the difference · Places vs Times",
-        "ko": "차이를 설명해 보세요 · 장소와 시간"
+        "en": "Explain the difference",
+        "ko": "차이를 설명해 보세요"
       },
-      "hint": "Places pair with 에서, times pair with 부터.",
       "items": [
         {
           "q": "서울부터 부산까지 가요. / 서울에서 부산까지 가요.  Which is more natural for physical travel distance?",
@@ -716,29 +687,28 @@
     {
       "type": "practice",
       "title": {
-        "en": "Trap round · Watch out for first instincts",
-        "ko": "함정 라운드 · 첫 느낌을 조심하세요"
+        "en": "One more check",
+        "ko": "한 번 더 확인"
       },
-      "hint": "Look out for irregular 받침 rules and hidden particle restrictions.",
       "items": [
         {
-          "q": "가방___ 무거워요.  (받침 trap: 가방 ends in ㅇ)   (a) 가방가   (b) 가방이",
+          "q": "가방___ 무거워요.  (The bag is heavy.)   (a) 가방가   (b) 가방이",
           "a": "(b) 가방이. 가방 ends in a consonant (ㅇ), so the subject marker is 이, not 가."
         },
         {
-          "q": "저는 지금 학교___ 있어요.  (Being somewhere: Which particle fits?)   (a) 학교에   (b) 학교를",
+          "q": "저는 지금 학교___ 있어요.  (I am at school now.)   (a) 학교에   (b) 학교를",
           "a": "(a) 학교에. 있다/없다 takes 에 for the place where someone or something is."
         },
         {
-          "q": "___ 왔어요?  (Who came?: Choose the natural form of who)   (a) 누구는   (b) 누가",
+          "q": "___ 왔어요?  (Who came?)   (a) 누구는   (b) 누가",
           "a": "(b) 누가. Who is unknown new information, which always takes 이/가 (contracted as 누가), never 는."
         },
         {
-          "q": "이건 선생님___ 가방이에요.  (It is the teacher's bag: Which particle shows whose?)   (a) 선생님의   (b) 선생님을",
+          "q": "이건 선생님___ 가방이에요.  (This is the teacher's bag.)   (a) 선생님의   (b) 선생님을",
           "a": "(a) 선생님의. 의 shows who owns something: 선생님의 가방."
         },
         {
-          "q": "저는 커피___ 안 마셔요. 차는 마셔요.  (Contrast: no coffee, but tea)   (a) 커피를   (b) 커피는",
+          "q": "저는 커피___ 안 마셔요. 차는 마셔요.  (I do not drink coffee. I do drink tea.)   (a) 커피를   (b) 커피는",
           "a": "(b) 커피는. 은/는 sets up a contrast between two things (coffee vs tea)."
         }
       ]
@@ -748,29 +718,28 @@
     {
       "type": "practice",
       "title": {
-        "en": "Trap round · Subtle contrasts",
-        "ko": "함정 라운드 · 미묘한 차이 잡기"
+        "en": "One more check",
+        "ko": "한 번 더 확인"
       },
-      "hint": "Be careful with honorific counterparts and paired particles.",
       "items": [
         {
-          "q": "할아버지___ 전화를 걸었어요.  (Calling my grandfather with respect:)   (a) 할아버지한테   (b) 할아버지께",
+          "q": "할아버지___ 전화를 걸었어요.  (I called my grandfather.)   (a) 할아버지한테   (b) 할아버지께",
           "a": "(b) 할아버지께. For respected elders like grandfather, the honorific dative 께 is most appropriate."
         },
         {
-          "q": "회의는 두 시___ 시작해요.  (The meeting starts from 2 o'clock:)   (a) 두 시에서   (b) 두 시부터",
+          "q": "회의는 두 시___ 네 시까지예요.  (The meeting is from two to four.)   (a) 두 시에   (b) 두 시부터",
           "a": "(b) 두 시부터. Time points pair with 부터. 에서 is reserved for spatial starting points."
         },
         {
-          "q": "학교에서 집___ 걸어서 가요.  (From school to home: Which particle marks the end point?)   (a) 집까지   (b) 집부터",
+          "q": "학교에서 집___ 걸어서 가요.  (I walk from school to home.)   (a) 집까지   (b) 집부터",
           "a": "(a) 집까지. 까지 marks where the trip ends. 부터 marks where something starts."
         },
         {
-          "q": "아침에 밥___ 국을 먹었어요.  (Which spoken particle fits after consonant 밥?)   (a) 밥랑   (b) 밥이랑",
+          "q": "아침에 밥___ 국을 먹었어요.  (I had rice and soup in the morning.)   (a) 밥랑   (b) 밥이랑",
           "a": "(b) 밥이랑. 밥 ends in a consonant (ㅂ), so it requires 이랑. Vowel-ending nouns take 랑."
         },
         {
-          "q": "친구___ 선물을 줬어요.  (Giving to a friend: Which particle fits?)   (a) 친구에   (b) 친구에게",
+          "q": "친구___ 선물을 줬어요.  (I gave my friend a present.)   (a) 친구에   (b) 친구에게",
           "a": "(b) 친구에게. People and animals take 에게/한테. 에 is for places and things."
         }
       ]
@@ -780,29 +749,28 @@
     {
       "type": "practice",
       "title": {
-        "en": "Trap round · Meaning shifts",
-        "ko": "함정 라운드 · 뜻의 변화"
+        "en": "One more check",
+        "ko": "한 번 더 확인"
       },
-      "hint": "Think about whether you are stating a fact, setting a contrast, or expressing surprise.",
       "items": [
         {
-          "q": "커피를 다섯 잔___ 마셨어요!  (Surprised at the huge amount: Which particle conveys shock?)   (a) 다섯 잔이나   (b) 다섯 잔만",
+          "q": "커피를 다섯 잔___ 마셨어요!  (I drank five whole cups of coffee!)   (a) 다섯 잔이나   (b) 다섯 잔만",
           "a": "(a) 다섯 잔이나. (이)나 after a quantity conveys surprise at an unexpectedly large amount."
         },
         {
-          "q": "다른 사람은 안 오고 민수___ 왔어요.  (Nobody else came, only Minsu:)   (a) 민수도   (b) 민수만",
+          "q": "다른 사람은 안 오고 민수___ 왔어요.  (Nobody else came. Only Minsu came.)   (a) 민수도   (b) 민수만",
           "a": "(b) 민수만. 만 restricts the subject to Minsu alone, excluding all others."
         },
         {
-          "q": "책상 위에 책___ 공책이 있어요.  (Which written particle fits consonant 책: 과 or 와?)   (a) 책과   (b) 책와",
+          "q": "책상 위에 책___ 공책이 있어요.  (There are a book and a notebook on the desk.)   (a) 책과   (b) 책와",
           "a": "(a) 책과. 책 ends in a consonant (ㄱ), so the formal connecting particle is 과, not 와."
         },
         {
-          "q": "점심에 라면___ 먹을까요?  (Ramen or something: a light choice)   (a) 라면이나   (b) 라면나",
+          "q": "점심에 라면___ 먹을까요?  (Shall we have ramen or something for lunch?)   (a) 라면이나   (b) 라면나",
           "a": "(a) 라면이나. 라면 ends in a consonant (ㄴ), so the choice particle is 이나. 나 comes only after a vowel."
         },
         {
-          "q": "동생이 숙제를 했어요. 저___ 했어요.  (I did it too)   (a) 저도   (b) 저만",
+          "q": "동생이 숙제를 했어요. 저___ 했어요.  (My younger sibling did the homework. I did it too.)   (a) 저도   (b) 저만",
           "a": "(a) 저도. 도 adds one more person who did the same thing. 만 would mean only I did it."
         }
       ]
@@ -812,13 +780,12 @@
     {
       "type": "practice",
       "title": {
-        "en": "Trap round · Spot the hidden trap",
-        "ko": "함정 라운드 · 숨은 함정 찾기"
+        "en": "One more check",
+        "ko": "한 번 더 확인"
       },
-      "hint": "Pay close attention to verbs that govern specific particles.",
       "items": [
         {
-          "q": "부산역___ 도착했어요.  (Arrived at Busan station: Choose the destination particle)   (a) 부산역에서   (b) 부산역에",
+          "q": "부산역___ 도착했어요.  (I arrived at Busan Station.)   (a) 부산역에서   (b) 부산역에",
           "a": "(b) 부산역에. 도착하다 marks reaching a destination point, which takes the target particle 에."
         },
         {
@@ -830,11 +797,11 @@
           "a": "사과만 안 먹었어요 means I ate everything except apples. 사과밖에 안 먹었어요 means I ate only apples."
         },
         {
-          "q": "내일 한 시___ 만나요.  (Let us meet around 1 o'clock: Choose the estimation particle)   (a) 한 시쯤   (b) 한 시보다",
+          "q": "내일 한 시___ 만나요.  (Let's meet around one tomorrow.)   (a) 한 시쯤   (b) 한 시보다",
           "a": "(a) 한 시쯤. 쯤 means around or approximately when attached to clock times."
         },
         {
-          "q": "노래를 가수___ 잘해요.  (Sings like a professional singer: Which particle creates the simile?)   (a) 가수으로   (b) 가수처럼",
+          "q": "가수___ 노래를 잘해요.  (They sing well, like a singer.)   (a) 가수로   (b) 가수처럼",
           "a": "(b) 가수처럼. 처럼 means like or as, creating a figurative comparison to a singer."
         }
       ]
@@ -844,17 +811,16 @@
     {
       "type": "practice",
       "title": {
-        "en": "Trap round · Grammar showdown",
-        "ko": "함정 라운드 · 문법 대결"
+        "en": "One more check",
+        "ko": "한 번 더 확인"
       },
-      "hint": "Check the final syllable of the noun and whether the clause is positive or negative.",
       "items": [
         {
-          "q": "이번 주말에 서울___ 가요.  (Heading toward Seoul: Which form is correct?)   (a) 서울으로   (b) 서울로",
+          "q": "이번 주말에 서울___ 가요.  (I am going to Seoul this weekend.)   (a) 서울으로   (b) 서울로",
           "a": "(b) 서울로. 서울 ends in the consonant ㄹ, so it takes 로, not 으로."
         },
         {
-          "q": "동생이 지금 방___ 있어요.  (My sibling is in the room right now: Which particle marks existence?)   (a) 방에서   (b) 방에",
+          "q": "동생이 지금 방___ 있어요.  (My younger sibling is in the room now.)   (a) 방에서   (b) 방에",
           "a": "(b) 방에. Stative existence with 있다/없다 takes 에. 에서 requires an action verb."
         },
         {
@@ -862,11 +828,11 @@
           "a": "남았어요 is affirmative. 밖에 requires a negative predicate like 안 남았어요 or 없어요."
         },
         {
-          "q": "점심에 밥___ 라면을 먹을래요.  (Consonant trap: Choose rice or ramen)   (a) 밥나   (b) 밥이나",
+          "q": "점심에 밥___ 라면을 먹을래요.  (I will have rice or ramen for lunch.)   (a) 밥나   (b) 밥이나",
           "a": "(b) 밥이나. 밥 ends in a consonant (ㅂ), so the choice particle is 이나. 나 is only used after vowels."
         },
         {
-          "q": "학교___ 문의했어요.  (Inquiring at the school: Choose the appropriate particle)   (a) 학교께   (b) 학교에",
+          "q": "학교___ 문의했어요.  (I asked the school.)   (a) 학교께   (b) 학교에",
           "a": "(b) 학교에. 께 is strictly for respected human persons. Organizations and places take 에."
         }
       ]
@@ -876,29 +842,28 @@
     {
       "type": "practice",
       "title": {
-        "en": "Trap round · The ultimate test",
-        "ko": "함정 라운드 · 최종 점검"
+        "en": "One more check",
+        "ko": "한 번 더 확인"
       },
-      "hint": "Everything you have learned: topic vs subject, time vs place, and polite forms.",
       "items": [
         {
-          "q": "A: 누가 발표해요? B: ___ 발표해요.  (Answering who presents:)   (a) 저는   (b) 제가",
+          "q": "A: 누가 발표해요? B: ___ 발표해요.  (Who is presenting? I am.)   (a) 저는   (b) 제가",
           "a": "(b) 제가. Answering a 누가 question requires identifying the person with 이/가 (제가)."
         },
         {
-          "q": "낮에는 따뜻하지만 밤___ 추워요.  (Day is warm, but night is cold: Which particle sets the contrast?)   (a) 밤에   (b) 밤에는",
+          "q": "낮에는 따뜻하지만 밤___ 추워요.  (It is warm in the daytime, but cold at night.)   (a) 밤에   (b) 밤에는",
           "a": "(b) 밤에는. Adding 는 to 에 (밤에는) balances the earlier contrast with 낮에는."
         },
         {
-          "q": "민수는 지수___ 같이 도서관에 갔어요.  (Formal/written companion with vowel 지수:)   (a) 지수과   (b) 지수와",
+          "q": "민수는 지수___ 같이 도서관에 갔어요.  (Minsu went to the library with Jisu.)   (a) 지수과   (b) 지수와",
           "a": "(b) 지수와. 지수 ends in a vowel (ㅜ), so the companion particle is 와, not 과."
         },
         {
-          "q": "매일 아침 버스___ 출근해요.  (Commuting by bus: Which marks the vehicle as means of transport?)   (a) 버스에   (b) 버스로",
+          "q": "매일 아침 버스___ 출근해요.  (I go to work by bus every morning.)   (a) 버스에   (b) 버스로",
           "a": "(b) 버스로. (으)로 marks the mode of transportation used to travel."
         },
         {
-          "q": "집___ 공항까지 택시를 탔어요.  (Took a taxi from home to the airport:)   (a) 집부터   (b) 집에서",
+          "q": "집___ 공항까지 택시를 탔어요.  (I took a taxi from home to the airport.)   (a) 집부터   (b) 집에서",
           "a": "(b) 집에서. Physical travel from a location uses 에서. 부터 is used for starting time or order."
         }
       ]

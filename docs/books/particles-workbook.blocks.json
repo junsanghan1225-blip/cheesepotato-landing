@@ -1447,7 +1447,7 @@
   ],
   "choose": [
    {
-    "q": "어디___ 가요? 시장에 다녀와요.",
+    "q": "어디___ 가요? 시장에 가요.",
     "en": "Where are you going? I'm going to the market.",
     "opts": [
      "에",
@@ -1478,8 +1478,8 @@
     "why": "Entering into a destination takes 에."
    },
    {
-    "q": "하루___ 두 번 병원___ 가요.",
-    "en": "I go to the hospital twice a day.",
+    "q": "일주일___ 두 번 병원___ 가요.",
+    "en": "I go to the hospital twice a week.",
     "opts": [
      "에 · 에서",
      "은 · 에",
