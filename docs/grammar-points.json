@@ -802,7 +802,7 @@
         "ex": [["빨리 가야 돼.", "I have to go quickly.", "o"], ["학생은 규칙을 지켜야 한다.", "Students must follow the rules.", "o"]],
         "q": [{"q": "「지금 가야 돼요」와 「지금 가야 해요」는 뜻이 ___.", "c": ["달라요", "같아요"], "a": "같아요", "why": "말맛만 조금 달라요"}] },
       { "k": "form", "ko": "글로 쓸 때는 「되요」가 아니라 「돼요」예요. 「되어요」가 줄어든 말이에요.", "en": "Write 돼요, not 되요. It is short for 되어요.",
-        "ex": [["내일까지 끝내야 돼요.", "I have to finish it by tomorrow.", "o"], ["내일까지 끝내야 되요.", "", "x"]],
+        "ex": [["내일까지 숙제를 내야 돼요.", "I have to hand in my homework by tomorrow.", "o"], ["내일까지 숙제를 내야 되요.", "", "x"]],
         "q": [{"q": "책을 읽어야 ___.", "c": ["돼요", "되요"], "a": "돼요", "why": "되어요 → 돼요"}] },
       { "k": "contrast", "ko": "꼭 안 해도 될 때는 「-지 않아도 돼요」예요.", "en": "When it is not necessary, use -지 않아도 돼요.",
         "ex": [["평일에는 일찍 일어나야 돼요.", "On weekdays I have to get up early.", "o"], ["주말에는 일찍 일어나지 않아도 돼요.", "On weekends I don't have to get up early.", "o"]],
