@@ -1456,5 +1456,281 @@
         "ex": [["제 이름은 민수예요.", "My name is Minsu.", "o"], ["제 이름은 민수네요.", "", "x"]],
         "q": [{"q": "저는 서울에서 ___. 지금도 서울에 살아요.", "c": ["태어났네요", "태어났어요"], "a": "태어났어요", "why": "벌써 아는 내 이야기"}] }
     ]
+  },
+  "45-1": { "kind": "ending", "points": [
+      { "k": "use", "ko": "「-아요/어요?」보다 부드럽게 물어요. 처음 만난 사람이나 문의하는 글에 잘 맞아요.", "en": "Softer than -아요/어요? Good with strangers or in an inquiry.",
+        "ex": [["혹시 자리가 있나요?", "Are there any seats, by any chance?", "o"], ["이 버스가 시청에 가나요?", "Does this bus go to City Hall?", "o"]],
+        "q": [{"q": "(가게에 보내는 글) 일요일에도 문을 ___?", "c": ["여나요", "열어"], "a": "여나요", "why": "부드럽고 공손하게"}] },
+      { "k": "form", "ko": "동사 · 있다 · 없다는 「-나요?」, 형용사는 「-(으)ㄴ가요?」, 명사는 「인가요?」예요.", "en": "-나요? for verbs, 있다 and 없다; -(으)ㄴ가요? for adjectives; 인가요? for nouns.",
+        "ex": [["언제 시작하나요?", "When does it start?", "o"], ["방이 큰가요?", "Is the room big?", "o"], ["여기가 도서관인가요?", "Is this the library?", "o"]],
+        "q": [{"q": "시험이 많이 ___? (어렵다)", "c": ["어려운가요", "어렵는가요"], "a": "어려운가요", "why": "형용사 + 은가요"}] },
+      { "k": "form", "ko": "지난 일은 동사도 형용사도 「-았/었나요?」예요.", "en": "For the past, both verbs and adjectives take -았/었나요?",
+        "ex": [["점심은 드셨나요?", "Have you had lunch?", "o"], ["영화가 재미있었나요?", "Was the movie fun?", "o"]],
+        "q": [{"q": "어제 날씨가 ___? (좋다)", "c": ["좋은가요", "좋았나요"], "a": "좋았나요", "why": "어제 = 지난 일"}] },
+      { "k": "limit", "ko": "묻는 말에만 써요. 대답은 「-아요/어요」나 「-(스)ㅂ니다」로 해요.", "en": "Only for questions. Answer with -아요/어요 or -(스)ㅂ니다.",
+        "ex": [["A: 주차장이 있나요? B: 네, 있어요.", "A: Is there a parking lot? B: Yes, there is.", "o"], ["A: 주차장이 있나요? B: 네, 있나요.", "", "x"]],
+        "q": [{"q": "A: 카드로 살 수 있나요? B: 네, ___.", "c": ["살 수 있나요", "살 수 있어요"], "a": "살 수 있어요", "why": "대답이에요"}] }
+    ]
+  },
+  "46-1": { "kind": "expression", "points": [
+      { "k": "structure", "ko": "들은 말을 따옴표 안에 그대로 쓰고 뒤에 「라고 하다」를 붙여요.", "en": "Put the exact words in quotation marks and add 라고 하다.",
+        "ex": [["민수가 \"배고파요\"라고 했어요.", "Minsu said, \"I'm hungry.\"", "o"], ["선생님이 \"조용히 하세요\"라고 하셨어요.", "The teacher said, \"Be quiet, please.\"", "o"]],
+        "q": [{"q": "친구가 \"내일 만나자\"___ 했어요.", "c": ["라고", "자고"], "a": "라고", "why": "따옴표 뒤에는 「라고」"}] },
+      { "k": "use", "ko": "「하다」 대신 「말하다 · 묻다 · 쓰다」도 써요.", "en": "Instead of 하다 you can use 말하다, 묻다 or 쓰다.",
+        "ex": [["수진이가 \"어디 가요?\"라고 물었어요.", "Sujin asked, \"Where are you going?\"", "o"], ["편지에 \"보고 싶어요\"라고 썼어요.", "I wrote \"I miss you\" in the letter.", "o"]],
+        "q": [{"q": "아이가 \"이게 뭐예요?\"라고 ___.", "c": ["대답했어요", "물었어요"], "a": "물었어요", "why": "묻는 말이에요"}] },
+      { "k": "contrast", "ko": "따옴표 안은 바꾸지 않아요. 내 말로 바꿔 옮기면 「-다고 하다」예요.", "en": "Do not change the words inside the quotes. In your own words, use -다고 하다.",
+        "ex": [["민수가 \"저는 바빠요\"라고 했어요.", "Minsu said, \"I'm busy.\"", "o"], ["민수가 바쁘다고 했어요.", "Minsu said he was busy.", "o"]],
+        "q": [{"q": "들은 말을 그대로 옮긴 것은 어느 쪽이에요?", "c": ["지수가 \"추워요\"라고 했어요.", "지수가 춥다고 했어요."], "a": "지수가 \"추워요\"라고 했어요.", "why": "따옴표가 있어요"}] }
+    ]
+  },
+  "46-2": { "kind": "expression", "points": [
+      { "k": "form", "ko": "그냥 하는 말은 동사 「-(느)ㄴ다고」, 형용사 「-다고」, 명사 「(이)라고」예요. 지난 일은 「-았/었다고」예요.", "en": "Statements: -ㄴ다고/는다고 for verbs, -다고 for adjectives, (이)라고 for nouns, -았/었다고 for the past.",
+        "ex": [["민수가 지금 밥을 먹는다고 했어요.", "Minsu said he is eating now.", "o"], ["수진이가 바쁘다고 했어요.", "Sujin said she is busy.", "o"], ["그 사람이 의사라고 했어요.", "They said that person is a doctor.", "o"]],
+        "q": [{"q": "친구가 매일 한국어를 ___ 했어요. (공부하다)", "c": ["공부하다고", "공부한다고"], "a": "공부한다고", "why": "동사 + ㄴ다고"}] },
+      { "k": "form", "ko": "묻는 말은 「-냐고」, 하자는 말은 「-자고」, 시키는 말은 「-(으)라고」예요.", "en": "Questions: -냐고. Suggestions: -자고. Commands: -(으)라고.",
+        "ex": [["어디 가냐고 물었어요.", "They asked where I was going.", "o"], ["같이 가자고 했어요.", "They suggested going together.", "o"], ["빨리 오라고 했어요.", "They told me to come quickly.", "o"]],
+        "q": [{"q": "「여기 앉으세요.」 → 여기 ___ 했어요.", "c": ["앉으라고", "앉자고"], "a": "앉으라고", "why": "시키는 말"}] },
+      { "k": "form", "ko": "하지 말라는 말은 「-지 말라고」, 나에게 달라는 부탁은 「-아/어 달라고」예요.", "en": "\"Do not\" becomes -지 말라고; a request for oneself becomes -아/어 달라고.",
+        "ex": [["「가지 마세요.」 → 가지 말라고 했어요.", "They told me not to go.", "o"], ["「저를 도와주세요.」 → 도와 달라고 했어요.", "They asked me to help them.", "o"]],
+        "q": [{"q": "지수가 「사진 좀 찍어 주세요」 했어요. → 지수가 사진을 찍어 ___ 했어요.", "c": ["달라고", "준다고"], "a": "달라고", "why": "지수에게 해 주는 일"}] },
+      { "k": "structure", "ko": "「저 · 나」도 말하는 사람에 맞게 바꿔요.", "en": "Change 저 or 나 to fit the new speaker.",
+        "ex": [["민수: 「저는 학생이에요.」 → 민수는 자기가 학생이라고 했어요.", "Minsu said that he is a student.", "o"]],
+        "q": [{"q": "지수: 「제 동생이 와요.」 → 지수가 ___ 동생이 온다고 했어요.", "c": ["제", "자기"], "a": "자기", "why": "지수의 동생"}] }
+    ]
+  },
+  "46-3": { "kind": "ending", "points": [
+      { "k": "form", "ko": "「-다고 해요」는 「-대요」, 「-자고 해요」는 「-재요」로 줄어요.", "en": "-다고 해요 shortens to -대요, and -자고 해요 to -재요.",
+        "ex": [["내일 비가 온대요.", "They say it'll rain tomorrow.", "o"], ["민수가 같이 밥 먹재요.", "Minsu suggests we eat together.", "o"]],
+        "q": [{"q": "「지수가 바쁘다고 해요.」 = 지수가 ___.", "c": ["바쁘대요", "바쁘재요"], "a": "바쁘대요", "why": "-다고 해요 → -대요"}] },
+      { "k": "form", "ko": "「-(으)라고 해요」는 「-(으)래요」, 「-냐고 해요」는 「-냬요」예요. 명사는 「(이)래요」예요.", "en": "-(으)라고 해요 becomes -(으)래요, -냐고 해요 becomes -냬요, and nouns take (이)래요.",
+        "ex": [["선생님이 빨리 오래요.", "The teacher says to come quickly.", "o"], ["지수가 어디 가냬요.", "Jisu is asking where you are going.", "o"], ["저 사람이 가수래요.", "They say that person is a singer.", "o"]],
+        "q": [{"q": "「의사 선생님이 푹 쉬라고 해요.」 = 푹 ___.", "c": ["쉰대요", "쉬래요"], "a": "쉬래요", "why": "시키는 말"}] },
+      { "k": "contrast", "ko": "「-대요」는 들은 말, 「-데요」는 내가 직접 보거나 겪은 일이에요.", "en": "-대요 is what you heard; -데요 is what you saw or experienced yourself.",
+        "ex": [["그 식당이 맛있대요. 친구가 말했어요.", "I hear that restaurant is good. A friend told me.", "o"], ["어제 가 봤는데 맛있데요.", "I went yesterday, and it was good.", "o"]],
+        "q": [{"q": "뉴스에서 들었어요. 내일 눈이 ___.", "c": ["온대요", "오데요"], "a": "온대요", "why": "들은 말"}] },
+      { "k": "use", "ko": "말할 때 많이 써요. 보고서 같은 글에서는 「-다고 한다」라고 줄이지 않고 써요.", "en": "Common in speech. In formal writing use the full form, -다고 한다.",
+        "ex": [["(친구에게) 수업이 없대.", "(to a friend) They say there is no class.", "o"], ["(글에서) 물가가 올랐다고 한다.", "(in writing) Prices are said to have risen.", "o"]],
+        "q": [{"q": "신문 글에 더 잘 맞는 것은 어느 쪽이에요?", "c": ["사람이 늘었다고 한다.", "사람이 늘었대."], "a": "사람이 늘었다고 한다.", "why": "글에서는 줄이지 않아요"}] }
+    ]
+  },
+  "47-1": { "kind": "expression", "points": [
+      { "k": "form", "ko": "「ㅡ」 뒤에 「-아/어」가 오면 「ㅡ」가 없어져요.", "en": "When -아/어 follows, the vowel ㅡ drops.",
+        "ex": [["쓰다 → 써요", "to write; to use", "o"], ["크다 → 커요", "to be big", "o"], ["쓰다 → 쓰어요", "", "x"]],
+        "q": [{"q": "이름을 여기에 ___ 주세요. (쓰다)", "c": ["쓰어", "써"], "a": "써", "why": "쓰 + 어 → 써"}] },
+      { "k": "form", "ko": "앞 글자의 모음이 「ㅏ · ㅗ」면 「-아」, 아니면 「-어」예요.", "en": "If the vowel before is ㅏ or ㅗ use -아; otherwise use -어.",
+        "ex": [["바쁘다 → 바빠요", "to be busy", "o"], ["예쁘다 → 예뻐요", "to be pretty", "o"], ["고프다 → 고파요", "to be hungry", "o"]],
+        "q": [{"q": "저 꽃이 정말 ___. (예쁘다)", "c": ["예뻐요", "예빠요"], "a": "예뻐요", "why": "앞 글자 「예」 → -어"}] },
+      { "k": "limit", "ko": "「-고 · -지만 · -(으)면」 앞에서는 「ㅡ」가 그대로예요.", "en": "ㅡ stays before -고, -지만 and -(으)면.",
+        "ex": [["바쁘지만 재미있어요.", "I'm busy, but it's fun.", "o"], ["아프면 쉬세요.", "Rest if you're sick.", "o"], ["바빠지만 재미있어요.", "", "x"]],
+        "q": [{"q": "요즘 ___ 피곤해요. (바쁘다)", "c": ["바빠고", "바쁘고"], "a": "바쁘고", "why": "「-고」 앞에서는 그대로"}] }
+    ]
+  },
+  "47-2": { "kind": "expression", "points": [
+      { "k": "form", "ko": "받침 「ㄹ」은 「ㄴ · ㅂ · ㅅ」 앞에서 없어져요.", "en": "The final ㄹ drops before ㄴ, ㅂ and ㅅ.",
+        "ex": [["살다 → 사는 · 삽니다 · 사세요", "to live", "o"], ["알다 → 아는 · 압니다 · 아세요", "to know", "o"], ["살다 → 살는", "", "x"]],
+        "q": [{"q": "어디에 ___? (살다)", "c": ["살으세요", "사세요"], "a": "사세요", "why": "「ㅅ」 앞에서 ㄹ이 없어져요"}] },
+      { "k": "form", "ko": "「-아/어 · -고 · -지만」 앞에서는 「ㄹ」이 그대로예요.", "en": "ㄹ stays before -아/어, -고 and -지만.",
+        "ex": [["서울에 살아요.", "I live in Seoul.", "o"], ["빵을 만들고 있어요.", "I'm making bread.", "o"]],
+        "q": [{"q": "저는 그 사람을 잘 ___. (알다)", "c": ["알아요", "아아요"], "a": "알아요", "why": "「-아요」 앞에서는 그대로"}] },
+      { "k": "limit", "ko": "「ㄹ」 뒤에는 「으」를 넣지 않아요.", "en": "Never add 으 after ㄹ.",
+        "ex": [["서울에 살면 좋겠어요.", "I wish I lived in Seoul.", "o"], ["친구 집에 놀러 가요.", "I'm going to hang out at a friend's place.", "o"], ["서울에 살으면 좋겠어요.", "", "x"]],
+        "q": [{"q": "케이크를 ___ 달걀이 필요해요. (만들다)", "c": ["만들려면", "만들으려면"], "a": "만들려면", "why": "「으」를 넣지 않아요"}] }
+    ]
+  },
+  "47-3": { "kind": "expression", "points": [
+      { "k": "form", "ko": "받침 「ㅂ」 뒤에 모음이 오면 「ㅂ」이 「우」로 바뀌어요.", "en": "Before a vowel, ㅂ turns into 우.",
+        "ex": [["춥다 → 추워요", "to be cold", "o"], ["맵다 → 매워요", "to be spicy", "o"], ["어렵다 → 어려우면", "to be difficult", "o"]],
+        "q": [{"q": "오늘은 날씨가 ___. (덥다)", "c": ["덥어요", "더워요"], "a": "더워요", "why": "ㅂ → 우"}] },
+      { "k": "limit", "ko": "「-고 · -지만 · -습니다」 앞에서는 「ㅂ」이 그대로예요.", "en": "ㅂ stays before -고, -지만 and -습니다.",
+        "ex": [["춥지만 나갈 거예요.", "It's cold, but I'll go out.", "o"], ["추우지만 나갈 거예요.", "", "x"]],
+        "q": [{"q": "이 음식은 ___ 맛있어요. (맵다)", "c": ["맵지만", "매우지만"], "a": "맵지만", "why": "「-지만」 앞에서는 그대로"}] },
+      { "k": "limit", "ko": "「입다 · 잡다 · 좁다」는 바뀌지 않아요.", "en": "입다, 잡다 and 좁다 do not change.",
+        "ex": [["치마를 입었어요.", "I wore a skirt.", "o"], ["방이 좁아요.", "The room is small.", "o"], ["치마를 이웠어요.", "", "x"]],
+        "q": [{"q": "손을 꼭 ___ 주세요. (잡다)", "c": ["자워", "잡아"], "a": "잡아", "why": "「잡다」는 바뀌지 않아요"}] },
+      { "k": "form", "ko": "「돕다」는 「-아/어」 앞에서 「도와」가 돼요.", "en": "돕다 becomes 도와 before -아/어.",
+        "ex": [["저 좀 도와주세요.", "Please help me.", "o"], ["친구를 도우러 가요.", "I'm going to help a friend.", "o"]],
+        "q": [{"q": "어제 어머니를 ___. (돕다)", "c": ["도왔어요", "도웠어요"], "a": "도왔어요", "why": "돕 + 았 → 도왔"}] }
+    ]
+  },
+  "47-4": { "kind": "expression", "points": [
+      { "k": "form", "ko": "받침 「ㄷ」 뒤에 모음이 오면 「ㄷ」이 「ㄹ」로 바뀌어요.", "en": "Before a vowel, ㄷ turns into ㄹ.",
+        "ex": [["듣다 → 들어요", "to listen", "o"], ["걷다 → 걸어요", "to walk", "o"], ["묻다 → 물어요", "to ask", "o"]],
+        "q": [{"q": "저는 매일 음악을 ___. (듣다)", "c": ["들어요", "듣어요"], "a": "들어요", "why": "ㄷ → ㄹ"}] },
+      { "k": "limit", "ko": "「-고 · -지만 · -는」 앞에서는 「ㄷ」이 그대로예요.", "en": "ㄷ stays before -고, -지만 and -는.",
+        "ex": [["음악을 듣고 있어요.", "I'm listening to music.", "o"], ["음악을 들고 있어요. (듣다)", "", "x"]],
+        "q": [{"q": "지금 ___ 노래가 뭐예요? (듣다)", "c": ["들는", "듣는"], "a": "듣는", "why": "「-는」 앞에서는 그대로"}] },
+      { "k": "limit", "ko": "「받다 · 닫다 · 믿다」는 바뀌지 않아요.", "en": "받다, 닫다 and 믿다 do not change.",
+        "ex": [["선물을 받았어요.", "I got a present.", "o"], ["문을 닫아 주세요.", "Please close the door.", "o"], ["선물을 발았어요.", "", "x"]],
+        "q": [{"q": "저는 친구를 ___. (믿다)", "c": ["밀어요", "믿어요"], "a": "믿어요", "why": "「믿다」는 바뀌지 않아요"}] },
+      { "k": "form", "ko": "「으」가 있는 말도 모음이라서 바뀌어요. 바뀐 「ㄹ」 뒤에는 「으」가 그대로 있어요.", "en": "Endings with 으 count as vowels too, and that 으 stays.",
+        "ex": [["걸으면서 이야기해요.", "We talk while walking.", "o"], ["이 노래를 들으세요.", "Listen to this song.", "o"]],
+        "q": [{"q": "노래를 ___ 공부해요. (듣다)", "c": ["들으면서", "들면서"], "a": "들으면서", "why": "듣 + 으면서"}] }
+    ]
+  },
+  "47-5": { "kind": "expression", "points": [
+      { "k": "form", "ko": "「르」 뒤에 「-아/어」가 오면 「ㄹ」이 하나 더 생겨요.", "en": "Before -아/어, 르 loses ㅡ and an extra ㄹ appears.",
+        "ex": [["모르다 → 몰라요", "not to know", "o"], ["부르다 → 불러요", "to call; to sing", "o"], ["모르다 → 모라요", "", "x"]],
+        "q": [{"q": "두 사람은 성격이 ___. (다르다)", "c": ["다라요", "달라요"], "a": "달라요", "why": "다르 + 아 → 달라"}] },
+      { "k": "form", "ko": "앞 글자가 「ㅏ · ㅗ」면 「-ㄹ라」, 아니면 「-ㄹ러」예요.", "en": "With ㅏ or ㅗ before it, use -ㄹ라; otherwise -ㄹ러.",
+        "ex": [["빠르다 → 빨라요", "to be fast", "o"], ["고르다 → 골라요", "to choose", "o"], ["누르다 → 눌러요", "to press", "o"]],
+        "q": [{"q": "어제 노래를 ___. (부르다)", "c": ["불렀어요", "불랐어요"], "a": "불렀어요", "why": "앞 글자 「부」 → -ㄹ러"}] },
+      { "k": "limit", "ko": "「-고 · -지만 · -(으)면 · -는」 앞에서는 「르」가 그대로예요.", "en": "르 stays before -고, -지만, -(으)면 and -는.",
+        "ex": [["모르면 물어보세요.", "If you don't know, ask.", "o"], ["몰르면 물어보세요.", "", "x"]],
+        "q": [{"q": "___ 사람이 전화했어요. (모르다)", "c": ["몰르는", "모르는"], "a": "모르는", "why": "「-는」 앞에서는 그대로"}] },
+      { "k": "limit", "ko": "「들르다 · 따르다」는 「ㄹ」이 더 생기지 않아요. 「들러요 · 따라요」예요.", "en": "들르다 and 따르다 do not add ㄹ: 들러요, 따라요.",
+        "ex": [["집에 가는 길에 가게에 들렀어요.", "I stopped by a store on my way home.", "o"], ["저를 따라 하세요.", "Repeat after me.", "o"], ["저를 딸라 하세요.", "", "x"]],
+        "q": [{"q": "선생님을 ___ 하세요. (따르다)", "c": ["따라", "딸라"], "a": "따라", "why": "「따르다」는 「ㅡ」만 없어져요"}] }
+    ]
+  },
+  "47-6": { "kind": "expression", "points": [
+      { "k": "form", "ko": "받침 「ㅅ」 뒤에 모음이 오면 「ㅅ」이 없어져요.", "en": "Before a vowel, ㅅ drops.",
+        "ex": [["낫다 → 나아요", "to get better", "o"], ["짓다 → 지어요", "to build; to make", "o"], ["낫다 → 낫아요", "", "x"]],
+        "q": [{"q": "할아버지가 이 집을 ___. (짓다)", "c": ["지었어요", "짓었어요"], "a": "지었어요", "why": "ㅅ이 없어져요"}] },
+      { "k": "limit", "ko": "「ㅅ」이 없어져도 글자를 줄이지 않아요. 「나아요」이지 「나요」가 아니에요.", "en": "After ㅅ drops, the vowels do not merge: 나아요, not 나요.",
+        "ex": [["감기가 다 나았어요.", "My cold is all better.", "o"], ["감기가 다 났어요. (낫다)", "", "x"]],
+        "q": [{"q": "약을 먹으면 ___ 거예요. (낫다)", "c": ["날", "나을"], "a": "나을", "why": "낫 + 을 → 나을"}] },
+      { "k": "limit", "ko": "「웃다 · 씻다 · 벗다」는 바뀌지 않아요.", "en": "웃다, 씻다 and 벗다 do not change.",
+        "ex": [["아이가 웃어요.", "The child is laughing.", "o"], ["손을 씻으세요.", "Please wash your hands.", "o"], ["손을 씨으세요.", "", "x"]],
+        "q": [{"q": "신발을 ___ 들어오세요. (벗다)", "c": ["버어서", "벗어서"], "a": "벗어서", "why": "「벗다」는 바뀌지 않아요"}] },
+      { "k": "form", "ko": "「-고 · -지만 · -는」 앞에서는 「ㅅ」이 그대로예요.", "en": "ㅅ stays before -고, -지만 and -는.",
+        "ex": [["집을 짓고 있어요.", "They are building a house.", "o"]],
+        "q": [{"q": "지금 ___ 건물은 병원이에요. (짓다)", "c": ["짓는", "지는"], "a": "짓는", "why": "「-는」 앞에서는 그대로"}] }
+    ]
+  },
+  "47-7": { "kind": "expression", "points": [
+      { "k": "form", "ko": "「-아/어」가 오면 「ㅎ」이 없어지고 모음이 「ㅐ」로 바뀌어요.", "en": "Before -아/어, ㅎ drops and the vowel becomes ㅐ.",
+        "ex": [["그렇다 → 그래요", "to be so", "o"], ["빨갛다 → 빨개요", "to be red", "o"], ["빨갛다 → 빨가요", "", "x"]],
+        "q": [{"q": "요즘 ___? (어떻다)", "c": ["어떠요", "어때요"], "a": "어때요", "why": "ㅎ이 없어지고 ㅐ"}] },
+      { "k": "form", "ko": "「으」가 있는 말 앞에서는 「ㅎ」과 「으」가 같이 없어져요.", "en": "Before endings with 으, both ㅎ and 으 disappear.",
+        "ex": [["빨간 옷을 샀어요.", "I bought red clothes.", "o"], ["그러면 같이 가요.", "Then let's go together.", "o"], ["빨갛은 옷을 샀어요.", "", "x"]],
+        "q": [{"q": "___ 구두를 신었어요. (까맣다)", "c": ["까만", "까맣은"], "a": "까만", "why": "까맣 + 은 → 까만"}] },
+      { "k": "limit", "ko": "「좋다 · 넣다 · 놓다」는 바뀌지 않아요.", "en": "좋다, 넣다 and 놓다 do not change.",
+        "ex": [["날씨가 좋아요.", "The weather is nice.", "o"], ["설탕을 넣으세요.", "Please put in some sugar.", "o"], ["날씨가 조애요.", "", "x"]],
+        "q": [{"q": "___ 생각이에요! (좋다)", "c": ["존", "좋은"], "a": "좋은", "why": "「좋다」는 바뀌지 않아요"}] },
+      { "k": "form", "ko": "「하얗다」는 「하얘요」, 「-고 · -지만」 앞에서는 「하얗고」 그대로예요.", "en": "하얗다 becomes 하얘요, but stays 하얗- before -고 and -지만.",
+        "ex": [["눈이 와서 길이 하얘요.", "It snowed, so the street is white.", "o"], ["구름이 하얗고 커요.", "The cloud is white and big.", "o"]],
+        "q": [{"q": "이 꽃은 ___ 저 꽃은 빨개요. (노랗다)", "c": ["노라고", "노랗고"], "a": "노랗고", "why": "「-고」 앞에서는 그대로"}] }
+    ]
+  },
+  "48-1": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "눈으로 본 느낌을 말해요. 진짜 그런지는 몰라요.", "en": "Says how something looks; it may not actually be so.",
+        "ex": [["오늘 피곤해 보여요.", "You look tired today.", "o"], ["저 케이크가 맛있어 보여요.", "That cake looks delicious.", "o"]],
+        "q": [{"q": "(사진을 보고) 두 사람이 아주 ___.", "c": ["행복해 보여요", "행복해 봤어요"], "a": "행복해 보여요", "why": "눈으로 본 느낌"}] },
+      { "k": "limit", "ko": "형용사와 써요. 동사로 짐작할 때는 「-는 것 같다」를 써요.", "en": "Use it with adjectives. With verbs, use -는 것 같다.",
+        "ex": [["지금 비가 오는 것 같아요.", "It seems to be raining now.", "o"], ["지금 비가 와 보여요.", "", "x"]],
+        "q": [{"q": "어느 쪽이 맞아요?", "c": ["민수 씨가 자 보여요.", "민수 씨가 자는 것 같아요."], "a": "민수 씨가 자는 것 같아요.", "why": "자다 = 동사"}] },
+      { "k": "contrast", "ko": "「-아/어 보다」는 한번 해 보는 것, 「-아/어 보이다」는 그렇게 보이는 것이에요.", "en": "-아/어 보다 is trying something; -아/어 보이다 is how it looks.",
+        "ex": [["이 옷을 입어 보세요.", "Try these clothes on.", "o"], ["이 옷을 입으니까 날씬해 보여요.", "You look slim in these clothes.", "o"]],
+        "q": [{"q": "머리를 자르니까 더 어려 ___.", "c": ["보여요", "봐요"], "a": "보여요", "why": "어리다 = 보이는 모습"}] },
+      { "k": "structure", "ko": "명사는 「처럼 보이다」나 「(으)로 보이다」예요.", "en": "Nouns take 처럼 보이다 or (으)로 보이다.",
+        "ex": [["민수 씨는 학생처럼 보여요.", "Minsu looks like a student.", "o"], ["서른 살로 보여요.", "They look thirty.", "o"]],
+        "q": [{"q": "두 사람은 자매___ 보여요.", "c": ["처럼", "에게"], "a": "처럼", "why": "명사 + 처럼 보이다"}] }
+    ]
+  },
+  "48-2": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "보거나 들은 증거로 짐작해요. 앞에 「-(으)ㄴ/는 걸 보니」가 자주 와요.", "en": "A guess from evidence, often after -(으)ㄴ/는 걸 보니.",
+        "ex": [["불이 꺼진 걸 보니 아무도 없는 모양이에요.", "The lights are off, so it seems no one is there.", "o"], ["사람들이 우산을 쓴 걸 보니 비가 오는 모양이에요.", "People have umbrellas up, so it must be raining.", "o"]],
+        "q": [{"q": "줄이 긴 걸 보니 이 식당이 ___.", "c": ["유명한 모양이에요", "유명하고 싶어요"], "a": "유명한 모양이에요", "why": "긴 줄을 보고 짐작해요"}] },
+      { "k": "form", "ko": "동사는 지금 「-는」, 지난 일 「-(으)ㄴ」, 앞으로 「-(으)ㄹ 모양이다」, 형용사는 「-(으)ㄴ 모양이다」예요.", "en": "Verbs: -는 now, -(으)ㄴ past, -(으)ㄹ future. Adjectives: -(으)ㄴ.",
+        "ex": [["아이가 자는 모양이에요. 조용해요.", "The child seems to be asleep. It's quiet.", "o"], ["어제 늦게 잔 모양이에요. 계속 하품을 해요.", "They must have slept late last night. They keep yawning.", "o"]],
+        "q": [{"q": "전화를 안 받아요. 많이 ___ 모양이에요. (바쁘다)", "c": ["바쁘는", "바쁜"], "a": "바쁜", "why": "형용사 + ㄴ"}] },
+      { "k": "limit", "ko": "내 몸이나 내 마음에는 쓰지 않아요.", "en": "Do not use it for your own body or feelings.",
+        "ex": [["민수 씨가 아픈 모양이에요.", "Minsu seems to be sick.", "o"], ["제가 배고픈 모양이에요.", "", "x"]],
+        "q": [{"q": "저는 지금 좀 ___.", "c": ["추워요", "추운 모양이에요"], "a": "추워요", "why": "내 느낌은 바로 말해요"}] },
+      { "k": "contrast", "ko": "「-(으)ㄴ/는 것 같다」는 내 생각을 부드럽게 말할 때도 쓰지만 「-(으)ㄴ/는 모양이다」는 증거가 있어야 해요.", "en": "-(으)ㄴ/는 것 같다 can soften your own opinion; -(으)ㄴ/는 모양이다 needs evidence.",
+        "ex": [["제 생각에는 이 색이 더 좋은 것 같아요.", "I think this color is better.", "o"], ["제 생각에는 이 색이 더 좋은 모양이에요.", "", "x"]],
+        "q": [{"q": "저는 이 책이 더 ___.", "c": ["재미있는 모양이에요", "재미있는 것 같아요"], "a": "재미있는 것 같아요", "why": "내 의견이에요"}] }
+    ]
+  },
+  "48-3": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "짐작한 상황을 말하고, 걱정이나 권하는 말을 이어요.", "en": "States a likely situation, then adds a worry or suggestion.",
+        "ex": [["배고플 텐데 이것 좀 드세요.", "You must be hungry; have some of this.", "o"], ["길이 막힐 텐데 일찍 출발하세요.", "Traffic will probably be bad, so leave early.", "o"]],
+        "q": [{"q": "밖이 ___ 옷을 따뜻하게 입으세요.", "c": ["추울 텐데", "추울까"], "a": "추울 텐데", "why": "짐작 + 권하는 말"}] },
+      { "k": "form", "ko": "벌써 일어난 일을 짐작하면 「-았/었을 텐데」예요.", "en": "For something that has probably already happened, use -았/었을 텐데.",
+        "ex": [["많이 기다렸을 텐데 정말 미안해요.", "You must have waited a long time. I'm so sorry.", "o"]],
+        "q": [{"q": "어제 늦게까지 일해서 ___ 오늘은 쉬세요.", "c": ["피곤할까", "피곤했을 텐데"], "a": "피곤했을 텐데", "why": "어제의 일을 짐작해요"}] },
+      { "k": "use", "ko": "「-았/었으면 -았/었을 텐데」는 그렇게 되지 않아서 아쉽다는 말이에요.", "en": "With -았/었으면, it expresses regret about what did not happen.",
+        "ex": [["일찍 출발했으면 기차를 탔을 텐데.", "If we had left early, we would have caught the train.", "o"]],
+        "q": [{"q": "「돈이 있었으면 샀을 텐데.」 — 그래서 물건을 ___.", "c": ["샀어요", "못 샀어요"], "a": "못 샀어요", "why": "아쉬운 마음"}] },
+      { "k": "contrast", "ko": "「-(으)ㄴ/는데」는 아는 사실, 「-(으)ㄹ 텐데」는 짐작이에요.", "en": "-(으)ㄴ/는데 gives a known fact; -(으)ㄹ 텐데 is a guess.",
+        "ex": [["지금 비가 오는데 우산이 있어요?", "It's raining now. Do you have an umbrella?", "o"], ["이따가 비가 올 텐데 우산을 가져가세요.", "It will probably rain later, so take an umbrella.", "o"]],
+        "q": [{"q": "아마 내일은 사람이 ___ 미리 예약하세요.", "c": ["많은데", "많을 텐데"], "a": "많을 텐데", "why": "「아마」 = 짐작"}] }
+    ]
+  },
+  "48-4": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "뜻이 두 가지예요. 「내가 할 것이니까」와 「아마 그럴 것이니까」예요.", "en": "Two meanings: \"since I will do it\" and \"since it will probably be so\".",
+        "ex": [["제가 요리할 테니까 좀 쉬세요.", "I'll cook, so get some rest.", "o"], ["길이 막힐 테니까 지하철을 타세요.", "Traffic will be bad, so take the subway.", "o"]],
+        "q": [{"q": "「제가 살 테니까 많이 드세요.」 — 돈은 ___ 내요.", "c": ["듣는 사람이", "말하는 사람이"], "a": "말하는 사람이", "why": "「제가」 하겠다는 말"}] },
+      { "k": "structure", "ko": "뒤에는 「-(으)세요 · -(으)ㅂ시다 · -(으)ㄹ까요?」가 자주 와요.", "en": "Usually followed by a command or a suggestion.",
+        "ex": [["곧 끝날 테니까 조금만 기다립시다.", "It'll be over soon, so let's wait a little.", "o"]],
+        "q": [{"q": "제가 설거지를 할 테니까 청소 좀 ___.", "c": ["해 주세요", "해 줬어요"], "a": "해 주세요", "why": "부탁하는 말이 와요"}] },
+      { "k": "contrast", "ko": "「-(으)ㄹ 텐데」는 상황을 걱정하는 느낌, 「-(으)ㄹ 테니까」는 그래서 이렇게 하라는 이유예요.", "en": "-(으)ㄹ 텐데 shows concern; -(으)ㄹ 테니까 gives the reason for what to do.",
+        "ex": [["바쁘실 텐데 와 주셔서 고맙습니다.", "You must be busy; thank you for coming.", "o"], ["바쁘실 테니까 와 주셔서 고맙습니다.", "", "x"]],
+        "q": [{"q": "___ 이렇게 도와주셔서 감사합니다.", "c": ["힘드실 텐데", "힘드실 테니까"], "a": "힘드실 텐데", "why": "고마운 마음을 말해요"}] },
+      { "k": "limit", "ko": "내가 하겠다는 뜻일 때 앞에 과거를 쓰지 않아요.", "en": "When it means \"I will\", no past tense before it.",
+        "ex": [["제가 전화할 테니까 걱정하지 마세요.", "I'll call, so don't worry.", "o"], ["제가 전화했을 테니까 걱정하지 마세요.", "", "x"]],
+        "q": [{"q": "내일 제가 ___ 집에서 기다리세요.", "c": ["갔을 테니까", "갈 테니까"], "a": "갈 테니까", "why": "내일 할 일"}] }
+    ]
+  },
+  "48-5": { "kind": "ending", "points": [
+      { "k": "meaning", "ko": "「아마 그럴 거예요」 하고 가볍게 짐작해요. 확실하지 않아요.", "en": "A light guess, not a certain fact.",
+        "ex": [["민수 씨는 집에 있을걸요.", "Minsu is probably at home.", "o"], ["그 영화는 재미없을걸요.", "That movie probably isn't any good.", "o"]],
+        "q": [{"q": "A: 가게가 열었을까요? B: 일요일이라서 문을 ___.", "c": ["닫았을걸요", "닫읍시다"], "a": "닫았을걸요", "why": "가볍게 짐작해요"}] },
+      { "k": "use", "ko": "상대의 생각과 다르다고 말할 때 자주 써요. 어른께는 「-(으)ㄹ 거예요」가 더 공손해요.", "en": "Often gently disagrees. With elders, -(으)ㄹ 거예요 is more polite.",
+        "ex": [["A: 지수는 매운 거 못 먹지? B: 아니, 잘 먹을걸.", "A: Jisu can't eat spicy food, right? B: No, I think she can.", "o"]],
+        "q": [{"q": "(선생님께) 민수는 지금 도서관에 ___.", "c": ["있을걸요", "있을 거예요"], "a": "있을 거예요", "why": "더 공손한 말"}] },
+      { "k": "contrast", "ko": "「-(으)ㄹ걸 그랬어요」는 하지 않아서 후회한다는 말이에요.", "en": "-(으)ㄹ걸 그랬어요 means regret: \"I should have\".",
+        "ex": [["비가 올걸요.", "It'll probably rain.", "o"], ["우산을 가져올걸 그랬어요.", "I should have brought an umbrella.", "o"]],
+        "q": [{"q": "배가 고파요. 아침을 먹을걸 ___.", "c": ["있어요", "그랬어요"], "a": "그랬어요", "why": "안 먹어서 후회해요"}] },
+      { "k": "form", "ko": "소리는 [껄요]지만 글자는 「-(으)ㄹ걸요」예요. 붙여 써요.", "en": "It sounds like [껄요] but is written -(으)ㄹ걸요, as one word.",
+        "ex": [["벌써 갔을걸요.", "They have probably left already.", "o"], ["벌써 갔을껄요.", "", "x"]],
+        "q": [{"q": "지금은 바쁠___.", "c": ["걸요", "껄요"], "a": "걸요", "why": "글자는 「걸」"}] }
+    ]
+  },
+  "48-6": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "생각하지 못한 일이라서 놀랐다는 말이에요.", "en": "You are surprised because you did not expect it.",
+        "ex": [["이렇게 추울 줄 몰랐어요.", "I didn't know it would be this cold.", "o"], ["여기에서 만날 줄 몰랐어요.", "I didn't expect to meet you here.", "o"]],
+        "q": [{"q": "시험이 이렇게 ___ 몰랐어요. 깜짝 놀랐어요.", "c": ["어려울 줄", "어려워서"], "a": "어려울 줄", "why": "생각하지 못했어요"}] },
+      { "k": "contrast", "ko": "「-(으)ㄴ/는 줄 알았다」는 그렇게 생각했는데 사실은 아니라는 뜻으로 많이 써요.", "en": "-(으)ㄴ/는 줄 알았다 usually means \"I thought so, but I was wrong\".",
+        "ex": [["학생인 줄 알았어요. 그런데 선생님이었어요.", "I thought they were a student, but they were a teacher.", "o"]],
+        "q": [{"q": "「문을 연 줄 알았어요.」 — 사실은 가게 문이 ___.", "c": ["닫혀 있었어요", "열려 있었어요"], "a": "닫혀 있었어요", "why": "생각이 틀렸어요"}] },
+      { "k": "form", "ko": "지난 일은 「-(으)ㄴ 줄」, 지금은 「-는 줄」, 앞으로는 「-(으)ㄹ 줄」이에요.", "en": "-(으)ㄴ 줄 for past, -는 줄 for present, -(으)ㄹ 줄 for future.",
+        "ex": [["벌써 간 줄 몰랐어요.", "I didn't know you had already left.", "o"], ["밖에 비가 오는 줄 몰랐어요.", "I didn't know it was raining outside.", "o"]],
+        "q": [{"q": "두 사람이 작년에 ___ 줄 몰랐어요. (결혼하다)", "c": ["결혼하는", "결혼한"], "a": "결혼한", "why": "작년 = 지난 일"}] },
+      { "k": "contrast", "ko": "「운전할 줄 몰라요」는 배우지 않아서 못 한다는 말이에요.", "en": "운전할 줄 몰라요 means you never learned how.",
+        "ex": [["저는 운전할 줄 몰라요.", "I don't know how to drive.", "o"], ["민수 씨가 운전하는 줄 몰랐어요.", "I didn't know Minsu drives.", "o"]],
+        "q": [{"q": "「저는 피아노를 칠 줄 몰라요」 — 피아노를 ___.", "c": ["못 쳐요", "잘 쳐요"], "a": "못 쳐요", "why": "배우지 않았어요"}] }
+    ]
+  },
+  "48-7": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "그럴 수도 있고 아닐 수도 있어요. 「어쩌면」과 자주 써요.", "en": "It may or may not be so, often with 어쩌면.",
+        "ex": [["내일 비가 올지도 몰라요.", "It might rain tomorrow.", "o"], ["어쩌면 못 갈지도 몰라요.", "I might not be able to go.", "o"]],
+        "q": [{"q": "확실하지 않지만 길이 ___ 몰라요.", "c": ["막히기로", "막힐지도"], "a": "막힐지도", "why": "그럴 수도 있어요"}] },
+      { "k": "form", "ko": "벌써 일어난 일이면 「-았/었을지도 모르다」예요.", "en": "For something that may already have happened, use -았/었을지도 모르다.",
+        "ex": [["벌써 출발했을지도 몰라요.", "They might have left already.", "o"]],
+        "q": [{"q": "민수 씨가 전화를 안 받아요. 벌써 ___ 몰라요.", "c": ["잠들었을지도", "잠들었어도"], "a": "잠들었을지도", "why": "벌써 일어난 일"}] },
+      { "k": "contrast", "ko": "「-(으)ㄹ 거예요」는 그럴 것이라고 꽤 믿어요. 「-(으)ㄹ지도 몰라요」는 덜 확실해요.", "en": "-(으)ㄹ 거예요 is fairly confident; -(으)ㄹ지도 몰라요 is less certain.",
+        "ex": [["민수는 매일 오니까 오늘도 올 거예요.", "Minsu comes every day, so Minsu will come today too.", "o"], ["민수가 바쁘지만 올지도 몰라요.", "Minsu is busy, but might come.", "o"]],
+        "q": [{"q": "더 확실하게 믿는 말은 어느 쪽이에요?", "c": ["지수가 올지도 몰라요.", "지수가 올 거예요."], "a": "지수가 올 거예요.", "why": "꽤 믿고 하는 말"}] },
+      { "k": "use", "ko": "「-(으)ㄹ지도 모르니까」로 이어서 미리 준비하라고 말해요.", "en": "-(으)ㄹ지도 모르니까 leads into advice to prepare.",
+        "ex": [["추울지도 모르니까 옷을 하나 더 가져가세요.", "It might be cold, so take an extra layer.", "o"]],
+        "q": [{"q": "늦을지도 모르니까 먼저 ___.", "c": ["드세요", "먹었어요"], "a": "드세요", "why": "미리 권하는 말"}] }
+    ]
+  },
+  "49-1": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "앞의 말을 맞다고 하고, 뒤에서 다른 면을 말해요.", "en": "Admits the first point, then adds another side.",
+        "ex": [["비싸기는 하지만 품질이 좋아요.", "It is expensive, but the quality is good.", "o"], ["이 집은 작기는 하지만 깨끗해요.", "This house is small, I admit, but it is clean.", "o"]],
+        "q": [{"q": "한국어가 ___ 하지만 재미있어요.", "c": ["어렵기는", "어려워서"], "a": "어렵기는", "why": "어렵다는 것을 인정해요"}] },
+      { "k": "form", "ko": "지난 일은 뒤의 「하다」를 바꿔 「-기는 했지만」이라고 해요.", "en": "For the past, change 하다: -기는 했지만.",
+        "ex": [["숙제를 하기는 했지만 다 못 했어요.", "I did do my homework, but I didn't finish.", "o"], ["숙제를 했기는 하지만 다 못 했어요.", "", "x"]],
+        "q": [{"q": "어제 그 책을 ___ 이해를 못 했어요.", "c": ["읽었기는 하지만", "읽기는 했지만"], "a": "읽기는 했지만", "why": "과거는 「했지만」에"}] },
+      { "k": "use", "ko": "말할 때는 「-긴 하지만」으로 줄여요.", "en": "In speech it shortens to -긴 하지만.",
+        "ex": [["맛있긴 하지만 좀 짜요.", "It's good, but a bit salty.", "o"]],
+        "q": [{"q": "「가기는 하지만」을 줄이면 「___ 하지만」이에요.", "c": ["가긴", "가진"], "a": "가긴", "why": "기는 → 긴"}] },
+      { "k": "contrast", "ko": "「-지만」은 그냥 반대되는 말, 「-기는 하지만」은 앞의 말을 한 번 인정하는 말이에요.", "en": "-지만 simply contrasts; -기는 하지만 first concedes the point.",
+        "ex": [["형은 크지만 동생은 작아요.", "The older brother is tall, but the younger one is short.", "o"], ["A: 이 가방 예쁘지요? B: 예쁘기는 하지만 너무 비싸요.", "A: Pretty bag, isn't it? B: It is pretty, but too expensive.", "o"]],
+        "q": [{"q": "A: 이 옷 멋있지요? B: ___ 저한테는 안 어울려요.", "c": ["멋있거나", "멋있기는 하지만"], "a": "멋있기는 하지만", "why": "상대의 말을 인정해요"}] }
+    ]
   }
 }
