@@ -13,9 +13,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#1c1915">
 <script src="/site-hd.js"></script>
-<script src="/gtm.js?v=b3b2c869" async></script>
-<script src="/analytics.js?v=b3b2c869" defer></script>
-<link rel="stylesheet" href="/vendor/pretendard.css?v=b3b2c869">
+<script src="/gtm.js?v=23fe3f03" async></script>
+<script src="/analytics.js?v=23fe3f03" defer></script>
+<link rel="stylesheet" href="/vendor/pretendard.css?v=23fe3f03">
 <style>
 /* OX 퀴즈(운영자 2026-11-09 「메타버스처럼 실시간 OX · 캐릭터는 햄스터」 1단계) — 화면 전체가 3D 운동장, 위에 문제 · 아래에 O / X 단추. */
 :root { --ink:#1c1915; --paper:#f6f1e7; --line:#cfc6b4; --orange:#e4631f; --o:#2f6fd6; --x:#d6452f; }
@@ -74,12 +74,12 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
 <div class="nogl" id="noGl"></div>
 
 <div class="hud top">
-  <div style="display:flex;gap:8px;pointer-events:auto"><a class="brand" href="/">치즈감자 · CheesePotato</a><button type="button" class="brand" id="bMute" aria-pressed="false" style="border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer">소리 켬</button></div>
-  <div class="stat" aria-live="off"><span id="sLive">남은 햄스터</span> <b id="sAlive">-</b><br><span>맞힌 문제</span> <b id="sScore">0</b></div>
+  <div style="display:flex;gap:8px;pointer-events:auto"><a class="brand" href="/"><span class="l-ko">치즈감자</span><span class="l-en">CheesePotato</span></a><button type="button" class="brand" id="bMute" aria-pressed="false" style="border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer"><span class="l-ko">소리 켬</span><span class="l-en">Sound</span></button></div>
+  <div class="stat" aria-live="off"><span id="sLive"><span class="l-ko">남은 햄스터</span><span class="l-en">Left</span></span> <b id="sAlive">-</b><br><span><span class="l-ko">맞힌 문제</span><span class="l-en">Correct</span></span> <b id="sScore">0</b></div>
 </div>
 <div class="hud qbox" id="qWrap" hidden>
   <div class="q">
-    <small><span><span id="qNo">1 / 15</span> · <span id="qKind"></span></span><span id="qSec">12초</span></small>
+    <small><span><span id="qNo">1 / 15</span> · <span id="qKind"></span></span><span id="qSec">12</span></small>
     <div class="qt" id="qText"></div>
     <div class="qe" id="qEn"></div>
     <div class="bar"><i id="qBar"></i></div>
@@ -87,7 +87,7 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
 </div>
 <div class="hud msg" aria-live="polite"><span id="msg"></span></div>
 <div class="hud pick" id="pick" hidden>
-  <div class="where" id="where" data-side="0">가운데 — O나 X 쪽으로</div>
+  <div class="where" id="where" data-side="0"><span class="l-ko">가운데 — O나 X 쪽으로</span><span class="l-en">In the middle: go to O or X</span></div>
   <div class="joy" id="joy" role="application" aria-label="조이스틱 — 끌어서 햄스터를 움직여요 (키보드는 방향키 · WASD)"><i id="joyKnob"></i></div>
 </div>
 
@@ -112,16 +112,16 @@ html, body { margin:0; height:100%; background:#1c1915; color:var(--paper); font
 </div>
 <div class="panel" id="end" hidden>
   <div class="card" role="dialog" aria-labelledby="eT">
-    <h1 id="eT">끝!</h1>
+    <h1 id="eT"><span class="l-ko">끝!</span><span class="l-en">Game over</span></h1>
     <p class="res" id="eRes"></p>
     <button type="button" class="go" id="bAgain"><span class="l-ko">한 판 더</span><span class="l-en">Play again</span></button>
     <div class="links">
-      <a href="/topik1-words/">TOPIK I 낱말 공부</a>
-      <a href="/?lt=1">3분 레벨테스트</a>
-      <a href="/exam-room/">3D 시험장</a>
+      <a href="/topik1-words/"><span class="l-ko">TOPIK I 낱말 공부</span><span class="l-en">Study TOPIK I words</span></a>
+      <a href="/?lt=1"><span class="l-ko">3분 레벨테스트</span><span class="l-en">3-minute level test</span></a>
+      <a href="/exam-room/"><span class="l-ko">3D 시험장</span><span class="l-en">3D exam room</span></a>
     </div>
   </div>
 </div>
-<script type="module" src="/ox.js?v=b3b2c869"></script>
+<script type="module" src="/ox.js?v=23fe3f03"></script>
 </body>
 </html>

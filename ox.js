@@ -1,11 +1,14 @@
 /* OX 퀴즈 (/ox/) — 이름은 그냥 「OX 퀴즈」(운영자 2026-11-09), 캐릭터만 햄스터 — 운영자 2026-11-09 「메타버스처럼 OX 퀴즈 · 모여서 O 가 정답이면 X 에 있으면 죽는 느낌 · 캐릭터는 햄스터」 1단계.
    1단계는 서버 없이 이 기기에서만 돈다: 함께 뛰는 햄스터는 컴퓨터가 움직인다(2단계에서 실제 접속자와 함께).
    문항은 ox-questions.js(우리 TOPIK I 낱말 자료에서 만든 생성물). 3D 는 three.js(vendor, MIT). */
-import * as THREE from './vendor/three.module.min.js?v=b3b2c869';
-import { OX } from './ox-questions.js?v=b3b2c869';
-import { leaveNudge } from './leave-nudge.js?v=b3b2c869';
+import * as THREE from './vendor/three.module.min.js?v=23fe3f03';
+import { OX } from './ox-questions.js?v=23fe3f03';
+import { leaveNudge } from './leave-nudge.js?v=23fe3f03';
 leaveNudge('ox');
 
+/* 화면 말 — 고른 말(site-hd.js 가 html[data-ui] 에 적는다) 하나만 보인다. two('한 · En') 은 마지막 · 뒤가 영어 */
+const L2 = (ko, en) => (document.documentElement.dataset.ui === 'en' ? en : ko);
+const two = (s) => { const i = s.lastIndexOf(' · '); return L2(s.slice(0, i), s.slice(i + 3)); };
 const $ = (id) => document.getElementById(id);
 const dl = (ev, extra) => { try { (window.dataLayer = window.dataLayer || []).push({ event: ev, ...extra }); } catch (e) { /* 기록만 빠진다 */ } };
 const N_Q = 15, ASK = 12, REVEAL = 3.4, BOTS = 11;   // 문제마다 12초(운영자 2026-11-09 「12초로 늘려 줘」)
@@ -120,9 +123,9 @@ const board = (() => {
   return (key, draw) => { if (key === lastKey) return; lastKey = key; g.fillStyle = '#121418'; g.fillRect(0, 0, 1024, 320); g.fillStyle = 'rgba(255,255,255,.04)'; for (let y = 0; y < 320; y += 6) g.fillRect(0, y, 1024, 2); draw(g); t.needsUpdate = true; };
 })();
 const boardFont = (wt, px) => `${wt} ${px}px "Pretendard Variable",Pretendard,sans-serif`;
-function boardIdle() { board('idle', (g) => { g.textAlign = 'center'; g.fillStyle = '#f2c744'; g.font = boardFont(900, 92); g.fillText('O X 퀴즈', 512, 150); g.fillStyle = '#fff'; g.font = boardFont(700, 40); g.fillText('맞으면 O · 틀리면 X 쪽에 서요', 512, 236); }); }
+function boardIdle() { board('idle', (g) => { g.textAlign = 'center'; g.fillStyle = '#f2c744'; g.font = boardFont(900, 92); g.fillText(L2('O X 퀴즈', 'O / X Quiz'), 512, 150); g.fillStyle = '#fff'; g.font = boardFont(700, 40); g.fillText(L2('맞으면 O · 틀리면 X 쪽에 서요', 'True? Stand on O. False? X.'), 512, 236); }); }
 function boardCount(n, no, total) { board(`c${n}-${no}`, (g) => { g.textAlign = 'center'; g.fillStyle = '#9aa3ad'; g.font = boardFont(700, 38); g.fillText(`${no} / ${total}`, 512, 62); g.fillStyle = n <= 3 ? '#ff6b4a' : '#ffffff'; g.font = boardFont(900, 200); g.fillText(String(n), 512, 270); }); }
-function boardAnswer(a) { board(`a${a}`, (g) => { g.textAlign = 'center'; g.fillStyle = '#9aa3ad'; g.font = boardFont(700, 40); g.fillText('정답', 512, 64); g.fillStyle = a ? '#4f8df0' : '#ff5a43'; g.font = boardFont(900, 210); g.fillText(a ? 'O' : 'X', 512, 282); }); }
+function boardAnswer(a) { board(`a${a}`, (g) => { g.textAlign = 'center'; g.fillStyle = '#9aa3ad'; g.font = boardFont(700, 40); g.fillText(L2('정답', 'Answer'), 512, 64); g.fillStyle = a ? '#4f8df0' : '#ff5a43'; g.font = boardFont(900, 210); g.fillText(a ? 'O' : 'X', 512, 282); }); }
 function boardText(key, big, small) { board(key, (g) => { g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = boardFont(900, 86); g.fillText(big, 512, 160); g.fillStyle = '#9aa3ad'; g.font = boardFont(700, 38); g.fillText(small, 512, 236); }); }
 boardIdle();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { boardIdle(); });
@@ -298,9 +301,9 @@ function nextQ() {
   const q = round.qs[round.i];
   phase = 'ask'; round.t0 = performance.now(); round.lastTick = 0; round.fallen = false; setOpen(sideO, 0); setOpen(sideX, 0); for (const m of [...sideO.mats, ...sideX.mats]) m.emissiveIntensity = 0;
   $('qNo').textContent = `${round.i + 1} / ${round.qs.length}`;
-  $('qKind').textContent = KIND[q.k] || '';
+  $('qKind').textContent = KIND[q.k] ? two(KIND[q.k]) : '';
   $('qText').innerHTML = q.q.split('\n').map((l) => esc(l).replace(/「([^」]+)」/g, '「<em>$1</em>」')).join('<br>');
-  $('qEn').textContent = '맞으면 O 쪽, 틀리면 X 쪽에 서요 · Stand on O if true, X if false';
+  $('qEn').textContent = two('맞으면 O 쪽, 틀리면 X 쪽에 서요 · Stand on O if true, X if false');
   canMove = true;
   for (const h of [me, ...bots]) { h.side = 0; }
   /* 모두 가운데 줄 근처로 모였다가 다시 고른다 */
@@ -311,11 +314,11 @@ function nextQ() {
 /* 갈래 이름(문제 위 작은 글자) */
 const KIND = { meaning: '낱말 뜻 · Word meaning', pos: '품사 · Part of speech', grammar: '문법 · Grammar', expr: '속담 · 관용 표현 · Expressions', hanja: '사자성어 한자 · Hanja', number: '숫자 읽기 · Reading numbers', honor: '높임말 · Honorifics' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function paintPick() { const w = $('where'); if (!w) return; if (me && me.benched) { w.textContent = '벤치에서 다음 판을 기다려요'; w.dataset.side = '0'; return; } w.textContent = me.side === 1 ? 'O 쪽에 있어요' : me.side === 2 ? 'X 쪽에 있어요' : '가운데 — O나 X 쪽으로'; w.dataset.side = String(me.side); }
+function paintPick() { const w = $('where'); if (!w) return; if (me && me.benched) { w.textContent = L2('벤치에서 다음 판을 기다려요', 'On the bench until the next round'); w.dataset.side = '0'; return; } w.textContent = me.side === 1 ? L2('O 쪽에 있어요', 'You are on O') : me.side === 2 ? L2('X 쪽에 있어요', 'You are on X') : L2('가운데 — O나 X 쪽으로', 'In the middle: go to O or X'); w.dataset.side = String(me.side); }
 function paintStat() {
   const everyone = [me, ...bots, ...remotes.values()], alive = everyone.filter((h) => h.alive).length;
   $('sAlive').textContent = `${alive} / ${everyone.length}`;
-  $('sLive').textContent = mode === 'live' ? `함께 ${remotes.size + 1}명 · 남은 햄스터` : '남은 햄스터'; $('sScore').textContent = String(round ? round.score : 0);
+  $('sLive').textContent = mode === 'live' ? L2(`함께 ${remotes.size + 1}명 · 남은 햄스터`, `${remotes.size + 1} playing · left`) : L2('남은 햄스터', 'Left'); $('sScore').textContent = String(round ? round.score : 0);
 }
 /* 내 햄스터는 조이스틱(폰 · 마우스로 끌기)이나 방향키 · WASD 로 직접 걸어 O 나 X 쪽에 선다(운영자 2026-11-09 「눌러서 넘어가지 말고 조이스틱으로 왔다갔다」).
    정답을 보여 줄 때 서 있는 쪽이 내 답 — 가운데 줄 위에 있으면 고르지 않은 것으로 본다. */
@@ -357,11 +360,11 @@ function reveal() {
   phase = 'reveal'; round.t0 = performance.now();
   const q = round.qs[round.i], good = q.a ? 1 : 2;
   canMove = false;
-  $('qEn').textContent = `정답 ${q.a ? 'O' : 'X'} · ${q.e}`;
+  $('qEn').textContent = `${L2('정답', 'Answer')} ${q.a ? 'O' : 'X'} · ${q.e}`;
   const meRight = !me.benched && me.side === good;
   if (me.benched) { /* 벤치에서 보는 중 — 점수 없음 */ }
-  else if (meRight) { round.score++; sOk(); say('정답! 살았어요', 'ok'); }
-  else { sNg(); say('앗, 떨어져요!', 'ng'); }
+  else if (meRight) { round.score++; sOk(); say(L2('정답! 살았어요', 'Correct! You stay'), 'ok'); }
+  else { sNg(); say(L2('앗, 떨어져요!', 'Oh no, you fall!'), 'ng'); }
   /* 틀린 쪽 바닥이 꺼진다 */
   round.drop = good === 1 ? sideX : sideO; round.good = good === 1 ? sideO : sideX; round.goodSide = good;
   setTimeout(() => { sClunk(); sFall(); shakeT = 0.45; }, 120); setTimeout(() => { confetti(good); sCheer(); }, 350);
@@ -379,7 +382,7 @@ function afterFall() {
   if (me.falling) {
     const used = new Set(bots.filter((b) => !b.alive).map((b) => b.spot)); let k = Math.floor(Math.random() * 16); for (let i = 0; i < 16 && used.has(k); i++) k = (k + 1) % 16;
     const s = standSpot(k); me.falling = false; me.benched = true; me.x = me.tx = s.x; me.z = me.tz = s.z; me.y = s.y; me.vy = 0; me.m.g.rotation.set(0, 0, 0); me.m.g.rotation.y = Math.PI;   // 운동장 쪽을 본다
-    say('벤치에서 다음 판을 기다려요 · Wait on the bench', 'info', 2600); paintPick();
+    say(two('벤치에서 다음 판을 기다려요 · Wait on the bench'), 'info', 2600); paintPick();
   }
   sendMe(true);
   paintStat();
@@ -389,13 +392,13 @@ function ghost(h, on) { h.m.g.traverse((o) => { if (o.material) { o.material = o
 function finish() {
   phase = 'end'; $('qWrap').hidden = true; $('pick').hidden = true;
   const n = round.qs.length, alive = bots.filter((b) => b.alive).length;
-  $('eT').textContent = me.alive ? '끝까지 살아남았어요!' : '끝!';
-  $('eRes').innerHTML = `맞힌 문제 <b>${round.score}</b> / ${n}<br>${me.alive ? `같이 살아남은 햄스터 ${alive}마리` : `${round.outAt}번 문제에서 떨어져 벤치에서 응원했어요`}`;
-  $('end').hidden = false; boardText(`end${round.score}`, `맞힌 문제 ${round.score} / ${n}`, me.alive ? '끝까지 살아남았어요!' : '수고했어요!');
+  $('eT').textContent = me.alive ? L2('끝까지 살아남았어요!', 'You made it to the end!') : L2('끝!', 'Game over');
+  $('eRes').innerHTML = `${L2('맞힌 문제', 'Correct')} <b>${round.score}</b> / ${n}<br>${me.alive ? L2(`같이 살아남은 햄스터 ${alive}마리`, `Hamsters still standing with you: ${alive}`) : L2(`${round.outAt}번 문제에서 떨어져 벤치에서 응원했어요`, `You fell on question ${round.outAt} and cheered from the bench`)}`;
+  $('end').hidden = false; boardText(`end${round.score}`, `${L2('맞힌 문제', 'Correct')} ${round.score} / ${n}`, me.alive ? L2('끝까지 살아남았어요!', 'You made it!') : L2('수고했어요!', 'Well done!'));
   dl('ox_end', { cp_score: round.score, cp_alive: me.alive ? 1 : 0 });
 }
 $('bGo').addEventListener('click', startRound);
-$('bMute').addEventListener('click', (e) => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', String(!soundOn)); e.currentTarget.textContent = soundOn ? '소리 켬' : '소리 끔'; });
+$('bMute').addEventListener('click', (e) => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', String(!soundOn)); e.currentTarget.textContent = soundOn ? L2('소리 켬', 'Sound') : L2('소리 끔', 'Muted'); });
 $('bAgain').addEventListener('click', startRound);
 document.querySelectorAll('#who button').forEach((b) => b.addEventListener('click', () => {
   meKind = b.dataset.who; document.querySelectorAll('#who button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -420,18 +423,18 @@ function liveTick() {
   if (!round || round.r !== r) newLiveRound(r);
   if (i === RLEN - 1) {   // 쉬는 칸: 이번 판 점수 · 다음 판까지
     if (phase !== 'break') {
-      phase = 'break'; $('qKind').textContent = '쉬는 시간 · Break'; $('qNo').textContent = ''; boardText(`b${round.r}`, `맞힌 문제 ${round.score} / ${round.qs.length}`, '곧 다음 판이 시작돼요');
-      $('qText').innerHTML = `이번 판 맞힌 문제 <em>${round.score}</em> / ${round.qs.length}`;
+      phase = 'break'; $('qKind').textContent = two('쉬는 시간 · Break'); $('qNo').textContent = ''; boardText(`b${round.r}`, `${L2('맞힌 문제', 'Correct')} ${round.score} / ${round.qs.length}`, L2('곧 다음 판이 시작돼요', 'Next round soon'));
+      $('qText').innerHTML = `${L2('이번 판 맞힌 문제', 'Correct this round')} <em>${round.score}</em> / ${round.qs.length}`;
       canMove = false; dl('ox_live_end', { cp_score: round.score });
     }
-    $('qEn').textContent = `다음 판까지 ${Math.ceil(SLOT / 1000 - el)}초 · Next round soon`; $('qSec').textContent = '';
+    $('qEn').textContent = L2(`다음 판까지 ${Math.ceil(SLOT / 1000 - el)}초`, `Next round in ${Math.ceil(SLOT / 1000 - el)}s`); $('qSec').textContent = '';
     return;
   }
   if (round.i !== i) {
     if (el < ASK - 1.5) { round.i = i - 1; nextQ(); round.t0 = performance.now() - el * 1000; }
     else if (round.waitI !== i) {   // 문제 중간에 들어왔다 — 다음 문제부터
       round.waitI = i; phase = 'wait'; $('qKind').textContent = ''; $('qNo').textContent = `${i + 1} / ${N_Q}`;
-      $('qText').textContent = '다음 문제부터 같이 풀어요'; $('qEn').textContent = 'Joining from the next question'; canMove = false;
+      $('qText').textContent = L2('다음 문제부터 같이 풀어요', 'You join from the next question'); $('qEn').textContent = ''; canMove = false;
     }
   }
 }
@@ -464,7 +467,7 @@ async function startLive() {
   dl('ox_live_join', { cp_who: meKind });
   liveTick();
   try {
-    const { createClient } = await import('./vendor/supabase-js.js?v=b3b2c869');
+    const { createClient } = await import('./vendor/supabase-js.js?v=23fe3f03');
     // 이 화면은 보기만 한다 — 로그인 세션은 건드리지 않는다(갱신 토큰 충돌 방지).
     const sb = createClient(SB_URL, SB_ANON, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
     myKey = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).slice(0, 12);
@@ -492,7 +495,7 @@ function frame(now) {
   if (mode === 'live') liveTick();
   if (round && phase === 'ask') {
     const el = (now - round.t0) / 1000, left = Math.max(0, ASK - el);
-    $('qSec').textContent = `${Math.ceil(left)}초`; $('qBar').style.transform = `scaleX(${left / ASK})`;
+    $('qSec').textContent = `${Math.ceil(left)}${L2('초', 's')}`; $('qBar').style.transform = `scaleX(${left / ASK})`;
     if (left <= 3 && Math.ceil(left) !== round.lastTick && left > 0) { round.lastTick = Math.ceil(left); sTick(); }
     boardCount(Math.max(1, Math.ceil(left)), round.i + 1, round.qs.length);
     if (left <= 3 && left > 0 && now > (round.rollAt || 0)) { round.rollAt = now + 70; sRoll(); }

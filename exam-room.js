@@ -2,10 +2,13 @@
    화면 전체가 3D 교실이다: 칠판에 남은 시간, 벽시계(지금 시각), 종소리, 감독관 안내 글.
    문제를 푸는 곳이 아니라 「시간과 분위기」를 재는 도구다 — 문제는 책이나 사이트 모의고사에서 푼다.
    3D 는 three.js(vendor/three.module.min.js, MIT)로 그린다. 3D 를 못 쓰는 기기는 시계만 크게 보여 준다. */
-import * as THREE from './vendor/three.module.min.js?v=b3b2c869';
-import { leaveNudge } from './leave-nudge.js?v=b3b2c869';
+import * as THREE from './vendor/three.module.min.js?v=23fe3f03';
+import { leaveNudge } from './leave-nudge.js?v=23fe3f03';
 leaveNudge('exam_room');
 
+/* 화면 말 — 고른 말(site-hd.js 가 html[data-ui] 에 적는다) 하나만 보인다. two('한 · En') 은 마지막 · 뒤가 영어 */
+const L2 = (ko, en) => (document.documentElement.dataset.ui === 'en' ? en : ko);
+const two = (s) => { const i = s.lastIndexOf(' · '); return L2(s.slice(0, i), s.slice(i + 3)); };
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
 const fmt = (sec) => { const s = Math.max(0, Math.ceil(sec)); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; };
@@ -49,9 +52,10 @@ function speak(text) {
   if (!voiceOn || !('speechSynthesis' in window)) return;
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; u.rate = 0.92; speechSynthesis.speak(u); } catch (e) { /* 음성이 없으면 글만 */ }
 }
-function say(text, kind) {
+/* 감독관 말은 시험장처럼 한국어로 — 영어 화면이면 뜻을 덧붙인다(읽어 주는 소리는 한국어만) */
+function say(text, kind, en) {
   const el = $('subtitle');
-  el.textContent = text; el.classList.add('on');
+  el.textContent = en ? L2(text, `${text} ${en}`) : text; el.classList.add('on');
   clearTimeout(subTimer); subTimer = setTimeout(() => el.classList.remove('on'), kind === 'end' ? 12000 : 6500);
   if (kind) bell(kind);
   speak(text);
@@ -59,7 +63,7 @@ function say(text, kind) {
 
 function setHud() {
   $('hudTime').textContent = ex.began ? fmt(ex.left) : '--:--';
-  $('hudLabel').textContent = ex.began ? `${ex.name} · 남은 시간` : '시험을 고르세요';
+  $('hudLabel').textContent = ex.began ? `${ex.name} · ${L2('남은 시간', 'time left')}` : L2('시험을 고르세요', 'Choose an exam');
   $('noGlTime').textContent = ex.began ? fmt(ex.left) : '--:--';
 }
 
@@ -67,10 +71,10 @@ function tick() {
   if (ex.running) {
     ex.left = (ex.endAt - Date.now()) / 1000;
     const left = Math.ceil(ex.left);
-    const warn = (min, text) => { if (ex.total > min * 60 + 60 && left <= min * 60 && !ex.said.has(min)) { ex.said.add(min); say(text, 'warn'); } };
-    warn(10, '종료 10분 전입니다.');
-    warn(5, '종료 5분 전입니다.');
-    warn(1, '종료 1분 전입니다. 답을 옮겨 적었는지 확인하세요.');
+    const warn = (min, text, en) => { if (ex.total > min * 60 + 60 && left <= min * 60 && !ex.said.has(min)) { ex.said.add(min); say(text, 'warn', en); } };
+    warn(10, '종료 10분 전입니다.', '(10 minutes left)');
+    warn(5, '종료 5분 전입니다.', '(5 minutes left)');
+    warn(1, '종료 1분 전입니다. 답을 옮겨 적었는지 확인하세요.', '(1 minute left. Check your answer sheet.)');
     if (ex.left <= 0) finish(true);
   }
   setHud();
@@ -81,23 +85,23 @@ function start(name, minutes) {
   audio();
   ex.name = name; ex.total = minutes * 60; ex.left = ex.total; ex.endAt = Date.now() + ex.total * 1000;
   ex.running = true; ex.over = false; ex.began = true; ex.said = new Set();
-  $('panel').hidden = true; $('bar').hidden = false; $('bPause').textContent = '일시정지 · Pause';
-  say('지금부터 시험을 시작하겠습니다. 문제지를 펴 주세요.', 'start');
-  dl('exam_room_start', { cp_exam: name, cp_min: minutes });
+  $('panel').hidden = true; $('bar').hidden = false; $('bPause').textContent = two('일시정지 · Pause');
+  say('지금부터 시험을 시작하겠습니다. 문제지를 펴 주세요.', 'start', '(The exam starts now. Open your paper.)');
+  dl('exam_room_start', { cp_exam: picked.name, cp_min: minutes });
   boardDirty = true;
 }
 function finish(natural) {
   if (!ex.began || ex.over) return;
   ex.running = false; ex.over = true; ex.left = natural ? 0 : ex.left;
-  if (natural) say('시험이 끝났습니다. 펜을 내려놓으세요.', 'end'); else say('시험을 끝냈어요.', null);
-  dl('exam_room_end', { cp_exam: ex.name, cp_done: natural ? 1 : 0, cp_left: Math.round(ex.left) });
+  if (natural) say('시험이 끝났습니다. 펜을 내려놓으세요.', 'end', '(The exam is over. Put your pen down.)'); else say(L2('시험을 끝냈어요.', 'You ended the exam.'), null);
+  dl('exam_room_end', { cp_exam: picked.name, cp_done: natural ? 1 : 0, cp_left: Math.round(ex.left) });
   setTimeout(() => { $('panel').hidden = false; $('bar').hidden = true; }, natural ? 7000 : 1500);
   boardDirty = true;
 }
 function togglePause() {
   if (!ex.began || ex.over) return;
-  if (ex.running) { ex.running = false; ex.left = (ex.endAt - Date.now()) / 1000; $('bPause').textContent = '이어서 · Resume'; say('잠시 멈췄어요. 실제 시험에서는 시간이 멈추지 않아요.', null); }
-  else { ex.endAt = Date.now() + ex.left * 1000; ex.running = true; $('bPause').textContent = '일시정지 · Pause'; }
+  if (ex.running) { ex.running = false; ex.left = (ex.endAt - Date.now()) / 1000; $('bPause').textContent = two('이어서 · Resume'); say(L2('잠시 멈췄어요. 실제 시험에서는 시간이 멈추지 않아요.', 'Paused. In the real exam the clock never stops.'), null); }
+  else { ex.endAt = Date.now() + ex.left * 1000; ex.running = true; $('bPause').textContent = two('일시정지 · Pause'); }
   boardDirty = true;
 }
 
@@ -120,19 +124,19 @@ $('bStart').addEventListener('click', () => {
   let min = Number($('customMin').value);
   if (!(min >= 1)) min = 30;
   min = Math.min(180, Math.round(min));
-  start(picked.min === 'custom' ? `직접 ${min}분` : picked.name, min);
+  start(picked.min === 'custom' ? L2(`직접 ${min}분`, `Custom ${min} min`) : L2(picked.name, picked.name.replace('읽기', 'Reading').replace('듣기', 'Listening').replace('쓰기', 'Writing')), min);
 });
 /* 폰(좁은 화면)에서는 아래 단추의 영어 부분을 떼어 한 줄에 더 들어가게 한다 */
 {
   const mqS = matchMedia('(max-width:560px)');
-  const trim = () => { if (!mqS.matches) return; document.querySelectorAll('#bar button, #online').forEach((b) => { if (b.textContent.includes(' · ')) b.textContent = b.textContent.split(' · ')[0]; }); };
+  const trim = () => { if (!mqS.matches) return; document.querySelectorAll('#online').forEach((b) => { if (b.textContent.includes(' · ')) b.textContent = b.textContent.split(' · ')[0]; }); };
   new MutationObserver(trim).observe(document.body, { childList: true, subtree: true, characterData: true });
   trim();
 }
 $('bPause').addEventListener('click', togglePause);
-$('bEnd').addEventListener('click', () => { if (confirm('시험을 끝낼까요? End the exam?')) finish(false); });
-$('bSound').addEventListener('click', (e) => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', String(soundOn)); e.currentTarget.textContent = soundOn ? '종소리 켬 · Sound on' : '종소리 끔 · Sound off'; });
-$('bVoice').addEventListener('click', (e) => { voiceOn = !voiceOn; e.currentTarget.setAttribute('aria-pressed', String(voiceOn)); e.currentTarget.textContent = voiceOn ? '감독관 음성 켬 · Voice on' : '감독관 음성 끔 · Voice off'; if (voiceOn) speak('음성을 켰어요.'); });
+$('bEnd').addEventListener('click', () => { if (confirm(L2('시험을 끝낼까요?', 'End the exam?'))) finish(false); });
+$('bSound').addEventListener('click', (e) => { soundOn = !soundOn; e.currentTarget.setAttribute('aria-pressed', String(soundOn)); e.currentTarget.textContent = two(soundOn ? '종소리 켬 · Sound on' : '종소리 끔 · Sound off'); });
+$('bVoice').addEventListener('click', (e) => { voiceOn = !voiceOn; e.currentTarget.setAttribute('aria-pressed', String(voiceOn)); e.currentTarget.textContent = two(voiceOn ? '감독관 음성 켬 · Voice on' : '감독관 음성 끔 · Voice off'); if (voiceOn) speak('음성을 켰어요.'); });
 $('bFull').addEventListener('click', () => { const d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen().catch(() => {}); });
 addEventListener('keydown', (ev) => {
   if (ev.target.closest && ev.target.closest('input, select, textarea')) return;
@@ -775,13 +779,13 @@ function buildRoom() {
   function updateSeatBtn() {
     const b = $('bSeat'); if (!b) return;
     const near = !me.seated ? freeSeatNear() : -1;
-    b.textContent = me.seated ? '일어나기 · Stand up' : (near >= 0 ? '여기 앉기 · Sit here' : '자리 찾기 · Find a seat');
+    b.textContent = two(me.seated ? '일어나기 · Stand up' : (near >= 0 ? '여기 앉기 · Sit here' : '자리 찾기 · Find a seat'));
     b.dataset.near = String(near);
   }
   $('bSeat').addEventListener('click', () => {
     if (me.seated) { standUp(); return; }
     const near = freeSeatNear();
-    if (near >= 0) sitAt(near); else say('빈 자리 가까이에서 눌러 주세요. 또는 의자를 눌러도 돼요.', null);
+    if (near >= 0) sitAt(near); else say(L2('빈 자리 가까이에서 눌러 주세요. 또는 의자를 눌러도 돼요.', 'Press this near an empty seat, or tap a chair.'), null);
   });
   addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, select, textarea')) return;
@@ -806,11 +810,11 @@ function buildRoom() {
   }
   /* 시험지 풀기: 사이트의 실제 모의고사를 큰 화면(iframe)으로 연다 — 칠판 시간은 계속 간다 */
   function openPaper() {
-    const ii = /II/.test(ex.name) ? 'II' : 'I', reading = /읽기/.test(ex.name) || !ex.began;
+    const ii = /II/.test(ex.name) ? 'II' : 'I', reading = /읽기|Reading/.test(ex.name) || !ex.began;
     /* 두 번째부터는 replace — src 를 다시 넣으면 「뒤로」 기록이 하나씩 쌓인다(폰에서 시험장이 안 나가지던 까닭 하나) */
     const fr = $('paperF'), url = reading ? `/#learn/topik/mock/${ii}/1` : '/#learn/topik';
     try { if (fr.dataset.loaded) fr.contentWindow.location.replace(url); else { fr.src = url; fr.dataset.loaded = '1'; } } catch (e) { fr.src = url; }
-    $('paperT').textContent = reading ? `TOPIK ${ii} 모의고사 1회` : 'TOPIK 연습';
+    $('paperT').textContent = reading ? L2(`TOPIK ${ii} 모의고사 1회`, `TOPIK ${ii} mock test 1`) : L2('TOPIK 연습', 'TOPIK practice');
     $('paperV').hidden = false;
   }
   $('bPaper').addEventListener('click', openPaper);
@@ -832,7 +836,7 @@ function buildRoom() {
   }
   function onSync() {
     const st = chan.presenceState(), keys = Object.keys(st);
-    setOnline(`${ROOM}반 · 지금 ${keys.length}명 · ${keys.length} online${keys.length === 1 ? ' (나 혼자 — 복도에서 다른 반 보기)' : ''}`);
+    setOnline(L2(`${ROOM}반 · 지금 ${keys.length}명${keys.length === 1 ? ' (나 혼자 — 복도에서 다른 반 보기)' : ''}`, `Room ${ROOM} · ${keys.length} here${keys.length === 1 ? ' (just you; see other rooms from the hallway)' : ''}`));
     for (const key of [...remotes.keys()]) if (!st[key]) dropRemote(key);
     keys.forEach((key, n) => {
       if (key === myKey) return;
@@ -871,7 +875,7 @@ function buildRoom() {
        이제 손님도 이름 없이 함께 보인다(주고받는 것은 자리 · 위치 · 방향뿐, 저장하지 않는다). */
     void ok;
     try {
-      const { createClient } = await import('./vendor/supabase-js.js?v=b3b2c869');
+      const { createClient } = await import('./vendor/supabase-js.js?v=23fe3f03');
       // 이 화면은 보기만 한다 — 로그인 세션은 건드리지 않는다(갱신 토큰 충돌 방지).
       const sb = createClient(SB_URL, SB_ANON, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
       myKey = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).slice(0, 12);
@@ -909,7 +913,7 @@ function buildRoom() {
       g.font = '700 54px "Pretendard Variable",sans-serif'; g.fillText(`TOPIK 시험장 · ${ROOM}반`, w / 2, 104);
       g.font = '600 30px "Pretendard Variable",sans-serif'; g.fillStyle = '#d9d6c4'; g.fillText('시험을 고르고 시작을 눌러요', w / 2, 160);
     } else {
-      g.font = '600 32px "Pretendard Variable",sans-serif'; g.fillStyle = '#d9d6c4'; g.fillText(`${ex.name}  ·  ${ex.over ? '시험 종료' : '남은 시간'}`, w / 2, 52);
+      g.font = '600 32px "Pretendard Variable",sans-serif'; g.fillStyle = '#d9d6c4'; g.fillText(`${ex.name}  ·  ${ex.over ? L2('시험 종료', 'Finished') : L2('남은 시간', 'time left')}`, w / 2, 52);
       g.font = '800 132px "Pretendard Variable",sans-serif'; g.fillStyle = ex.left <= 300 && !ex.over ? '#f6b8a8' : '#fbfaf2';
       g.fillText(fmt(ex.left), w / 2, 178);
       g.fillStyle = 'rgba(243,241,230,.28)'; g.fillRect(96, 214, w - 192, 10);
