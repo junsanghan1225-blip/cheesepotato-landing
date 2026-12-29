@@ -346,5 +346,542 @@
         "ex": [["오늘 친구를 만나요.", "I'm meeting a friend today.", "o"], ["오늘에 친구를 만나요.", "", "x"]],
         "q": [{"q": "어느 쪽이 맞아요?", "c": ["내일 갈 거예요.", "내일에 갈 거예요."], "a": "내일 갈 거예요.", "why": "오늘·내일·어제 뒤에는 「에」 생략"}] }
     ]
+  },
+  "26-7": { "kind": "particle", "points": [
+      { "k": "meaning", "ko": "「학교에 · 회사에」처럼 가는 곳 뒤에 붙어요. 뒤에는 「가다 · 오다 · 다니다」가 와요.", "en": "Goes after the place you are heading to, with 가다, 오다 or 다니다.",
+        "ex": [["내일 병원에 가요.", "I'm going to the hospital tomorrow.", "o"], ["동생은 대학교에 다녀요.", "My younger sibling goes to university.", "o"]],
+        "q": [{"q": "친구가 우리 집___ 왔어요.", "c": ["에", "이"], "a": "에", "why": "온 곳 뒤에는 「에」"}] },
+      { "k": "structure", "ko": "값이나 횟수를 말할 때는 「한 개에 천 원」, 「하루에 세 번」처럼 기준이 되는 말 뒤에 「에」를 붙여요.", "en": "For prices and frequency, put 에 after the unit: per item, per day.",
+        "ex": [["이 사과는 한 개에 천 원이에요.", "These apples are 1,000 won each.", "o"], ["하루에 세 번 약을 먹어요.", "I take medicine three times a day.", "o"], ["한 개에서 천 원이에요.", "", "x"]],
+        "q": [{"q": "커피가 한 잔___ 사천 원이에요.", "c": ["에서", "에"], "a": "에", "why": "한 잔 = 값의 기준"}, {"q": "일주일___ 두 번 운동해요.", "c": ["에", "까지"], "a": "에", "why": "일주일 = 횟수의 기준"}] },
+      { "k": "structure", "ko": "「얼마예요?」 하고 물을 때도 같은 자리에 써요. 「세 개에 얼마예요?」는 세 개를 다 합친 값이에요.", "en": "세 개에 얼마예요? asks for the total price of three.",
+        "ex": [["A: 세 개에 얼마예요? B: 이천 원이에요.", "A: How much for three? B: 2,000 won.", "o"]],
+        "q": [{"q": "A: 이거 두 개___ 얼마예요? B: 오천 원이에요.", "c": ["에", "에서"], "a": "에", "why": "두 개를 합친 값을 물어요"}] }
+    ]
+  },
+  "26-8": { "kind": "particle", "points": [
+      { "k": "meaning", "ko": "무엇을 하는 자리예요. 뒤에 「먹다 · 공부하다 · 만나다」 같은 동작이 와요.", "en": "The place where you do something. An action verb follows.",
+        "ex": [["식당에서 밥을 먹어요.", "I eat at a restaurant.", "o"], ["카페에서 친구를 만나요.", "I meet a friend at a café.", "o"]],
+        "q": [{"q": "공원___ 운동해요.", "c": ["에", "에서"], "a": "에서", "why": "운동하다 = 동작"}] },
+      { "k": "meaning", "ko": "시작하는 곳도 「에서」예요. 「오다 · 출발하다」와 같이 써요.", "en": "Also marks the starting point, with 오다 or 출발하다.",
+        "ex": [["저는 베트남에서 왔어요.", "I'm from Vietnam.", "o"], ["버스가 서울에서 출발해요.", "The bus leaves from Seoul.", "o"]],
+        "q": [{"q": "A: 어느 나라___ 왔어요? B: 일본이요.", "c": ["에서", "까지"], "a": "에서", "why": "온 곳(시작한 곳)"}] },
+      { "k": "limit", "ko": "사람이나 물건이 「있다 · 없다」고 할 때는 「에서」가 아니라 「에」예요.", "en": "To say a person or thing is somewhere, use 에, not 에서.",
+        "ex": [["동생은 지금 집에 있어요.", "My younger sibling is at home now.", "o"], ["동생은 지금 집에서 있어요.", "", "x"]],
+        "q": [{"q": "책이 가방___ 있어요.", "c": ["에서", "에"], "a": "에", "why": "물건이 있는 자리"}] }
+    ]
+  },
+  "26-9": { "kind": "particle", "points": [
+      { "k": "contrast", "ko": "장소는 보통 「에서 ~ 까지」, 시간은 보통 「부터 ~ 까지」를 써요.", "en": "Usually 에서 ~ 까지 for places and 부터 ~ 까지 for time.",
+        "ex": [["집에서 학교까지 걸어가요.", "I walk from home to school.", "o"], ["아홉 시부터 여섯 시까지 일해요.", "I work from nine to six.", "o"]],
+        "q": [{"q": "서울___ 부산까지 기차로 가요.", "c": ["에서", "에"], "a": "에서", "why": "시작하는 장소"}, {"q": "월요일___ 금요일까지 수업이 있어요.", "c": ["에", "부터"], "a": "부터", "why": "시작하는 때"}] },
+      { "k": "structure", "ko": "앞이나 뒤 하나만 말해도 돼요. 「내일부터」는 시작, 「열 시까지」는 끝이에요.", "en": "You can use just one half: 부터 for the start, 까지 for the end.",
+        "ex": [["내일부터 운동할 거예요.", "I'll start exercising tomorrow.", "o"], ["열 시까지 오세요.", "Please come by ten.", "o"]],
+        "q": [{"q": "숙제는 내일___ 내세요. 모레는 안 돼요.", "c": ["부터", "까지"], "a": "까지", "why": "내일이 끝이에요"}] },
+      { "k": "use", "ko": "「얼마나 걸려요?」 하고 시간을 물을 때 자주 써요. 대답은 「시간 + 걸려요」예요.", "en": "Often used to ask how long a trip takes. Answer with a length of time + 걸려요.",
+        "ex": [["A: 집에서 회사까지 얼마나 걸려요? B: 삼십 분 걸려요.", "A: How long is it from home to work? B: Thirty minutes.", "o"]],
+        "q": [{"q": "A: 여기에서 역까지 얼마나 ___? B: 십 분쯤요.", "c": ["걸려요", "가요"], "a": "걸려요", "why": "시간은 「걸리다」"}] }
+    ]
+  },
+  "26-10": { "kind": "particle", "points": [
+      { "k": "use", "ko": "뜻은 같아요. 「한테」는 말할 때, 「에게」는 글을 쓸 때 많이 써요.", "en": "Same meaning: 한테 is common in speech, 에게 in writing.",
+        "ex": [["동생한테 전화했어요.", "I called my younger sibling.", "o"], ["친구에게 편지를 썼어요.", "I wrote a letter to a friend.", "o"]],
+        "q": [{"q": "친구___ 생일 선물을 줬어요.", "c": ["한테", "에서"], "a": "한테", "why": "선물을 받는 사람"}] },
+      { "k": "contrast", "ko": "부모님 · 선생님처럼 높은 분은 「께」예요. 「주다」도 「드리다」로 바뀌어요.", "en": "For parents, teachers and others you honour, use 께, and 주다 becomes 드리다.",
+        "ex": [["선생님께 꽃을 드렸어요.", "I gave flowers to my teacher.", "o"], ["할머니께 전화를 드렸어요.", "I called my grandmother.", "o"]],
+        "q": [{"q": "부모님___ 선물을 드렸어요.", "c": ["께", "에"], "a": "께", "why": "높은 분 + 드리다"}] },
+      { "k": "limit", "ko": "사람과 동물에만 써요. 회사 · 꽃 · 학교 뒤에는 「에」를 써요.", "en": "Only for people and animals. Use 에 after things and organisations.",
+        "ex": [["고양이한테 밥을 줬어요.", "I fed the cat.", "o"], ["꽃에 물을 줬어요.", "I watered the flowers.", "o"], ["꽃한테 물을 줬어요.", "", "x"]],
+        "q": [{"q": "회사___ 전화했어요.", "c": ["에", "한테"], "a": "에", "why": "회사는 사람이 아니에요"}] },
+      { "k": "limit", "ko": "「만나다」는 「한테」가 아니라 「을/를」과 써요.", "en": "만나다 takes 을/를, not 한테.",
+        "ex": [["어제 친구를 만났어요.", "I met a friend yesterday.", "o"], ["어제 친구한테 만났어요.", "", "x"]],
+        "q": [{"q": "내일 선배___ 만나요.", "c": ["한테", "를"], "a": "를", "why": "「-을/를 만나다」"}] }
+    ]
+  },
+  "26-11": { "kind": "particle", "points": [
+      { "k": "structure", "ko": "「도」가 붙으면 「이/가 · 은/는 · 을/를」은 없어져요.", "en": "도 replaces 이/가, 은/는 and 을/를.",
+        "ex": [["저도 학생이에요.", "I'm a student too.", "o"], ["저는도 학생이에요.", "", "x"]],
+        "q": [{"q": "동생___ 한국어를 배워요.", "c": ["이도", "도"], "a": "도", "why": "「이」가 없어지고 「도」만"}] },
+      { "k": "structure", "ko": "「에 · 에서 · 한테」는 없어지지 않아요. 그 뒤에 「도」를 붙여요.", "en": "에, 에서 and 한테 stay, and 도 comes after them.",
+        "ex": [["주말에도 일해요.", "I work on weekends too.", "o"], ["주말도에 일해요.", "", "x"]],
+        "q": [{"q": "집___ 공부해요. 도서관에서만 하지 않아요.", "c": ["에서도", "도에서"], "a": "에서도", "why": "에서 + 도"}] },
+      { "k": "meaning", "ko": "어디에 붙이는지에 따라 뜻이 달라요. 「저도」는 다른 사람처럼 나도, 「커피도」는 다른 것과 함께 커피도.", "en": "The word 도 attaches to is the thing being added.",
+        "ex": [["A: 저는 커피를 마셔요. B: 저도 커피를 마셔요.", "A: I drink coffee. B: I drink coffee too.", "o"], ["저는 차를 마셔요. 커피도 마셔요.", "I drink tea. I also drink coffee.", "o"]],
+        "q": [{"q": "저는 빵을 샀어요. 그리고 ___ 샀어요.", "c": ["저도 우유를", "우유도"], "a": "우유도", "why": "더한 것은 우유예요"}] },
+      { "k": "meaning", "ko": "「하나도 · 한 번도 · 아무것도」 뒤에 부정이 오면 전혀 없다는 뜻이에요.", "en": "하나도, 한 번도 or 아무것도 with a negative means none or never.",
+        "ex": [["돈이 하나도 없어요.", "I have no money at all.", "o"], ["제주도에 한 번도 안 갔어요.", "I have never been to Jeju.", "o"]],
+        "q": [{"q": "아침에 아무것도 ___.", "c": ["먹었어요", "안 먹었어요"], "a": "안 먹었어요", "why": "아무것도 + 부정"}] }
+    ]
+  },
+  "26-12": { "kind": "particle", "points": [
+      { "k": "meaning", "ko": "다른 것은 빼고 그것 하나라는 뜻이에요.", "en": "Only that one, leaving out everything else.",
+        "ex": [["저는 물만 마셔요.", "I only drink water.", "o"], ["한 개만 주세요.", "Just one, please.", "o"]],
+        "q": [{"q": "다른 음식은 안 먹어요. 김치___ 먹어요.", "c": ["도", "만"], "a": "만", "why": "다른 것은 없고 김치 하나"}] },
+      { "k": "structure", "ko": "「이/가 · 을/를」 자리에는 보통 「만」 하나만 써요. 「에 · 에서 · 한테」는 남고 그 뒤에 「만」이 와요.", "en": "만 usually takes the place of 이/가 and 을/를. 에, 에서 and 한테 stay before it.",
+        "ex": [["학교에서만 한국어를 써요.", "I use Korean only at school.", "o"], ["학교만에서 한국어를 써요.", "", "x"]],
+        "q": [{"q": "이 이야기는 친구___ 했어요.", "c": ["한테만", "만한테"], "a": "한테만", "why": "한테 + 만"}] },
+      { "k": "contrast", "ko": "「만」 뒤에는 긍정도 부정도 와요. 「밖에」 뒤에는 부정만 와요.", "en": "만 works with positive or negative verbs; 밖에 needs a negative.",
+        "ex": [["오천 원만 있어요.", "I have only 5,000 won.", "o"], ["민수만 안 왔어요.", "Only Minsu did not come.", "o"], ["오천 원밖에 있어요.", "", "x"]],
+        "q": [{"q": "교실에 저___ 있어요.", "c": ["만", "밖에"], "a": "만", "why": "뒤가 긍정(있어요)"}] }
+    ]
+  },
+  "26-13": { "kind": "particle", "points": [
+      { "k": "limit", "ko": "뒤에는 꼭 부정이 와요. 「없다 · 안 · 못 · 모르다」를 써요.", "en": "A negative must follow: 없다, 안, 못 or 모르다.",
+        "ex": [["천 원밖에 없어요.", "I only have 1,000 won.", "o"], ["저는 영어밖에 몰라요.", "English is the only language I know.", "o"], ["천 원밖에 있어요.", "", "x"]],
+        "q": [{"q": "어제 세 시간밖에 ___.", "c": ["못 잤어요", "잤어요"], "a": "못 잤어요", "why": "밖에 + 부정"}] },
+      { "k": "contrast", "ko": "「만」과 뜻이 비슷하지만 「밖에」는 적어서 아쉬운 느낌이 있어요.", "en": "Close to 만, but 밖에 adds a feeling that it is too little.",
+        "ex": [["한 명만 왔어요.", "Only one person came.", "o"], ["한 명밖에 안 왔어요.", "Only one person came (I expected more).", "o"]],
+        "q": [{"q": "교실에 두 명___ 없어요.", "c": ["만", "밖에"], "a": "밖에", "why": "뒤가 부정(없어요)"}] },
+      { "k": "contrast", "ko": "수가 적으면 「밖에」, 많으면 「(이)나」예요.", "en": "밖에 for a small amount, (이)나 for a large one.",
+        "ex": [["빵을 한 개밖에 안 먹었어요.", "I ate only one piece of bread.", "o"], ["빵을 다섯 개나 먹었어요.", "I ate as many as five pieces of bread.", "o"]],
+        "q": [{"q": "숙제가 많은데 한 시간___ 없어요.", "c": ["이나", "밖에"], "a": "밖에", "why": "시간이 적어요"}] }
+    ]
+  },
+  "26-14": { "kind": "particle", "points": [
+      { "k": "form", "ko": "받침이 있으면 「으로」, 없으면 「로」. 받침 「ㄹ」은 「로」예요.", "en": "으로 after a consonant, 로 after a vowel or after ㄹ.",
+        "ex": [["젓가락으로 먹어요.", "I eat with chopsticks.", "o"], ["지하철로 가요.", "I go by subway.", "o"], ["지하철으로 가요.", "", "x"]],
+        "q": [{"q": "연필___ 쓰세요.", "c": ["로", "으로"], "a": "로", "why": "연필 — 받침 ㄹ"}] },
+      { "k": "meaning", "ko": "무엇을 써서 하는지 말해요. 탈것 · 도구 · 말 · 재료가 와요.", "en": "Says what you use: transport, a tool, a language or a material.",
+        "ex": [["버스로 회사에 가요.", "I go to work by bus.", "o"], ["한국어로 말해 주세요.", "Please say it in Korean.", "o"], ["이 빵은 쌀로 만들었어요.", "This bread is made from rice.", "o"]],
+        "q": [{"q": "이름을 한글___ 쓰세요.", "c": ["로", "에"], "a": "로", "why": "무엇으로? 한글로"}] },
+      { "k": "meaning", "ko": "어느 쪽으로 움직이는지 말할 때도 써요. 길을 알려 줄 때 많이 나와요.", "en": "Also gives a direction. Common when giving directions.",
+        "ex": [["오른쪽으로 가세요.", "Go to the right.", "o"], ["이쪽으로 오세요.", "Please come this way.", "o"]],
+        "q": [{"q": "저기에서 왼쪽___ 가세요.", "c": ["으로", "을"], "a": "으로", "why": "움직이는 쪽"}] },
+      { "k": "meaning", "ko": "다른 것으로 바꿀 때도 「(으)로」를 써요.", "en": "Also used for what something is changed into.",
+        "ex": [["이 옷을 큰 것으로 바꿔 주세요.", "Please exchange this for a larger one.", "o"]],
+        "q": [{"q": "콜라를 주스___ 바꿔 주세요.", "c": ["로", "를"], "a": "로", "why": "바꾼 뒤의 것"}] }
+    ]
+  },
+  "26-15": { "kind": "particle", "points": [
+      { "k": "form", "ko": "받침이 있으면 「이나」, 없으면 「나」.", "en": "이나 after a consonant, 나 after a vowel.",
+        "ex": [["빵이나 밥을 먹어요.", "I eat bread or rice.", "o"], ["커피나 차를 마셔요.", "I drink coffee or tea.", "o"]],
+        "q": [{"q": "지하철___ 버스를 타세요.", "c": ["이나", "나"], "a": "이나", "why": "지하철 — 받침 ㄹ"}] },
+      { "k": "contrast", "ko": "「(이)나」는 둘 중 하나, 「와/과」는 둘 다예요.", "en": "(이)나 means one of the two; 와/과 means both.",
+        "ex": [["토요일이나 일요일에 만나요.", "Let's meet on Saturday or Sunday.", "o"], ["토요일과 일요일에 쉬어요.", "I rest on Saturday and Sunday.", "o"]],
+        "q": [{"q": "커피___ 차, 하나만 고르세요.", "c": ["와", "나"], "a": "나", "why": "하나만 고르니까"}] },
+      { "k": "contrast", "ko": "「(이)나」는 명사 뒤에, 「-거나」는 동사 뒤에 붙여요.", "en": "(이)나 joins nouns; -거나 joins verbs.",
+        "ex": [["책이나 신문을 읽어요.", "I read a book or a newspaper.", "o"], ["책을 읽거나 음악을 들어요.", "I read a book or listen to music.", "o"], ["책을 읽이나 음악을 들어요.", "", "x"]],
+        "q": [{"q": "주말에 산___ 바다에 가요.", "c": ["거나", "이나"], "a": "이나", "why": "산 = 명사"}] },
+      { "k": "use", "ko": "명사 하나에만 붙이면 꼭 그것이 아니어도 괜찮다는 가벼운 말이에요.", "en": "With a single noun it is a light suggestion: that, or something like it.",
+        "ex": [["심심한데 영화나 볼까요?", "I'm bored. Shall we watch a movie or something?", "o"], ["차나 한잔해요.", "Let's have some tea or something.", "o"]],
+        "q": [{"q": "할 일도 없는데 산책___ 할까요?", "c": ["처럼", "이나"], "a": "이나", "why": "가볍게 권하는 말"}] }
+    ]
+  },
+  "26-16": { "kind": "particle", "points": [
+      { "k": "meaning", "ko": "수가 생각보다 많아서 놀랄 때 써요.", "en": "Shows surprise that a number is larger than expected.",
+        "ex": [["버스를 한 시간이나 기다렸어요.", "I waited a whole hour for the bus.", "o"], ["커피를 네 잔이나 마셨어요.", "I drank as many as four cups of coffee.", "o"]],
+        "q": [{"q": "빵을 열 개___ 먹었어요. 너무 많이 먹었어요.", "c": ["밖에", "나"], "a": "나", "why": "생각보다 많아요"}] },
+      { "k": "form", "ko": "「개 · 명 · 번 · 시간」처럼 세는 말 뒤에 붙여요. 받침이 있으면 「이나」, 없으면 「나」.", "en": "Goes after the counter: 이나 after a consonant, 나 after a vowel.",
+        "ex": [["사람이 백 명이나 왔어요.", "As many as a hundred people came.", "o"], ["세 개나 샀어요.", "I bought three!", "o"], ["백이나 명 왔어요.", "", "x"]],
+        "q": [{"q": "그 영화를 세 번___ 봤어요.", "c": ["나", "이나"], "a": "이나", "why": "번 — 받침 ㄴ"}] },
+      { "k": "contrast", "ko": "같은 수도 많다고 느끼면 「(이)나」, 적다고 느끼면 「밖에 + 부정」이에요.", "en": "The same number can be a lot ((이)나) or too little (밖에 + negative).",
+        "ex": [["다섯 시간이나 잤어요.", "I slept five whole hours.", "o"], ["다섯 시간밖에 못 잤어요.", "I only slept five hours.", "o"]],
+        "q": [{"q": "돈이 십만 원___ 있어요. 많지요?", "c": ["이나", "밖에"], "a": "이나", "why": "많다고 느껴요. 뒤도 긍정이에요"}] },
+      { "k": "contrast", "ko": "「커피나 차」는 고르기, 「두 잔이나」는 많음이에요. 앞에 수가 있는지 보세요.", "en": "커피나 차 is a choice; 두 잔이나 means a lot. Check whether a number comes before it.",
+        "ex": [["주스나 우유를 주세요.", "Juice or milk, please.", "o"], ["주스를 세 병이나 샀어요.", "I bought three bottles of juice!", "o"]],
+        "q": [{"q": "「우유를 두 병이나 마셨어요」는 ___ 뜻이에요.", "c": ["많이 마셨다는", "하나를 골랐다는"], "a": "많이 마셨다는", "why": "두 병 = 수"}] }
+    ]
+  },
+  "26-17": { "kind": "particle", "points": [
+      { "k": "meaning", "ko": "정확하지 않은 수 · 시간 · 값에 써요.", "en": "For numbers, times or prices that are not exact.",
+        "ex": [["한 시간쯤 걸려요.", "It takes about an hour.", "o"], ["세 시쯤 만나요.", "Let's meet around three.", "o"], ["만 원쯤 할 거예요.", "It will cost about 10,000 won.", "o"]],
+        "q": [{"q": "A: 몇 명 와요? B: 잘 몰라요. 열 명___ 올 거예요.", "c": ["쯤", "마다"], "a": "쯤", "why": "정확하지 않은 수"}] },
+      { "k": "structure", "ko": "「시 · 분 · 명 · 개」까지 다 말하고 그 뒤에 붙여요.", "en": "Put it after the whole number phrase, counter included.",
+        "ex": [["다섯 명쯤 있어요.", "There are about five people.", "o"], ["다섯쯤 명 있어요.", "", "x"]],
+        "q": [{"q": "보통 ___ 일어나요.", "c": ["일곱쯤 시", "일곱 시쯤"], "a": "일곱 시쯤", "why": "일곱 시 + 쯤"}] },
+      { "k": "limit", "ko": "「정확히 · 딱」처럼 꼭 맞는다는 말과 같이 쓰지 않아요.", "en": "Do not combine it with words for \"exactly\" such as 정확히 or 딱.",
+        "ex": [["정확히 세 시에 시작해요.", "It starts at exactly three.", "o"], ["정확히 세 시쯤 시작해요.", "", "x"]],
+        "q": [{"q": "기차는 정확히 ___ 출발해요.", "c": ["두 시에", "두 시쯤"], "a": "두 시에", "why": "정확한 시간이에요"}] }
+    ]
+  },
+  "26-18": { "kind": "particle", "points": [
+      { "k": "meaning", "ko": "무엇과 비슷하다고 말해요. 진짜 그것이라는 뜻은 아니에요.", "en": "Says something is like something else, not that it really is.",
+        "ex": [["제 친구는 가수처럼 노래를 잘해요.", "My friend sings well, like a singer.", "o"], ["오늘은 봄같이 따뜻해요.", "Today is warm like spring.", "o"]],
+        "q": [{"q": "민수 씨는 한국 사람___ 한국어를 잘해요. 하지만 미국 사람이에요.", "c": ["처럼", "마다"], "a": "처럼", "why": "한국 사람과 비슷하게"}] },
+      { "k": "contrast", "ko": "「같이」는 붙여 쓰면 「처럼」, 띄어 쓰면 「함께」라는 뜻이에요.", "en": "Attached to a noun, 같이 means \"like\"; written separately, it means \"together\".",
+        "ex": [["눈같이 하얘요.", "It's white like snow.", "o"], ["친구하고 같이 가요.", "I go together with a friend.", "o"]],
+        "q": [{"q": "주말에 가족하고 ___ 여행을 가요.", "c": ["처럼", "같이"], "a": "같이", "why": "「함께」라는 뜻"}] },
+      { "k": "limit", "ko": "「처럼」 바로 뒤에 명사가 올 수 없어요. 명사 앞에서는 「같은」을 써요.", "en": "처럼 cannot come right before a noun it describes. Use 같은 there.",
+        "ex": [["인형 같은 아이예요.", "She is a doll-like child.", "o"], ["인형처럼 아이예요.", "", "x"]],
+        "q": [{"q": "영화 ___ 이야기예요.", "c": ["같은", "처럼"], "a": "같은", "why": "뒤가 명사(이야기)"}] }
+    ]
+  },
+  "26-19": { "kind": "particle", "points": [
+      { "k": "structure", "ko": "「보다」는 견주는 상대 뒤에 붙어요. 「어제보다 추워요」는 오늘이 더 춥다는 말이에요.", "en": "보다 goes after the thing you compare with. 어제보다 추워요 means today is colder.",
+        "ex": [["오늘이 어제보다 추워요.", "Today is colder than yesterday.", "o"], ["저는 형보다 키가 커요.", "I'm taller than my older brother.", "o"]],
+        "q": [{"q": "형은 180cm, 저는 175cm예요. 형이 ___ 커요.", "c": ["저보다", "형보다"], "a": "저보다", "why": "견주는 상대는 저예요"}] },
+      { "k": "structure", "ko": "순서를 바꿔도 뜻이 같아요. 「보다」가 어디에 붙었는지만 보세요.", "en": "You can switch the order. Only what 보다 is attached to matters.",
+        "ex": [["버스보다 지하철이 빨라요.", "The subway is faster than the bus.", "o"], ["지하철이 버스보다 빨라요.", "The subway is faster than the bus.", "o"]],
+        "q": [{"q": "「사과보다 배가 비싸요」 — 비싼 것은 ___예요.", "c": ["사과", "배"], "a": "배", "why": "「보다」가 없는 쪽"}] },
+      { "k": "use", "ko": "「더」는 써도 되고 안 써도 돼요. 많이 다르면 「훨씬」, 반대는 「덜」이에요.", "en": "더 is optional. Use 훨씬 for \"much more\" and 덜 for \"less\".",
+        "ex": [["기차가 버스보다 훨씬 빨라요.", "The train is much faster than the bus.", "o"], ["오늘은 어제보다 덜 추워요.", "Today is less cold than yesterday.", "o"]],
+        "q": [{"q": "어제는 0도, 오늘은 10도예요. 오늘이 어제보다 ___ 추워요.", "c": ["더", "덜"], "a": "덜", "why": "오늘은 어제만큼 춥지 않아요"}] },
+      { "k": "limit", "ko": "둘을 견줄 때 써요. 「제일 · 가장」과는 같이 쓰지 않고, 그때는 「에서 제일」이에요.", "en": "For comparing two things. Do not use it with 제일 or 가장; say 에서 제일 instead.",
+        "ex": [["제가 우리 반에서 제일 커요.", "I'm the tallest in our class.", "o"], ["제가 동생보다 제일 커요.", "", "x"]],
+        "q": [{"q": "저는 동생보다 키가 ___ 커요.", "c": ["제일", "더"], "a": "더", "why": "둘을 견주니까"}] }
+    ]
+  },
+  "26-20": { "kind": "particle", "points": [
+      { "k": "meaning", "ko": "때를 나타내는 말 뒤에서 그때가 되면 늘 한다는 뜻이에요.", "en": "After a time word: every time it comes around.",
+        "ex": [["주말마다 등산을 해요.", "I go hiking every weekend.", "o"], ["아침마다 커피를 마셔요.", "I drink coffee every morning.", "o"]],
+        "q": [{"q": "저는 토요일___ 축구를 해요. 지난주에도 했고 이번 주에도 해요.", "c": ["마다", "보다"], "a": "마다", "why": "토요일이 되면 늘"}] },
+      { "k": "meaning", "ko": "시간의 길이 뒤에 오면 그 시간에 한 번씩이라는 뜻이에요.", "en": "After a length of time: once in every such period.",
+        "ex": [["버스가 십 분마다 와요.", "The bus comes every ten minutes.", "o"], ["두 시간마다 쉬어요.", "I take a break every two hours.", "o"]],
+        "q": [{"q": "이 약은 여섯 시간___ 드세요. 하루에 네 번이에요.", "c": ["쯤", "마다"], "a": "마다", "why": "여섯 시간에 한 번씩"}] },
+      { "k": "meaning", "ko": "사람 · 장소 뒤에 오면 하나하나 모두라는 뜻이에요. 「다르다」와 자주 써요.", "en": "After people or places: each one. Often used with 다르다.",
+        "ex": [["사람마다 생각이 달라요.", "Everyone thinks differently.", "o"], ["나라마다 음식이 달라요.", "Food is different in every country.", "o"]],
+        "q": [{"q": "집___ 김치 맛이 달라요.", "c": ["마다", "까지"], "a": "마다", "why": "집 하나하나"}] },
+      { "k": "structure", "ko": "때를 나타내는 말에 「마다」를 붙이면 「에」는 쓰지 않아요.", "en": "With a time word, 마다 replaces 에.",
+        "ex": [["일요일마다 청소해요.", "I clean every Sunday.", "o"], ["일요일에마다 청소해요.", "", "x"]],
+        "q": [{"q": "어느 쪽이 맞아요?", "c": ["저녁마다 산책해요.", "저녁에마다 산책해요."], "a": "저녁마다 산책해요.", "why": "「에」 없이 「마다」만"}] }
+    ]
+  },
+  "27-1": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "두 가지를 나란히 말해요. 앞뒤를 바꿔도 뜻이 같아요.", "en": "Lists two facts side by side. You can switch them without changing the meaning.",
+        "ex": [["이 식당은 싸고 맛있어요.", "This restaurant is cheap and tasty.", "o"], ["저는 학생이고 언니는 의사예요.", "I'm a student and my older sister is a doctor.", "o"]],
+        "q": [{"q": "이 방은 넓___ 깨끗해요.", "c": ["거나", "고"], "a": "고", "why": "좋은 점 두 가지를 나란히"}] },
+      { "k": "meaning", "ko": "동작을 순서대로 말할 때도 써요. 이때는 앞뒤를 바꾸면 순서도 바뀌어요.", "en": "Also gives the order of actions. Here, switching them changes the order.",
+        "ex": [["손을 씻고 밥을 먹어요.", "I wash my hands and then eat.", "o"], ["숙제를 하고 잤어요.", "I did my homework and then slept.", "o"]],
+        "q": [{"q": "이를 닦___ 자요.", "c": ["거나", "고"], "a": "고", "why": "닦은 다음에 자요"}] },
+      { "k": "form", "ko": "받침과 상관없이 「-고」 하나예요. 「춥다 · 듣다」도 모양이 안 바뀌어요.", "en": "Always -고. Irregular stems such as 춥다 and 듣다 do not change.",
+        "ex": [["오늘은 춥고 바람이 불어요.", "It's cold and windy today.", "o"], ["오늘은 추우고 바람이 불어요.", "", "x"]],
+        "q": [{"q": "음악을 ___ 책을 읽었어요. (듣다)", "c": ["들으고", "듣고"], "a": "듣고", "why": "듣 + 고"}] },
+      { "k": "limit", "ko": "이유를 말할 때는 「-고」가 아니라 「-아서/어서」예요.", "en": "To give a reason, use -아서/어서, not -고.",
+        "ex": [["배가 아파서 병원에 갔어요.", "My stomach hurt, so I went to the doctor.", "o"], ["배가 아프고 병원에 갔어요.", "", "x"]],
+        "q": [{"q": "늦게 ___ 지각했어요.", "c": ["일어나서", "일어나고"], "a": "일어나서", "why": "지각한 이유"}] }
+    ]
+  },
+  "27-2": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "둘 중 하나를 해요. 둘 다 하면 「-고」예요.", "en": "You do one or the other. If you do both, use -고.",
+        "ex": [["주말에는 책을 읽거나 영화를 봐요.", "On weekends I read or watch a movie.", "o"], ["책을 읽고 영화를 봤어요.", "I read a book and watched a movie.", "o"]],
+        "q": [{"q": "저녁은 집에서 ___ 식당에 가요. 날마다 달라요.", "c": ["먹거나", "먹고"], "a": "먹거나", "why": "둘 중 하나예요"}] },
+      { "k": "contrast", "ko": "동사 뒤에는 「-거나」, 명사 뒤에는 「(이)나」예요.", "en": "-거나 after verbs, (이)나 after nouns.",
+        "ex": [["전화하거나 문자를 보내세요.", "Call or send a text.", "o"], ["전화나 문자로 말해 주세요.", "Let me know by phone or text.", "o"], ["전화거나 문자로 말해 주세요.", "", "x"]],
+        "q": [{"q": "빵___ 과일을 먹어요.", "c": ["이나", "거나"], "a": "이나", "why": "빵 = 명사"}] },
+      { "k": "form", "ko": "받침과 상관없이 「-거나」 하나예요. 「듣다」도 「듣거나」예요.", "en": "Always -거나. 듣다 stays 듣거나.",
+        "ex": [["음악을 듣거나 춤을 춰요.", "I listen to music or dance.", "o"], ["음악을 들으거나 춤을 춰요.", "", "x"]],
+        "q": [{"q": "공원에서 ___ 자전거를 타요. (걷다)", "c": ["걷거나", "걸으거나"], "a": "걷거나", "why": "걷 + 거나"}] },
+      { "k": "structure", "ko": "「-거나 -거나 해요」처럼 두 번 쓸 수도 있어요. 이때 끝은 「하다」예요.", "en": "You can use it twice; then the sentence ends with 하다.",
+        "ex": [["쉬는 날에는 자거나 게임을 하거나 해요.", "On days off I sleep or play games.", "o"]],
+        "q": [{"q": "아침에는 빵을 먹거나 우유를 마시거나 ___.", "c": ["해요", "있어요"], "a": "해요", "why": "-거나 -거나 하다"}] }
+    ]
+  },
+  "27-3": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "앞과 뒤가 서로 반대될 때 써요. 주어가 달라도 돼요.", "en": "The two halves contrast. The subjects can be different.",
+        "ex": [["이 옷은 비싸지만 예뻐요.", "These clothes are expensive but pretty.", "o"], ["저는 고기를 먹지만 동생은 안 먹어요.", "I eat meat, but my younger sibling does not.", "o"]],
+        "q": [{"q": "한국어는 어렵___ 재미있어요.", "c": ["지만", "거나"], "a": "지만", "why": "어렵다 ↔ 재미있다"}] },
+      { "k": "form", "ko": "지난 일은 「-았/었지만」이에요. 앞이 과거고 뒤가 현재여도 괜찮아요.", "en": "For the past, use -았/었지만. The first half can be past while the second is present.",
+        "ex": [["어제는 추웠지만 오늘은 따뜻해요.", "It was cold yesterday, but today is warm.", "o"], ["어제는 춥지만 오늘은 따뜻해요.", "", "x"]],
+        "q": [{"q": "작년에는 한국어를 ___ 지금은 잘해요. (못하다)", "c": ["못하지만", "못했지만"], "a": "못했지만", "why": "작년 = 지난 일"}] },
+      { "k": "contrast", "ko": "한 문장으로 이을 때는 「-지만」, 문장을 끝내고 새로 시작할 때는 「하지만 · 그렇지만」이에요.", "en": "-지만 joins clauses in one sentence; 하지만 and 그렇지만 start a new one.",
+        "ex": [["방이 작지만 좋아요.", "The room is small but nice.", "o"], ["방이 작아요. 하지만 좋아요.", "The room is small. But it is nice.", "o"]],
+        "q": [{"q": "이 가방은 비싸요. ___ 아주 좋아요.", "c": ["지만", "하지만"], "a": "하지만", "why": "새 문장이 시작돼요"}] },
+      { "k": "use", "ko": "「실례지만 · 미안하지만」은 물어보거나 부탁하기 전에 하는 인사말이에요.", "en": "실례지만 and 미안하지만 are polite openers before a question or request.",
+        "ex": [["실례지만 화장실이 어디예요?", "Excuse me, where is the restroom?", "o"], ["미안하지만 문 좀 닫아 주세요.", "Sorry, but could you close the door?", "o"]],
+        "q": [{"q": "___ 이름이 어떻게 되세요?", "c": ["실례지만", "어렵지만"], "a": "실례지만", "why": "물어보기 전의 인사말"}] }
+    ]
+  },
+  "27-4": { "kind": "connector", "points": [
+      { "k": "form", "ko": "동사는 「-는데」, 형용사는 받침이 있으면 「-은데」, 없으면 「-ㄴ데」, 명사는 「인데」.", "en": "Verbs take -는데, adjectives -(으)ㄴ데 and nouns 인데.",
+        "ex": [["저는 자주 먹는데 동생은 안 먹어요.", "I eat it often, but my younger sibling does not.", "o"], ["방은 좁은데 깨끗해요.", "The room is small but clean.", "o"], ["이 옷은 비싸는데 예뻐요.", "", "x"]],
+        "q": [{"q": "이 가방은 ___ 너무 무거워요. (예쁘다)", "c": ["예쁘는데", "예쁜데"], "a": "예쁜데", "why": "예쁘다 = 형용사"}, {"q": "형은 회사원___ 저는 학생이에요.", "c": ["인데", "는데"], "a": "인데", "why": "회사원 = 명사"}] },
+      { "k": "form", "ko": "「있다 · 없다」와 「맛있다 · 재미있다」는 「-는데」예요. 지난 일은 모두 「-았/었는데」예요.", "en": "있다, 없다, 맛있다 and 재미있다 take -는데. For the past, always use -았/었는데.",
+        "ex": [["이 식당은 맛있는데 비싸요.", "This restaurant is tasty but expensive.", "o"], ["이 식당은 맛있은데 비싸요.", "", "x"], ["어제는 추웠는데 오늘은 따뜻해요.", "It was cold yesterday, but today is warm.", "o"]],
+        "q": [{"q": "이 영화는 ___ 너무 길어요. (재미있다)", "c": ["재미있는데", "재미있은데"], "a": "재미있는데", "why": "있다 → 있는데"}] },
+      { "k": "contrast", "ko": "「-지만」은 반대라고 분명히 말하고, 「-는데」는 부드럽게 견줘요. 말할 때는 「-는데」를 더 많이 써요.", "en": "-지만 states a clear contrast; -는데 is softer and more common in speech.",
+        "ex": [["비싸지만 샀어요.", "It was expensive, but I bought it.", "o"], ["디자인은 예쁜데 좀 비싸네요.", "The design is pretty, but it's a bit expensive.", "o"]],
+        "q": [{"q": "밖은 ___ 안은 따뜻하네요. (춥다)", "c": ["춥는데", "추운데"], "a": "추운데", "why": "춥다 → 추운데"}] }
+    ]
+  },
+  "28-1": { "kind": "expression", "points": [
+      { "k": "form", "ko": "명사는 「전에」, 동사는 「-기 전에」예요.", "en": "Nouns take 전에; verbs take -기 전에.",
+        "ex": [["수업 전에 커피를 마셔요.", "I drink coffee before class.", "o"], ["밥을 먹기 전에 손을 씻어요.", "I wash my hands before eating.", "o"], ["밥을 먹 전에 손을 씻어요.", "", "x"]],
+        "q": [{"q": "___ 전에 이를 닦아요. (자다)", "c": ["자", "자기"], "a": "자기", "why": "동사 + 기 전에"}] },
+      { "k": "limit", "ko": "지난 일을 말해도 「-기 전에」는 그대로예요. 과거는 문장 끝에만 써요.", "en": "-기 전에 never takes the past tense. Put the past at the end of the sentence.",
+        "ex": [["한국에 오기 전에 한국어를 배웠어요.", "I learned Korean before coming to Korea.", "o"], ["한국에 왔기 전에 한국어를 배웠어요.", "", "x"]],
+        "q": [{"q": "어제 ___ 전에 전화했어요. (자다)", "c": ["자기", "잤기"], "a": "자기", "why": "「-았/었기 전에」는 없어요"}] },
+      { "k": "structure", "ko": "먼저 하는 일은 「전에」 뒤에 나와요. 영어와 순서가 달라서 조심하세요.", "en": "The action that happens first comes after 전에.",
+        "ex": [["자기 전에 책을 읽어요.", "I read before I go to sleep.", "o"]],
+        "q": [{"q": "「청소하기 전에 창문을 열어요」 — 먼저 하는 일은 ___예요.", "c": ["청소하기", "창문 열기"], "a": "창문 열기", "why": "「전에」 뒤에 나온 일"}] },
+      { "k": "meaning", "ko": "「한 시간 전에 · 이틀 전에」처럼 시간 뒤에 쓰면 지금부터 그만큼 앞이라는 뜻이에요.", "en": "After a length of time, 전에 means \"ago\".",
+        "ex": [["한 시간 전에 일어났어요.", "I got up an hour ago.", "o"], ["일 년 전에 한국에 왔어요.", "I came to Korea a year ago.", "o"]],
+        "q": [{"q": "삼 일 전에 친구를 ___.", "c": ["만났어요", "만날 거예요"], "a": "만났어요", "why": "삼 일 전 = 지난 때"}] }
+    ]
+  },
+  "28-2": { "kind": "expression", "points": [
+      { "k": "form", "ko": "명사는 「후에」, 동사는 받침이 있으면 「-은 후에」, 없으면 「-ㄴ 후에」예요.", "en": "Nouns take 후에; verbs take -(으)ㄴ 후에.",
+        "ex": [["수업 후에 만나요.", "Let's meet after class.", "o"], ["밥을 먹은 후에 커피를 마셔요.", "I drink coffee after eating.", "o"], ["밥을 먹는 후에 커피를 마셔요.", "", "x"]],
+        "q": [{"q": "일이 ___ 후에 전화할게요. (끝나다)", "c": ["끝나는", "끝난"], "a": "끝난", "why": "끝나 + ㄴ 후에"}] },
+      { "k": "limit", "ko": "앞으로 할 일에도 「-(으)ㄴ 후에」를 써요. 「-(으)ㄹ 후에」는 없어요.", "en": "Use -(으)ㄴ 후에 even for future plans. There is no -(으)ㄹ 후에.",
+        "ex": [["내일 숙제를 한 후에 놀 거예요.", "Tomorrow I'll play after I do my homework.", "o"], ["내일 숙제를 할 후에 놀 거예요.", "", "x"]],
+        "q": [{"q": "내일 점심을 ___ 후에 만날까요?", "c": ["먹을", "먹은"], "a": "먹은", "why": "앞일도 「-(으)ㄴ 후에」"}] },
+      { "k": "structure", "ko": "「후에」 앞에 나온 일을 먼저 해요. 「전에」와 순서가 반대예요.", "en": "The action before 후에 happens first, the opposite of 전에.",
+        "ex": [["운동한 후에 샤워해요.", "I shower after exercising.", "o"], ["샤워하기 전에 운동해요.", "I exercise before showering.", "o"]],
+        "q": [{"q": "손을 먼저 씻고 밥을 먹어요. = 손을 씻___ 밥을 먹어요.", "c": ["기 전에", "은 후에"], "a": "은 후에", "why": "손 씻기가 먼저예요"}] },
+      { "k": "use", "ko": "「-(으)ㄴ 다음에」도 같은 뜻이에요. 시간 뒤에 쓰면 그만큼 지난 때예요.", "en": "-(으)ㄴ 다음에 means the same. After a length of time, 후에 means \"later\".",
+        "ex": [["숙제를 한 다음에 텔레비전을 봐요.", "I watch TV after doing my homework.", "o"], ["한 시간 후에 다시 전화할게요.", "I'll call again in an hour.", "o"]],
+        "q": [{"q": "지금 두 시예요. 한 시간 후에는 ___예요.", "c": ["한 시", "세 시"], "a": "세 시", "why": "두 시 + 한 시간"}] }
+    ]
+  },
+  "28-3": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "앞의 일을 다 끝낸 다음에 뒤의 일을 해요. 「다 끝났다」는 느낌이 강해요.", "en": "You finish the first thing completely, then do the next.",
+        "ex": [["숙제를 다 하고 나서 놀았어요.", "I played after I finished all my homework.", "o"], ["청소를 하고 나서 좀 쉬었어요.", "I rested a little after cleaning.", "o"]],
+        "q": [{"q": "밥을 다 ___ 약을 드세요.", "c": ["먹고 나서", "먹거나"], "a": "먹고 나서", "why": "밥이 먼저, 약은 다음"}] },
+      { "k": "limit", "ko": "「나서」 앞에는 과거를 쓰지 않아요. 지난 일이면 문장 끝만 과거로 바꿔요.", "en": "No past tense before 나서. Only the end of the sentence changes.",
+        "ex": [["영화를 보고 나서 커피를 마셨어요.", "We had coffee after watching the movie.", "o"], ["영화를 봤고 나서 커피를 마셨어요.", "", "x"]],
+        "q": [{"q": "어제 책을 ___ 나서 잤어요. (읽다)", "c": ["읽었고", "읽고"], "a": "읽고", "why": "과거는 「잤어요」에만"}] },
+      { "k": "contrast", "ko": "「-고」는 그냥 나란히 말할 때도 쓰지만 「-고 나서」는 순서만 말해요. 동사하고만 써요.", "en": "-고 can simply list things; -고 나서 only shows order and only goes with verbs.",
+        "ex": [["이 방은 넓고 깨끗해요.", "This room is big and clean.", "o"], ["이 방은 넓고 나서 깨끗해요.", "", "x"]],
+        "q": [{"q": "동생은 키가 ___ 머리가 길어요.", "c": ["크고 나서", "크고"], "a": "크고", "why": "순서가 아니라 나란히"}] }
+    ]
+  },
+  "28-4": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "앞의 일이 뒤의 일로 이어져요. 간 곳에서 하고, 만난 사람과 하고, 산 것을 써요.", "en": "The first action leads into the second: same place, same person, same thing.",
+        "ex": [["시장에 가서 과일을 샀어요.", "I went to the market and bought fruit (there).", "o"], ["친구를 만나서 밥을 먹었어요.", "I met a friend and we ate together.", "o"]],
+        "q": [{"q": "도서관에 ___ 책을 빌렸어요. 도서관 책이에요.", "c": ["가거나", "가서"], "a": "가서", "why": "간 곳에서 한 일"}] },
+      { "k": "contrast", "ko": "「-고」는 두 일이 따로예요. 「친구를 만나고 밥을 먹었어요」는 밥은 따로 먹은 것처럼 들려요.", "en": "With -고 the two actions are separate; 만나고 sounds as if you ate without the friend.",
+        "ex": [["의자에 앉아서 책을 읽어요.", "I sit on a chair and read.", "o"], ["손을 씻고 밥을 먹어요.", "I wash my hands and then eat.", "o"]],
+        "q": [{"q": "이를 ___ 자요. (닦다)", "c": ["닦고", "닦아서"], "a": "닦고", "why": "두 일이 따로예요"}] },
+      { "k": "limit", "ko": "「-아서/어서」 앞에는 과거를 쓰지 않아요.", "en": "Never put the past tense before -아서/어서.",
+        "ex": [["어제 백화점에 가서 옷을 샀어요.", "Yesterday I went to a department store and bought clothes.", "o"], ["어제 백화점에 갔어서 옷을 샀어요.", "", "x"]],
+        "q": [{"q": "어제 친구를 ___ 영화를 봤어요.", "c": ["만났어서", "만나서"], "a": "만나서", "why": "과거는 끝에만"}] },
+      { "k": "structure", "ko": "앞과 뒤를 하는 사람이 같아요.", "en": "The same person does both actions.",
+        "ex": [["민수는 일찍 일어나서 운동했어요.", "Minsu got up early and exercised.", "o"]],
+        "q": [{"q": "꽃을 ___ 친구에게 줬어요. 제가 산 꽃이에요.", "c": ["사서", "사거나"], "a": "사서", "why": "사고 주는 사람이 같아요"}] }
+    ]
+  },
+  "28-5": { "kind": "expression", "points": [
+      { "k": "form", "ko": "동사 · 형용사는 받침이 있으면 「-을 때」, 없으면 「-ㄹ 때」예요. 받침 「ㄹ」은 그대로 「때」만 붙여요.", "en": "-을 때 after a consonant, -ㄹ 때 after a vowel. Stems ending in ㄹ just add 때.",
+        "ex": [["밥을 먹을 때 말하지 마세요.", "Don't talk while eating.", "o"], ["시간이 없을 때 택시를 타요.", "I take a taxi when I don't have time.", "o"], ["음식을 만들 때 음악을 들어요.", "I listen to music when I cook.", "o"]],
+        "q": [{"q": "기분이 ___ 노래를 해요. (좋다)", "c": ["좋을 때", "좋는 때"], "a": "좋을 때", "why": "좋 — 받침 ㅎ"}] },
+      { "k": "structure", "ko": "명사에는 「때」만 바로 붙여요.", "en": "Nouns take 때 directly.",
+        "ex": [["방학 때 여행을 가요.", "I travel during the school break.", "o"], ["방학을 때 여행을 가요.", "", "x"]],
+        "q": [{"q": "___ 때 한국에 처음 왔어요.", "c": ["고등학생", "고등학생을"], "a": "고등학생", "why": "명사 + 때"}] },
+      { "k": "limit", "ko": "「아침 · 오전 · 월요일 · 주말」 뒤에는 「때」를 쓰지 않고 「에」를 써요.", "en": "Do not use 때 after 아침, 오전, days of the week or 주말. Use 에.",
+        "ex": [["월요일에 시험이 있어요.", "I have a test on Monday.", "o"], ["월요일 때 시험이 있어요.", "", "x"]],
+        "q": [{"q": "어느 쪽이 맞아요?", "c": ["주말 때 뭐 해요?", "주말에 뭐 해요?"], "a": "주말에 뭐 해요?", "why": "주말 + 에"}] },
+      { "k": "contrast", "ko": "「갈 때」는 가는 중이나 가기 전, 「갔을 때」는 이미 도착한 다음이에요.", "en": "갈 때 is before or on the way; 갔을 때 is after you have arrived.",
+        "ex": [["집에 갈 때 빵을 샀어요.", "I bought bread on my way home.", "o"], ["집에 갔을 때 아무도 없었어요.", "When I got home, no one was there.", "o"]],
+        "q": [{"q": "한국에 처음 ___ 때 한국 음식을 많이 먹었어요.", "c": ["왔을", "올"], "a": "왔을", "why": "도착한 다음의 일"}] }
+    ]
+  },
+  "28-6": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "한 사람이 두 가지를 같은 시간에 해요.", "en": "One person does two things at the same time.",
+        "ex": [["음악을 들으면서 공부해요.", "I study while listening to music.", "o"], ["걸으면서 이야기했어요.", "We talked as we walked.", "o"]],
+        "q": [{"q": "텔레비전을 ___ 밥을 먹어요. 두 가지를 같이 해요.", "c": ["보면서", "보고 나서"], "a": "보면서", "why": "같은 시간에"}] },
+      { "k": "limit", "ko": "앞과 뒤를 하는 사람이 같아야 해요. 사람이 다르면 「-는 동안」을 써요.", "en": "Both actions need the same person. For different people, use -는 동안.",
+        "ex": [["제가 자는 동안 동생이 공부해요.", "While I sleep, my younger sibling studies.", "o"], ["제가 자면서 동생이 공부해요.", "", "x"]],
+        "q": [{"q": "어머니가 ___ 아이가 놀아요.", "c": ["요리하면서", "요리하는 동안"], "a": "요리하는 동안", "why": "어머니와 아이 — 두 사람"}] },
+      { "k": "form", "ko": "받침이 있으면 「-으면서」, 없으면 「-면서」예요. 받침 「ㄹ」은 「-면서」예요.", "en": "-으면서 after a consonant; -면서 after a vowel or ㄹ.",
+        "ex": [["밥을 먹으면서 이야기해요.", "We talk while eating.", "o"], ["빵을 만들면서 노래해요.", "I sing while making bread.", "o"], ["빵을 만들으면서 노래해요.", "", "x"]],
+        "q": [{"q": "친구와 ___ 사진을 찍었어요. (놀다)", "c": ["놀으면서", "놀면서"], "a": "놀면서", "why": "놀 — 받침 ㄹ"}] },
+      { "k": "limit", "ko": "지난 일도 「-면서」는 그대로예요. 과거는 문장 끝에만 써요.", "en": "-면서 stays the same for past events. Put the past at the end.",
+        "ex": [["어제 울면서 영화를 봤어요.", "Yesterday I cried as I watched the movie.", "o"], ["어제 커피를 마셨으면서 책을 읽었어요.", "", "x"]],
+        "q": [{"q": "어제 음악을 ___ 청소했어요.", "c": ["들었으면서", "들으면서"], "a": "들으면서", "why": "과거는 「청소했어요」에만"}] }
+    ]
+  },
+  "28-7": { "kind": "expression", "points": [
+      { "k": "form", "ko": "명사는 「중」, 동사는 「-는 중」이에요. 「하다」가 붙는 말은 둘 다 돼요.", "en": "Nouns take 중; verbs take -는 중. Nouns that go with 하다 can do both.",
+        "ex": [["지금 회의 중이에요.", "I'm in a meeting.", "o"], ["지금 회의하는 중이에요.", "I'm in a meeting now.", "o"], ["지금 밥을 먹은 중이에요.", "", "x"]],
+        "q": [{"q": "지금 책을 ___ 중이에요.", "c": ["읽는", "읽은"], "a": "읽는", "why": "동사 + 는 중"}] },
+      { "k": "limit", "ko": "동작에만 써요. 「예쁘다 · 춥다」 같은 형용사와는 쓰지 않아요.", "en": "Only for actions, not for adjectives.",
+        "ex": [["지금 옷을 고르는 중이에요.", "I'm choosing clothes right now.", "o"], ["지금 날씨가 추운 중이에요.", "", "x"]],
+        "q": [{"q": "어느 쪽이 맞아요?", "c": ["지금 바쁜 중이에요.", "지금 일하는 중이에요."], "a": "지금 일하는 중이에요.", "why": "일하다 = 동작"}] },
+      { "k": "use", "ko": "지금 못 한다고 말할 때 이유로 자주 써요. 「-는 중이라 · -는 중이니까」로 이어요.", "en": "Often gives the reason you cannot do something now: -는 중이라, -는 중이니까.",
+        "ex": [["운전하는 중이라 나중에 전화할게요.", "I'm driving, so I'll call you later.", "o"], ["통화 중이니까 조금만 기다려 주세요.", "I'm on the phone, so please wait a moment.", "o"]],
+        "q": [{"q": "지금 수업 ___ 전화를 못 받아요.", "c": ["중이라", "중이나"], "a": "중이라", "why": "못 받는 이유"}] }
+    ]
+  },
+  "28-8": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "앞의 일이 끝나고 바로 뒤의 일이 일어나요. 사이에 쉬는 시간이 거의 없어요.", "en": "The next thing happens right away, with almost no gap.",
+        "ex": [["집에 오자마자 잤어요.", "I fell asleep as soon as I got home.", "o"], ["수업이 끝나자마자 나갔어요.", "I left as soon as class ended.", "o"]],
+        "q": [{"q": "집에 ___ 잤어요. 씻지도 않았어요.", "c": ["오거나", "오자마자"], "a": "오자마자", "why": "와서 바로"}] },
+      { "k": "limit", "ko": "앞에는 과거를 쓰지 않아요. 「-자마자」는 늘 같은 모양이에요.", "en": "No past tense before -자마자. The form never changes.",
+        "ex": [["어제 눕자마자 잠이 들었어요.", "Yesterday I fell asleep as soon as I lay down.", "o"], ["어제 누웠자마자 잠이 들었어요.", "", "x"]],
+        "q": [{"q": "전화를 ___ 나갔어요. (받다)", "c": ["받자마자", "받았자마자"], "a": "받자마자", "why": "받 + 자마자"}] },
+      { "k": "structure", "ko": "앞뒤의 주어가 달라도 괜찮아요.", "en": "The two halves can have different subjects.",
+        "ex": [["제가 나가자마자 비가 왔어요.", "It started to rain as soon as I went out.", "o"]],
+        "q": [{"q": "기차가 ___ 사람들이 탔어요.", "c": ["도착하면서", "도착하자마자"], "a": "도착하자마자", "why": "기차와 사람들 — 주어가 달라요"}] },
+      { "k": "contrast", "ko": "「-고 나서」는 끝난 다음이면 되고, 「-자마자」는 끝나고 바로예요.", "en": "-고 나서 just means afterwards; -자마자 means immediately.",
+        "ex": [["밥을 먹고 나서 한 시간 쉬고 운동했어요.", "After eating I rested for an hour and then exercised.", "o"], ["일어나자마자 물을 마셔요.", "I drink water the moment I get up.", "o"]],
+        "q": [{"q": "「일어나자마자 세수해요」 — 세수는 일어나서 ___ 해요.", "c": ["바로", "한참 뒤에"], "a": "바로", "why": "사이가 거의 없어요"}] }
+    ]
+  },
+  "28-9": { "kind": "expression", "points": [
+      { "k": "form", "ko": "명사는 「동안」, 동사는 「-는 동안」이에요. 「두 시간 · 일주일」 같은 기간 뒤에도 써요.", "en": "Nouns take 동안; verbs take -는 동안. It also follows lengths of time.",
+        "ex": [["방학 동안 아르바이트를 했어요.", "I worked part-time during the break.", "o"], ["두 시간 동안 걸었어요.", "I walked for two hours.", "o"]],
+        "q": [{"q": "친구를 ___ 동안 책을 읽었어요. (기다리다)", "c": ["기다리는", "기다린"], "a": "기다리는", "why": "동사 + 는 동안"}] },
+      { "k": "limit", "ko": "지난 일도 「-는 동안」이에요. 「동안」 앞에 「-았/었-」을 쓰지 않아요.", "en": "Use -는 동안 even for the past. Never put -았/었- before 동안.",
+        "ex": [["어제 제가 자는 동안 비가 왔어요.", "It rained while I was asleep yesterday.", "o"], ["어제 제가 잤는 동안 비가 왔어요.", "", "x"]],
+        "q": [{"q": "한국에 ___ 동안 여행을 많이 했어요.", "c": ["있었는", "있는"], "a": "있는", "why": "지난 일도 그대로"}] },
+      { "k": "contrast", "ko": "「-는 동안」은 두 사람이 달라도 되고, 「-(으)면서」는 한 사람이 두 가지를 해요.", "en": "-는 동안 allows two different people; -(으)면서 is one person doing two things.",
+        "ex": [["제가 요리하는 동안 친구가 청소했어요.", "While I cooked, my friend cleaned.", "o"], ["저는 노래하면서 청소했어요.", "I sang while I cleaned.", "o"]],
+        "q": [{"q": "동생이 ___ 저는 텔레비전을 봤어요.", "c": ["자는 동안", "자면서"], "a": "자는 동안", "why": "동생과 저 — 두 사람"}] },
+      { "k": "contrast", "ko": "「동안」은 처음부터 끝까지의 시간, 「에」는 그 시점이에요.", "en": "동안 covers a whole stretch of time; 에 marks a point.",
+        "ex": [["세 시간 동안 공부했어요.", "I studied for three hours.", "o"], ["세 시에 공부를 시작했어요.", "I started studying at three.", "o"]],
+        "q": [{"q": "어제 ___ 잤어요.", "c": ["여덟 시간에", "여덟 시간 동안"], "a": "여덟 시간 동안", "why": "여덟 시간 = 기간"}] }
+    ]
+  },
+  "28-10": { "kind": "expression", "points": [
+      { "k": "structure", "ko": "「-(으)ㄴ 지 + 기간 + 되다」예요. 「되다」 대신 「지나다 · 넘다」도 써요.", "en": "The pattern is -(으)ㄴ 지 + length of time + 되다 (or 지나다, 넘다).",
+        "ex": [["한국에 온 지 일 년 됐어요.", "It's been a year since I came to Korea.", "o"], ["졸업한 지 삼 년이 넘었어요.", "It's been over three years since I graduated.", "o"], ["한국에 온 지 일 년 살았어요.", "", "x"]],
+        "q": [{"q": "이 회사에 다닌 지 두 달 ___.", "c": ["됐어요", "일했어요"], "a": "됐어요", "why": "기간 + 되다"}] },
+      { "k": "form", "ko": "받침이 있으면 「-은 지」, 없으면 「-ㄴ 지」예요. 「살다 · 만들다」는 「산 지 · 만든 지」예요.", "en": "-은 지 after a consonant, -ㄴ 지 after a vowel. 살다 and 만들다 become 산 지 and 만든 지.",
+        "ex": [["점심을 먹은 지 한 시간 됐어요.", "It's been an hour since I had lunch.", "o"], ["여기에서 산 지 오 년 됐어요.", "I've lived here for five years.", "o"], ["여기에서 사는 지 오 년 됐어요.", "", "x"]],
+        "q": [{"q": "이 빵은 ___ 지 이틀 됐어요. (만들다)", "c": ["만들은", "만든"], "a": "만든", "why": "ㄹ이 빠지고 ㄴ"}] },
+      { "k": "use", "ko": "물을 때는 「얼마나 됐어요?」예요.", "en": "To ask, say 얼마나 됐어요?",
+        "ex": [["A: 한국어를 배운 지 얼마나 됐어요? B: 여섯 달 됐어요.", "A: How long have you been learning Korean? B: Six months.", "o"]],
+        "q": [{"q": "A: 결혼한 지 ___ 됐어요? B: 십 년 됐어요.", "c": ["언제", "얼마나"], "a": "얼마나", "why": "기간을 물어요"}] },
+      { "k": "contrast", "ko": "「일 년 전에 왔어요」와 「온 지 일 년 됐어요」는 같은 일을 다르게 말한 거예요.", "en": "\"I came a year ago\" and \"it has been a year since I came\" describe the same thing.",
+        "ex": [["일 년 전에 왔어요.", "I came a year ago.", "o"], ["온 지 일 년 됐어요.", "It's been a year since I came.", "o"]],
+        "q": [{"q": "두 시간 전에 일어났어요. = 일어난 지 두 시간 ___.", "c": ["됐어요", "있어요"], "a": "됐어요", "why": "-(으)ㄴ 지 … 되다"}] }
+    ]
+  },
+  "29-1": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "두 가지 뜻이 있어요. 하나는 능력, 하나는 상황이 되는지예요.", "en": "Two meanings: ability, and whether the situation allows it.",
+        "ex": [["저는 한국어를 할 수 있어요.", "I can speak Korean.", "o"], ["내일은 바빠서 갈 수 없어요.", "I'm busy tomorrow, so I can't go.", "o"]],
+        "q": [{"q": "오늘은 시간이 많아요. 그래서 친구를 만날 수 ___.", "c": ["있어요", "없어요"], "a": "있어요", "why": "시간이 있으니까 돼요"}] },
+      { "k": "form", "ko": "받침이 있으면 「-을 수」, 없으면 「-ㄹ 수」예요. 받침 「ㄹ」은 그대로 「수」만 붙여요.", "en": "-을 수 after a consonant, -ㄹ 수 after a vowel. Stems in ㄹ just add 수.",
+        "ex": [["매운 음식을 먹을 수 있어요.", "I can eat spicy food.", "o"], ["김치를 만들 수 있어요.", "I can make kimchi.", "o"], ["김치를 만들을 수 있어요.", "", "x"]],
+        "q": [{"q": "이 한자를 ___ 수 있어요? (읽다)", "c": ["읽을", "읽는"], "a": "읽을", "why": "읽 + 을 수"}] },
+      { "k": "structure", "ko": "지난 일이면 끝의 「있다 · 없다」를 바꿔요. 「갈 수 있었어요 · 갈 수 없었어요」.", "en": "For the past, change 있다/없다 at the end.",
+        "ex": [["어제는 아파서 학교에 갈 수 없었어요.", "I was sick yesterday, so I couldn't go to school.", "o"], ["어제는 아파서 학교에 갈 수 없어요.", "", "x"]],
+        "q": [{"q": "어제는 시끄러워서 잘 수 ___.", "c": ["없어요", "없었어요"], "a": "없었어요", "why": "어제 = 지난 일"}] },
+      { "k": "contrast", "ko": "「못 가요」와 「갈 수 없어요」는 뜻이 비슷해요. 거절할 때는 「갈 수 없어요」가 더 부드러워요.", "en": "못 가요 and 갈 수 없어요 are close in meaning; the second is softer when refusing.",
+        "ex": [["미안하지만 내일은 갈 수 없어요.", "I'm sorry, but I can't go tomorrow.", "o"], ["저는 술을 못 마셔요.", "I can't drink alcohol.", "o"]],
+        "q": [{"q": "「수영을 못 해요」와 같은 뜻은 「수영할 수 ___」예요.", "c": ["없어요", "있어요"], "a": "없어요", "why": "못 = -(으)ㄹ 수 없다"}] }
+    ]
+  },
+  "29-2": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "배워서 할 수 있는지 말해요. 「수영하다 · 운전하다 · 요리하다」와 자주 써요.", "en": "Says whether you have learned how to do something.",
+        "ex": [["저는 운전할 줄 알아요.", "I know how to drive.", "o"], ["동생은 자전거를 탈 줄 몰라요.", "My younger sibling doesn't know how to ride a bike.", "o"]],
+        "q": [{"q": "기타를 배웠어요. 그래서 기타를 칠 줄 ___.", "c": ["몰라요", "알아요"], "a": "알아요", "why": "배워서 할 수 있어요"}] },
+      { "k": "contrast", "ko": "시간이 없거나 아파서 못 하면 「-(으)ㄹ 수 없다」예요. 「-(으)ㄹ 줄 모르다」는 배우지 않아서 못 하는 거예요.", "en": "If time or illness stops you, use -(으)ㄹ 수 없다. -(으)ㄹ 줄 모르다 means you never learned.",
+        "ex": [["다리가 아파서 수영할 수 없어요.", "My leg hurts, so I can't swim.", "o"], ["다리가 아파서 수영할 줄 몰라요.", "", "x"]],
+        "q": [{"q": "오늘은 바빠서 요리할 ___.", "c": ["줄 몰라요", "수 없어요"], "a": "수 없어요", "why": "바빠서 = 상황"}] },
+      { "k": "structure", "ko": "「줄」 뒤에는 「알다 · 모르다」, 「수」 뒤에는 「있다 · 없다」가 와요.", "en": "줄 goes with 알다/모르다; 수 goes with 있다/없다.",
+        "ex": [["한글을 읽을 줄 알아요.", "I know how to read Hangul.", "o"], ["한글을 읽을 줄 있어요.", "", "x"]],
+        "q": [{"q": "피아노를 칠 ___ 아세요?", "c": ["수", "줄"], "a": "줄", "why": "뒤가 「알다」"}] }
+    ]
+  },
+  "30-1": { "kind": "ending", "points": [
+      { "k": "use", "ko": "부탁하거나 권할 때 쓰는 공손한 말이에요. 가게 · 병원 · 길에서 자주 들어요.", "en": "A polite way to ask or invite someone to do something.",
+        "ex": [["여기 앉으세요.", "Please sit here.", "o"], ["이쪽으로 오세요.", "Please come this way.", "o"]],
+        "q": [{"q": "(손님에게) 잠깐만 ___.", "c": ["기다리세요", "기다려"], "a": "기다리세요", "why": "손님에게는 공손하게"}] },
+      { "k": "form", "ko": "받침이 있으면 「-으세요」, 없으면 「-세요」예요. 받침 「ㄹ」은 빠져요.", "en": "-으세요 after a consonant, -세요 after a vowel. ㄹ drops.",
+        "ex": [["이 책을 읽으세요.", "Please read this book.", "o"], ["창문을 여세요. (열다)", "Please open the window.", "o"], ["창문을 열으세요.", "", "x"]],
+        "q": [{"q": "맛있게 ___. (만들다)", "c": ["만들으세요", "만드세요"], "a": "만드세요", "why": "ㄹ이 빠져요"}] },
+      { "k": "form", "ko": "「먹다 · 마시다」는 「드세요」, 「자다」는 「주무세요」, 「있다」는 「계세요」로 말해요.", "en": "Some verbs change completely: 드세요 (eat, drink), 주무세요 (sleep), 계세요 (stay).",
+        "ex": [["많이 드세요.", "Please eat a lot.", "o"], ["안녕히 주무세요.", "Good night.", "o"]],
+        "q": [{"q": "할아버지, 안녕히 ___.", "c": ["주무세요", "자세요"], "a": "주무세요", "why": "자다 → 주무시다"}] },
+      { "k": "limit", "ko": "높은 사람 이야기를 할 때도 써요. 하지만 「저 · 나」에게는 쓰지 않아요.", "en": "Also used when talking about someone you respect, but never about yourself.",
+        "ex": [["할머니는 서울에 사세요.", "My grandmother lives in Seoul.", "o"], ["저는 서울에 살아요.", "I live in Seoul.", "o"], ["저는 서울에 사세요.", "", "x"]],
+        "q": [{"q": "A: 어디 가세요? B: 저는 학교에 ___.", "c": ["가요", "가세요"], "a": "가요", "why": "「저」는 높이지 않아요"}] }
+    ]
+  },
+  "30-2": { "kind": "ending", "points": [
+      { "k": "form", "ko": "받침과 상관없이 「-지 마세요」 하나예요.", "en": "Always -지 마세요, whatever the stem ends in.",
+        "ex": [["사진을 찍지 마세요.", "Please don't take pictures.", "o"], ["여기에 앉지 마세요.", "Please don't sit here.", "o"]],
+        "q": [{"q": "음악을 크게 ___ 마세요. (듣다)", "c": ["들지", "듣지"], "a": "듣지", "why": "듣 + 지"}] },
+      { "k": "limit", "ko": "「-지 않으세요」는 시키는 말이 아니에요. 하지 말라고 할 때는 「-지 마세요」예요.", "en": "-지 않으세요 is not a command. To tell someone not to, use -지 마세요.",
+        "ex": [["뛰지 마세요.", "Please don't run.", "o"], ["(하지 말라고) 뛰지 않으세요.", "", "x"]],
+        "q": [{"q": "박물관이에요. 그림을 만지지 ___.", "c": ["않아요", "마세요"], "a": "마세요", "why": "하지 말라는 말"}] },
+      { "k": "use", "ko": "「걱정하지 마세요 · 울지 마세요」처럼 위로할 때도 써요.", "en": "Also comforts people: 걱정하지 마세요, 울지 마세요.",
+        "ex": [["너무 걱정하지 마세요.", "Don't worry too much.", "o"]],
+        "q": [{"q": "A: 시험이 어려울 것 같아요. B: ___ 마세요. 잘할 거예요.", "c": ["걱정하지", "공부하지"], "a": "걱정하지", "why": "위로하는 말"}] },
+      { "k": "contrast", "ko": "하라고 할 때는 「-(으)세요」, 하지 말라고 할 때는 「-지 마세요」예요. 친한 사람에게는 「-지 마」라고 해요.", "en": "-(으)세요 tells someone to do it, -지 마세요 not to. With close friends, say -지 마.",
+        "ex": [["오늘 가지 말고 내일 가세요.", "Don't go today; go tomorrow.", "o"], ["(친구에게) 가지 마.", "(to a friend) Don't go.", "o"]],
+        "q": [{"q": "길이 위험해요. 천천히 ___.", "c": ["가지 마세요", "가세요"], "a": "가세요", "why": "「천천히」 하라고 해요"}] }
+    ]
+  },
+  "30-3": { "kind": "expression", "points": [
+      { "k": "form", "ko": "「ㅏ · ㅗ」면 「-아야」, 다른 모음이면 「-어야」, 「하다」는 「해야」예요.", "en": "-아야 after ㅏ or ㅗ, -어야 after other vowels, and 하다 becomes 해야.",
+        "ex": [["지금 가야 돼요.", "I have to go now.", "o"], ["약을 먹어야 돼요.", "I have to take medicine.", "o"], ["숙제를 해야 돼요.", "I have to do my homework.", "o"]],
+        "q": [{"q": "내일 일찍 ___ 돼요. (일어나다)", "c": ["일어나야", "일어나서"], "a": "일어나야", "why": "꼭 해야 하는 일"}] },
+      { "k": "use", "ko": "「-아야 돼요」는 말할 때, 「-아야 해요」는 글에 더 잘 어울려요. 뜻은 같아요.", "en": "돼요 is more common in speech, 해요 in writing. The meaning is the same.",
+        "ex": [["빨리 가야 돼.", "I have to go quickly.", "o"], ["학생은 규칙을 지켜야 한다.", "Students must follow the rules.", "o"]],
+        "q": [{"q": "「지금 가야 돼요」와 「지금 가야 해요」는 뜻이 ___.", "c": ["달라요", "같아요"], "a": "같아요", "why": "말맛만 조금 달라요"}] },
+      { "k": "form", "ko": "글로 쓸 때는 「되요」가 아니라 「돼요」예요. 「되어요」가 줄어든 말이에요.", "en": "Write 돼요, not 되요. It is short for 되어요.",
+        "ex": [["내일까지 숙제를 내야 돼요.", "I have to hand in my homework by tomorrow.", "o"], ["내일까지 숙제를 내야 되요.", "", "x"]],
+        "q": [{"q": "책을 읽어야 ___.", "c": ["돼요", "되요"], "a": "돼요", "why": "되어요 → 돼요"}] },
+      { "k": "contrast", "ko": "꼭 안 해도 될 때는 「-지 않아도 돼요」예요.", "en": "When it is not necessary, use -지 않아도 돼요.",
+        "ex": [["평일에는 일찍 일어나야 돼요.", "On weekdays I have to get up early.", "o"], ["주말에는 일찍 일어나지 않아도 돼요.", "On weekends I don't have to get up early.", "o"]],
+        "q": [{"q": "내일 시험이 있어요. 오늘 ___ 돼요.", "c": ["공부해야", "공부하지 않아도"], "a": "공부해야", "why": "시험이 있으니까 꼭"}] }
+    ]
+  },
+  "30-4": { "kind": "expression", "points": [
+      { "k": "use", "ko": "「-아도 돼요?」 하고 물으면 해도 괜찮은지 묻는 거예요. 가게나 교실에서 많이 써요.", "en": "-아도 돼요? asks for permission.",
+        "ex": [["A: 여기 앉아도 돼요? B: 네, 앉으세요.", "A: May I sit here? B: Yes, please.", "o"], ["이 옷을 입어 봐도 돼요?", "May I try this on?", "o"]],
+        "q": [{"q": "(교실에서) 선생님, 화장실에 ___ 돼요?", "c": ["가서", "가도"], "a": "가도", "why": "해도 괜찮은지 물어요"}] },
+      { "k": "form", "ko": "「ㅏ · ㅗ」면 「-아도」, 다른 모음이면 「-어도」, 「하다」는 「해도」예요.", "en": "-아도 after ㅏ or ㅗ, -어도 after other vowels, and 하다 becomes 해도.",
+        "ex": [["사진을 찍어도 돼요.", "You may take pictures.", "o"], ["여기에서 전화해도 돼요.", "You may make a call here.", "o"], ["사진을 찍아도 돼요.", "", "x"]],
+        "q": [{"q": "이 물을 ___ 돼요? (마시다)", "c": ["마셔도", "마시도"], "a": "마셔도", "why": "마시 + 어도 → 마셔도"}] },
+      { "k": "contrast", "ko": "안 된다고 할 때는 「-(으)면 안 돼요」예요. 「-아도 안 돼요」라고 하지 않아요.", "en": "To say it is not allowed, use -(으)면 안 돼요, not -아도 안 돼요.",
+        "ex": [["A: 들어가도 돼요? B: 아니요, 들어가면 안 돼요.", "A: May I go in? B: No, you can't.", "o"], ["아니요, 들어가도 안 돼요.", "", "x"]],
+        "q": [{"q": "A: 창문을 열어도 돼요? B: 아니요, ___ 안 돼요.", "c": ["열면", "열어도"], "a": "열면", "why": "-(으)면 안 되다"}] },
+      { "k": "use", "ko": "「-아도 괜찮아요」도 같은 뜻이에요.", "en": "-아도 괜찮아요 means the same.",
+        "ex": [["늦게 와도 괜찮아요.", "It's okay to come late.", "o"]],
+        "q": [{"q": "「먼저 가도 괜찮아요」 — 먼저 가는 것은 ___.", "c": ["안 돼요", "돼요"], "a": "돼요", "why": "허락하는 말"}] }
+    ]
+  },
+  "30-5": { "kind": "expression", "points": [
+      { "k": "form", "ko": "받침이 있으면 「-으면」, 없으면 「-면」이에요. 받침 「ㄹ」은 「-면」이에요.", "en": "-으면 after a consonant; -면 after a vowel or ㄹ.",
+        "ex": [["여기 앉으면 안 돼요.", "You can't sit here.", "o"], ["여기에서 놀면 안 돼요.", "You can't play here.", "o"], ["여기에서 놀으면 안 돼요.", "", "x"]],
+        "q": [{"q": "수업 시간에 ___ 안 돼요. (졸다)", "c": ["졸으면", "졸면"], "a": "졸면", "why": "졸 — 받침 ㄹ"}] },
+      { "k": "use", "ko": "누구나 지키는 규칙을 알려 주는 말이에요. 「-지 마세요」는 그 사람에게 바로 시키는 말이에요.", "en": "States a rule for everyone; -지 마세요 speaks directly to one person.",
+        "ex": [["도서관에서 떠들면 안 돼요.", "You must not be noisy in the library.", "o"], ["떠들지 마세요.", "Please don't be noisy.", "o"]],
+        "q": [{"q": "A: 여기에서 담배를 피워도 돼요? B: 아니요, ___ 안 돼요.", "c": ["피우면", "피우지"], "a": "피우면", "why": "규칙을 알려 줘요"}] },
+      { "k": "contrast", "ko": "「-아도 돼요」의 반대예요. 「-아도」는 괜찮고 「-면 안」은 안 돼요.", "en": "The opposite of -아도 돼요 (allowed).",
+        "ex": [["물은 마셔도 돼요. 음식은 먹으면 안 돼요.", "You may drink water. You may not eat food.", "o"]],
+        "q": [{"q": "빨간불이에요. 지금 ___.", "c": ["건너도 돼요", "건너면 안 돼요"], "a": "건너면 안 돼요", "why": "하면 안 되는 일"}] },
+      { "k": "meaning", "ko": "「안 -(으)면 안 돼요」는 꼭 해야 한다는 뜻이에요. 「안」이 두 번이에요.", "en": "A double negative, 안 -(으)면 안 돼요, means \"must\".",
+        "ex": [["약을 안 먹으면 안 돼요.", "You must take the medicine.", "o"]],
+        "q": [{"q": "「내일 안 가면 안 돼요」는 「내일 꼭 ___」라는 뜻이에요.", "c": ["가야 돼요", "가지 마세요"], "a": "가야 돼요", "why": "안 + 안 = 꼭 해요"}] }
+    ]
+  },
+  "30-6": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "할 필요가 없다는 뜻이에요. 하고 싶으면 해도 괜찮아요.", "en": "You do not need to, though you may if you want.",
+        "ex": [["내일은 쉬는 날이에요. 회사에 가지 않아도 돼요.", "Tomorrow is a day off. I don't have to go to work.", "o"]],
+        "q": [{"q": "돈은 제가 냈어요. 민수 씨는 ___.", "c": ["내야 돼요", "내지 않아도 돼요"], "a": "내지 않아도 돼요", "why": "낼 필요가 없어요"}] },
+      { "k": "contrast", "ko": "「-(으)면 안 돼요」는 금지, 「-지 않아도 돼요」는 필요 없음이에요. 뜻이 아주 달라요.", "en": "-(으)면 안 돼요 forbids; -지 않아도 돼요 says it is not necessary.",
+        "ex": [["신발을 신고 들어오면 안 돼요.", "You must not come in with shoes on.", "o"], ["신발을 벗지 않아도 돼요.", "You don't have to take off your shoes.", "o"]],
+        "q": [{"q": "위험해요! 여기에서 ___.", "c": ["수영하지 않아도 돼요", "수영하면 안 돼요"], "a": "수영하면 안 돼요", "why": "위험하니까 금지"}] },
+      { "k": "form", "ko": "짧게 「안 -아도/어도 돼요」라고도 해요. 말할 때 더 많이 써요.", "en": "The shorter form 안 -아도/어도 돼요 is more common in speech.",
+        "ex": [["일찍 오지 않아도 돼요.", "You don't have to come early.", "o"], ["일찍 안 와도 돼요.", "You don't have to come early.", "o"]],
+        "q": [{"q": "기다리지 않아도 돼요. = 안 ___ 돼요.", "c": ["기다리면", "기다려도"], "a": "기다려도", "why": "안 + -어도 돼요"}] },
+      { "k": "structure", "ko": "「운동하다 · 공부하다」 같은 말은 「안」이 「하다」 앞에 와요.", "en": "With noun + 하다 verbs, 안 goes right before 하다.",
+        "ex": [["오늘은 청소 안 해도 돼요.", "You don't have to clean today.", "o"], ["오늘은 안 청소해도 돼요.", "", "x"]],
+        "q": [{"q": "어느 쪽이 맞아요?", "c": ["예약 안 해도 돼요.", "안 예약해도 돼요."], "a": "예약 안 해도 돼요.", "why": "예약 + 안 + 하다"}] }
+    ]
+  },
+  "31-2": { "kind": "expression", "points": [
+      { "k": "meaning", "ko": "아직 그렇지 않지만 그렇게 되기를 바라요. 모양은 과거지만 앞으로의 일이에요.", "en": "A wish for something not yet true. It looks past but refers to the future.",
+        "ex": [["내일 날씨가 좋았으면 좋겠어요.", "I hope the weather is nice tomorrow.", "o"], ["빨리 방학이 왔으면 좋겠어요.", "I wish the break would come soon.", "o"]],
+        "q": [{"q": "다음 주에 시험을 봐요. 시험이 ___ 좋겠어요.", "c": ["쉬웠으면", "쉽고"], "a": "쉬웠으면", "why": "앞으로의 바람"}] },
+      { "k": "contrast", "ko": "「-고 싶다」는 내가 하고 싶은 일이에요. 날씨나 다른 사람의 일을 바랄 때는 「-았으면 좋겠다」예요.", "en": "-고 싶다 is for what I want to do; for the weather or other people, use -았으면 좋겠다.",
+        "ex": [["저는 한국에 가고 싶어요.", "I want to go to Korea.", "o"], ["비가 안 왔으면 좋겠어요.", "I hope it doesn't rain.", "o"], ["비가 안 오고 싶어요.", "", "x"]],
+        "q": [{"q": "동생이 건강___. 요즘 자주 아파요.", "c": ["하고 싶어요", "했으면 좋겠어요"], "a": "했으면 좋겠어요", "why": "동생의 일을 바라요"}] },
+      { "k": "form", "ko": "「ㅏ · ㅗ」면 「-았으면」, 다른 모음이면 「-었으면」, 「하다」는 「했으면」이에요. 명사는 「이었으면/였으면」이에요.", "en": "-았으면, -었으면 or 했으면, as in the past tense. Nouns take 이었으면/였으면.",
+        "ex": [["키가 컸으면 좋겠어요.", "I wish I were taller.", "o"], ["오늘이 토요일이었으면 좋겠어요.", "I wish today were Saturday.", "o"]],
+        "q": [{"q": "우리 팀이 ___ 좋겠어요. (이기다)", "c": ["이겼으면", "이기고"], "a": "이겼으면", "why": "이기 + 었으면"}] },
+      { "k": "use", "ko": "다른 사람에게 부드럽게 부탁할 때도 써요. 「-(으)면 좋겠어요」라고 해도 돼요.", "en": "Also a soft request. -(으)면 좋겠어요 works too.",
+        "ex": [["조금 조용히 해 줬으면 좋겠어요.", "I would like you to be a little quieter.", "o"], ["내일 같이 가면 좋겠어요.", "It would be nice if we went together tomorrow.", "o"]],
+        "q": [{"q": "「일찍 왔으면 좋겠어요」 — 이 사람은 일찍 오기를 ___.", "c": ["바라요", "싫어해요"], "a": "바라요", "why": "바람 · 부탁"}] }
+    ]
+  },
+  "32-1": { "kind": "connector", "points": [
+      { "k": "meaning", "ko": "앞이 이유, 뒤가 그 결과예요. 이유를 말하는 가장 기본 표현이에요.", "en": "The first half is the reason, the second the result.",
+        "ex": [["배가 아파서 못 갔어요.", "My stomach hurt, so I couldn't go.", "o"], ["길이 막혀서 늦었어요.", "I was late because of traffic.", "o"]],
+        "q": [{"q": "___ 병원에 갔어요.", "c": ["아파서", "아프지만"], "a": "아파서", "why": "병원에 간 이유"}] },
+      { "k": "limit", "ko": "뒤에 「-(으)세요 · -(으)ㅂ시다 · -(으)ㄹ까요?」를 쓰지 않아요. 그때는 「-(으)니까」예요.", "en": "Do not follow it with a command or suggestion. Use -(으)니까 there.",
+        "ex": [["추우니까 창문을 닫으세요.", "It's cold, so please close the window.", "o"], ["추워서 창문을 닫으세요.", "", "x"]],
+        "q": [{"q": "비가 ___ 택시를 탈까요?", "c": ["와서", "오니까"], "a": "오니까", "why": "뒤가 「-ㄹ까요?」"}] },
+      { "k": "limit", "ko": "지난 일이어도 앞에 과거를 쓰지 않아요.", "en": "Never use the past tense in the first half.",
+        "ex": [["어제 피곤해서 일찍 잤어요.", "I was tired yesterday, so I went to bed early.", "o"], ["어제 피곤했어서 일찍 잤어요.", "", "x"]],
+        "q": [{"q": "어제 너무 ___ 숙제를 못 했어요.", "c": ["바빴어서", "바빠서"], "a": "바빠서", "why": "과거는 끝에만"}] },
+      { "k": "use", "ko": "「미안하다 · 고맙다 · 반갑다」 앞의 이유는 「-아서/어서」로 말해요. 「-(으)니까」는 어색해요.", "en": "Before 미안하다, 고맙다 or 반갑다, give the reason with -아서/어서, not -(으)니까.",
+        "ex": [["늦어서 미안해요.", "I'm sorry I'm late.", "o"], ["만나서 반가워요.", "Nice to meet you.", "o"], ["늦으니까 미안해요.", "", "x"]],
+        "q": [{"q": "___ 고마워요.", "c": ["도와주니까", "도와줘서"], "a": "도와줘서", "why": "고맙다 앞의 이유"}] }
+    ]
   }
 }
