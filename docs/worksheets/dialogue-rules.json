@@ -1,0 +1,121 @@
+{
+  "id": "dialogue-rules",
+  "title": {
+    "en": "Dialogue translation: may, must, must not",
+    "ko": "대화 번역: 해도 돼요, 하면 안 돼요"
+  },
+  "sub": {
+    "en": "Six long sentences in one conversation, English to Korean, with -아/어도 되다 · -(으)면 안 되다 · -아/어야 되다",
+    "ko": "한 대화에서 긴 문장 여섯 개를 영어에서 한국어로"
+  },
+  "desc": {
+    "en": "Free printable Korean translation worksheet for -아/어도 되다 · -(으)면 안 되다 · -아/어야 되다: one natural conversation, six long sentences to translate from English to Korean, a word list and an answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "words",
+      "title": {
+        "en": "Words",
+        "ko": "단어"
+      },
+      "items": [
+        [
+          "약을 먹다",
+          "to take medicine"
+        ],
+        [
+          "더",
+          "more"
+        ],
+        [
+          "따뜻하다",
+          "warm"
+        ],
+        [
+          "열이 나다",
+          "to have a fever"
+        ],
+        [
+          "잠깐",
+          "for a short time"
+        ],
+        [
+          "산책하다",
+          "to take a walk"
+        ],
+        [
+          "심한 운동",
+          "hard exercise"
+        ],
+        [
+          "낫다",
+          "to get better"
+        ],
+        [
+          "계속",
+          "to keep, still"
+        ],
+        [
+          "기침을 하다",
+          "to cough"
+        ],
+        [
+          "감기에 걸리다",
+          "to catch a cold"
+        ],
+        [
+          "다시",
+          "again"
+        ]
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": {
+        "en": "Put the answers into Korean",
+        "ko": "대답을 한국어로 바꿔 쓰세요"
+      },
+      "hint": "「-아/어도 돼요 · -(으)면 안 돼요 · -아/어야 돼요」를 넣어서 쓰세요. Use may, must not and must.",
+      "a": "세라",
+      "b": "지훈",
+      "items": [
+        {
+          "q": "감기는 좀 어때요?",
+          "en": "It got a little better, but I have to take medicine for three more days.",
+          "a": "조금 좋아졌는데 약을 삼 일 더 먹어야 돼요."
+        },
+        {
+          "q": "커피 마실래요?",
+          "en": "I must not drink coffee when I take medicine, so I have to drink warm water.",
+          "a": "약을 먹을 때 커피를 마시면 안 되니까 따뜻한 물을 마셔야 돼요."
+        },
+        {
+          "q": "내일 회사에 가요?",
+          "en": "If I have a fever tomorrow, too, I have to rest at home.",
+          "a": "내일도 열이 나면 집에서 쉬어야 돼요."
+        },
+        {
+          "q": "운동은 해도 돼요?",
+          "en": "I may take a short walk, but I must not do hard exercise yet.",
+          "a": "잠깐 산책해도 되는데 아직 심한 운동을 하면 안 돼요."
+        },
+        {
+          "q": "병원에 또 가야 돼요?",
+          "en": "If I get better, I don’t have to go, but if I keep coughing, I have to go again.",
+          "a": "다 나으면 안 가도 되는데 계속 기침을 하면 다시 가야 돼요."
+        },
+        {
+          "q": "제가 죽을 사 갈까요?",
+          "en": "Thank you, but you could catch a cold, so you don’t have to come.",
+          "a": "고마운데 감기에 걸릴 수 있으니까 안 와도 돼요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the Korean question first, then write the whole answer as one sentence.",
+    "Check with the answer key and read the conversation aloud with a partner."
+  ],
+  "koSummary": "긴 문장을 영어에서 한국어로 옮기는 대화 번역 학습지입니다. 단어 12개, 문장 6개, 정답이 있습니다. 문법: -아/어도 되다 · -(으)면 안 되다 · -아/어야 되다"
+}

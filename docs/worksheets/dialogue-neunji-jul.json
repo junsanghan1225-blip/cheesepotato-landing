@@ -1,0 +1,121 @@
+{
+  "id": "dialogue-neunji-jul",
+  "title": {
+    "en": "Dialogue translation: I don’t know if, I didn’t know that",
+    "ko": "대화 번역: -는지, -는 줄"
+  },
+  "sub": {
+    "en": "Six long sentences in one conversation, English to Korean, with -(으)ㄴ/는지 · -는 줄 알다/모르다 · -(으)ㄹ 줄 알다",
+    "ko": "한 대화에서 긴 문장 여섯 개를 영어에서 한국어로"
+  },
+  "desc": {
+    "en": "Free printable Korean translation worksheet for -(으)ㄴ/는지 · -는 줄 알다/모르다 · -(으)ㄹ 줄 알다: one natural conversation, six long sentences to translate from English to Korean, a word list and an answer key."
+  },
+  "level": "B1",
+  "sections": [
+    {
+      "type": "words",
+      "title": {
+        "en": "Words",
+        "ko": "단어"
+      },
+      "items": [
+        [
+          "생일 파티",
+          "birthday party"
+        ],
+        [
+          "시작하다",
+          "to start"
+        ],
+        [
+          "물어보다",
+          "to ask"
+        ],
+        [
+          "선물",
+          "present"
+        ],
+        [
+          "아직",
+          "yet, still"
+        ],
+        [
+          "뭘 (무엇을)",
+          "what"
+        ],
+        [
+          "항상",
+          "always"
+        ],
+        [
+          "차",
+          "tea"
+        ],
+        [
+          "케이크",
+          "cake"
+        ],
+        [
+          "장소",
+          "place"
+        ],
+        [
+          "얼마나",
+          "how long, how much"
+        ],
+        [
+          "걸리다",
+          "to take (time)"
+        ]
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": {
+        "en": "Put the answers into Korean",
+        "ko": "대답을 한국어로 바꿔 쓰세요"
+      },
+      "hint": "「-는지 · -는 줄 · -(으)ㄹ 줄」을 넣어서 쓰세요. Use -는지, -는 줄 or -(으)ㄹ 줄.",
+      "a": "나래",
+      "b": "성민",
+      "items": [
+        {
+          "q": "지민 씨 생일 파티가 몇 시에 시작해요?",
+          "en": "I don’t know what time it starts, so I’ll ask Yujin.",
+          "a": "몇 시에 시작하는지 몰라서 유진 씨한테 물어볼게요."
+        },
+        {
+          "q": "유진 씨도 와요?",
+          "en": "I thought Yujin wasn’t coming, but Yujin is coming, too.",
+          "a": "안 오는 줄 알았는데 유진 씨도 와요."
+        },
+        {
+          "q": "선물은 샀어요?",
+          "en": "I don’t know what Jimin likes, so I haven’t bought it yet.",
+          "a": "지민 씨가 뭘 좋아하는지 몰라서 아직 못 샀어요."
+        },
+        {
+          "q": "지민 씨는 커피를 좋아해요.",
+          "en": "Really? Jimin always drinks tea, so I didn’t know Jimin liked coffee.",
+          "a": "정말요? 항상 차를 마셔서 커피를 좋아하는 줄 몰랐어요."
+        },
+        {
+          "q": "케이크는 누가 만들어요?",
+          "en": "I know how to make a cake, but I don’t know if it will be good.",
+          "a": "제가 케이크를 만들 줄 아는데 맛있을지 모르겠어요."
+        },
+        {
+          "q": "파티 장소는 알아요?",
+          "en": "I know where it is, but I don’t know how long it takes.",
+          "a": "어디에 있는지 아는데 얼마나 걸리는지 몰라요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the Korean question first, then write the whole answer as one sentence.",
+    "Check with the answer key and read the conversation aloud with a partner."
+  ],
+  "koSummary": "긴 문장을 영어에서 한국어로 옮기는 대화 번역 학습지입니다. 단어 12개, 문장 6개, 정답이 있습니다. 문법: -(으)ㄴ/는지 · -는 줄 알다/모르다 · -(으)ㄹ 줄 알다"
+}

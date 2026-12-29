@@ -52,7 +52,13 @@ for (const w of sheets) {
       practice++;
       if (!Array.isArray(s.items) || s.items.length < 3 || s.items.length > 12) bad.push(`${sa}: items 3~12개`);
       if ((s.items || []).some((x) => !x.q || !x.a)) bad.push(`${sa}: 문제마다 q · a`);
-    } else if (s.type !== 'text') bad.push(`${sa}: type 은 table · text · practice`);
+    } else if (s.type === 'words') {
+      if (!Array.isArray(s.items) || !s.items.length || s.items.some((x) => !Array.isArray(x) || x.length !== 2 || !x[0] || !x[1])) bad.push(`${sa}: items 는 [한국어, 영어]`);
+    } else if (s.type === 'dialogue') {
+      practice++;
+      if (!s.a || !s.b) bad.push(`${sa}: a · b(묻는 사람 · 대답하는 사람 이름)`);
+      if (!Array.isArray(s.items) || s.items.length < 3 || s.items.length > 8 || s.items.some((x) => !x.q || !x.en || !x.a)) bad.push(`${sa}: items 3~8개, 줄마다 q · en · a`);
+    } else if (s.type !== 'text') bad.push(`${sa}: type 은 table · text · practice · words · dialogue`);
     if (s.type === 'text' && !s.text) bad.push(`${sa}: text`);
   }
   if (!practice) bad.push(`${at}: 연습(practice)이 하나는 있어야 한다`);
@@ -103,6 +109,15 @@ const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-lab
 /* 같은 급에서 바로 뒤에 오는 다섯 편(끝이면 앞에서) */
 const near = (w) => { const l = sheets.filter((x) => x.level === w.level || x.level === 'A2'), i = l.indexOf(w); return [1, 2, 3, 4, 5].map((k) => l[(i + k) % l.length]).filter((x, k, a) => x && x !== w && a.indexOf(x) === k); };
 const LVN = { A1: '초급 A1', A2: '초급 A2', B1: '중급 B1', B2: '중급 B2', C1: '고급 C1', all: '모든 급' };
+const DL_CSS = `<style>
+.nw-wd{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}.nw-wd p{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0;padding:2px 0;border-bottom:1px solid #d9d2c6;font-size:13px}.nw-wd span{font-size:11.5px;color:#6d655c;text-align:right}
+.nw-dl{list-style:none;margin:0;padding:0}.nw-dl li{margin:0 0 12px;break-inside:avoid;font-size:14px;line-height:1.5}.nw-dl small{display:block;font-size:14px;color:inherit}.nw-dl .w{display:inline-block;width:44px;font-weight:700}.nw-dl small{padding-left:44px;text-indent:-44px}.nw-dl small .w{text-indent:0}.nw-dl .ws-wl{margin-left:44px;height:26px;border-bottom:1px solid #1d1a17}
+.nw-ans .nw-q small{color:#6d655c}
+@media (max-width:600px){.nw-wd{grid-template-columns:1fr}}
+.nw-ans ol.nw-q{display:block;columns:auto}
+/* 인쇄는 A4 한 쪽에 여섯 문장이 다 들어가게 — 안내 줄을 빼고 간격을 줄인다 */
+@media print{.nw-wd{grid-template-columns:repeat(3,1fr)}.nw-work .lk-lead{display:none}.nw-dl li{margin-bottom:6px}.nw-dl .ws-wl{height:22.5px}}
+</style>\n`;
 function sheetPage(w) {
   const ad = bookAd(w);
   let n = 0, pn = 0;
@@ -111,16 +126,19 @@ function sheetPage(w) {
     const h = `    <div class="nw-h3 pp-h"><span class="no">${n}</span>${esc(s.title.ko || s.title.en)}${s.title.ko ? `<small>${esc(s.title.en)}</small>` : ''}</div>\n`;
     if (s.type === 'table') return h + table(s) + (s.note ? `    <p class="nw-sub">${esc(s.note)}</p>\n` : '');
     if (s.type === 'text') return h + `    <p class="nw-sub">${esc(s.text)}</p>\n`;
+    if (s.type === 'words') return h + `    <div class="nw-wd">${s.items.map(([k, e]) => `<p><b>${esc(k)}</b> <span>${esc(e)}</span></p>`).join('')}</div>\n`;
+    /* 대화 번역(운영자 2026-12-29 「이런 느낌으로 올리자」) — 질문은 한국어로 적혀 있고 대답(영어)을 한국어로. ws-q · ws-wl 은 Word 받기(numbers-worksheet.js)가 아는 이름 */
+    if (s.type === 'dialogue') return h + (s.hint ? `    <p class="nw-sub">${esc(s.hint)}</p>\n` : '') + `    <ol class="ws-q nw-dl">${s.items.map((x) => `<li><span class="w">${esc(s.a)}</span> ${esc(x.q)}<small><span class="w">${esc(s.b)}</span> ${esc(x.en)}</small><div class="ws-wl"></div><div class="ws-wl"></div></li>`).join('')}</ol>\n`;
     pn++;
     return h + (s.hint ? `    <p class="nw-sub">${esc(s.hint)}</p>\n` : '') + `    <ol class="nw-q" style="padding:0">${s.items.map((x, i) => `<li><span class="n">${i + 1}.</span> ${qLine(x.q)}</li>`).join('')}</ol>\n`;
   }).join('\n');
   let pi = 0;
-  const ans = w.sections.filter((s) => s.type === 'practice').map((s) =>
-    `    <div class="nw-h3 pp-h"><span class="no">${w.sections.indexOf(s) + 1}</span>${esc(s.title.ko || s.title.en)}${s.title.ko ? `<small>${esc(s.title.en)}</small>` : ''}</div>\n    <ol class="nw-q" style="padding:0">${s.items.map((x, i) => `<li><span class="n">${i + 1}.</span> ${esc(x.a)}</li>`).join('')}</ol>\n`).join('');
+  const ans = w.sections.filter((s) => s.type === 'practice' || s.type === 'dialogue').map((s) =>
+    `    <div class="nw-h3 pp-h"><span class="no">${w.sections.indexOf(s) + 1}</span>${esc(s.title.ko || s.title.en)}${s.title.ko ? `<small>${esc(s.title.en)}</small>` : ''}</div>\n    <ol class="nw-q" style="padding:0">${s.items.map((x, i) => `<li><span class="n">${i + 1}.</span> ${esc(x.a)}${x.en ? `<br><small>${esc(x.en)}</small>` : ''}</li>`).join('')}</ol>\n${s.type === 'dialogue' ? '    <p class="nw-sub">뜻과 문법이 맞으면 다르게 써도 돼요. Other wordings are fine if the meaning and grammar are right.</p>\n' : ''}`).join('');
   const url = `/${w.id}-worksheet/`;
   const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LearningResource', name: w.title.en, url: `https://everykoreans.com${url}`, inLanguage: ['en', 'ko'], isAccessibleForFree: true, educationalLevel: w.level, learningResourceType: 'Worksheet' })}</script>\n`;
   const wsFile = `<meta name="ws-file" content="${esc('Cheesepotato_' + (w.level === 'all' ? 'All' : w.level) + '_' + w.title.en.replace(/[^0-9A-Za-z]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40))}">\n`;
-  return head(`${w.title.en} (Free PDF)`, w.desc.en, url, ld + wsFile + (ad ? BOOK_AD_CSS : '')) + hkDoc({ crumb: [['/worksheets/', T('학습지', 'Worksheets')]], h1: T(esc(w.title.ko), esc(w.title.en)), lead: T(esc(w.sub.ko), esc(w.sub.en)),
+  return head(`${w.title.en} (Free PDF)`, w.desc.en, url, ld + wsFile + (w.sections.some((x) => x.type === 'dialogue') ? DL_CSS : '') + (ad ? BOOK_AD_CSS : '')) + hkDoc({ crumb: [['/worksheets/', T('학습지', 'Worksheets')]], h1: T(esc(w.title.ko), esc(w.title.en)), lead: T(esc(w.sub.ko), esc(w.sub.en)),
   acts: hkBtn('id="nwPrint"', T('학습지 인쇄', 'Print worksheet'), 1) + hkBtn('id="nwAns"', T('정답 인쇄', 'Print answers')) + hkBtn('id="nwDocx"', 'Word') + hkBtn('id="nwAnsDocx"', T('정답 Word', 'Answers in Word')) }) + `<div class="hk-lay nw-lay"><div>
   <div class="pp nw-paper nw-work">
     <div class="nw-top lk-run"><span>WORKSHEET · 학습지</span><span class="lk-name">이름 Name ______________ &nbsp; 날짜 Date <span class="lk-date"></span></span></div>
@@ -226,6 +244,8 @@ checkShop(sheets, bad);
 
 if (bad.length) { console.error('학습지 자료에 문제가 있다:\n  - ' + bad.join('\n  - ')); process.exit(1); }
 const out = new Map(sheets.map((w) => [`${w.id}-worksheet/index.html`, sheetPage(w)]));
+/* 새 학습지는 목록보다 먼저 써 둔다 — 목록은 종이 그림이 있어야 하고, 그림(build-sheet-thumbs)은 쪽이 있어야 찍힌다 */
+if (!CHECK) for (const [f, body] of out) { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), body); }
 out.set('worksheets/index.html', hubPage());
 out.set('shop/index.html', shopPage());
 for (const k of SHOP.books) out.set(`shop/${k.id}/index.html`, bookPage(k));

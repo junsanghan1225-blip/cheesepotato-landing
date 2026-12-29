@@ -1,0 +1,121 @@
+{
+  "id": "dialogue-reasons",
+  "title": {
+    "en": "Dialogue translation: giving reasons",
+    "ko": "대화 번역: 이유 말하기"
+  },
+  "sub": {
+    "en": "Six long sentences in one conversation, English to Korean, with -아/어서 · -(으)니까 · -기 때문에",
+    "ko": "한 대화에서 긴 문장 여섯 개를 영어에서 한국어로"
+  },
+  "desc": {
+    "en": "Free printable Korean translation worksheet for -아/어서 · -(으)니까 · -기 때문에: one natural conversation, six long sentences to translate from English to Korean, a word list and an answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "words",
+      "title": {
+        "en": "Words",
+        "ko": "단어"
+      },
+      "items": [
+        [
+          "알람이 울리다",
+          "the alarm rings"
+        ],
+        [
+          "버스를 놓치다",
+          "to miss the bus"
+        ],
+        [
+          "길이 막히다",
+          "traffic is heavy"
+        ],
+        [
+          "배가 고프다",
+          "to be hungry"
+        ],
+        [
+          "회의",
+          "meeting"
+        ],
+        [
+          "곧",
+          "soon"
+        ],
+        [
+          "시작하다",
+          "to start"
+        ],
+        [
+          "이따가",
+          "later (today)"
+        ],
+        [
+          "다",
+          "all, everything"
+        ],
+        [
+          "걱정하다",
+          "to worry"
+        ],
+        [
+          "피곤하다",
+          "to be tired"
+        ],
+        [
+          "쉬다",
+          "to rest"
+        ]
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": {
+        "en": "Put the answers into Korean",
+        "ko": "대답을 한국어로 바꿔 쓰세요"
+      },
+      "hint": "부탁이나 「같이 해요」 앞에는 「-(으)니까」를 써요. Before a request or “let’s”, use -(으)니까.",
+      "a": "하나",
+      "b": "민석",
+      "items": [
+        {
+          "q": "오늘 왜 늦었어요?",
+          "en": "My alarm didn’t ring, so I woke up late, and I missed the bus, too.",
+          "a": "알람이 안 울려서 늦게 일어났는데 버스도 놓쳤어요."
+        },
+        {
+          "q": "택시는 안 탔어요?",
+          "en": "I didn’t take one because traffic is heavy in the morning.",
+          "a": "아침에는 길이 막히기 때문에 안 탔어요."
+        },
+        {
+          "q": "아침은 먹었어요?",
+          "en": "I couldn’t eat because I had no time, and I’m so hungry now.",
+          "a": "시간이 없어서 못 먹었는데 지금 배가 너무 고파요."
+        },
+        {
+          "q": "그럼 지금 같이 빵 먹을래요?",
+          "en": "The meeting starts soon, so let’s eat later.",
+          "a": "회의가 곧 시작하니까 이따가 먹어요."
+        },
+        {
+          "q": "회의 준비는 다 했어요?",
+          "en": "I finished everything yesterday, so don’t worry.",
+          "a": "어제 다 했으니까 걱정하지 마세요."
+        },
+        {
+          "q": "오늘 저녁에 시간 있어요?",
+          "en": "I’m so tired that I want to rest today, so let’s meet tomorrow.",
+          "a": "오늘은 너무 피곤해서 쉬고 싶으니까 내일 만나요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the Korean question first, then write the whole answer as one sentence.",
+    "Check with the answer key and read the conversation aloud with a partner."
+  ],
+  "koSummary": "긴 문장을 영어에서 한국어로 옮기는 대화 번역 학습지입니다. 단어 12개, 문장 6개, 정답이 있습니다. 문법: -아/어서 · -(으)니까 · -기 때문에"
+}

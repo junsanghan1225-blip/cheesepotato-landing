@@ -1,0 +1,121 @@
+{
+  "id": "dialogue-neunde",
+  "title": {
+    "en": "Dialogue translation: -는데 (but, and)",
+    "ko": "대화 번역: -는데"
+  },
+  "sub": {
+    "en": "Six long sentences in one conversation, English to Korean, with -(으)ㄴ데 · -는데 · -았/었는데",
+    "ko": "한 대화에서 긴 문장 여섯 개를 영어에서 한국어로"
+  },
+  "desc": {
+    "en": "Free printable Korean translation worksheet for -(으)ㄴ데 · -는데 · -았/었는데: one natural conversation, six long sentences to translate from English to Korean, a word list and an answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "words",
+      "title": {
+        "en": "Words",
+        "ko": "단어"
+      },
+      "items": [
+        [
+          "마음에 들다",
+          "to like"
+        ],
+        [
+          "무겁다",
+          "heavy"
+        ],
+        [
+          "하루 만에",
+          "in one day"
+        ],
+        [
+          "도착하다",
+          "to arrive"
+        ],
+        [
+          "원래",
+          "usually, originally"
+        ],
+        [
+          "세일을 하다",
+          "to have a sale"
+        ],
+        [
+          "삼만 원",
+          "30,000 won"
+        ],
+        [
+          "노트북",
+          "laptop"
+        ],
+        [
+          "들어가다",
+          "to fit, to go in"
+        ],
+        [
+          "브랜드",
+          "brand"
+        ],
+        [
+          "가볍다",
+          "light"
+        ],
+        [
+          "튼튼하다",
+          "sturdy"
+        ]
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": {
+        "en": "Put the answers into Korean",
+        "ko": "대답을 한국어로 바꿔 쓰세요"
+      },
+      "hint": "「-는데」를 넣어서 한 문장으로 쓰세요. Use -는데 in every answer.",
+      "a": "민지",
+      "b": "현우",
+      "items": [
+        {
+          "q": "새로 산 가방 어때요?",
+          "en": "I like the color, but it’s a little heavy.",
+          "a": "색은 마음에 드는데 조금 무거워요."
+        },
+        {
+          "q": "어디에서 샀어요?",
+          "en": "I bought it online, and it arrived in one day.",
+          "a": "인터넷에서 샀는데 하루 만에 도착했어요."
+        },
+        {
+          "q": "비싸지 않았어요?",
+          "en": "It’s usually expensive, but there was a sale, so I bought it for 30,000 won.",
+          "a": "원래 비싼데 세일을 해서 삼만 원에 샀어요."
+        },
+        {
+          "q": "저도 가방을 사고 싶어요.",
+          "en": "I have time now. Shall we look together?",
+          "a": "지금 시간이 있는데 같이 볼까요?"
+        },
+        {
+          "q": "이 검은색 가방은 어때요?",
+          "en": "It’s pretty, but it’s so small that a laptop won’t fit.",
+          "a": "예쁜데 너무 작아서 노트북이 안 들어가요."
+        },
+        {
+          "q": "그럼 이 가방은요?",
+          "en": "I’ve tried a bag from this brand, and it was light and sturdy.",
+          "a": "이 브랜드 가방을 써 봤는데 가볍고 튼튼했어요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the Korean question first, then write the whole answer as one sentence.",
+    "Check with the answer key and read the conversation aloud with a partner."
+  ],
+  "koSummary": "긴 문장을 영어에서 한국어로 옮기는 대화 번역 학습지입니다. 단어 12개, 문장 6개, 정답이 있습니다. 문법: -(으)ㄴ데 · -는데 · -았/었는데"
+}
