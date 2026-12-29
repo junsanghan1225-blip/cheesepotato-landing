@@ -10,15 +10,15 @@
       "items": [
         {
           "q": "누가 학생이에요?  (Who is the student?)   (a) 저는 학생이에요.   (b) 제가 학생이에요.",
-          "a": "(b) 제가 학생이에요. The question asks who, so the answer, the new information, takes 이/가."
+          "a": "(b) 제가 학생이에요. The question asks \"who?\", so the answer takes 이/가."
         },
         {
-          "q": "친구가 새 가방을 샀어요. 가방___ 예뻐요.  (Which is the natural reaction: 이 or 은?)",
-          "a": "이: 가방이 예뻐요. It reacts to what you see. 가방은 예뻐요 would sound like 'the bag is pretty (but something else is not)'."
+          "q": "친구가 새 가방을 샀어요. 가방___ 예뻐요.  (이 or 은? You see the bag for the first time.)",
+          "a": "이: 가방이 예뻐요. You see the bag and react to it. 가방은 예뻐요 can sound like \"the bag is nice, but…\""
         },
         {
           "q": "물이 있어요. / 물가 있어요.  One is wrong. Which one, and why?  (There is water.)",
-          "a": "물가 is wrong. 물 ends in a consonant (ㄹ), so it takes 이: 물이 있어요."
+          "a": "물가 is wrong. 물 ends in a consonant (ㄹ), so use 이: 물이 있어요."
         }
       ]
     }
@@ -33,15 +33,15 @@
       "items": [
         {
           "q": "처음 만난 사람에게 자신을 소개할 때:  (Introducing yourself to someone for the first time:)   (a) 제가 마이클이에요.   (b) 저는 마이클이에요.",
-          "a": "(b) 저는 마이클이에요. You are setting yourself up as the topic of conversation. 제가 sounds like you are identifying yourself in answer to 'who is Michael?'."
+          "a": "(b) 저는 마이클이에요. You are telling someone about yourself. 제가 마이클이에요 answers \"Who is Michael?\""
         },
         {
           "q": "선생님는 한국어를 가르치세요. / 선생님은 한국어를 가르치세요.  One is wrong. Which one, and why?",
-          "a": "선생님는 is wrong. 선생님 ends in a consonant (ㅁ), so it must take 은: 선생님은 한국어를 가르치세요."
+          "a": "선생님는 is wrong. 선생님 ends in a consonant (ㅁ), so use 은: 선생님은."
         },
         {
-          "q": "커피는 마시지만 녹차___ 안 마셔요.  (Which particle highlights the contrast: 는 or 를?)",
-          "a": "는: 녹차는 안 마셔요. Using 은/는 on both nouns clearly sets up the contrast between what you drink and what you do not."
+          "q": "커피는 마시지만 녹차___ 안 마셔요.  (는 or 를? I drink coffee, but not green tea.)",
+          "a": "는: 녹차는 안 마셔요. You drink one but not the other. 은/는 shows that contrast."
         }
       ]
     }
@@ -56,15 +56,15 @@
       "items": [
         {
           "q": "식당에서 음식을 주문할 때:  (Ordering food at a restaurant:)   (a) 김밥을 주세요.   (b) 김밥이 주세요.",
-          "a": "(a) 김밥을 주세요. 김밥 is the object of the action requested (giving). 김밥이 would imply the kimbap itself is giving something."
+          "a": "(a) 김밥을 주세요. 김밥 is the thing you want, so it takes 을. 김밥이 주세요 would make the kimbap the one giving."
         },
         {
           "q": "가방를 샀어요. / 가방을 샀어요.  One is wrong. Which one, and why?  (I bought a bag.)",
-          "a": "가방를 is wrong. 가방 ends in a consonant (ㅇ), so it must take 을: 가방을 샀어요."
+          "a": "가방를 is wrong. 가방 ends in a consonant (ㅇ), so use 을: 가방을 샀어요."
         },
         {
           "q": "밥 먹었어요? / 밥을 먹었어요?  Both are heard every day. What is the difference?",
-          "a": "두 문장 모두 맞아요. Both are correct. In everyday speech 을/를 is often dropped (밥 먹었어요?). Writing, or stressing what you ate, keeps it (밥을 먹었어요?)."
+          "a": "Both are correct. People often drop 을/를 when they speak. Keep it in writing, or when you stress the word."
         }
       ]
     }
@@ -79,15 +79,15 @@
       "items": [
         {
           "q": "친구에게 내 책을 가리킬 때:  (Pointing to your own book to a friend:)   (a) 이것은 나의 책이에요.   (b) 이것은 내 책이에요.",
-          "a": "(b) 이것은 내 책이에요. In natural Korean, 나의 is almost always shortened to 내 in everyday speech."
+          "a": "(b) 이것은 내 책이에요. 나의 is correct too, but people almost always say 내."
         },
         {
           "q": "선생님에 가방이에요. / 선생님의 가방이에요.  One is wrong. Which one, and why?  (It is the teacher's bag.)",
-          "a": "선생님에 is wrong in spelling. Although 의 is often pronounced [에], it must be written as 의 to show possession: 선생님의 가방."
+          "a": "선생님에 is wrong. 의 often sounds like [에], but you still write 의: 선생님의 가방."
         },
         {
           "q": "친구에게 공책을 빌릴 때:  (Asking to borrow a notebook:)   (a) 네 공책 좀 빌려 주세요.   (b) 네의 공책 좀 빌려 주세요.",
-          "a": "(a) 네 공책 좀 빌려 주세요. 너의 (your) contracts to 네. 네의 is redundant and incorrect."
+          "a": "(a) 네 공책 좀 빌려 주세요. 네 is already short for 너의, so do not add 의 again."
         }
       ]
     }
@@ -102,15 +102,15 @@
       "items": [
         {
           "q": "친구가 지금 어디에 있는지 말할 때:  (Saying where a friend is right now:)   (a) 친구가 도서관에 있어요.   (b) 친구가 도서관에서 있어요.",
-          "a": "(a) 친구가 도서관에 있어요. With 있다 (to exist), static location takes 에, not 에서."
+          "a": "(a) 친구가 도서관에 있어요. 있다 takes 에 for the place."
         },
         {
           "q": "오늘 만나요. / 오늘에 만나요.  One is natural. Which one, and why?  (Let's meet today.)",
-          "a": "오늘 만나요 is natural. Relative time words like 오늘, 어제, and 내일 do not take the time particle 에."
+          "a": "오늘 만나요 is natural. 오늘, 어제 and 내일 do not take 에."
         },
         {
-          "q": "아침 일곱 시___ 일어나요.  (Which particle marks the specific time point: 에 or 에서?)",
-          "a": "에: 아침 일곱 시에 일어나요. 에 marks the specific clock time when an action takes place."
+          "q": "아침 일곱 시___ 일어나요.  (에 or 에서? I get up at seven in the morning.)",
+          "a": "에: 아침 일곱 시에 일어나요. Clock times take 에."
         }
       ]
     }
@@ -125,15 +125,15 @@
       "items": [
         {
           "q": "시장에서 사과 가격을 물을 때:  (Asking the price of apples at the market:)   (a) 한 개에 얼마예요?   (b) 한 개로 얼마예요?",
-          "a": "(a) 한 개에 얼마예요? 에 attaches to counting units to mean 'per' or 'for each unit'."
+          "a": "(a) 한 개에 얼마예요? 에 here means \"per\": how much per apple?"
         },
         {
           "q": "하루에 세 번 먹어요. / 하루에서 세 번 먹어요.  One is wrong. Which one, and why?  (Take three times a day.)",
-          "a": "하루에서 is wrong. 에 is the unit particle indicating rate or frequency per time period: 하루에 세 번."
+          "a": "하루에서 is wrong. \"Three times a day\" is 하루에 세 번."
         },
         {
-          "q": "오후 두 시에 공항___ 도착했어요.  (Which particle marks the destination arrival point: 에 or 에서?)",
-          "a": "에: 공항에 도착했어요. 도착하다 (to arrive) takes 에 to mark the final arrival point."
+          "q": "오후 두 시에 공항___ 도착했어요.  (에 or 에서? I arrived at the airport at two.)",
+          "a": "에: 공항에 도착했어요. The place you arrive at takes 에."
         }
       ]
     }
@@ -148,11 +148,11 @@
       "items": [
         {
           "q": "카페에서 친구를 만나요. / 카페에 친구를 만나요.  Which one is correct, and why?  (I meet a friend at the cafe.)",
-          "a": "카페에서 친구를 만나요 is correct. Meeting a friend is an active event taking place at the cafe, requiring 에서."
+          "a": "카페에서 친구를 만나요 is correct. You do something there (you meet), so use 에서."
         },
         {
           "q": "식당에 밥을 먹어요. / 식당에서 밥을 먹어요.  One is wrong. Which one, and why?  (I eat a meal at the restaurant.)",
-          "a": "식당에 밥을 먹어요 is wrong. Eating is an action, so the place where it happens must take 에서: 식당에서 밥을 먹어요."
+          "a": "식당에 밥을 먹어요 is wrong. Eating is something you do there, so use 에서: 식당에서 밥을 먹어요."
         }
       ]
     }
@@ -167,15 +167,15 @@
       "items": [
         {
           "q": "회의 시간을 말할 때:  (Talking about meeting hours:)   (a) 두 시에서 네 시까지 회의를 해요.   (b) 두 시부터 네 시까지 회의를 해요.",
-          "a": "(b) 두 시부터 네 시까지. Time points pair with 부터, while 에서 is reserved for physical starting places."
+          "a": "(b) 두 시부터 네 시까지. For a start time, 부터 is the usual choice. Use 에서 for a starting place."
         },
         {
           "q": "집에 학교까지 걸어가요. / 집에서 학교까지 걸어가요.  One is wrong. Which one, and why?  (I walk from home to school.)",
-          "a": "집에 학교까지 is wrong. 에 marks a destination or a location, not a starting point. A starting place takes 에서: 집에서 학교까지."
+          "a": "집에 학교까지 is wrong. The place you start from takes 에서: 집에서 학교까지."
         },
         {
-          "q": "월요일___ 금요일까지 한국어를 배워요.  (Which particle marks the start of the time range: 부터 or 에서?)",
-          "a": "부터: 월요일부터 금요일까지. 월요일 is a point in time, so 부터 marks the beginning of the duration."
+          "q": "월요일___ 금요일까지 한국어를 배워요.  (부터 or 에서? I learn Korean from Monday to Friday.)",
+          "a": "부터: 월요일부터 금요일까지. 월요일 is a time, so use 부터."
         }
       ]
     }
@@ -190,11 +190,11 @@
       "items": [
         {
           "q": "꽃에 물을 줄 때:  (Giving water to a flower:)   (a) 꽃한테 물을 줘요.   (b) 꽃에 물을 줘요.",
-          "a": "(b) 꽃에 물을 줘요. Plants and inanimate things take 에, not 에게 or 한테, which are used for people and animals."
+          "a": "(b) 꽃에 물을 줘요. Plants and things take 에. People and animals take 에게/한테."
         },
         {
           "q": "도서관한테 전화를 걸었어요. / 도서관에 전화를 걸었어요.  One is wrong. Which one, and why?",
-          "a": "도서관한테 is wrong. A library is an organization/place, not an animate person, so it takes 에: 도서관에."
+          "a": "도서관한테 is wrong. A library is a place, not a person: 도서관에."
         }
       ]
     }
@@ -209,15 +209,15 @@
       "items": [
         {
           "q": "친구와 편하게 이야기할 때:  (Chatting casually with a close friend:)   (a) 사과와 바나나를 샀어요.   (b) 사과랑 바나나를 샀어요.",
-          "a": "(b) 사과랑 바나나를 샀어요. (이)랑 and 하고 are natural in casual speech. 와/과 sounds formal and bookish in friendly talk."
+          "a": "(b) 사과랑 바나나를 샀어요. Friends say (이)랑 or 하고. 와/과 is correct but sounds formal."
         },
         {
           "q": "책과 연필 / 책와 연필  Which one is correct, and why?  (Book and pencil)",
-          "a": "책과 is correct. 책 ends in a consonant (ㄱ), so it pairs with 과. 와 follows a vowel (사과와)."
+          "a": "책과 is correct. 책 ends in a consonant (ㄱ), so use 과. After a vowel, use 와: 사과와."
         },
         {
-          "q": "선생님___ 지수가 이야기해요.  (Which particle fits after consonant 님: 과 or 와?)",
-          "a": "과: 선생님과 지수. 선생님 ends with a consonant (ㅁ), so it must take 과, not 와."
+          "q": "선생님___ 지수가 이야기해요.  (과 or 와? The teacher and Jisu are talking.)",
+          "a": "과: 선생님과 지수. 선생님 ends in a consonant (ㅁ), so use 과."
         }
       ]
     }
@@ -232,15 +232,15 @@
       "items": [
         {
           "q": "다른 사람에 이어 나도 같은 음료를 주문할 때:  (Ordering the same drink after someone:)   (a) 저는 커피를 마셔요.   (b) 저도 커피를 마셔요.",
-          "a": "(b) 저도 커피를 마셔요. 도 shows addition (me too), while 저는 introduces a new topic or potential contrast."
+          "a": "(b) 저도 커피를 마셔요. 도 means \"me too\"."
         },
         {
           "q": "물을도 마셔요. / 물도 마셔요.  One is wrong. Which one, and why?",
-          "a": "물을도 is wrong. 도 replaces 을/를 entirely when marking a noun, so you say 물도 마셔요, not 물을도."
+          "a": "물을도 is wrong. 도 takes the place of 을/를: 물도 마셔요."
         },
         {
-          "q": "서울에 가요. 부산___ 가요.  (Which particle shows you visit Busan as well: 에도 or 에만?)",
-          "a": "에도: 부산에도 가요. Adding 도 to the destination particle indicates visiting Busan in addition to Seoul."
+          "q": "서울에 가요. 부산___ 가요.  (에도 or 에만? I go to Seoul. I go to Busan too.)",
+          "a": "에도: 부산에도 가요. You go to Seoul and also to Busan. 도 comes after 에."
         }
       ]
     }
@@ -255,15 +255,15 @@
       "items": [
         {
           "q": "모두 떠나고 민수 혼자 남았을 때:  (When everyone left and only Minsu remained:)   (a) 민수는 남았어요.   (b) 민수만 남았어요.",
-          "a": "(b) 민수만 남았어요. 만 explicitly restricts the remaining person to only Minsu, excluding everyone else."
+          "a": "(b) 민수만 남았어요. 만 means \"only\": Minsu and nobody else."
         },
         {
-          "q": "물만을 마셔요. / 물만 마셔요.  Are both possible in natural speech?",
-          "a": "Both are grammatically possible, but 물만 마셔요 is far more natural in everyday speech because 만 usually replaces 를."
+          "q": "물만을 마셔요. / 물만 마셔요.  Are both correct? Which one do people say?",
+          "a": "Both are correct, but people say 물만 마셔요. After 만, 을/를 is usually dropped."
         },
         {
-          "q": "오 분___ 기다려 주세요.  (Which particle means just or only five minutes: 만 or 도?)",
-          "a": "만: 오 분만 기다려 주세요. 만 specifies the exact limited duration (just five minutes)."
+          "q": "오 분___ 기다려 주세요.  (만 or 도? Please wait just five minutes.)",
+          "a": "만: 오 분만 기다려 주세요. Just five minutes, no more."
         }
       ]
     }
@@ -278,15 +278,15 @@
       "items": [
         {
           "q": "돈이 천 원뿐일 때:  (When you have only 1,000 won left:)   (a) 천 원밖에 있어요.   (b) 천 원밖에 없어요.",
-          "a": "(b) 천 원밖에 없어요. 밖에 always requires a negative predicate like 없어요 or 안 해요. It cannot pair with 있어요."
+          "a": "(b) 천 원밖에 없어요. 밖에 always goes with a negative word such as 없어요 or 안."
         },
         {
           "q": "사과 하나밖에 먹었어요. / 사과 하나밖에 안 먹었어요.  One is wrong. Which one, and why?",
-          "a": "사과 하나밖에 먹었어요 is wrong. 밖에 must be followed by a negative verb form like 안 먹었어요."
+          "a": "하나밖에 먹었어요 is wrong. 밖에 needs a negative: 하나밖에 안 먹었어요."
         },
         {
-          "q": "시간이 삼십 분___ 안 남았어요.  (Which particle fits the negative verb 안 남았어요: 밖에 or 도?)",
-          "a": "밖에: 삼십 분밖에 안 남았어요. The negative verb 안 남았어요 pairs naturally with 밖에 to mean only thirty minutes are left."
+          "q": "시간이 삼십 분___ 안 남았어요.  (밖에 or 도? Only thirty minutes are left.)",
+          "a": "밖에: 삼십 분밖에 안 남았어요. Only thirty minutes are left."
         }
       ]
     }
@@ -301,15 +301,15 @@
       "items": [
         {
           "q": "카페에서 주문을 고민할 때:  (Deciding between coffee and juice:)   (a) 커피나 주스를 마실래요.   (b) 커피와 주스를 마실래요.",
-          "a": "(a) 커피나 주스를 마실래요. (이)나 offers a choice between the two drinks, whereas 와 means having both together."
+          "a": "(a) 커피나 주스를 마실래요. You will choose one. 커피와 주스 means both."
         },
         {
           "q": "수박나 참외를 사요. / 수박이나 참외를 사요.  One is wrong. Which one, and why?",
-          "a": "수박나 is wrong. 수박 ends in a consonant (ㄱ), so it must take 이나: 수박이나 참외."
+          "a": "수박나 is wrong. 수박 ends in a consonant (ㄱ), so use 이나: 수박이나 참외."
         },
         {
-          "q": "토요일___ 일요일에 영화 봐요.  (Which form fits after consonant 토요일: 이나 or 나?)",
-          "a": "이나: 토요일이나 일요일. 토요일 ends in a consonant (ㄹ), so it takes 이나, not 나."
+          "q": "토요일___ 일요일에 영화 봐요.  (이나 or 나? Let's see a movie on Saturday or Sunday.)",
+          "a": "이나: 토요일이나 일요일. 토요일 ends in a consonant (ㄹ), so use 이나."
         }
       ]
     }
@@ -324,15 +324,15 @@
       "items": [
         {
           "q": "친구가 책을 10권이나 읽어서 놀랐을 때:  (Surprised that a friend read 10 books:)   (a) 책을 열 권 읽었어요!   (b) 책을 열 권이나 읽었어요!",
-          "a": "(b) 책을 열 권이나 읽었어요! 이나 expresses surprise at the large number of books read, beyond expectations."
+          "a": "(b) 책을 열 권이나 읽었어요! 이나 shows that ten feels like a lot."
         },
         {
           "q": "사과 세 개이나 샀어요. / 사과 세 개나 샀어요.  One is wrong. Which one, and why?",
-          "a": "세 개이나 is wrong. 개 ends in a vowel (ㅐ), so it must take 나 without 이: 세 개나."
+          "a": "세 개이나 is wrong. 개 ends in a vowel, so use 나: 세 개나."
         },
         {
-          "q": "친구가 두 시간___ 기다렸어요!  (Which particle emphasizes that two hours was a very long wait: 이나 or 만?)",
-          "a": "이나: 두 시간이나 기다렸어요! 시간 ends in a consonant (ㄴ), so 이나 is used to highlight the surprisingly long wait."
+          "q": "친구가 두 시간___ 기다렸어요!  (이나 or 만? My friend waited two whole hours!)",
+          "a": "이나: 두 시간이나 기다렸어요! Two hours feels long. 두 시간만 would mean \"only two hours\"."
         }
       ]
     }
@@ -347,15 +347,15 @@
       "items": [
         {
           "q": "지하철을 타고 갈 때:  (Going by subway:)   (a) 지하철으로 가요.   (b) 지하철로 가요.",
-          "a": "(b) 지하철로 가요. 지하철 ends in the consonant ㄹ, which exceptionally takes 로, not 으로."
+          "a": "(b) 지하철로 가요. 지하철 ends in ㄹ, and after ㄹ you use 로, not 으로."
         },
         {
           "q": "연필으로 글씨를 써요. / 연필로 글씨를 써요.  One is wrong. Which one, and why?",
-          "a": "연필으로 is wrong. 연필 ends in ㄹ, so it must take 로 without 으: 연필로."
+          "a": "연필으로 is wrong. 연필 ends in ㄹ, so use 로: 연필로."
         },
         {
-          "q": "한국어___ 편지를 썼어요.  (Which particle marks the language used as a tool: 로 or 에서?)",
-          "a": "로: 한국어로 편지를 썼어요. 한국어 ends in a vowel, so 로 indicates the means or medium of expression."
+          "q": "한국어___ 편지를 썼어요.  (로 or 에서? I wrote a letter in Korean.)",
+          "a": "로: 한국어로 편지를 썼어요. The language you write in takes (으)로."
         }
       ]
     }
@@ -370,15 +370,15 @@
       "items": [
         {
           "q": "대략 몇 시에 만날지 이야기할 때:  (Suggesting an approximate meeting time:)   (a) 세 시에 만나요.   (b) 세 시쯤 만나요.",
-          "a": "(b) 세 시쯤 만나요. 쯤 adds the meaning of about or around, giving flexibility rather than a sharp appointment."
+          "a": "(b) 세 시쯤 만나요. 쯤 means \"around\": a little before or after three is fine."
         },
         {
-          "q": "천 원 쯤 있어요. / 천 원쯤 있어요.  Which spelling is standard in Korean writing?",
-          "a": "천 원쯤 is standard. 쯤 is a particle (or suffix) and must be attached directly to the preceding word without a space."
+          "q": "천 원 쯤 있어요. / 천 원쯤 있어요.  Which spelling is correct?",
+          "a": "천 원쯤 is correct. There is no space before 쯤."
         },
         {
-          "q": "학생이 스무 명___ 왔어요.  (Which particle means about twenty students: 쯤 or 마다?)",
-          "a": "쯤: 스무 명쯤 왔어요. 쯤 expresses an approximate count (around twenty)."
+          "q": "학생이 스무 명___ 왔어요.  (쯤 or 마다? About twenty students came.)",
+          "a": "쯤: 스무 명쯤 왔어요. About twenty students came."
         }
       ]
     }
@@ -392,16 +392,16 @@
       },
       "items": [
         {
-          "q": "친구가 가수와 거의 같은 수준으로 노래할 때:  (Your friend sings at about the level of a professional singer:)   (a) 가수처럼 노래를 잘해요.   (b) 가수보다 노래를 잘해요.",
-          "a": "(a) 가수처럼 노래를 잘해요. 처럼 compares the quality to a singer (as good as a singer). 보다 would mean better than a singer."
+          "q": "친구가 가수와 거의 같은 수준으로 노래할 때:  (Your friend sings as well as a singer:)   (a) 가수처럼 노래를 잘해요.   (b) 가수보다 노래를 잘해요.",
+          "a": "(a) 가수처럼 노래를 잘해요. As well as a singer. 가수보다 means \"better than a singer\"."
         },
         {
-          "q": "형처럼에 달려요. / 형처럼 달려요.  One is awkward. Which one, and why?",
-          "a": "형처럼에 is awkward. 처럼 functions adverbially on its own, so attaching 에 is unnecessary and unnatural."
+          "q": "형처럼에 달려요. / 형처럼 달려요.  One is wrong. Which one, and why?",
+          "a": "형처럼에 is wrong. Nothing goes after 처럼 here: 형처럼 달려요."
         },
         {
-          "q": "바다___ 넓은 마음.  (Which particle creates the simile a heart wide like the ocean: 처럼 or 보다?)",
-          "a": "처럼: 바다처럼 넓은 마음. 처럼 makes the figurative comparison (as wide as the sea)."
+          "q": "바다___ 넓은 마음.  (처럼 or 보다? A heart as wide as the sea.)",
+          "a": "처럼: 바다처럼 넓은 마음. A heart as wide as the sea."
         }
       ]
     }
@@ -416,15 +416,15 @@
       "items": [
         {
           "q": "여름이 겨울보다 더 더울 때:  (Comparing summer and winter:)   (a) 겨울보다 여름이 더워요.   (b) 여름보다 겨울이 더워요.",
-          "a": "(a) 겨울보다 여름이 더워요. 보다 marks the reference point of comparison (hotter than winter)."
+          "a": "(a) 겨울보다 여름이 더워요. 보다 goes after the one you compare with: hotter than winter."
         },
         {
           "q": "비행기가 기차보다에 빨라요. / 비행기가 기차보다 빨라요.  One is wrong. Which one, and why?",
-          "a": "기차보다에 is wrong. 보다 is already a comparison particle, so adding 에 is incorrect: 기차보다 빨라요."
+          "a": "기차보다에 is wrong. 보다 already means \"than\", so do not add 에: 기차보다 빨라요."
         },
         {
-          "q": "사과___ 수박이 더 커요.  (Which particle marks apples as the standard of comparison: 보다 or 처럼?)",
-          "a": "보다: 사과보다 수박이 더 커요. 보다 marks the noun being compared against (bigger than an apple)."
+          "q": "사과___ 수박이 더 커요.  (보다 or 처럼? A watermelon is bigger than an apple.)",
+          "a": "보다: 사과보다 수박이 더 커요. Bigger than an apple."
         }
       ]
     }
@@ -439,19 +439,19 @@
       "items": [
         {
           "q": "매일 아침 운동하는 습관을 말할 때:  (Talking about an everyday morning habit:)   (a) 아침마다 운동해요.   (b) 아침에 운동해요.",
-          "a": "(a) 아침마다 운동해요. 마다 emphasizes the regular recurrence (every single morning), whereas 아침에 just mentions the time."
+          "a": "(a) 아침마다 운동해요. 마다 means \"every\". 아침에 only says when."
         },
         {
-          "q": "나라마다 언어가 달라요. / 나라에 언어가 달라요.  Which sentence naturally expresses diversity across nations?",
-          "a": "나라마다 is natural. 마다 highlights that each individual country has its own distinct language."
+          "q": "나라마다 언어가 달라요. / 나라에 언어가 달라요.  Which one is natural, and why?",
+          "a": "나라마다 언어가 달라요. 마다 means \"each\": each country has its own language."
         },
         {
           "q": "아침마다 운동해요. / 아침마다에 운동해요.  One is wrong. Which one, and why?  (I exercise every morning.)",
-          "a": "아침마다에 is wrong. 마다 already means every morning, so it does not take 에. Say 아침마다 or 아침에."
+          "a": "아침마다에 is wrong. Do not add 에 after 마다: 아침마다 운동해요."
         },
         {
-          "q": "버스 정류장___ 사람이 많아요.  (Which particle means at every bus stop: 마다 or 보다?)",
-          "a": "마다: 버스 정류장마다 사람이 많아요. 마다 means at each and every bus stop."
+          "q": "버스 정류장___ 사람이 많아요.  (마다 or 보다? There are many people at every bus stop.)",
+          "a": "마다: 버스 정류장마다 사람이 많아요. At every bus stop."
         }
       ]
     }
@@ -466,15 +466,15 @@
       "items": [
         {
           "q": "누가 빵을 먹었어요?  (Who ate the bread?)   (a) 민수는 먹었어요.   (b) 민수가 먹었어요.",
-          "a": "(b) 민수가 먹었어요. The question asks who (누가), so the response identifies the new focus using 이/가."
+          "a": "(b) 민수가 먹었어요. The question asks \"who?\", so the answer takes 이/가."
         },
         {
-          "q": "한국어는 재미있지만 문법___ 어려워요.  (Which particle highlights the contrast: 은 or 이?)",
-          "a": "은: 문법은 어려워요. Pairing 은/는 with both clauses creates a balanced contrast (Korean is fun, but grammar is hard)."
+          "q": "한국어는 재미있지만 문법___ 어려워요.  (은 or 이? Korean is fun, but grammar is hard.)",
+          "a": "은: 문법은 어려워요. Korean is fun, but grammar is hard. 은/는 shows the contrast."
         },
         {
           "q": "어디가 아파요?  (Where does it hurt?)   (a) 배는 아파요.   (b) 배가 아파요.",
-          "a": "(b) 배가 아파요. Since 어디가 asks for specific information with 가, the answering body part takes 가."
+          "a": "(b) 배가 아파요. The question 어디가 uses 가, and so does the answer."
         }
       ]
     }
@@ -488,20 +488,20 @@
       },
       "items": [
         {
-          "q": "옛날에 한 왕___ 살았어요. 그 왕___ 착했어요.  (Fill in the story opening: 이/은 or 은/이)",
-          "a": "이, 은: 왕이 살았어요. 그 왕은 착했어요. First mention introduces the new subject with 이, and second mention refers back with 은."
+          "q": "옛날에 한 왕___ 살았어요. 그 왕___ 착했어요.  (이 or 은? Once upon a time there lived a king. The king was kind.)",
+          "a": "이, 은: 한 왕이 살았어요. 그 왕은 착했어요. The king is new the first time (이). The second time we know him (은)."
         },
         {
-          "q": "이 사람이 제 친구예요. 친구 이름___ 민수예요.  (Which particle fits the already-introduced friend: 은 or 이?)",
-          "a": "은: 이름은 민수예요. The friend was already introduced, so their name is now the ongoing topic of discussion."
+          "q": "이 사람이 제 친구예요. 친구 이름___ 민수예요.  (은 or 이? This is my friend. My friend's name is Minsu.)",
+          "a": "은: 친구 이름은 민수예요. We are already talking about this friend."
         },
         {
-          "q": "방에 책상이 있어요. 책상 위에 시계___ 있어요.  (Which particle marks the new item noticed: 가 or 는?)",
-          "a": "가: 시계가 있어요. The clock is new information being pointed out in the room, taking 이/가."
+          "q": "방에 책상이 있어요. 책상 위에 시계___ 있어요.  (가 or 는? There is a desk in the room. On the desk there is a clock.)",
+          "a": "가: 시계가 있어요. The clock is new here, so use 이/가."
         },
         {
-          "q": "어제 영화를 봤어요. 영화___ 정말 슬펐어요.  (Which particle marks the movie we both know about: 는 or 가?)",
-          "a": "는: 영화는 정말 슬펐어요. The movie was mentioned in the previous sentence, so it is now the known topic."
+          "q": "어제 영화를 봤어요. 영화___ 정말 슬펐어요.  (는 or 가? I saw a movie yesterday. The movie was really sad.)",
+          "a": "는: 영화는 정말 슬펐어요. The movie was in the sentence before, so it is not new."
         }
       ]
     }
@@ -516,19 +516,19 @@
       "items": [
         {
           "q": "도서관에서 책이 있어요. / 도서관에 책이 있어요.  Which is correct, and why?  (There are books in the library.)",
-          "a": "도서관에 is correct. With the existence verb 있다/없다, the static location takes 에, not 에서."
+          "a": "도서관에 책이 있어요 is correct. 있다 and 없다 take 에."
         },
         {
-          "q": "운동장에서 축구를 해요. / 운동장에 축구를 해요.  One is awkward. Which one, and why?",
-          "a": "운동장에 is awkward. Playing soccer (축구를 하다) is a dynamic physical action, which requires 에서."
+          "q": "운동장에서 축구를 해요. / 운동장에 축구를 해요.  One is wrong. Which one, and why?",
+          "a": "운동장에 축구를 해요 is wrong. Playing is something you do there, so use 에서."
         },
         {
-          "q": "내일 서울___ 도착해요.  (Which particle marks the destination of arrival: 에 or 에서?)",
-          "a": "에: 서울에 도착해요. Destination endpoints with verbs like 가다, 오다, and 도착하다 take 에."
+          "q": "내일 서울___ 도착해요.  (에 or 에서? I arrive in Seoul tomorrow.)",
+          "a": "에: 서울에 도착해요. 가다, 오다 and 도착하다 take 에 for where you end up."
         },
         {
-          "q": "집___ 밥을 먹고, 방___ 쉬어요.  (Fill in both blanks: 에서/에서 or 에/에)",
-          "a": "에서, 에서: 집에서 밥을 먹고, 방에서 쉬어요. Both eating and resting are activities carried out in those locations."
+          "q": "집___ 밥을 먹고, 방___ 쉬어요.  (에 or 에서? I eat at home and rest in my room.)",
+          "a": "에서, 에서: 집에서 밥을 먹고, 방에서 쉬어요. You eat and rest there. Both are actions."
         }
       ]
     }
@@ -543,19 +543,19 @@
       "items": [
         {
           "q": "화분에 물을 줬어요. / 화분한테 물을 줬어요.  Which is natural, and why?",
-          "a": "화분에 is natural. A flowerpot is an inanimate object, so it takes 에, never 한테."
+          "a": "화분에 is natural. A flowerpot is a thing, so use 에, not 한테."
         },
         {
-          "q": "친구한테 소식을 전해요. / 회사에 소식을 전해요.  What distinguishes the two targets?",
-          "a": "친구 is an individual human, so it takes 한테. 회사 is an organization or institution, so it takes 에."
+          "q": "친구한테 소식을 전해요. / 회사에 소식을 전해요.  The particles are different. Why?",
+          "a": "친구 is a person: 한테. 회사 is a company, not a person: 에."
         },
         {
-          "q": "할머니___ 선물을 드려요.  (Which honorific particle is correct: 께 or 에게?)",
-          "a": "께: 할머니께 선물을 드려요. 께 is the honorific counterpart of 에게/한테 for revered elders."
+          "q": "할머니___ 선물을 드려요.  (께 or 에게? I give my grandmother a present.)",
+          "a": "께: 할머니께 선물을 드려요. 께 is the polite form of 에게/한테. Use it for elders."
         },
         {
-          "q": "강아지___ 밥을 줘요.  (Which particle is natural for a pet dog: 한테 or 에?)",
-          "a": "한테: 강아지한테 밥을 줘요. Animals are animate beings, so they naturally take 한테 (or 에게)."
+          "q": "강아지___ 밥을 줘요.  (한테 or 에? I feed the puppy.)",
+          "a": "한테: 강아지한테 밥을 줘요. Animals take 한테, like people."
         }
       ]
     }
@@ -569,16 +569,16 @@
       },
       "items": [
         {
-          "q": "오른쪽에 도세요. / 오른쪽으로 도세요.  Which one is correct for turning?",
-          "a": "오른쪽으로 is correct. Turning is a change of direction, so it requires the directional particle (으)로."
+          "q": "오른쪽에 도세요. / 오른쪽으로 도세요.  Which one is correct?",
+          "a": "오른쪽으로 도세요 is correct. The direction you turn takes (으)로."
         },
         {
-          "q": "가위___ 종이를 잘라요.  (Which particle marks scissors as the cutting tool: 로 or 에?)",
-          "a": "로: 가위로 종이를 잘라요. 가위 ends in a vowel, so 로 marks the instrument used to perform the action."
+          "q": "가위___ 종이를 잘라요.  (로 or 에? I cut paper with scissors.)",
+          "a": "로: 가위로 종이를 잘라요. The tool you use takes (으)로."
         },
         {
-          "q": "버스___ 학교에 가요.  (Which particle marks the means of transport: 로 or 에?)",
-          "a": "로: 버스로 학교에 가요. 버스 ends in a vowel, so 로 marks the means of transportation."
+          "q": "버스___ 학교에 가요.  (로 or 에? I go to school by bus.)",
+          "a": "로: 버스로 학교에 가요. How you travel takes (으)로."
         }
       ]
     }
@@ -593,19 +593,19 @@
       "items": [
         {
           "q": "보고서나 뉴스에서 자연스러운 표현:  (In a written report or formal text:)   (a) 정부와 국민   (b) 정부랑 국민",
-          "a": "(a) 정부와 국민. 와/과 is the appropriate formal and written style. (이)랑 is casual conversational speech."
+          "a": "(a) 정부와 국민. Reports and news use 와/과. (이)랑 is for casual talk."
         },
         {
           "q": "친구과 영화를 봤어요. / 친구와 영화를 봤어요.  Which spelling is correct, and why?",
-          "a": "친구와 is correct. 친구 ends in a vowel (ㅜ), so it takes 와. 과 is used only after a consonant (선생님과)."
+          "a": "친구와 is correct. 친구 ends in a vowel, so use 와."
         },
         {
-          "q": "동생___ 손을 잡고 걸어요.  (Which colloquial form fits after consonant 동생: 이랑 or 랑?)",
-          "a": "이랑: 동생이랑. 동생 ends in a consonant (ㅇ), so it requires 이랑. Vowels take 랑."
+          "q": "동생___ 손을 잡고 걸어요.  (이랑 or 랑? I walk hand in hand with my younger sibling.)",
+          "a": "이랑: 동생이랑. 동생 ends in a consonant (ㅇ), so use 이랑."
         },
         {
-          "q": "연필___ 지우개를 준비하세요.  (Which formal connecting particle fits after consonant 연필: 과 or 와?)",
-          "a": "과: 연필과 지우개. 연필 ends in a consonant (ㄹ), so it pairs with 과 in written Korean."
+          "q": "연필___ 지우개를 준비하세요.  (과 or 와? Please get a pencil and an eraser ready.)",
+          "a": "과: 연필과 지우개. 연필 ends in a consonant (ㄹ), so use 과."
         }
       ]
     }
@@ -619,16 +619,16 @@
       },
       "items": [
         {
-          "q": "사과밖에 있어요. / 사과밖에 없어요.  Which sentence is grammatical, and why?",
-          "a": "사과밖에 없어요 is correct. 밖에 cannot attach to an affirmative predicate like 있어요; it requires 없어요."
+          "q": "사과밖에 있어요. / 사과밖에 없어요.  Which one is correct, and why?",
+          "a": "사과밖에 없어요 is correct. 밖에 always needs a negative word."
         },
         {
-          "q": "교실에 민수___ 남았어요.  (Which particle means only Minsu remained: 만 or 밖에?)",
-          "a": "만: 민수만 남았어요. The verb 남았어요 is affirmative, so 만 is required. 밖에 would require a negative verb."
+          "q": "교실에 민수___ 남았어요.  (만 or 밖에? Only Minsu was left in the classroom.)",
+          "a": "만: 민수만 남았어요. 남았어요 is not negative, so 밖에 cannot be used."
         },
         {
-          "q": "동전 하나___ 없어서 버스를 못 탔어요.  (Which particle means having only one coin: 밖에 or 도?)",
-          "a": "밖에: 동전 하나밖에 없어서 버스를 못 탔어요. 밖에 means only one coin was left. 하나도 없어서 would mean not even one coin."
+          "q": "동전 하나___ 없어서 버스를 못 탔어요.  (밖에 or 도? I only had one coin, so I could not take the bus.)",
+          "a": "밖에: 동전이 하나밖에 없어서. There was only one coin. 하나도 없어서 means there were no coins at all."
         }
       ]
     }
@@ -643,15 +643,15 @@
       "items": [
         {
           "q": "책 세 권이나 / 책 세 권나  Which is correct, and why?",
-          "a": "세 권이나 is correct. 권 ends in a consonant (ㄴ), so it requires 이나. 나 is used only after vowels."
+          "a": "세 권이나 is correct. 권 ends in a consonant (ㄴ), so use 이나."
         },
         {
-          "q": "주말에는 영화___ 음악을 즐겨요.  (Which form provides the choice of movies or music: 나 or 이나?)",
-          "a": "나: 영화나 음악. 영화 ends in a vowel (ㅏ), so it takes 나 to express the choice or."
+          "q": "주말에는 영화___ 음악을 즐겨요.  (나 or 이나? On weekends I enjoy movies or music.)",
+          "a": "나: 영화나 음악. 영화 ends in a vowel, so use 나."
         },
         {
-          "q": "친구가 약속 장소에서 한 시간___ 기다렸대요.  (Which particle expresses shock at the long wait: 이나 or 만?)",
-          "a": "이나: 한 시간이나. 이나 highlights the speaker's surprise at the large amount of time spent waiting."
+          "q": "친구가 약속 장소에서 한 시간___ 기다렸대요.  (이나 or 만? They say my friend waited a whole hour at the meeting place.)",
+          "a": "이나: 한 시간이나 기다렸대요. An hour feels like a long wait."
         }
       ]
     }
@@ -665,19 +665,19 @@
       },
       "items": [
         {
-          "q": "서울부터 부산까지 가요. / 서울에서 부산까지 가요.  Which is more natural for physical travel distance?",
-          "a": "서울에서 is more natural. Physical spatial distance from a location starts with 에서."
+          "q": "서울부터 부산까지 가요. / 서울에서 부산까지 가요.  Which one is more natural?",
+          "a": "서울에서 부산까지 is more natural. The place you leave from takes 에서."
         },
         {
-          "q": "일 번 문제___ 십 번 문제까지 푸세요.  (Which particle marks the start of the item sequence: 부터 or 에서?)",
-          "a": "부터: 일 번 문제부터. Sequence or order of tasks naturally pairs with 부터 (from problem 1 to 10)."
+          "q": "일 번 문제___ 십 번 문제까지 푸세요.  (부터 or 에서? Please do questions one to ten.)",
+          "a": "부터: 일 번 문제부터 십 번 문제까지. For order (first to last), use 부터."
         },
         {
-          "q": "역___ 공항까지 얼마나 걸려요?  (Which particle marks the physical starting location: 에서 or 부터?)",
-          "a": "에서: 역에서 공항까지. Physical transit from one place to another uses 에서 to mark the departure point."
+          "q": "역___ 공항까지 얼마나 걸려요?  (에서 or 부터? How long does it take from the station to the airport?)",
+          "a": "에서: 역에서 공항까지. The place you leave from takes 에서."
         },
         {
-          "q": "오늘 회의는 한 시___ 세 시까지예요.  (Which particle marks the start of the time block: 부터 or 에서?)",
+          "q": "오늘 회의는 한 시___ 세 시까지예요.  (부터 or 에서? Today's meeting is from one to three.)",
           "a": "부터: 한 시부터. Time intervals start with 부터, not 에서."
         }
       ]
@@ -693,15 +693,15 @@
       "items": [
         {
           "q": "가방___ 무거워요.  (The bag is heavy.)   (a) 가방가   (b) 가방이",
-          "a": "(b) 가방이. 가방 ends in a consonant (ㅇ), so the subject marker is 이, not 가."
+          "a": "(b) 가방이. 가방 ends in a consonant (ㅇ), so use 이."
         },
         {
           "q": "저는 지금 학교___ 있어요.  (I am at school now.)   (a) 학교에   (b) 학교를",
-          "a": "(a) 학교에. 있다/없다 takes 에 for the place where someone or something is."
+          "a": "(a) 학교에. 있다 takes 에 for the place."
         },
         {
           "q": "___ 왔어요?  (Who came?)   (a) 누구는   (b) 누가",
-          "a": "(b) 누가. Who is unknown new information, which always takes 이/가 (contracted as 누가), never 는."
+          "a": "(b) 누가. \"Who\" as the subject is always 누가, never 누구는."
         },
         {
           "q": "이건 선생님___ 가방이에요.  (This is the teacher's bag.)   (a) 선생님의   (b) 선생님을",
@@ -709,7 +709,7 @@
         },
         {
           "q": "저는 커피___ 안 마셔요. 차는 마셔요.  (I do not drink coffee. I do drink tea.)   (a) 커피를   (b) 커피는",
-          "a": "(b) 커피는. 은/는 sets up a contrast between two things (coffee vs tea)."
+          "a": "(b) 커피는. Coffee no, tea yes. 은/는 shows the contrast."
         }
       ]
     }
@@ -724,23 +724,23 @@
       "items": [
         {
           "q": "할아버지___ 전화를 걸었어요.  (I called my grandfather.)   (a) 할아버지한테   (b) 할아버지께",
-          "a": "(b) 할아버지께. For respected elders like grandfather, the honorific dative 께 is most appropriate."
+          "a": "(b) 할아버지께. For your grandfather, use the polite form 께."
         },
         {
           "q": "회의는 두 시___ 네 시까지예요.  (The meeting is from two to four.)   (a) 두 시에   (b) 두 시부터",
-          "a": "(b) 두 시부터. Time points pair with 부터. 에서 is reserved for spatial starting points."
+          "a": "(b) 두 시부터. A start time takes 부터."
         },
         {
           "q": "학교에서 집___ 걸어서 가요.  (I walk from school to home.)   (a) 집까지   (b) 집부터",
-          "a": "(a) 집까지. 까지 marks where the trip ends. 부터 marks where something starts."
+          "a": "(a) 집까지. 까지 is where you end up. 부터 is where something starts."
         },
         {
           "q": "아침에 밥___ 국을 먹었어요.  (I had rice and soup in the morning.)   (a) 밥랑   (b) 밥이랑",
-          "a": "(b) 밥이랑. 밥 ends in a consonant (ㅂ), so it requires 이랑. Vowel-ending nouns take 랑."
+          "a": "(b) 밥이랑. 밥 ends in a consonant (ㅂ), so use 이랑."
         },
         {
           "q": "친구___ 선물을 줬어요.  (I gave my friend a present.)   (a) 친구에   (b) 친구에게",
-          "a": "(b) 친구에게. People and animals take 에게/한테. 에 is for places and things."
+          "a": "(b) 친구에게. People take 에게/한테. Places and things take 에."
         }
       ]
     }
@@ -755,23 +755,23 @@
       "items": [
         {
           "q": "커피를 다섯 잔___ 마셨어요!  (I drank five whole cups of coffee!)   (a) 다섯 잔이나   (b) 다섯 잔만",
-          "a": "(a) 다섯 잔이나. (이)나 after a quantity conveys surprise at an unexpectedly large amount."
+          "a": "(a) 다섯 잔이나. Five cups feels like a lot."
         },
         {
           "q": "다른 사람은 안 오고 민수___ 왔어요.  (Nobody else came. Only Minsu came.)   (a) 민수도   (b) 민수만",
-          "a": "(b) 민수만. 만 restricts the subject to Minsu alone, excluding all others."
+          "a": "(b) 민수만. Minsu came and nobody else did."
         },
         {
           "q": "책상 위에 책___ 공책이 있어요.  (There are a book and a notebook on the desk.)   (a) 책과   (b) 책와",
-          "a": "(a) 책과. 책 ends in a consonant (ㄱ), so the formal connecting particle is 과, not 와."
+          "a": "(a) 책과. 책 ends in a consonant (ㄱ), so use 과."
         },
         {
           "q": "점심에 라면___ 먹을까요?  (Shall we have ramen or something for lunch?)   (a) 라면이나   (b) 라면나",
-          "a": "(a) 라면이나. 라면 ends in a consonant (ㄴ), so the choice particle is 이나. 나 comes only after a vowel."
+          "a": "(a) 라면이나. 라면 ends in a consonant (ㄴ), so use 이나."
         },
         {
           "q": "동생이 숙제를 했어요. 저___ 했어요.  (My younger sibling did the homework. I did it too.)   (a) 저도   (b) 저만",
-          "a": "(a) 저도. 도 adds one more person who did the same thing. 만 would mean only I did it."
+          "a": "(a) 저도. 도 means \"me too\". 저만 would mean only you did it."
         }
       ]
     }
@@ -786,23 +786,23 @@
       "items": [
         {
           "q": "부산역___ 도착했어요.  (I arrived at Busan Station.)   (a) 부산역에서   (b) 부산역에",
-          "a": "(b) 부산역에. 도착하다 marks reaching a destination point, which takes the target particle 에."
+          "a": "(b) 부산역에. The place you arrive at takes 에."
         },
         {
-          "q": "물만 마셔요. / 물만을 마셔요.  Which is more natural and common in spoken Korean?",
-          "a": "물만 마셔요 is far more natural. In everyday speech, 만 replaces 을/를 rather than stacking."
+          "q": "물만 마셔요. / 물만을 마셔요.  Which one do people say more?",
+          "a": "물만 마셔요. After 만, people usually drop 을/를."
         },
         {
-          "q": "사과만 안 먹었어요. / 사과밖에 안 먹었어요.  How do their meanings contrast?",
-          "a": "사과만 안 먹었어요 means I ate everything except apples. 사과밖에 안 먹었어요 means I ate only apples."
+          "q": "(a) 사과만 안 먹었어요.   (b) 사과밖에 안 먹었어요.  What does each one mean?",
+          "a": "(a) I ate everything except the apples. (b) I ate only the apples."
         },
         {
           "q": "내일 한 시___ 만나요.  (Let's meet around one tomorrow.)   (a) 한 시쯤   (b) 한 시보다",
-          "a": "(a) 한 시쯤. 쯤 means around or approximately when attached to clock times."
+          "a": "(a) 한 시쯤. 쯤 means \"around\"."
         },
         {
           "q": "가수___ 노래를 잘해요.  (They sing well, like a singer.)   (a) 가수로   (b) 가수처럼",
-          "a": "(b) 가수처럼. 처럼 means like or as, creating a figurative comparison to a singer."
+          "a": "(b) 가수처럼. 처럼 means \"like\"."
         }
       ]
     }
@@ -817,23 +817,23 @@
       "items": [
         {
           "q": "이번 주말에 서울___ 가요.  (I am going to Seoul this weekend.)   (a) 서울으로   (b) 서울로",
-          "a": "(b) 서울로. 서울 ends in the consonant ㄹ, so it takes 로, not 으로."
+          "a": "(b) 서울로. 서울 ends in ㄹ, and after ㄹ you use 로."
         },
         {
           "q": "동생이 지금 방___ 있어요.  (My younger sibling is in the room now.)   (a) 방에서   (b) 방에",
-          "a": "(b) 방에. Stative existence with 있다/없다 takes 에. 에서 requires an action verb."
+          "a": "(b) 방에. 있다 takes 에. 에서 goes with actions."
         },
         {
-          "q": "사과가 하나밖에 남았어요.  Why is this sentence incorrect?",
-          "a": "남았어요 is affirmative. 밖에 requires a negative predicate like 안 남았어요 or 없어요."
+          "q": "사과가 하나밖에 남았어요.  This is wrong. Why?",
+          "a": "밖에 needs a negative word. Say 하나밖에 안 남았어요 or 하나만 남았어요."
         },
         {
           "q": "점심에 밥___ 라면을 먹을래요.  (I will have rice or ramen for lunch.)   (a) 밥나   (b) 밥이나",
-          "a": "(b) 밥이나. 밥 ends in a consonant (ㅂ), so the choice particle is 이나. 나 is only used after vowels."
+          "a": "(b) 밥이나. 밥 ends in a consonant (ㅂ), so use 이나."
         },
         {
           "q": "학교___ 문의했어요.  (I asked the school.)   (a) 학교께   (b) 학교에",
-          "a": "(b) 학교에. 께 is strictly for respected human persons. Organizations and places take 에."
+          "a": "(b) 학교에. A school is a place, so use 에. 께 is only for people."
         }
       ]
     }
@@ -848,23 +848,23 @@
       "items": [
         {
           "q": "A: 누가 발표해요? B: ___ 발표해요.  (Who is presenting? I am.)   (a) 저는   (b) 제가",
-          "a": "(b) 제가. Answering a 누가 question requires identifying the person with 이/가 (제가)."
+          "a": "(b) 제가. The question asks 누가, so the answer takes 이/가."
         },
         {
           "q": "낮에는 따뜻하지만 밤___ 추워요.  (It is warm in the daytime, but cold at night.)   (a) 밤에   (b) 밤에는",
-          "a": "(b) 밤에는. Adding 는 to 에 (밤에는) balances the earlier contrast with 낮에는."
+          "a": "(b) 밤에는. 낮에는 … 밤에는: the two 는 show the contrast."
         },
         {
           "q": "민수는 지수___ 같이 도서관에 갔어요.  (Minsu went to the library with Jisu.)   (a) 지수과   (b) 지수와",
-          "a": "(b) 지수와. 지수 ends in a vowel (ㅜ), so the companion particle is 와, not 과."
+          "a": "(b) 지수와. 지수 ends in a vowel, so use 와."
         },
         {
           "q": "매일 아침 버스___ 출근해요.  (I go to work by bus every morning.)   (a) 버스에   (b) 버스로",
-          "a": "(b) 버스로. (으)로 marks the mode of transportation used to travel."
+          "a": "(b) 버스로. How you travel takes (으)로."
         },
         {
           "q": "집___ 공항까지 택시를 탔어요.  (I took a taxi from home to the airport.)   (a) 집부터   (b) 집에서",
-          "a": "(b) 집에서. Physical travel from a location uses 에서. 부터 is used for starting time or order."
+          "a": "(b) 집에서. The place you leave from takes 에서."
         }
       ]
     }

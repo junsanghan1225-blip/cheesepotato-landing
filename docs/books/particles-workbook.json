@@ -2241,7 +2241,7 @@
               "a": "치마랑 바지를 골라요."
             },
             {
-              "q": "I walk the street with a friend.",
+              "q": "I walk down the street with a friend.",
               "a": "친구하고 길을 걸어요."
             }
           ]
@@ -2403,7 +2403,7 @@
           },
           "items": [
             {
-              "q": "The wind blows refreshingly too.",
+              "q": "The wind is cool, too.",
               "a": "바람도 선선하게 불어요."
             },
             {
@@ -5368,7 +5368,7 @@
               "a": "하늘이 파래요: you just looked up and noticed it. 하늘은 파래요: a general fact, or a contrast with something else."
             },
             {
-              "q": "제가 학생이에요. / 저는 학생이에요.  Which answers 「누가 학생이에요?」 and which introduces yourself?",
+              "q": "제가 학생이에요. / 저는 학생이에요.  Which one answers “Who is the student?” Which one introduces yourself?",
               "a": "제가 학생이에요 answers who. 저는 학생이에요 introduces yourself (I am the topic)."
             },
             {
@@ -5936,7 +5936,7 @@
               "answer": 3
             },
             {
-              "q": "학교가 집에서 십 분___ 걸려요.",
+              "q": "집에서 학교까지 십 분___ 걸려요.",
               "en": "It takes about ten minutes from home to school.",
               "opts": [
                 "쯤",
