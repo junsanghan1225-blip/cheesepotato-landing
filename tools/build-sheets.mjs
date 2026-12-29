@@ -95,8 +95,11 @@ ${siteFooterBlock({ mode: 'en' })}
 </html>
 `;
 // 폰에서 표가 옆으로 밀릴 때 키보드로도 스크롤하게(주간 점검 #701)
-const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-label="${esc(s.title?.en || s.cols.join(' · '))}"><table class="nw-t nw-l"><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>` +
-  s.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i === 0 ? 'k' : 'l'}">${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></div>\n';
+/* 칸마다 가장 긴 낱말(어림: 한글 12.5px · 그 밖 6.8px)의 합이 360px 폰의 표 폭보다 크면 폰에서만 한 줄씩 묶음(.nw-stack)으로 — 확인은 폰 폭 360 · 390 화면 */
+const cellW = (t) => Math.max(...String(t).split(/\s+/).map((w) => [...w].reduce((a, c) => a + (/[ㄱ-힣]/.test(c) ? 12.5 : 6.8), 0)));
+const stack = (s) => s.cols.reduce((a, c, i) => a + 8 + Math.max(cellW(c), ...s.rows.map((r) => cellW(r[i] ?? ''))), 0) > 284;
+const table = (s) => `    <div class="nw-tw" tabindex="0" role="region" aria-label="${esc(s.title?.en || s.cols.join(' · '))}"><table class="nw-t nw-l${stack(s) ? ' nw-stack' : ''}"><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>` +
+  s.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i === 0 ? 'k' : 'l'}"${i && stack(s) ? ` data-l="${esc(s.cols[i])}"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></div>\n';
 /* 같은 급에서 바로 뒤에 오는 다섯 편(끝이면 앞에서) */
 const near = (w) => { const l = sheets.filter((x) => x.level === w.level || x.level === 'A2'), i = l.indexOf(w); return [1, 2, 3, 4, 5].map((k) => l[(i + k) % l.length]).filter((x, k, a) => x && x !== w && a.indexOf(x) === k); };
 const LVN = { A1: '초급 A1', A2: '초급 A2', B1: '중급 B1', B2: '중급 B2', C1: '고급 C1', all: '모든 급' };
