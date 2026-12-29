@@ -1,0 +1,121 @@
+{
+  "id": "dialogue-plans",
+  "title": {
+    "en": "Dialogue translation: talking about plans",
+    "ko": "대화 번역: 계획 말하기"
+  },
+  "sub": {
+    "en": "Six long sentences in one conversation, English to Korean, with -기로 하다 · -(으)려고 · -(으)면서",
+    "ko": "한 대화에서 긴 문장 여섯 개를 영어에서 한국어로"
+  },
+  "desc": {
+    "en": "Free printable Korean translation worksheet for -기로 하다 · -(으)려고 · -(으)면서: one natural conversation, six long sentences to translate from English to Korean, a word list and an answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "words",
+      "title": {
+        "en": "Words",
+        "ko": "단어"
+      },
+      "items": [
+        [
+          "방학",
+          "school vacation"
+        ],
+        [
+          "한 달 동안",
+          "for a month"
+        ],
+        [
+          "연습하다",
+          "to practice"
+        ],
+        [
+          "바닷가",
+          "beach"
+        ],
+        [
+          "집을 구하다",
+          "to find a place"
+        ],
+        [
+          "돈을 모으다",
+          "to save money"
+        ],
+        [
+          "모자라다",
+          "to be not enough"
+        ],
+        [
+          "평일",
+          "weekday"
+        ],
+        [
+          "주말",
+          "weekend"
+        ],
+        [
+          "혼자",
+          "alone"
+        ],
+        [
+          "팔월",
+          "August"
+        ],
+        [
+          "걷다",
+          "to walk"
+        ]
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": {
+        "en": "Put the answers into Korean",
+        "ko": "대답을 한국어로 바꿔 쓰세요"
+      },
+      "hint": "「-기로 했어요 · -(으)려고 · -(으)면서」를 넣어서 쓰세요. Use -기로 하다, -(으)려고 or -(으)면서.",
+      "a": "은지",
+      "b": "태호",
+      "items": [
+        {
+          "q": "방학에 뭐 할 거예요?",
+          "en": "I decided to live in Busan for a month while studying Korean.",
+          "a": "한국어를 공부하면서 한 달 동안 부산에서 살기로 했어요."
+        },
+        {
+          "q": "부산 어디에서 살 거예요?",
+          "en": "I decided to find a place near the beach to practice swimming.",
+          "a": "수영을 연습하려고 바닷가 근처에 집을 구하기로 했어요."
+        },
+        {
+          "q": "돈은 많이 모았어요?",
+          "en": "I saved money while working at a café, but I think it won’t be enough.",
+          "a": "카페에서 일하면서 돈을 모았는데 모자랄 것 같아요."
+        },
+        {
+          "q": "그럼 부산에서도 일해요?",
+          "en": "I’m planning to work only on weekends and study on weekdays.",
+          "a": "주말에만 일하고 평일에는 공부하려고 해요."
+        },
+        {
+          "q": "혼자 가요?",
+          "en": "I decided to go alone, but my friend is coming in August to see the ocean.",
+          "a": "혼자 가기로 했는데 친구가 바다를 보려고 팔월에 올 거예요."
+        },
+        {
+          "q": "저도 놀러 가도 돼요?",
+          "en": "Of course. Let’s talk while walking on the beach.",
+          "a": "그럼요. 바닷가를 걸으면서 이야기해요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the Korean question first, then write the whole answer as one sentence.",
+    "Check with the answer key and read the conversation aloud with a partner."
+  ],
+  "koSummary": "긴 문장을 영어에서 한국어로 옮기는 대화 번역 학습지입니다. 단어 12개, 문장 6개, 정답이 있습니다. 문법: -기로 하다 · -(으)려고 · -(으)면서"
+}

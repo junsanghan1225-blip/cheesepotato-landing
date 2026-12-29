@@ -1,0 +1,121 @@
+{
+  "id": "dialogue-geot-gatda",
+  "title": {
+    "en": "Dialogue translation: I think, it seems",
+    "ko": "대화 번역: -(으)ㄹ 것 같다"
+  },
+  "sub": {
+    "en": "Six long sentences in one conversation, English to Korean, with -(으)ㄴ/는/(으)ㄹ 것 같다",
+    "ko": "한 대화에서 긴 문장 여섯 개를 영어에서 한국어로"
+  },
+  "desc": {
+    "en": "Free printable Korean translation worksheet for -(으)ㄴ/는/(으)ㄹ 것 같다: one natural conversation, six long sentences to translate from English to Korean, a word list and an answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "words",
+      "title": {
+        "en": "Words",
+        "ko": "단어"
+      },
+      "items": [
+        [
+          "흐리다",
+          "cloudy"
+        ],
+        [
+          "한강",
+          "Han River"
+        ],
+        [
+          "박물관",
+          "museum"
+        ],
+        [
+          "더",
+          "more"
+        ],
+        [
+          "일이 바쁘다",
+          "to be busy with work"
+        ],
+        [
+          "주말",
+          "weekend"
+        ],
+        [
+          "열다",
+          "to open"
+        ],
+        [
+          "옆",
+          "next to"
+        ],
+        [
+          "국숫집",
+          "noodle place"
+        ],
+        [
+          "자주",
+          "often"
+        ],
+        [
+          "늦다",
+          "to be late"
+        ],
+        [
+          "일찍",
+          "early"
+        ]
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": {
+        "en": "Put the answers into Korean",
+        "ko": "대답을 한국어로 바꿔 쓰세요"
+      },
+      "hint": "「것 같아요」로 끝나게 쓰세요. End every answer with 것 같아요.",
+      "a": "소라",
+      "b": "준호",
+      "items": [
+        {
+          "q": "내일 날씨가 어떨까요?",
+          "en": "It’s cloudy now, so I think it will rain tomorrow.",
+          "a": "지금 흐려서 내일 비가 올 것 같아요."
+        },
+        {
+          "q": "그럼 내일 한강에 못 가겠네요.",
+          "en": "I think going to a museum would be better than going to the Han River.",
+          "a": "한강보다 박물관에 가는 게 더 좋을 것 같아요."
+        },
+        {
+          "q": "유미 씨도 올까요?",
+          "en": "She’s busy with work these days, so I don’t think she can come.",
+          "a": "요즘 일이 바빠서 못 올 것 같아요."
+        },
+        {
+          "q": "박물관은 몇 시에 열어요?",
+          "en": "I’m not sure, but I think it opens at ten on weekends.",
+          "a": "잘 모르겠는데 주말에는 열 시에 여는 것 같아요."
+        },
+        {
+          "q": "점심은 어디에서 먹을까요?",
+          "en": "There’s a noodle place next to the museum, but I think there will be a lot of people because it’s the weekend.",
+          "a": "박물관 옆에 국숫집이 있는데 주말이라서 사람이 많을 것 같아요."
+        },
+        {
+          "q": "그럼 몇 시에 만날까요?",
+          "en": "The bus is often late, so I think it would be good to meet a little early.",
+          "a": "버스가 자주 늦으니까 조금 일찍 만나는 게 좋을 것 같아요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the Korean question first, then write the whole answer as one sentence.",
+    "Check with the answer key and read the conversation aloud with a partner."
+  ],
+  "koSummary": "긴 문장을 영어에서 한국어로 옮기는 대화 번역 학습지입니다. 단어 12개, 문장 6개, 정답이 있습니다. 문법: -(으)ㄴ/는/(으)ㄹ 것 같다"
+}

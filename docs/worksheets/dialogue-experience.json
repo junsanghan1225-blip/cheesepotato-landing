@@ -1,0 +1,121 @@
+{
+  "id": "dialogue-experience",
+  "title": {
+    "en": "Dialogue translation: talking about experience",
+    "ko": "대화 번역: 경험 말하기"
+  },
+  "sub": {
+    "en": "Six long sentences in one conversation, English to Korean, with -아/어 보다 · -(으)ㄴ 적이 있다",
+    "ko": "한 대화에서 긴 문장 여섯 개를 영어에서 한국어로"
+  },
+  "desc": {
+    "en": "Free printable Korean translation worksheet for -아/어 보다 · -(으)ㄴ 적이 있다: one natural conversation, six long sentences to translate from English to Korean, a word list and an answer key."
+  },
+  "level": "A2",
+  "sections": [
+    {
+      "type": "words",
+      "title": {
+        "en": "Words",
+        "ko": "단어"
+      },
+      "items": [
+        [
+          "한 번",
+          "once"
+        ],
+        [
+          "올라가다",
+          "to go up, to climb"
+        ],
+        [
+          "봄",
+          "spring"
+        ],
+        [
+          "처음",
+          "for the first time"
+        ],
+        [
+          "매일",
+          "every day"
+        ],
+        [
+          "흑돼지",
+          "black pork"
+        ],
+        [
+          "배",
+          "ship"
+        ],
+        [
+          "멀미를 하다",
+          "to get motion sick"
+        ],
+        [
+          "비행기",
+          "airplane"
+        ],
+        [
+          "운전하다",
+          "to drive"
+        ],
+        [
+          "숙소",
+          "place to stay"
+        ],
+        [
+          "보내다",
+          "to send"
+        ]
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": {
+        "en": "Put the answers into Korean",
+        "ko": "대답을 한국어로 바꿔 쓰세요"
+      },
+      "hint": "「-아/어 봤어요 · -(으)ㄴ 적이 있어요」를 넣어서 쓰세요. Use -아/어 보다 or -(으)ㄴ 적이 있다.",
+      "a": "리사",
+      "b": "도윤",
+      "items": [
+        {
+          "q": "제주도에 가 봤어요?",
+          "en": "I’ve been there once, but I couldn’t see much because it rained.",
+          "a": "한 번 가 봤는데 비가 와서 많이 못 봤어요."
+        },
+        {
+          "q": "한라산에 올라간 적이 있어요?",
+          "en": "I’ve never climbed it, but I want to try climbing it in spring.",
+          "a": "올라간 적은 없는데 봄에 올라가 보고 싶어요."
+        },
+        {
+          "q": "흑돼지는 먹어 봤어요?",
+          "en": "I tried it there for the first time, and it was so good that I ate it every day.",
+          "a": "거기에서 처음 먹어 봤는데 너무 맛있어서 매일 먹었어요."
+        },
+        {
+          "q": "제주도에 배로 갔어요?",
+          "en": "I’ve taken a ship before, but I got motion sick, so I went by plane.",
+          "a": "배를 탄 적이 있는데 멀미를 해서 비행기로 갔어요."
+        },
+        {
+          "q": "제주도에서 운전도 했어요?",
+          "en": "I’ve never driven in Korea, so I took the bus.",
+          "a": "한국에서 운전해 본 적이 없어서 버스를 탔어요."
+        },
+        {
+          "q": "이번 봄에 저하고 같이 갈래요?",
+          "en": "Sounds good. I once saw a pretty place to stay online, so I’ll send it to you.",
+          "a": "좋아요. 인터넷에서 예쁜 숙소를 본 적이 있는데 보내 줄게요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the Korean question first, then write the whole answer as one sentence.",
+    "Check with the answer key and read the conversation aloud with a partner."
+  ],
+  "koSummary": "긴 문장을 영어에서 한국어로 옮기는 대화 번역 학습지입니다. 단어 12개, 문장 6개, 정답이 있습니다. 문법: -아/어 보다 · -(으)ㄴ 적이 있다"
+}

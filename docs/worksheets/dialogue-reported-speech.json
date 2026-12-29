@@ -1,0 +1,121 @@
+{
+  "id": "dialogue-reported-speech",
+  "title": {
+    "en": "Dialogue translation: reported speech",
+    "ko": "대화 번역: 간접화법"
+  },
+  "sub": {
+    "en": "Six long sentences in one conversation, English to Korean, with -다고 · -냐고 · -자고 · -라고",
+    "ko": "한 대화에서 긴 문장 여섯 개를 영어에서 한국어로"
+  },
+  "desc": {
+    "en": "Free printable Korean translation worksheet for -다고 · -냐고 · -자고 · -라고: one natural conversation, six long sentences to translate from English to Korean, a word list and an answer key."
+  },
+  "level": "B1",
+  "sections": [
+    {
+      "type": "words",
+      "title": {
+        "en": "Words",
+        "ko": "단어"
+      },
+      "items": [
+        [
+          "통화하다",
+          "to talk on the phone"
+        ],
+        [
+          "이사하다",
+          "to move (house)"
+        ],
+        [
+          "취직하다",
+          "to get a job"
+        ],
+        [
+          "여행사",
+          "travel agency"
+        ],
+        [
+          "외롭다",
+          "lonely"
+        ],
+        [
+          "아직",
+          "yet, still"
+        ],
+        [
+          "물어보다",
+          "to ask"
+        ],
+        [
+          "생신",
+          "birthday (polite)"
+        ],
+        [
+          "삼겹살",
+          "pork belly"
+        ],
+        [
+          "고기",
+          "meat"
+        ],
+        [
+          "요즘",
+          "these days"
+        ],
+        [
+          "일찍",
+          "early"
+        ]
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": {
+        "en": "Put the answers into Korean",
+        "ko": "대답을 한국어로 바꿔 쓰세요"
+      },
+      "hint": "「-는데」와 같이 한 문장으로 쓰세요. Join each answer with -는데.",
+      "a": "유나",
+      "b": "지호",
+      "items": [
+        {
+          "q": "요즘 수진 씨하고 연락해요?",
+          "en": "I talked to Sujin on the phone yesterday, and she said she moved to Busan last month.",
+          "a": "어제 수진 씨하고 통화했는데 지난달에 부산으로 이사했다고 했어요."
+        },
+        {
+          "q": "부산요? 갑자기 왜요?",
+          "en": "She said she got a new job, so I asked what kind of company it was, and she said it was a travel agency.",
+          "a": "취직했다고 해서 어떤 회사냐고 물어봤는데 여행사라고 했어요."
+        },
+        {
+          "q": "잘됐네요. 혼자 사는 거 괜찮아요?",
+          "en": "She said she’s okay, but I think she’s a little lonely because she has no friends there yet.",
+          "a": "괜찮다고 했는데 아직 친구가 없어서 조금 외로운 것 같아요."
+        },
+        {
+          "q": "서울에는 안 와요?",
+          "en": "I asked her when she was coming, and she said she’d come next month because it’s her mom’s birthday.",
+          "a": "언제 오냐고 물어봤는데 어머니 생신이라서 다음 달에 올 거라고 했어요."
+        },
+        {
+          "q": "그럼 다 같이 저녁 먹을까요?",
+          "en": "I said let’s eat samgyeopsal together, but she said she doesn’t eat meat these days.",
+          "a": "제가 같이 삼겹살을 먹자고 했는데 요즘 고기를 안 먹는다고 했어요."
+        },
+        {
+          "q": "오늘 전화해 볼까요?",
+          "en": "She told me to call her tonight, but she goes to bed early, so call her before ten.",
+          "a": "저한테 오늘 저녁에 전화하라고 했는데 일찍 자니까 열 시 전에 전화하세요."
+        }
+      ]
+    }
+  ],
+  "howto": [
+    "Read the Korean question first, then write the whole answer as one sentence.",
+    "Check with the answer key and read the conversation aloud with a partner."
+  ],
+  "koSummary": "긴 문장을 영어에서 한국어로 옮기는 대화 번역 학습지입니다. 단어 12개, 문장 6개, 정답이 있습니다. 문법: -다고 · -냐고 · -자고 · -라고"
+}
