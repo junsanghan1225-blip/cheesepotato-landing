@@ -309,6 +309,11 @@ function tidy(body) {
     .replace(/<h2>([^<]*?) · ([A-Z][^<]*)<\/h2>/g, '<h2>$1 <small>$2</small></h2>');
 }
 const HEADER = (en, url) => siteHeaderBlock({ lang: en ? 'en' : 'ko', active: activeOf(url) });   // 공통 메뉴줄(tools/lib/site-header.mjs)
+/* 구글에만 빼는 쪽(2026-12-31): 사전 · 영어로 찾기의 낱말 쪽. 구글에 내는 주소의 76% 가 이 비슷한 쪽들이라
+   11월 핵심 업데이트 때 사이트 전체(문법 · 블로그 · 쓰기까지)가 색인에서 빠진 것으로 본다(추정, docs/todo.md).
+   Bing · ChatGPT 에서는 계속 찾아오므로 robots 가 아니라 googlebot 에만 적는다. 목록 쪽은 남긴다.
+   사이트맵에는 둔다 — 구글이 다시 읽어야 이 표시를 보고, Bing 도 그 목록을 쓴다. 되돌리려면 이 줄만 지우고 다시 만든다. */
+const GOOGLE_OFF = /^\/(dictionary|korean-word-for)\/.+\.html$/;
 function page({ url, title, desc, body, kind = 'article', jsonld, extraCss = '', extraHead = '', lang = 'ko' }) {
   const en = lang === 'en';
   return `<!DOCTYPE html>
@@ -340,7 +345,7 @@ function page({ url, title, desc, body, kind = 'article', jsonld, extraCss = '',
 <meta name="twitter:image" content="${SITE}/og-image.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="stylesheet" href="/vendor/pretendard.css">
-<script src="${PAGE_JS}" defer></script>${body.includes('data-lead=') ? `<script src="${SUB_JS}" defer></script>` : ''}${/class="hk-/.test(body) ? HK_HEAD : ''}${extraHead}${[].concat(jsonld ?? []).map(ld).join('')}
+<script src="${PAGE_JS}" defer></script>${body.includes('data-lead=') ? `<script src="${SUB_JS}" defer></script>` : ''}${/class="hk-/.test(body) ? HK_HEAD : ''}${extraHead}${GOOGLE_OFF.test(url) ? '\n<meta name="googlebot" content="noindex,follow">' : ''}${[].concat(jsonld ?? []).map(ld).join('')}
 <style>${CSS}${extraCss}${kind === 'website' ? HUB_FRAME : ''}</style>
 </head>
 <body>
