@@ -402,7 +402,7 @@
    },
    {
     "q": "지영 씨는 무엇을 해요? 저___ 책을 읽어요.",
-    "en": "What does Jiyoung do? As for me, I read a book.",
+    "en": "What are you doing, Jiyoung? I am reading a book.",
     "opts": [
      "는",
      "은"
@@ -1203,7 +1203,7 @@
     "opts": [
      "에 · 에서",
      "에 · 에",
-     "은 · 에",
+     "를 · 에",
      "에 · 을"
     ],
     "answer": 2,
@@ -2007,8 +2007,8 @@
   ],
   "choose": [
    {
-    "q": "아침 열 시___ 회의를 시작해요.",
-    "en": "We start the meeting from ten in the morning.",
+    "q": "아침 열 시___ 회의를 해요.",
+    "en": "We have a meeting from ten in the morning.",
     "opts": [
      "에서",
      "부터"
@@ -5320,13 +5320,13 @@
     "q": "일요일___ 아침___ 운동해요.",
     "en": "I exercise every Sunday morning.",
     "opts": [
-     "마다 · 마다",
-     "에 · 에",
+     "마다 · 를",
+     "에 · 를",
      "마다 · 에",
-     "에 · 마다"
+     "쯤 · 에"
     ],
-    "answer": 1,
-    "why": "Both Sunday and morning take 마다: every Sunday, every morning."
+    "answer": 3,
+    "why": "Every Sunday is 일요일마다. In the morning is 아침에."
    }
   ],
   "fill": [
@@ -9586,7 +9586,7 @@
   "fix": [
    {
     "ko": "친구에게 생일 축하 메시지를 보냈어요.",
-    "en": "I sent a birthday celebration message to a friend.",
+    "en": "I sent a birthday message to a friend.",
     "blocks": [
      {
       "t": "친구",
@@ -9642,7 +9642,7 @@
    },
    {
     "ko": "지하는 시원하지만 옥상은 더워요.",
-    "en": "The basement is cool, but the rooftop is warm.",
+    "en": "The basement is cool, but the rooftop is hot.",
     "blocks": [
      {
       "t": "지하",
@@ -9882,7 +9882,7 @@
    },
    {
     "q": "A: 어디___ 아파요? B: 배가 아파요.",
-    "en": "A: Where hurts? B: My stomach hurts.",
+    "en": "A: Where does it hurt? B: My stomach hurts.",
     "opts": [
      "가",
      "는"
@@ -10065,7 +10065,7 @@
    },
    {
     "ko": "우리는 카페에서 이야기를 나눠요.",
-    "en": "We share conversations at the cafe.",
+    "en": "We talk at the cafe.",
     "blocks": [
      {
       "t": "우리",

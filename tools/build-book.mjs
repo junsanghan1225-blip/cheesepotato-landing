@@ -347,6 +347,9 @@ td:first-child{font-weight:800;font-size:10.4pt;color:#1d1a17}td.tip{color:#8a82
 
 /* ── 블록 만들기 ── */
 const pair = (o, cls = '') => `<p class="en${cls}">${esc(o.en)}</p>`;
+// 블록 채우기 정답 — 보기(pool) 안에 뜻이 같은 조사가 더 있으면 같이 적는다(에게 · 한테처럼 둘 다 맞는데 하나만 적혀 있으면 혼자 공부하는 사람이 틀린 줄 안다).
+const SAME = [['에게', '한테'], ['와', '과', '하고', '랑', '이랑'], ['처럼', '같이']];
+const pfillAns = (p, prev = '', pool = []) => { const g = SAME.find((x) => x.includes(p)); if (!g) return p; const c = (prev.charCodeAt(prev.length - 1) - 0xac00) % 28 > 0; return [p, ...pool.filter((x) => x !== p && g.includes(x) && !(c ? ['와', '랑'] : ['과', '이랑']).includes(x))].join(' / '); };
 const LAB = { strokes: '참고', pcards: '참고', psplit: '참고', pcompare: '구분', pchoose: '연습', pwrong: '연습', pshow: '참고', pmock: '참고', pplan: '참고', pfix: '연습', pfill: '연습', selfcheck: '점검', omr: '답안지', flow: '글의 틀', table: '핵심 정리', plan: '핵심 정리', vocab: '낱말', checkup: '점검', compare: '구분', text: '참고', practice: '연습', writing: '문제', example: '예시', dialog: '대화', faces: '점검', family: '핵심 정리', clock: '연습', pricetags: '연습', calendar: '연습', roommap: '연습', menu: '연습', timeline: '연습', scenes: '연습', namecard: '연습', cards: '핵심 정리', chart: '핵심 정리', principle: '핵심 정리', weeks: '핵심 정리', habits: '핵심 정리', keyexp: '핵심 표현', idiomkey: '중요 표현', illus: '연습', dlgfill: '연습', blocks: '연습', wordorder: '연습', matchlines: '연습', distscene: '연습', weekplan: '연습', bodymap: '연습', exceptions: '핵심 정리', picwords: '연습', receipt: '연습', forecast: '연습', streetmap: '연습', mcq: '문제', omr: '답안지' };
 /* 정석풍 블록 — 핵심 정리 · 참고 · 연습 + 팁(TIP) · 주의(WARNING) · 더 알아보기(MORE). 표 끝 설명과 글 칸이 어느 블록인지는 책 틀의 blocks(「단원id:칸번호」)에서 — 없으면 표 설명은 TIP, 글 칸은 참고. */
 const BLK = { tip: ['TIP', '팁'], warn: ['WARNING', '주의'], more: ['MORE', '더 알아보기'], pattern: ['PATTERN', '문형'] };
@@ -1087,7 +1090,7 @@ function answersBlock(only) {   // only: 이 단원들만(--per-unit 의 단원 
       pchoose: (s) => `<div class="set a"><b>Choose the ${WE}</b> ${s.items.map((x, i) => `${i + 1}) ${'①②③④'[x.answer - 1]} ${esc(x.opts[x.answer - 1])}`).join(' &nbsp;·&nbsp; ')}</div>`,
       pwrong: (s) => `<div class="set a"><b>Which underlined part is wrong?</b> ${s.items.map((x, i) => `${i + 1}) ${'①②③④'[x.answer - 1]} ${esc(x.segs[x.answer - 1])} → ${esc(x.fix)}`).join(' &nbsp;·&nbsp; ')}</div><div class="set a"><b>Why · 왜?</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.why.en)} ${esc(x.why.ko)}`).join(' &nbsp;·&nbsp; ')}</div>`,
       pfix: (s) => `<div class="set a"><b>Find the wrong particle</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.blocks.find((b) => b.wrong).right)}`).join(' &nbsp;·&nbsp; ')}</div>`,
-      pfill: (s) => `<div class="set a"><b>Fill the particle block</b> ${s.items.map((x, i) => `${i + 1}) ${x.blocks.filter((b) => b.blank).map((b) => esc(b.p)).join(' · ')}`).join(' &nbsp;·&nbsp; ')}</div>`,
+      pfill: (s) => `<div class="set a"><b>Fill the particle block</b> ${s.items.map((x, i) => `${i + 1}) ${x.blocks.map((b, k) => (b.blank ? esc(pfillAns(b.p, x.blocks[k - 1]?.t, s.pool)) : '')).filter(Boolean).join(', ')}`).join(' &nbsp;·&nbsp; ')}</div>`,
       practice: (s) => `<div class="set a"><b>${esc(s.title.en.split(/\s[—–-]\s/)[0])}</b> ${s.items.map((x, i) => `${i + 1}) ${esc(x.a)}`).join(' &nbsp;·&nbsp; ')}</div>` };
     for (const s of (B.akInOrder ? u.sections : ['pchoose', 'pwrong', 'pfix', 'pfill', 'practice'].flatMap((t) => u.sections.filter((x) => x.type === t)))) if (AK[s.type]) h += AK[s.type](s);
     h += '</div>';

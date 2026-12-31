@@ -86,8 +86,8 @@
           "a": "선생님에 is wrong. 의 often sounds like [에], but you still write 의: 선생님의 가방."
         },
         {
-          "q": "친구에게 공책을 빌릴 때:  (Asking to borrow a notebook:)   (a) 네 공책 좀 빌려 주세요.   (b) 네의 공책 좀 빌려 주세요.",
-          "a": "(a) 네 공책 좀 빌려 주세요. 네 is already short for 너의, so do not add 의 again."
+          "q": "친구에게 공책을 빌릴 때:  (Asking to borrow a notebook:)   (a) 네 공책 좀 빌려 줘.   (b) 네의 공책 좀 빌려 줘.",
+          "a": "(a) 네 공책 좀 빌려 줘. 네 is already short for 너의, so do not add 의 again."
         }
       ]
     }

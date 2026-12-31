@@ -901,7 +901,7 @@
               "a": "을"
             },
             {
-              "q": "아침에 마당에서 예쁜 꽃___ 심었어요.  (In the morning I planted pretty flowers in the yard.)",
+              "q": "아침에 마당에 예쁜 꽃___ 심었어요.  (In the morning I planted pretty flowers in the yard.)",
               "a": "을"
             },
             {
@@ -4208,7 +4208,7 @@
             },
             {
               "q": "커피___ 좋아하지만 차___ 안 좋아해요.  (I like coffee but not tea. ▸ contrast)",
-              "a": "는 / 는"
+              "a": "는, 는"
             },
             {
               "q": "저기 고양이___ 있어요.  (There is a cat over there. ▸ new information)",
@@ -4963,7 +4963,7 @@
             },
             {
               "q": "친구___ 점심을 먹었어요. (with · spoken)",
-              "a": "랑"
+              "a": "랑 / 하고"
             },
             {
               "q": "어머니___ 선물을 드렸어요. (polite: to Mother)",
@@ -5051,19 +5051,19 @@
           "items": [
             {
               "q": "저___ 한국 음식___ 좋아해요. (topic / object)",
-              "a": "는 / 을"
+              "a": "는, 을"
             },
             {
               "q": "동생___ 학교___ 가요. (subject / to)",
-              "a": "이 / 에"
+              "a": "이, 에"
             },
             {
               "q": "친구___ 도서관___ 공부했어요. (with / at)",
-              "a": "랑 (하고) · 에서"
+              "a": "랑 / 하고 / 와, 에서"
             },
             {
               "q": "아침 7시___ 일어나서 버스___ 학교에 가요. (time / by)",
-              "a": "에 / 로"
+              "a": "에, 로"
             },
             {
               "q": "선생님___ 질문했어요. (to a teacher, polite)",
@@ -5071,7 +5071,7 @@
             },
             {
               "q": "이 가방___ 저 가방___ 더 비싸요. (than)",
-              "a": "이 / 보다"
+              "a": "이 / 은, 보다"
             },
             {
               "q": "커피___ 마셨어요. (only)",
@@ -5163,7 +5163,7 @@
             },
             {
               "q": "A: 누구___ 만났어요? B: 친구___ 만났어요. (object)",
-              "a": "를 / 를"
+              "a": "를, 를"
             },
             {
               "q": "가위___ 종이를 잘라요. (tool)",
@@ -5338,7 +5338,7 @@
             },
             {
               "q": "차___ 좋아해요. 커피___ 안 좋아해요.  (I like tea. I do not like coffee. ▸ contrast)",
-              "a": "는 / 는"
+              "a": "는, 는"
             },
             {
               "q": "어제 새 친구___ 생겼어요.  (I made a new friend yesterday. ▸ new information)",
