@@ -6,7 +6,7 @@
 //   node tools/polar-publish.mjs <책 id> --pdf <PDF 경로> --apply    ← 진짜로 올림
 //   node tools/polar-publish.mjs <책 id> --pdf <PDF 경로> --apply --update <Polar 상품 번호 앞 8자리>
 //        ← 이미 있는 상품의 PDF 만 새 파일로 바꿈(ePub 같은 다른 파일 · 가격 · 링크는 그대로)
-//        ← 뒤에 --epub <ePub 경로> 를 더하면 ePub 도 바꿈
+//        ← 뒤에 --epub <ePub 경로> 를 더하면 ePub 도, --page 를 더하면 상품 설명 · 표지 그림도 바꿈
 //   node tools/polar-publish.mjs <책 id> --pdf <PDF 경로> --apply --sandbox   ← Polar 연습장(sandbox)에 올림(링크는 shop.json 에 안 적음)
 //
 // 비밀 값: 토큰은 환경 변수 POLAR_ACCESS_TOKEN 또는 환경 시크릿(api.polar.sh 로 가는 요청에 Authorization 헤더를 붙여 줌)으로만 쓴다. 코드 · 채팅 · 커밋에 적지 않는다(CLAUDE.md §3).
@@ -137,7 +137,9 @@ if (UPDATE) {
   const nid = await upload(pdf, path.basename(pdfPath), 'application/pdf', 'downloadable');
   const eid = EPUB ? await upload(fs.readFileSync(EPUB), path.basename(EPUB), 'application/epub+zip', 'downloadable') : null;
   await api('PATCH', `/benefits/${ben.id}`, { type: 'downloadables', properties: { files: [...keep, ...(eid ? [eid] : []), nid] } });
-  await api('PATCH', `/products/${prod.id}`, { metadata: { ...(prod.metadata || {}), book_id: id } });
+  /* --page: 상품 설명(쪽수)과 표지 그림도 지금 책에 맞춘다 */
+  const pageTo = flag('--page') ? { description: product.description, ...(fs.existsSync(cover) ? { medias: [await upload(fs.readFileSync(cover), `${id}-cover.jpg`, 'image/jpeg', 'product_media')] } : {}) } : {};
+  await api('PATCH', `/products/${prod.id}`, { ...pageTo, metadata: { ...(prod.metadata || {}), book_id: id } });
   console.log(`\n✔ 완료  「${prod.name}」 의 PDF 를 ${path.basename(pdfPath)} 로 바꿨다(이미 산 사람은 포털에서 새 파일을 받는다 — 옛 PDF 는 목록에서 빠짐).`);
   process.exit(0);
 }
