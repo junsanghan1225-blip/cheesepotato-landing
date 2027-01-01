@@ -314,7 +314,7 @@ const HEADER = (en, url) => siteHeaderBlock({ lang: en ? 'en' : 'ko', active: ac
    Bing · ChatGPT 에서는 계속 찾아오므로 robots 가 아니라 googlebot 에만 적는다. 목록 쪽은 남긴다.
    사이트맵에는 둔다 — 구글이 다시 읽어야 이 표시를 보고, Bing 도 그 목록을 쓴다. 되돌리려면 이 줄만 지우고 다시 만든다. */
 const GOOGLE_OFF = /^\/(dictionary|korean-word-for)\/.+\.html$/;
-function page({ url, title, desc, body, kind = 'article', jsonld, extraCss = '', extraHead = '', lang = 'ko' }) {
+function page({ url, title, desc, body, kind = 'article', jsonld, extraCss = '', extraHead = '', lang = 'ko', canon = url }) {
   const en = lang === 'en';
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -323,7 +323,7 @@ function page({ url, title, desc, body, kind = 'article', jsonld, extraCss = '',
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}${url}">
+<link rel="canonical" href="${SITE}${canon}">
 <!-- 방문 분석 — 첫 쪽(index.html)과 같은 GTM(GA4) · Clarity. 검색으로 들어오는 사람은 거의
      다 이 쪽들로 온다 — 여기 없으면 「어느 글에서 와서 무엇을 했나」가 통째로 빠진다.
      이 쪽들은 CSP 가 없어서 index.html 처럼 호스트를 따로 열 필요가 없다. -->
@@ -1437,8 +1437,9 @@ function trPage(it) {
     `<p class="sub">${esc(examName)} ${it.slot}번 · ${esc(tx.ko)} · ${esc(tx.en)} · <span class="orig">치즈감자 창작 문항 · 기출 아님</span></p>`,   // 쪽에서도 보이게(전엔 검색 설명에만, 2026-11-22)
     `<div class="ex">${ulMark(it.passage, it.mark)}</div>`,
     `<p class="desc">${esc(it.question)}</p>`,
+    ...(it.sentence ? [`<p class="tr-sen">${esc(it.sentence)}</p>`] : []),   // 「문장이 들어갈 자리」의 넣을 문장 — 빠져 있어 풀 수 없었다(2027-01-01)
     optsAndAnswer(it.options, it.answer, it.why),
-    `<a class="tq-app" href="/#learn/topik/${esc(it.exam)}/reading/${esc(it.id)}">앱에서 비슷한 문제 더 풀기 →</a>`,
+    `<a class="tq-app" href="${TR_AT.get(it.id)}#${esc(it.id)}">${TT('이 유형 문제 모아 풀기 →', 'More questions of this type →')}</a>`,
   ].join('\n');
   const body = tqFrame({ it, kind: 'r', list: TR_ALL, label: (x) => x.topic, main, typeKo: tx.ko,
     appHref: `/#learn/topik/${esc(it.exam)}/reading/${esc(it.id)}` });
@@ -1458,7 +1459,84 @@ function trPage(it) {
     },
     crumbLd([['치즈감자', '/'], ['TOPIK 읽기', '/topik-reading/'], [it.topic, null]]),
   ];
-  return page({ url: `/topik-reading/${it.id}.html`, title, desc, body, jsonld, extraCss: TQ_CSS });
+  return page({ url: `/topik-reading/${it.id}.html`, canon: TR_AT.get(it.id), title, desc, body, jsonld, extraCss: TQ_CSS + TR_SEN });
+}
+const TR_SEN = '.tr-sen{margin:0 0 14px!important;padding:12px 16px;border:1.5px solid var(--ink);border-radius:8px;font-size:17px;line-height:1.7;color:var(--ink)}';
+
+/* ── 읽기 묶음 쪽(운영자 2027-01-01 시안 A) ── 시험 번호 묶음(31~33번 …) 52개, 한 쪽에 20문제씩.
+   한 문제 한 쪽(2,111쪽)이 서로 비슷해 구글이 안 실어 줬다 → 이 쪽들을 대표로 삼고, 한 문제 쪽은 주소만 살려 둔다
+   (canonical 이 여기를 가리키고 사이트맵에서 뺌 — 앱 · 사전 · 문법의 예문 링크가 아직 그 주소를 쓴다).
+   푸는 법은 docs/topik-reading-how.json(묶음 「시험-첫 번호」 → 세 줄, 한 · 영). */
+const TR_PER = 20;
+const TR_HOW = JSON.parse(readFileSync(join(ROOT, 'docs/topik-reading-how.json'), 'utf8'));
+const TR_GROUPS = [['I', TOPIK_BLUEPRINT, TOPIK_READING], ['II', TOPIK2_BLUEPRINT, TOPIK2_READING]].flatMap(([exam, bp, items]) => bp.map((b) => {
+  const list = items.filter((x) => x.slot >= b.from && x.slot <= b.to).sort(tqSort);
+  const no = b.from === b.to ? `${b.from}` : `${b.from}~${b.to}`;
+  const base = `/topik-reading/topik${exam === 'I' ? 1 : 2}-${no.replace('~', '-')}`;
+  const how = TR_HOW[`${exam}-${b.from}`]; if (!how) throw new Error(`푸는 법이 없는 묶음: ${exam}-${b.from}`);
+  const pages = []; for (let i = 0; i < list.length; i += TR_PER) pages.push({ url: `${base}${i ? `-p${i / TR_PER + 1}` : ''}.html`, at: i, items: list.slice(i, i + TR_PER) });
+  return { exam, b, no, list, how, pages };
+}));
+const TR_AT = new Map(TR_GROUPS.flatMap((g) => g.pages.flatMap((p) => p.items.map((x) => [x.id, p.url]))));
+{ const lost = [...TOPIK_READING, ...TOPIK2_READING].filter((x) => !TR_AT.has(x.id)); if (lost.length) throw new Error('묶음에 안 든 읽기 문항: ' + lost.map((x) => x.id)); }
+const TR_CSS = [
+  '.tr-how{margin:22px 0 0}.dx .tr-how h2,.dx .tr-h{margin:0 0 8px;font-size:20px;color:var(--ink)}.tr-how ol{margin:0;padding-left:22px;font-size:16px;line-height:1.75}',
+  '.dx .tr-h{margin:34px 0 0;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}.tr-h small{margin-left:8px;font-size:14px;font-weight:500;color:var(--dim)}',
+  '.tr-qs{list-style:none;margin:0;padding:0}.tr-q{display:grid;grid-template-columns:34px minmax(0,1fr);padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}.tr-q>b{font-size:17px;line-height:1.7}',
+  '.tr-p{margin:0 0 12px!important;font-size:17px;line-height:1.75;color:var(--ink);white-space:pre-line}.tr-qq{margin:0 0 10px!important;font-size:15px;color:var(--dim)}',
+  '.tr-q .opts{display:grid;gap:8px;margin:0!important}.tr-q .opts.o4{grid-template-columns:repeat(4,1fr)}.tr-q .opts.o2{grid-template-columns:1fr 1fr}.tr-q .opts li{display:flex;align-items:center;gap:8px;margin:0!important;padding:10px 12px;min-height:44px}',
+  '.tr-q .ans-box{margin:10px 0 0;padding:0;border:0;background:none}.tr-q .ans-box summary{padding:6px 0;font-size:13.5px;color:var(--dim)}',
+  '.tr-w{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px;margin:0}.tr-w div{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.tr-w dt{font-weight:800;white-space:nowrap}.tr-w dd{margin:0;color:var(--dim)}',
+  '.tr-w.two{grid-template-columns:1fr 1fr}.tr-w.two dt{white-space:normal}.tr-w.two dd::before{content:"= "}',
+  '.tr-side li.on a{font-weight:800;box-shadow:inset 3px 0 0 var(--ink);background:var(--soft)}',
+  '@media(max-width:600px){.tr-q{grid-template-columns:28px minmax(0,1fr)}.tr-q .opts.o4{grid-template-columns:1fr 1fr}.tr-q .opts.o2{grid-template-columns:1fr}.tr-w{grid-template-columns:1fr 1fr}.tr-w.two{grid-template-columns:1fr}.tr-h small{display:block;margin:4px 0 0}}',
+].join('');
+const trQno = (g) => TT(`${g.no}번`, `Q${g.no.replace('~', '–')}`);
+const trGName = (g) => TT(esc(g.b.ko), esc(g.b.en));
+/* 답으로 나오는 낱말(짧은 답이 우리 낱말장에 있는 묶음) · 비슷한 말 짝(밑줄 문항) — 없으면 칸을 안 둔다 */
+function trWords(g, p) {
+  if (g.b.type === 'paraphrase') {
+    const l = [...new Map(p.items.filter((x) => x.mark).map((x) => [x.mark, x])).values()];
+    return `<h2 class="tr-h">${TT('비슷한 말 짝', 'Pairs with the same meaning')}</h2><dl class="tr-w two">` + l.map((x) => `<div><dt>${esc(x.mark)}</dt><dd>${esc(x.options[x.answer])}</dd></div>`).join('') + '</dl>';
+  }
+  if (g.b.type !== 'theme' && g.b.type !== 'feeling') return '';
+  const l = [...new Set(g.list.map((x) => x.options[x.answer]))].map((h) => [h, (VOC.get(h)?.e || VOCAB2.find((v) => v.h === h)?.e || '').split(';')[0]]).filter((x) => x[1]);
+  return l.length < 8 ? '' : `<h2 class="tr-h">${TT('답으로 나오는 낱말', 'Words that come up as answers')}</h2><dl class="tr-w">` + l.slice(0, 24).map(([h, e]) => `<div><dt>${esc(h)}</dt><dd>${esc(e)}</dd></div>`).join('') + '</dl>';
+}
+function trGroupPage(g, k) {
+  const p = g.pages[k], n = g.list.length, last = p.at + p.items.length, ex = `TOPIK ${g.exam}`;
+  const cnt = {}; p.items.forEach((x) => (cnt[x.question] = (cnt[x.question] || 0) + 1));
+  const ask = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];   // 발문은 거의 같다 — 위에 한 번, 다른 것만 문항에
+  const qs = p.items.map((x, i) => {
+    const w = Math.max(...x.options.map((o) => o.length));
+    return `<li class="tr-q" id="${esc(x.id)}"><b>${p.at + i + 1}</b><div><p class="tr-p">${ulMark(x.passage, x.mark)}</p>` +
+      (x.question !== ask ? `<p class="tr-qq">${esc(x.question)}</p>` : '') + (x.sentence ? `<p class="tr-sen">${esc(x.sentence)}</p>` : '') +
+      optsAndAnswer(x.options, x.answer, x.why).replace('class="opts"', `class="opts${w <= 7 ? ' o4' : w <= 16 ? ' o2' : ''}"`) + '</div></li>';
+  }).join('\n');
+  const pg = (q, t) => (q ? `<a href="${q.url}"><b>${t}</b>${q.at + 1} ~ ${q.at + q.items.length}</a>` : '<span></span>');
+  const main = [
+    `<nav class="crumb"><a href="/">치즈감자</a> › <a href="/topik-reading/">TOPIK 읽기</a> › ${ex}</nav>`,
+    `<h1>${trQno(g)} · ${trGName(g)}</h1>`,
+    `<p class="sub">${TT(`${ex} 읽기 · 연습 ${n}문제 · 정답과 해설`, `${ex} reading · ${n} practice questions · answers explained`)} · <span class="orig">치즈감자 창작 문항 · 기출 아님</span></p>`,
+    `<section class="tr-how"><h2>${TT('푸는 법', 'How to solve')}</h2><ol>${g.how.map(([a, b]) => `<li>${TT(esc(a), esc(b))}</li>`).join('')}</ol></section>`,
+    `<h2 class="tr-h">${TT(`연습 ${p.at + 1}~${last}`, `Practice ${p.at + 1}–${last}`)}<small>${esc(ask)} ${TT('보기를 누르면 바로 채점돼요.', 'Tap an option to check it.')}</small></h2>`,
+    `<ol class="tr-qs">${qs}</ol>`,
+    g.pages.length > 1 ? `<nav class="tq-nav">${pg(g.pages[k - 1], TT('← 앞 문제', '← Previous'))}${pg(g.pages[k + 1], TT('다음 문제 →', 'Next →'))}</nav>` : '',
+    trWords(g, p),
+  ].join('\n');
+  const b = SHOPJ.books.find((x) => x.id === TQ_BOOK.r[g.exam]), bu = `/shop/${b.id}/?utm_source=hub&amp;utm_medium=page&amp;utm_content=tr_side`;
+  const side = `<section class="tq-box tr-side"><h3>${TT(`${ex} 읽기 유형`, `${ex} reading types`)}</h3><ul class="tq-go">` +
+    TR_GROUPS.filter((x) => x.exam === g.exam).map((x) => `<li${x === g ? ' class="on" aria-current="page"' : ''}><a href="${x.pages[0].url}"><bdi>${trQno(x)} · ${trGName(x)}</bdi><span>${x.list.length}</span></a></li>`).join('') + '</ul></section>' +
+    `<section class="tq-box tq-bk"><h3>책으로 이어서</h3><div class="tq-bkin"><a href="${bu}"><img src="${esc(b.coverImg)}" alt="" width="56" height="80" loading="lazy"></a><div><b>${TT(esc(b.title.ko), esc(b.title.en))}</b><small>PDF · $${esc(b.price)}</small><a class="tq-bkgo" href="${bu}">책 보기 →</a></div></div></section>`;
+  const t = `${ex} 읽기 ${g.no}번 ${g.b.ko} 연습 ${g.pages.length > 1 ? `${p.at + 1}~${last}` : `${n}문제`}`;
+  return page({
+    url: p.url, extraCss: TQ_CSS + TR_SEN + TR_CSS,
+    title: `${t} — ${ex} reading Q${g.no.replace('~', '–')} | CheesePotato`,
+    desc: clip(`${t}. ${g.how[0][0]} 문제마다 정답과 해설이 있습니다. 기출이 아닌 창작 문항입니다.`),
+    body: `<div class="dx-lay"><article class="dx">${main}</article><aside class="dx-side tq-side">${side}</aside></div>`,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'LearningResource', '@id': SITE + p.url, name: t, inLanguage: 'ko', learningResourceType: 'exercise', teaches: `TOPIK ${g.exam} reading`, isAccessibleForFree: true },
+      crumbLd([['치즈감자', '/'], ['TOPIK 읽기', '/topik-reading/'], [`${g.no}번 ${g.b.ko}`, null]])],
+  });
 }
 
 function trSections() {
@@ -1542,7 +1620,7 @@ function trHub() {
   const rows = groups.flatMap(([e, items]) => items.slice().sort((a, b) => a.slot - b.slot || a.id.localeCompare(b.id)).map((x) => {
     const ty = TR_TYPES[e][x.type]?.ko || x.type;
     return { q: e, t: x.type, id: x.id, n: `${x.slot}번`, ti: x.topic, pv: flat(x.passage, 46), ty,
-      s: `${x.topic} ${ty} ${x.genre || ''} ${x.slot}번`, page: `/topik-reading/${x.id}.html`, go: `/?utm_source=hub#learn/topik/${e}/reading/${x.id}` };
+      s: `${x.topic} ${ty} ${x.genre || ''} ${x.slot}번`, page: `${TR_AT.get(x.id)}#${x.id}`, go: `/?utm_source=hub#learn/topik/${e}/reading/${x.id}` };
   }));
   const body = [
     '<nav class="crumb"><a href="/">치즈감자</a> › TOPIK 읽기</nav>',
@@ -1553,6 +1631,8 @@ function trHub() {
       nums: [[TOPIK_READING.length, TT('TOPIK I 문항 (1~2급)', 'TOPIK I questions (levels 1–2)')], [TOPIK2_READING.length.toLocaleString('en-US'), TT('TOPIK II 문항 (3~6급)', 'TOPIK II questions (levels 3–6)')], [exams.reduce((a, e) => a + e.types.length, 0), TT('문제 유형', 'question types')], [TT('무료', 'Free'), TT('정답 · 해설 모두', 'answers and explanations')]] }),
     pick,
     hubBookLine(books, 'tr'),
+    `<h2 class="tw-how-h" id="tr-types">${TT('번호별로 모아 풀기', 'Practise by question number')}</h2><div class="tr-types">` + ['I', 'II'].map((e) =>
+      `<details class="tq-box" open><summary>TOPIK ${e}</summary><ul class="tq-go">` + TR_GROUPS.filter((g) => g.exam === e).map((g) => `<li><a href="${g.pages[0].url}"><bdi>${trQno(g)} · ${trGName(g)}</bdi><span>${g.list.length}</span></a></li>`).join('') + '</ul></details>').join('') + '</div><script>if(innerWidth<601)document.querySelectorAll(".tr-types details").forEach(function(d){d.open=false})</script>',   // 폰에서는 52줄이 길어 접어 둔다
     how,
     hubRows({ exams, rows, ph: '주제로 찾기 (예: 날씨, 회사, 환경)', goTxt: '풀기', goTpl: '/?utm_source=hub#learn/topik/{q}/reading/{id}', lite: true }),
     hubBookCards(books, 'tr'),
@@ -1561,7 +1641,8 @@ function trHub() {
   ].join('\n');
 
   return page({
-    url: '/topik-reading/', kind: 'website', extraHead: hubHreflang('/topik-reading/') + HUB_HEAD, extraCss: HUB_MODERN_CSS,
+    url: '/topik-reading/', kind: 'website', extraHead: hubHreflang('/topik-reading/') + HUB_HEAD,
+    extraCss: HUB_MODERN_CSS + TQ_CSS.slice(TQ_CSS.indexOf('.tq-box{'), TQ_CSS.indexOf('.tq-all{')) + '.tr-types{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.tr-types summary{padding:12px 16px;font-weight:800;cursor:pointer}.tr-types .tq-go{border-top:1px solid var(--line)}@media(max-width:600px){.tr-types{grid-template-columns:1fr}}',
     title: `TOPIK 읽기 연습 문항 ${total}개 | CheesePotato`,
     desc: clip(`TOPIK I·II 읽기 유형별 연습 문항 ${total}개. 정답과 해설까지. 기출이 아닌 창작 문항입니다.`),
     body,
@@ -3771,9 +3852,10 @@ const TR_ALL = [...TOPIK_READING, ...TOPIK2_READING];   // 문항 쪽 곁칸 · 
 const TL_ALL = [...TOPIKL_BY_EXAM.I.items, ...TOPIKL_BY_EXAM.II.items];
 for (const it of TR_ALL) {
   writeFileSync(join(OUT_TR, `${it.id}.html`), trPage(it));
-  urls.push({ loc: `/topik-reading/${it.id}.html`, freq: 'monthly', pri: '0.7' });
-  nR++;
+  nR++;   // 사이트맵에는 묶음 쪽만(아래)
 }
+let nRG = 0;
+for (const g of TR_GROUPS) g.pages.forEach((p, k) => { writeFileSync(join(ROOT, p.url), trGroupPage(g, k)); urls.push({ loc: p.url, freq: 'monthly', pri: '0.8' }); nRG++; });
 writeFileSync(join(OUT_TR, 'index.html'), trHub());
 urls.push({ loc: '/topik-reading/', freq: 'weekly', pri: '0.9' });
 
@@ -4116,7 +4198,7 @@ console.log(`갈래 비교 ${nCmp}쪽 + 목록 1쪽 → compare/`);
 console.log(`코스 ${nC}쪽 + 목록 1쪽 → course/`);
 console.log(`레슨 ${nL}쪽 → lesson/`);
 console.log(`TOPIK 쓰기 ${nW}쪽 + 목록 1쪽 → topik-writing/`);
-console.log(`TOPIK 읽기 ${nR}쪽 + 목록 1쪽 → topik-reading/`);
+console.log(`TOPIK 읽기 묶음 ${nRG}쪽 · 한 문제 ${nR}쪽 + 목록 1쪽 → topik-reading/`);
 console.log(`TOPIK 듣기 ${nTL}쪽 + 목록 1쪽 → topik-listening/`);
 console.log(`EPS-TOPIK ${nEps}쪽 + 목록 1쪽 → eps-topik/`);
 console.log(`사전 ${nDict}쪽 + 목록 1쪽 → dictionary/ (보강 쪽 TOPIK I ${VOCAB.length} · TOPIK II ${VOCAB2.length}) · TOPIK I · II 낱말 목록 ${nVl}쪽 + 목록 2쪽 → topik1-words/ · topik2-words/ · 영어로 찾기 ${EW.size}쪽 → korean-word-for/, 오늘의 단어 자료 ${DICT_HEADS.length}개 → wotd.js`);
