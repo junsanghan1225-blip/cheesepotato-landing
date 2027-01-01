@@ -35,7 +35,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { SB_CATS, SB_MORE } from '../sentences.js';
 import { COURSES } from '../courses.js';
-import { TW_ITEMS, TW_QS } from '../topik-writing.js';
+import { TW_GUIDE, TW_ITEMS, TW_QS } from '../topik-writing.js';
 import { BLOG_POSTS } from '../blog.js';
 import { blogCover } from './lib/blog-covers.mjs';
 import { TOPIK_READING, TOPIK_BLUEPRINT } from '../topik.js';
@@ -1007,6 +1007,47 @@ const twMiss = new Set();
 const twT = (kind, ko) => { const e = TW_EN[kind][ko]; if (!e) { twMiss.add(ko); return esc(ko); } return TT(esc(ko), esc(e)); };
 const TW_COND = { '각 빈칸에 한 문장, 지문의 문체를 지킬 것': 'One sentence per blank, in the same style as the text', '각 빈칸에 한 문장, -(느)ㄴ다체를 지킬 것': 'One sentence per blank, in plain -(느)ㄴ다 style',
   '200~300자(띄어쓰기 포함), -(느)ㄴ다체': '200–300 characters (spaces count), plain -(느)ㄴ다 style', '600~700자(띄어쓰기 포함), -(느)ㄴ다체': '600–700 characters (spaces count), plain -(느)ㄴ다 style' };
+/* 문항(지문 · 자료 · 쓸 것 · 쓰는 칸)과 정답 상자 — 한 문제 쪽과 묶음 쪽이 같이 쓴다(h = 작은 제목 단계) */
+const twTask = (it, h = 'h2') => [
+    `<${h}>문항 · Task</${h}>`,
+    `<p class="desc">${esc(it.passage)}</p>`,
+    it.data ? '<div class="facts">' + it.data.map((d) =>
+      `<div class="fact"><span>${esc(d)}</span></div>`).join('') + '</div>' : '',
+    it.tasks ? `<${h}>다뤄야 할 것 · Must cover</${h}><ul class="pts">` +
+      it.tasks.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>' : '',
+    /* 큰 검정 단추 → 문항 쪽(읽기 · 듣기)과 같은 테두리 단추. 정답은 「정답과 해설 보기」와 같은 상자로 — 전엔 글줄처럼 보여 누를 수 있는지 몰랐다(2026-11-22) */
+    /* 쪽에서 바로 쓰기(2026-11-25 쓰기 깔때기 — 문항 쪽에서 한 사람이 같은 자리를 14번 헛눌렀다: 쓸 칸을 찾았다).
+       글자 수를 세고, 앱과 같은 열쇠(cp-tw-draft-<id>)에 저장해서 「앱에서 이어 쓰기 · AI 채점」을 누르면 쓴 글이 그대로 열린다. page.js 가 움직인다 */
+    `<div class="tw-pad" data-tw="${esc(it.id)}"${it.min ? ` data-min="${it.min}" data-max="${it.max}"` : ''}>` +
+      (it.blanks ? it.blanks.map((_, i) => `<label><b>${'㉠㉡㉢㉣'[i]}</b><input class="tw-in" type="text" autocomplete="off" placeholder="빈칸 ${'㉠㉡㉢㉣'[i]} 에 들어갈 문장 · Write here"></label>`).join('')
+        : `<textarea class="tw-in" rows="7" placeholder="여기에 바로 써 보세요 · Write your answer here"></textarea>`) +
+      `<p class="tw-cnt"><span>${it.min ? `<b>0</b>${TT(`자 / ${it.min}~${it.max}자 (띄어쓰기 포함)`, ` / ${it.min}–${it.max} characters (spaces count)`)}` : '쓰면 이 기기에 저장돼요'}</span><a class="tw-go-app" href="/?utm_source=twpage&amp;utm_content=pad#learn/writing/${encodeURIComponent(it.id)}">${it.min ? '앱에서 이어 쓰기 · AI 채점 →' : TT('앱에서 이어 쓰기 →', 'Keep writing in the app →')}</a></p></div>`,
+  ].filter(Boolean).join('\n');
+const twAns = (it, h = 'h2') => [
+    '<details class="ans-box tw-ans"><summary>정답 · 채점 포인트 보기 <small>먼저 써 본 뒤에 · Model answer &amp; scoring</small></summary>',
+    it.model ? `<${h}>모범답안 · Model answer</${h}><div class="ex">${esc(it.model).replace(/\n/g, '<br>')}</div>` : '',
+    /* 51·52번(빈칸형)은 model 대신 blanks 배열로 답을 담는다 — 빈칸마다
+       정답이 하나가 아니라 2~3개 표현이 모두 맞으므로, 화면(twReveal)과
+       똑같이 빈칸별 모범답안 목록 + 채점 포인트로 보여 준다. 이게 빠져
+       있으면 meta description 의 "모범답안이 함께 있습니다"가 51·52번
+       쪽에서는 거짓말이 된다(실제로 겪은 문제 — ChatGPT가 26쪽을 다
+       열어 보고 이 간극을 짚어냈다). */
+    it.blanks ? it.blanks.map((b) =>
+      `<${h}>${esc(b.mark)} 모범답안 · Model answers</${h}><ul class="pts">` +
+      b.answers.map((a) => `<li>${esc(a)}</li>`).join('') + '</ul>' +
+      `<p class="sub">${twT('point', b.point)}</p>`).join('\n') : '',
+    it.points ? `<${h}>무엇을 보는가 · What is scored</${h}><div class="facts">` +
+      [['내용 및 과제 수행', it.points.content], ['글의 전개 구조', it.points.structure],
+       ['언어 사용', it.points.language]].map(([k, v]) =>
+        `<div class="fact"><b>${esc(k)}</b><span>${twT('point', v)}</span></div>`).join('') + '</div>' : '',
+    `<${h}>흔한 감점 요인 · Common deductions</${h}><ul class="pts">` +
+      it.deduct.map((d) => `<li>${twT('deduct', d)}</li>`).join('') + '</ul>',
+
+    /* 문항 번호까지 붙여 보낸다(#learn/writing/51-1) — 목록으로 떨어지면
+       방금 읽은 이 문항을 다시 찾아야 한다. app.module.js 의 openLearnSub
+       가 이 번호를 받아 목록 대신 이 문항을 바로 연다. */
+    '</details>',
+  ].filter(Boolean).join('\n');
 function twPage(it) {
   const q = TW_QS.find((x) => x.q === it.q);
   const lvKo = LV_KO[it.lv] || '중급';
@@ -1021,43 +1062,10 @@ function twPage(it) {
     `<p class="sub">${TT(esc(it.cond), esc(TW_COND[it.cond] || it.cond))} · <span class="orig">치즈감자 창작 문항 · 기출 아님</span></p>`,
     /* 문항 먼저 → 바로 아래에 「직접 써 보기」 → 정답 · 채점은 접어 둔다(운영자 2026-10-17 「바로 답부터 나오고 엉망」 — 먼저 풀고 우리 사이트로 넘어가게). 접어도 글은 쪽 안에 그대로 있다.
        (2026-10-09 Clarity: 쓰기 문항 쪽에 온 사람이 9초 만에 모범답안만 보고 떠난다 — 그래서 직접 써 보기 단추를 문항 바로 밑에 둔다) */
-    '<h2>문항 · Task</h2>',
-    `<p class="desc">${esc(it.passage)}</p>`,
-    it.data ? '<div class="facts">' + it.data.map((d) =>
-      `<div class="fact"><span>${esc(d)}</span></div>`).join('') + '</div>' : '',
-    it.tasks ? '<h2>다뤄야 할 것 · Must cover</h2><ul class="pts">' +
-      it.tasks.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>' : '',
-    /* 큰 검정 단추 → 문항 쪽(읽기 · 듣기)과 같은 테두리 단추. 정답은 「정답과 해설 보기」와 같은 상자로 — 전엔 글줄처럼 보여 누를 수 있는지 몰랐다(2026-11-22) */
-    /* 쪽에서 바로 쓰기(2026-11-25 쓰기 깔때기 — 문항 쪽에서 한 사람이 같은 자리를 14번 헛눌렀다: 쓸 칸을 찾았다).
-       글자 수를 세고, 앱과 같은 열쇠(cp-tw-draft-<id>)에 저장해서 「앱에서 이어 쓰기 · AI 채점」을 누르면 쓴 글이 그대로 열린다. page.js 가 움직인다 */
-    `<div class="tw-pad" data-tw="${esc(it.id)}"${it.min ? ` data-min="${it.min}" data-max="${it.max}"` : ''}>` +
-      (it.blanks ? it.blanks.map((_, i) => `<label><b>${'㉠㉡㉢㉣'[i]}</b><input class="tw-in" type="text" autocomplete="off" placeholder="빈칸 ${'㉠㉡㉢㉣'[i]} 에 들어갈 문장 · Write here"></label>`).join('')
-        : `<textarea class="tw-in" rows="7" placeholder="여기에 바로 써 보세요 · Write your answer here"></textarea>`) +
-      `<p class="tw-cnt"><span>${it.min ? `<b>0</b>${TT(`자 / ${it.min}~${it.max}자 (띄어쓰기 포함)`, ` / ${it.min}–${it.max} characters (spaces count)`)}` : '쓰면 이 기기에 저장돼요'}</span><a class="tw-go-app" href="/?utm_source=twpage&amp;utm_content=pad#learn/writing/${encodeURIComponent(it.id)}">앱에서 이어 쓰기 · AI 채점 →</a></p></div>`,
+    twTask(it),
     '<p class="tw-note">쓴 글은 이 기기에만 저장되고, 앱에서 그대로 이어져요 · AI 채점은 Pro · Saved on this device and opens in the app</p>',
-    '<details class="ans-box tw-ans"><summary>정답 · 채점 포인트 보기 <small>먼저 써 본 뒤에 · Model answer &amp; scoring</small></summary>',
-    it.model ? `<h2>모범답안 · Model answer</h2><div class="ex">${esc(it.model).replace(/\n/g, '<br>')}</div>` : '',
-    /* 51·52번(빈칸형)은 model 대신 blanks 배열로 답을 담는다 — 빈칸마다
-       정답이 하나가 아니라 2~3개 표현이 모두 맞으므로, 화면(twReveal)과
-       똑같이 빈칸별 모범답안 목록 + 채점 포인트로 보여 준다. 이게 빠져
-       있으면 meta description 의 "모범답안이 함께 있습니다"가 51·52번
-       쪽에서는 거짓말이 된다(실제로 겪은 문제 — ChatGPT가 26쪽을 다
-       열어 보고 이 간극을 짚어냈다). */
-    it.blanks ? it.blanks.map((b) =>
-      `<h2>${esc(b.mark)} 모범답안 · Model answers</h2><ul class="pts">` +
-      b.answers.map((a) => `<li>${esc(a)}</li>`).join('') + '</ul>' +
-      `<p class="sub">${twT('point', b.point)}</p>`).join('\n') : '',
-    it.points ? '<h2>무엇을 보는가 · What is scored</h2><div class="facts">' +
-      [['내용 및 과제 수행', it.points.content], ['글의 전개 구조', it.points.structure],
-       ['언어 사용', it.points.language]].map(([k, v]) =>
-        `<div class="fact"><b>${esc(k)}</b><span>${twT('point', v)}</span></div>`).join('') + '</div>' : '',
-    '<h2>흔한 감점 요인 · Common deductions</h2><ul class="pts">' +
-      it.deduct.map((d) => `<li>${twT('deduct', d)}</li>`).join('') + '</ul>',
-
-    /* 문항 번호까지 붙여 보낸다(#learn/writing/51-1) — 목록으로 떨어지면
-       방금 읽은 이 문항을 다시 찾아야 한다. app.module.js 의 openLearnSub
-       가 이 번호를 받아 목록 대신 이 문항을 바로 연다. */
-    '</details>',
+    twAns(it),
+    `<a class="tq-app" href="${TW_AT.get(it.id)}#${esc(it.id)}">${TT(`${it.q}번 문제 모아 쓰기 →`, `More Q${it.q} tasks →`)}</a>`,
   ].filter(Boolean).join('\n');
   const body = tqFrame({ it, kind: 'w', list: TW_ITEMS, label: (x) => x.title, main, typeKo: q ? q.ko : `${it.q}번`,
     appHref: `/?utm_source=twpage#learn/writing/${encodeURIComponent(it.id)}` });
@@ -1077,7 +1085,7 @@ function twPage(it) {
     },
     crumbLd([['치즈감자', '/'], ['TOPIK 쓰기', '/topik-writing/'], [it.title, null]]),
   ];
-  return page({ url: `/topik-writing/${it.id}.html`, title, desc, body, jsonld, extraCss: TQ_CSS });
+  return page({ url: `/topik-writing/${it.id}.html`, canon: TW_AT.get(it.id), title, desc, body, jsonld, extraCss: TQ_CSS });
 }
 
 
@@ -1131,7 +1139,7 @@ function twSections(items, code) {
     const mine = items.filter((x) => x.q === g.q);
     if (!mine.length) return '';
     return `<div class="cat"><h3>Q${esc(g.en)}</h3><p>${g.pt} / 100</p>` +
-      chipList(mine, (x) => `<li><a href="/topik-writing/${esc(x.id)}.html">${esc((code === 'en' && TW_EN.title[x.title]) || x.title)}</a></li>`, 4) + '</div>';
+      chipList(mine, (x) => `<li><a href="${TW_AT.get(x.id)}#${esc(x.id)}">${esc((code === 'en' && TW_EN.title[x.title]) || x.title)}</a></li>`, 4) + '</div>';
   }).filter(Boolean).join('\n');
 }
 /* TOPIK 쓰기 · 읽기 · 듣기 모음 쪽이 같이 쓰는 요즘 모양(운영자 2026-11-21 「많이 촌스러워 · 제발 요즘 스타일로」 — 애플 · 앤키 참고):
@@ -1160,7 +1168,7 @@ const HUB_MODERN_CSS = '.wrap{max-width:1200px;padding-left:40px;padding-right:4
       '.tw-h{position:relative;cursor:pointer}.tw-h>a::before{content:"";position:absolute;inset:0}' +   // 누름 칸은 ::before(::after 는 「→」 — 같은 자리를 써서 화살표가 카드 왼쪽 위에 떠 있었다, 2026-12-15)
       '.tw-h{display:flex;flex-direction:column;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.tw-h:hover{border-color:var(--ink)}.tw-h b{font-size:13px;color:var(--cta,#C4561B)}' +
       '.tw-h ol{margin:10px 0 14px;padding-left:18px;font-size:14.5px;line-height:1.55;color:var(--ink)}.tw-h li{margin:0 0 6px}' +
-      '.tw-h a{margin-top:auto;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}.tw-h a::after{content:" →"}.tw-h a:hover{color:var(--cta,#C4561B)}' +
+      '.tw-h a{margin-top:auto;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}.tw-h a+a{margin-top:8px}.tw-h a::after{content:" →"}.tw-h a:hover{color:var(--cta,#C4561B)}' +
       '@media(max-width:900px){.tw-pick,.tw-how{grid-template-columns:1fr 1fr}.cat .pts{grid-template-columns:1fr 1fr}}' +
       '.tw-bks{display:grid;grid-template-columns:1fr 1fr;gap:16px}' +
       '.tw-bk{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}' +
@@ -1239,7 +1247,7 @@ function twHub(items) {
   ];
   const howTo = '<h2 class="tw-how-h">번호별 쓰는 법 · How to write each one</h2><div class="tw-how">' + HOW.map(([q, gid, steps]) => {
     const g = BLOG_POSTS.find((x) => x.id === gid); if (!g) throw new Error('blog.js 에 없는 글: ' + gid);
-    return `<div class="tw-h"><b>Q${q}</b><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><a href="/blog/${esc(gid)}.html">자세히 보기</a></div>`;
+    return `<div class="tw-h"><b>Q${q}</b><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><a href="${TW_GROUPS.find((x) => x.g.q === q).pages[0].url}">${TT('연습 50문제 모아 쓰기', 'All 50 tasks')}</a> <a href="/blog/${esc(gid)}.html">자세히 보기</a></div>`;
   }).join('') + '</div>';
   /* 우리 책 소개(운영자 2026-11-21 「책 소개도 밑에 넣자」) — 쓰는 법 바로 아래, 표지 · 한 줄 소개 · 쪽수 · 가격(반값 표시) · 책 보기 · 무료 샘플. 글 · 값은 docs/shop.json 그대로 */
   const twBooks = '<h2 class="tw-how-h">책으로 더 연습하기 · Workbooks</h2><div class="tw-bks">' + [['topik2-writing-51-52', 'Q51 · Q52'], ['topik2-writing-53-54', 'Q53 · Q54']].map(([id, qs]) => {
@@ -1264,7 +1272,7 @@ function twHub(items) {
     '<ol class="tw-rows" id="twRows" data-seen="cp-tw-seen">' + items.map((x) => {
       const n = x.id.replace(/^w(\d+)-(\d+)$/, (_, a, b) => `${a}-${b.padStart(2, '0')}`);
       return `<li data-q="${x.q}" data-id="${esc(x.id)}" data-s="${esc((x.title + ' ' + (TW_EN.title[x.title] || '') + ' ' + (x.passage || '')).toLowerCase())}"><span class="tw-n">${esc(n)}</span>` +
-        `<a class="tw-ti" href="/topik-writing/${esc(x.id)}.html">${twT('title', x.title)}</a><span class="tw-pv">${esc(pv(x))}</span><span class="tw-st"></span>` +
+        `<a class="tw-ti" href="${TW_AT.get(x.id)}#${esc(x.id)}">${twT('title', x.title)}</a><span class="tw-pv">${esc(pv(x))}</span><span class="tw-st"></span>` +
         `<a class="tw-go" href="/?utm_source=hub#learn/topik/II/writing/${esc(x.id)}">쓰기</a></li>`;
     }).join('') + '</ol>' +
     '<div class="tw-more" id="twMore" hidden><span id="twCount"></span><button type="button" id="twMoreBtn">더 보기 ↓</button></div>' +
@@ -1288,7 +1296,7 @@ function twHub(items) {
     '<nav class="crumb"><a href="/">치즈감자</a> › TOPIK 쓰기</nav>',
     hkTop({ h1: TT('TOPIK 쓰기', 'TOPIK writing'), n: items.length,
       lead: TT('번호를 고르면 바로 써요. 모범답안은 모두 무료, 53 · 54번 AI 채점은 Pro예요. 기출이 아닌 창작 문항이에요.', 'Pick a question and start writing. Model answers are free; AI scoring for Q53–54 is Pro. All tasks are original, not past papers.'),
-      btns: [['#tw-list', TT('문항 고르기', 'Choose a task'), 1], ['/topik-writing/w54-1.html', TT('54번 모범답안 읽기', 'Read a Q54 model answer')]], fig,
+      btns: [['#tw-list', TT('문항 고르기', 'Choose a task'), 1], ['/topik-writing/topik2-54.html', TT('54번 모범답안 읽기', 'Read a Q54 model answer')]], fig,
       nums: [[4, TT('문항 (51 · 52 · 53 · 54번)', 'questions (Q51–54)')], [TT('50분', '50 min'), TT('쓰기 시간', 'writing time')], [TT('100점', '100 pts'), TT('10 · 10 · 30 · 50점', '10 + 10 + 30 + 50')], [items.length, TT('연습 문항, 번호마다 50개', 'practice tasks, 50 for each question')]] }),
     qpick,
     bookLine,
@@ -1536,6 +1544,50 @@ function trGroupPage(g, k) {
     body: `<div class="dx-lay"><article class="dx">${main}</article><aside class="dx-side tq-side">${side}</aside></div>`,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'LearningResource', '@id': SITE + p.url, name: t, inLanguage: 'ko', learningResourceType: 'exercise', teaches: `TOPIK ${g.exam} reading`, isAccessibleForFree: true },
       crumbLd([['치즈감자', '/'], ['TOPIK 읽기', '/topik-reading/'], [`${g.no}번 ${g.b.ko}`, null]])],
+  });
+}
+
+/* ── 쓰기 묶음 쪽(운영자 2027-01-01 「쓰기도」 — 읽기 묶음 쪽과 같은 까닭 · 같은 모양) ── 번호마다, 51~53번은 한 쪽에 10문제, 글이 긴 54번은 5문제.
+   쓰는 순서 · 표현 · 실수는 앱과 같은 TW_GUIDE(topik-writing.js). 한 문제 쪽은 주소만 살리고 canonical 이 여기를 가리킨다. */
+const TW_GROUPS = TW_QS.map((g) => {
+  const list = TW_ITEMS.filter((x) => x.q === g.q).sort((a, b) => twN(a) - twN(b)), per = g.q === 54 ? 5 : 10, pages = [];
+  for (let i = 0; i < list.length; i += per) pages.push({ url: `/topik-writing/topik2-${g.q}${i ? `-p${i / per + 1}` : ''}.html`, at: i, items: list.slice(i, i + per) });
+  return { g, list, pages, how: TW_GUIDE[g.q], name: [g.ko.replace(/^\d+번 · /, ''), g.en.replace(/^\d+ · /, '')] };
+});
+const TW_AT = new Map(TW_GROUPS.flatMap((x) => x.pages.flatMap((p) => p.items.map((it) => [it.id, p.url]))));
+if (TW_AT.size !== TW_ITEMS.length) throw new Error('묶음에 안 든 쓰기 문항이 있다');
+const TW_CSS = '.tr-q h3{margin:0 0 8px;font-size:19px;line-height:1.5;color:var(--ink)}.tr-q h4{margin:18px 0 8px;font-size:15px;color:var(--ink)}.tr-q .tw-pad{margin-top:14px}.tr-q .pts{display:block}.tr-q .pts li{display:block;margin:0;padding:3px 0 3px 14px;border:0;border-radius:0;background:none;font-size:15.5px;line-height:1.65;position:relative}.tr-q .pts li::before{content:"·";position:absolute;left:2px}' +
+  '.tr-q>div{min-width:0}.tr-q .desc{margin:0;font-size:17px;line-height:1.8;color:var(--ink)}.tr-q .fact{display:block}.tr-q .ex{font-size:16px;line-height:1.85}' +
+  '.tw-ph{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0}.tw-ph dt,.tw-ph dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}.tw-ph dt{font-weight:700}@media(max-width:600px){.tw-ph{grid-template-columns:104px minmax(0,1fr)}}';
+function twGroupPage(x, k) {
+  const { g, list, how } = x, p = x.pages[k], last = p.at + p.items.length, two = (o) => TT(esc(o.ko), esc(o.en));
+  const pg = (q, t) => (q ? `<a href="${q.url}"><b>${t}</b>${q.at + 1} ~ ${q.at + q.items.length}</a>` : '<span></span>');
+  const qs = p.items.map((it, i) => `<li class="tr-q" id="${esc(it.id)}"><b>${p.at + i + 1}</b><div><h3>${twT('title', it.title)}</h3>${twTask(it, 'h4')}${twAns(it, 'h4')}</div></li>`).join('\n');
+  const main = [
+    `<nav class="crumb"><a href="/">치즈감자</a> › <a href="/topik-writing/">TOPIK 쓰기</a> › ${g.q}번</nav>`,
+    `<h1>${TT(`${g.q}번 · ${esc(x.name[0])}`, `Q${g.q} · ${esc(x.name[1])}`)}</h1>`,
+    `<p class="sub">${TT(`TOPIK II 쓰기 · ${g.pt}점 · ${how.time.ko} · 연습 ${list.length}문제`, `TOPIK II writing · ${g.pt} points · ${how.time.en} · ${list.length} practice tasks`)} · <span class="orig">치즈감자 창작 문항 · 기출 아님</span></p>`,
+    `<section class="tr-how"><h2>${TT('쓰는 순서', 'How to write it')}</h2><p class="desc">${two(how.what)}</p><ol>${how.steps.map((o) => `<li>${two(o)}</li>`).join('')}</ol></section>`,
+    k ? '' : `<h2 class="tr-h">${TT('자주 쓰는 표현', 'Useful expressions')}</h2><dl class="tw-ph">${how.phrases.map((o) => `<dt>${two(o)}</dt><dd>${esc(o.ex)}</dd>`).join('')}</dl>` +
+      `<section class="tr-how"><h2>${TT('자주 하는 실수', 'Common mistakes')}</h2><ol>${how.mistakes.map((o) => `<li>${two(o)}</li>`).join('')}</ol></section>`,
+    `<h2 class="tr-h">${TT(`연습 ${p.at + 1}~${last}`, `Practice ${p.at + 1}–${last}`)}<small>${TT(esc(p.items[0].cond), esc(TW_COND[p.items[0].cond] || p.items[0].cond))}</small></h2>`,
+    `<p class="tw-note">${TT('쓴 글은 이 기기에만 저장되고, 앱에서 그대로 이어져요. AI 채점은 53 · 54번, Pro 기능이에요.', 'What you write stays on this device and opens in the app. AI scoring is for Q53–54, with Pro.')}</p>`,
+    `<ol class="tr-qs">${qs}</ol>`,
+    `<nav class="tq-nav">${pg(x.pages[k - 1], TT('← 앞 문제', '← Previous'))}${pg(x.pages[k + 1], TT('다음 문제 →', 'Next →'))}</nav>`,
+  ].join('\n');
+  const b = SHOPJ.books.find((y) => y.id === TQ_BOOK.w[g.q]), bu = `/shop/${b.id}/?utm_source=hub&amp;utm_medium=page&amp;utm_content=tw_side`;
+  const side = `<section class="tq-box tr-side"><h3>${TT('TOPIK II 쓰기', 'TOPIK II writing')}</h3><ul class="tq-go">` +
+    TW_GROUPS.map((y) => `<li${y === x ? ' class="on" aria-current="page"' : ''}><a href="${y.pages[0].url}"><bdi>${TT(`${y.g.q}번 · ${esc(y.name[0])}`, `Q${y.g.q} · ${esc(y.name[1])}`)}</bdi><span>${y.list.length}</span></a></li>`).join('') + '</ul></section>' +
+    `<section class="tq-box"><h3>${TT(`${g.q}번 전체`, `All Q${g.q} tasks`)}</h3><ul class="tq-go">` + x.pages.map((q, i) => `<li><a href="${q.url}"${i === k ? ' aria-current="page"' : ''}>${q.at + 1} ~ ${q.at + q.items.length}<span>${i === k ? '●' : '→'}</span></a></li>`).join('') + '</ul></section>' +
+    `<section class="tq-box tq-bk"><h3>책으로 이어서</h3><div class="tq-bkin"><a href="${bu}"><img src="${esc(b.coverImg)}" alt="" width="56" height="80" loading="lazy"></a><div><b>${TT(esc(b.title.ko), esc(b.title.en))}</b><small>PDF · $${esc(b.price)}</small><a class="tq-bkgo" href="${bu}">책 보기 →</a></div></div></section>`;
+  const t = `토픽 쓰기 ${g.q}번 ${x.name[0]} 연습 ${p.at + 1}~${last}`;
+  return page({
+    url: p.url, extraCss: TQ_CSS + TR_CSS + TW_CSS,
+    title: `${t} · 모범답안 — TOPIK II writing Q${g.q} | CheesePotato`,
+    desc: clip(`${t}. ${p.items.slice(0, 3).map((it) => it.title).join(' · ')} 등 ${p.items.length}문제와 모범답안 · 채점 포인트. 기출이 아닌 창작 문항입니다.`),
+    body: `<div class="dx-lay"><article class="dx">${main}</article><aside class="dx-side tq-side">${side}</aside></div>`,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'LearningResource', '@id': SITE + p.url, name: t, inLanguage: 'ko', learningResourceType: 'exercise', teaches: 'TOPIK II writing', isAccessibleForFree: true },
+      crumbLd([['치즈감자', '/'], ['TOPIK 쓰기', '/topik-writing/'], [`${g.q}번 ${x.name[0]}`, null]])],
   });
 }
 
@@ -3832,9 +3884,10 @@ urls.push({ loc: '/course/', freq: 'weekly', pri: '0.9' });
 let nW = 0;
 for (const it of TW_ITEMS) {
   writeFileSync(join(OUT_TW, `${it.id}.html`), twPage(it));
-  urls.push({ loc: `/topik-writing/${it.id}.html`, freq: 'monthly', pri: '0.7' });
-  nW++;
+  nW++;   // 사이트맵에는 묶음 쪽만(아래)
 }
+let nWG = 0;
+for (const x of TW_GROUPS) x.pages.forEach((p, k) => { writeFileSync(join(ROOT, p.url), twGroupPage(x, k)); urls.push({ loc: p.url, freq: 'monthly', pri: '0.8' }); nWG++; });
 writeFileSync(join(OUT_TW, 'index.html'), twHub(TW_ITEMS));
 /* AI 쓰기 채점(supabase/functions/grade-writing)이 읽는 채점 기준. 서버는 브라우저가 보낸
    기준을 믿지 않고 이 파일을 직접 받아 온다. 53·54번만(51·52 는 규칙 채점). */
@@ -4197,7 +4250,7 @@ console.log(`표현 ${n}쪽 + 목록 1쪽 → sentence/`);
 console.log(`갈래 비교 ${nCmp}쪽 + 목록 1쪽 → compare/`);
 console.log(`코스 ${nC}쪽 + 목록 1쪽 → course/`);
 console.log(`레슨 ${nL}쪽 → lesson/`);
-console.log(`TOPIK 쓰기 ${nW}쪽 + 목록 1쪽 → topik-writing/`);
+console.log(`TOPIK 쓰기 묶음 ${nWG}쪽 + 한 문제 ${nW}쪽 + 목록 1쪽 → topik-writing/`);
 console.log(`TOPIK 읽기 묶음 ${nRG}쪽 · 한 문제 ${nR}쪽 + 목록 1쪽 → topik-reading/`);
 console.log(`TOPIK 듣기 ${nTL}쪽 + 목록 1쪽 → topik-listening/`);
 console.log(`EPS-TOPIK ${nEps}쪽 + 목록 1쪽 → eps-topik/`);
