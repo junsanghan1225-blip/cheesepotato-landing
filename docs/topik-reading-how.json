@@ -1,0 +1,730 @@
+{
+ "I-31": [
+  [
+   "짧은 글 두 문장을 읽고 무엇에 대한 이야기인지 고릅니다.",
+   "Read two short sentences and choose what they are about."
+  ],
+  [
+   "두 문장에 함께 통하는 낱말을 찾습니다. 「사과 · 바나나」가 나오면 과일입니다.",
+   "Find the word that covers both sentences. If you see 사과 and 바나나, the topic is 과일 (fruit)."
+  ],
+  [
+   "한 문장에만 맞는 보기는 답이 아닙니다.",
+   "An option that fits only one sentence is not the answer."
+  ]
+ ],
+ "I-34": [
+  [
+   "빈칸 앞뒤의 낱말을 먼저 봅니다. 조사와 시간 말(어제 · 내일)이 힌트입니다.",
+   "Look at the words around the blank first. Particles and time words (어제, 내일) are clues."
+  ],
+  [
+   "앞 문장과 뒤 문장의 관계를 봅니다. 까닭인지, 반대인지, 이어지는 일인지 생각합니다.",
+   "Ask how the two sentences connect: a reason, a contrast or the next event."
+  ],
+  [
+   "고른 말을 넣고 처음부터 다시 읽습니다.",
+   "Put your choice in and read it again from the start."
+  ]
+ ],
+ "I-40": [
+  [
+   "광고 · 안내문 · 문자를 읽고 맞지 않는 것 하나를 고릅니다. 맞는 것을 고르지 않게 조심합니다.",
+   "Read a notice, ad or message and choose the one that does NOT match. Be careful not to pick a true one."
+  ],
+  [
+   "날짜 · 시간 · 값 · 장소에 표시를 하고 보기와 하나씩 견줍니다.",
+   "Mark dates, times, prices and places, then check each option against them."
+  ],
+  [
+   "맞는 보기 세 개를 지우면 답이 남습니다.",
+   "Cross out the three true options and the answer is left."
+  ]
+ ],
+ "I-43": [
+  [
+   "보기를 먼저 읽고, 세 문장쯤 되는 글에서 같은 내용을 찾습니다.",
+   "Read the options first, then look for the same information in the short text."
+  ],
+  [
+   "「누가 · 언제 · 어디」가 바뀐 보기를 지웁니다.",
+   "Cross out options that change who, when or where."
+  ],
+  [
+   "글에 없는 이야기는 그럴듯해도 답이 아닙니다.",
+   "If it is not in the text, it is not the answer, even if it sounds likely."
+  ]
+ ],
+ "I-46": [
+  [
+   "글쓴이가 가장 하고 싶은 말을 고릅니다.",
+   "Choose what the writer most wants to say."
+  ],
+  [
+   "「-아야 합니다 · -고 싶습니다 · -는 것이 좋습니다」가 있는 문장을 먼저 봅니다.",
+   "Look first at sentences with -아야 합니다, -고 싶습니다 or -는 것이 좋습니다."
+  ],
+  [
+   "글에 나온 말이라도 작은 예 하나만 말하는 보기는 답이 아닙니다.",
+   "An option that repeats only one small example is not the main idea."
+  ]
+ ],
+ "I-49": [
+  [
+   "겪은 일을 쓴 글입니다. 글쓴이의 마음이 어떻게 달라지는지 따라갑니다.",
+   "This is a personal story. Follow how the writer feels from start to end."
+  ],
+  [
+   "빈칸 바로 뒤의 낱말을 꾸미는 말인지, 문장을 끝내는 말인지 봅니다.",
+   "Check whether the blank describes the next word or ends the sentence."
+  ],
+  [
+   "때가 맞는지 봅니다. 지난 일이면 「-았/었-」이 어울립니다.",
+   "Check the tense. Past events go with -았/었-."
+  ]
+ ],
+ "I-50": [
+  [
+   "겪은 일을 쓴 글에서 글쓴이가 한 일과 다른 사람이 한 일을 나누어 읽습니다.",
+   "In a personal story, separate what the writer did from what other people did."
+  ],
+  [
+   "일이 일어난 차례를 바꾼 보기가 많습니다. 「먼저 · 그다음」을 확인합니다.",
+   "Many options change the order of events. Check what came first."
+  ],
+  [
+   "빈칸이 있어도 뜻은 통합니다. 빈칸은 건너뛰고 읽어도 됩니다.",
+   "You can skip the blank. The text still makes sense."
+  ]
+ ],
+ "I-51": [
+  [
+   "무엇을 설명하는 글인지 첫 문장에서 확인합니다.",
+   "Find out what is being explained in the first sentence."
+  ],
+  [
+   "빈칸 문장이 까닭 · 방법 · 차례 가운데 무엇을 말하는지 봅니다.",
+   "Decide whether the sentence with the blank gives a reason, a method or a step."
+  ],
+  [
+   "「그리고 · 그래서 · 그러나」 뒤의 문장이 빈칸의 힌트입니다.",
+   "The sentence after 그리고, 그래서 or 그러나 is a clue."
+  ]
+ ],
+ "I-52": [
+  [
+   "글 전체를 덮는 제목을 고른다고 생각합니다.",
+   "Think of it as choosing a title for the whole text."
+  ],
+  [
+   "여러 번 나오는 낱말을 찾습니다.",
+   "Find the word that appears again and again."
+  ],
+  [
+   "한 문장에만 나오는 내용은 화제가 아닙니다.",
+   "Something mentioned in only one sentence is not the topic."
+  ]
+ ],
+ "I-53": [
+  [
+   "이야기가 좋은 쪽으로 가는지 힘든 쪽으로 가는지 봅니다.",
+   "See whether the story is going well or badly."
+  ],
+  [
+   "「-지만 · -아서 · -으면서」가 빈칸 앞에 있으면 앞뒤 관계를 먼저 정합니다.",
+   "If -지만, -아서 or -으면서 comes before the blank, decide the connection first."
+  ],
+  [
+   "높임말이 필요한 사람이 나오는지 확인합니다.",
+   "Check whether someone in the text needs honorific forms."
+  ]
+ ],
+ "I-54": [
+  [
+   "보기의 동사를 먼저 봅니다. 「샀다 · 받았다 · 빌렸다」처럼 비슷한 말이 바뀌어 나옵니다.",
+   "Look at the verbs first. Similar verbs such as 샀다, 받았다 and 빌렸다 are often swapped."
+  ],
+  [
+   "글쓴이의 처음 생각과 나중 생각을 헷갈리지 않습니다.",
+   "Do not mix up what the writer thought at first and later."
+  ],
+  [
+   "보기마다 맞는 문장을 글에서 손가락으로 짚어 봅니다.",
+   "For each option, point to the matching sentence in the text."
+  ]
+ ],
+ "I-55": [
+  [
+   "빈칸 뒤에 오는 명사를 봅니다. 그 명사를 꾸미는 말이 답일 때가 있습니다.",
+   "Look at the noun after the blank. The answer may be a phrase that describes it."
+  ],
+  [
+   "옛날과 요즘을 견주는 글이면 무엇이 달라졌는지 정리합니다.",
+   "If the text compares the past with today, note what has changed."
+  ],
+  [
+   "보기 네 개를 모두 넣어 보고 어색한 것부터 지웁니다.",
+   "Try all four options and cross out the awkward ones first."
+  ]
+ ],
+ "I-56": [
+  [
+   "설명하는 글에서는 「모두 · 항상 · -만」이 든 보기를 조심합니다.",
+   "In explanations, be careful with options that say 모두, 항상 or -만."
+  ],
+  [
+   "옛날 이야기인지 요즘 이야기인지 확인합니다.",
+   "Check whether it is about the past or today."
+  ],
+  [
+   "글의 말을 비슷한 다른 말로 바꾼 보기가 답일 때가 많습니다.",
+   "The answer often says the same thing in different words."
+  ]
+ ],
+ "I-57": [
+  [
+   "첫 문장부터 찾습니다. 「그래서 · 그런데 · 이것은」으로 시작하면 첫 문장이 아닙니다.",
+   "Find the first sentence. It does not start with 그래서, 그런데 or 이것은."
+  ],
+  [
+   "때를 나타내는 말(아침 · 점심 · 그 뒤)을 차례대로 놓습니다.",
+   "Put the time words (아침, 점심, 그 뒤) in order."
+  ],
+  [
+   "두 문장만 확실히 이어도 보기가 크게 줄어듭니다.",
+   "Linking just two sentences with certainty removes most options."
+  ]
+ ],
+ "I-59": [
+  [
+   "넣을 문장의 「이 · 그 · 이렇게」가 무엇을 가리키는지 찾습니다.",
+   "Find what 이, 그 or 이렇게 in the given sentence refers to."
+  ],
+  [
+   "그 내용이 나온 바로 뒤에 넣어 봅니다.",
+   "Try it right after that information appears."
+  ],
+  [
+   "넣은 뒤에 다음 문장까지 읽어 자연스러운지 봅니다.",
+   "Then read on to the next sentence and check that it flows."
+  ]
+ ],
+ "I-60": [
+  [
+   "㉠~㉣ 기호는 건너뛰고 이야기만 읽습니다.",
+   "Skip the marks ㉠–㉣ and read the story."
+  ],
+  [
+   "일이 일어난 곳과 사람을 확인합니다.",
+   "Check where it happened and who was there."
+  ],
+  [
+   "보기의 한 낱말만 틀려도 답이 아닙니다.",
+   "If even one word in an option is wrong, it is not the answer."
+  ]
+ ],
+ "I-61": [
+  [
+   "빈칸 앞의 「그런데 · 다행히 · 결국」이 다음 일을 알려 줍니다.",
+   "그런데, 다행히 and 결국 tell you what kind of event comes next."
+  ],
+  [
+   "빈칸 뒤 문장이 그 결과입니다. 뒤 문장을 먼저 읽어도 좋습니다.",
+   "The sentence after the blank shows the result. You can read it first."
+  ],
+  [
+   "「이미 · 아직 · 벌써」와 어울리는 때를 고릅니다.",
+   "Choose the tense that goes with 이미, 아직 or 벌써."
+  ]
+ ],
+ "I-62": [
+  [
+   "글쓴이가 실제로 한 일과 하려고 한 일을 나눕니다.",
+   "Separate what the writer did from what the writer planned to do."
+  ],
+  [
+   "「늦었다 · 못 했다」처럼 결과를 거꾸로 쓴 보기를 지웁니다.",
+   "Cross out options that reverse the result."
+  ],
+  [
+   "까닭을 바꾼 보기도 많으니 「왜」를 확인합니다.",
+   "Some options change the reason, so check why it happened."
+  ]
+ ],
+ "I-63": [
+  [
+   "누가 누구에게 쓴 글인지 먼저 봅니다.",
+   "First see who is writing to whom."
+  ],
+  [
+   "부탁 · 안내 · 감사 · 사과 가운데 무엇인지 정합니다. 끝부분에 잘 드러납니다.",
+   "Decide whether it is a request, notice, thanks or apology. The ending usually shows it."
+  ],
+  [
+   "인사말이나 상황 설명은 글을 쓴 이유가 아닙니다.",
+   "Greetings and background are not the reason for writing."
+  ]
+ ],
+ "I-64": [
+  [
+   "글 · 편지 · 안내에서 보낸 사람과 받는 사람을 바꾼 보기를 조심합니다.",
+   "Watch for options that swap the sender and the receiver."
+  ],
+  [
+   "날짜 · 전화번호 · 방법을 하나씩 확인합니다.",
+   "Check dates, phone numbers and methods one by one."
+  ],
+  [
+   "앞으로 할 일과 이미 한 일을 나눕니다.",
+   "Separate what has been done from what will be done."
+  ]
+ ],
+ "I-65": [
+  [
+   "「-고 · -아서 · -으면서 · -기 전에」처럼 앞뒤 일을 잇는 말을 고릅니다.",
+   "Choose the form that links two actions, such as -고, -아서, -으면서 or -기 전에."
+  ],
+  [
+   "두 일 가운데 무엇이 먼저인지 생각합니다.",
+   "Think about which action comes first."
+  ],
+  [
+   "습관이나 규칙을 말하는 글이면 지금 시제가 어울립니다.",
+   "If the text describes a habit or rule, the present tense fits."
+  ]
+ ],
+ "I-66": [
+  [
+   "설명하는 글의 규칙이나 까닭을 정확히 확인합니다.",
+   "Check the exact rule or reason in the explanation."
+  ],
+  [
+   "「-지 않다 · 없다」가 든 문장은 뜻을 뒤집은 보기로 나오기 쉽습니다.",
+   "Sentences with -지 않다 or 없다 are easy to reverse in an option."
+  ],
+  [
+   "알고 있는 상식이 아니라 글에 있는 것만 봅니다.",
+   "Use only what the text says, not what you already know."
+  ]
+ ],
+ "I-67": [
+  [
+   "여러 가지를 나누어 설명하는 글이 많습니다. 빈칸이 어느 것을 말하는지 찾습니다.",
+   "Many of these texts describe different kinds of things. Find which one the blank is about."
+  ],
+  [
+   "빈칸 앞의 설명과 같은 뜻을 가진 말을 고릅니다.",
+   "Choose the word that matches the description before the blank."
+  ],
+  [
+   "반대 뜻을 가진 보기 두 개가 있으면 그 둘을 먼저 견줍니다.",
+   "If two options are opposites, compare those first."
+  ]
+ ],
+ "I-68": [
+  [
+   "종류마다 특징을 짝지어 읽습니다. 특징을 서로 바꾼 보기가 나옵니다.",
+   "Match each kind with its features. Some options swap the features."
+  ],
+  [
+   "「가장 · 더 · 만큼」처럼 견주는 말을 확인합니다.",
+   "Check comparing words such as 가장, 더 and 만큼."
+  ],
+  [
+   "두 가지 내용을 이은 보기는 둘 다 맞아야 합니다.",
+   "If an option joins two facts, both must be true."
+  ]
+ ],
+ "I-69": [
+  [
+   "앞에서 어색하거나 힘들던 일이 빈칸에서 달라지는지 봅니다.",
+   "See whether the difficulty at the start changes at the blank."
+  ],
+  [
+   "빈칸 바로 앞의 부사(환하게 · 겨우 · 갑자기)와 어울리는 말을 고릅니다.",
+   "Choose the word that goes with the adverb before the blank, such as 환하게, 겨우 or 갑자기."
+  ],
+  [
+   "마지막 문장의 느낌과 맞는지 확인합니다.",
+   "Check that it fits the feeling of the last sentence."
+  ]
+ ],
+ "I-70": [
+  [
+   "글이 조금 깁니다. 보기를 먼저 읽고 찾을 것을 정합니다.",
+   "The text is a little longer. Read the options first so you know what to look for."
+  ],
+  [
+   "글쓴이의 느낌이 처음과 끝에서 어떻게 다른지 확인합니다.",
+   "Check how the writer's feelings differ at the start and the end."
+  ],
+  [
+   "글에서 바로 알 수 있는 것만 고릅니다.",
+   "Choose only what the text tells you directly."
+  ]
+ ],
+ "II-1": [
+  [
+   "빈칸 앞뒤가 목적 · 까닭 · 조건 · 반대 가운데 무엇인지 정합니다.",
+   "Decide whether the link is purpose, reason, condition or contrast."
+  ],
+  [
+   "뒤 문장의 끝을 봅니다. 「-았다 · -겠다 · -아야 한다」에 따라 쓸 수 있는 문법이 달라집니다.",
+   "Look at the end of the sentence. -았다, -겠다 and -아야 한다 limit which grammar can be used."
+  ],
+  [
+   "모르는 문법이 답 같아 보여도, 아는 보기부터 넣어 보고 지웁니다.",
+   "Do not guess the unknown form first. Test and remove the ones you know."
+  ]
+ ],
+ "II-3": [
+  [
+   "밑줄 친 부분을 쉬운 말로 바꾸어 봅니다.",
+   "Say the underlined part in easier words."
+  ],
+  [
+   "보기를 밑줄 자리에 그대로 넣고 문장의 뜻이 그대로인지 봅니다.",
+   "Put each option in the underlined place and see whether the meaning stays the same."
+  ],
+  [
+   "모양이 비슷한 보기가 답이 아닐 때가 많습니다. 뜻으로 고릅니다.",
+   "Options that look similar are often wrong. Choose by meaning."
+  ]
+ ],
+ "II-5": [
+  [
+   "광고나 안내의 짧은 글입니다. 쓰임을 나타내는 말을 찾습니다.",
+   "These are short ads or notices. Find the words that show what the thing is for."
+  ],
+  [
+   "「깨끗하게 · 시원하게 · 편안하게」가 어떤 물건과 어울리는지 생각합니다.",
+   "Ask what product goes with words such as 깨끗하게, 시원하게 or 편안하게."
+  ],
+  [
+   "한 낱말만 보고 고르지 말고 두 줄이 모두 맞는지 봅니다.",
+   "Do not decide from one word. Both lines must fit."
+  ]
+ ],
+ "II-9": [
+  [
+   "안내문과 짧은 기사에서 숫자와 조건을 먼저 표시합니다.",
+   "In notices and short news items, mark numbers and conditions first."
+  ],
+  [
+   "「누구나 · 선착순 · 별도 · 까지」 같은 말이 보기에서 바뀌어 나옵니다.",
+   "Words such as 누구나, 선착순, 별도 and 까지 are often changed in the options."
+  ],
+  [
+   "안내문은 신청 방법과 대상을, 기사는 무엇이 새로 바뀌었는지를 봅니다.",
+   "In notices, check how to apply and who can join. In news items, check what has changed."
+  ]
+ ],
+ "II-13": [
+  [
+   "보기의 첫 기호를 먼저 봅니다. 첫 문장 후보가 두 개쯤으로 줄어듭니다.",
+   "Look at the first letter of each option. That leaves about two candidates for the first sentence."
+  ],
+  [
+   "「이 · 그 · 이러한 · 또한 · 하지만」이 있는 문장은 앞 문장이 필요합니다.",
+   "Sentences with 이, 그, 이러한, 또한 or 하지만 need a sentence before them."
+  ],
+  [
+   "넓은 이야기에서 좁은 이야기로, 까닭에서 결과로 이어지는지 봅니다.",
+   "Check that it moves from general to specific, or from cause to result."
+  ]
+ ],
+ "II-16": [
+  [
+   "빈칸은 글의 중심 내용과 이어집니다. 첫 문장과 끝 문장을 먼저 읽습니다.",
+   "The blank is tied to the main point. Read the first and last sentences first."
+  ],
+  [
+   "빈칸 바로 뒤의 명사나 결과를 보고 어떤 내용이 필요한지 정합니다.",
+   "Use the noun or result right after the blank to decide what is needed."
+  ],
+  [
+   "글에 나온 말을 다르게 바꾼 보기를 찾습니다.",
+   "Look for an option that restates an idea from the text."
+  ]
+ ],
+ "II-19": [
+  [
+   "앞 문장과 뒤 문장을 잇는 말을 고를 때가 많습니다. 두 문장의 관계를 먼저 정합니다.",
+   "You often choose a linking word. Decide how the two sentences are related first."
+  ],
+  [
+   "더하는 말(또한 · 게다가), 뒤집는 말(그러나 · 반면), 결과(따라서)를 나누어 외웁니다.",
+   "Learn linkers in groups: adding (또한, 게다가), contrast (그러나, 반면), result (따라서)."
+  ],
+  [
+   "부사를 고를 때는 문장 끝과 어울리는지 봅니다.",
+   "For adverbs, check that they agree with the end of the sentence."
+  ]
+ ],
+ "II-20": [
+  [
+   "글 전체를 한 문장으로 줄인 것을 고릅니다.",
+   "Choose the option that sums up the whole text in one sentence."
+  ],
+  [
+   "마지막 문장이나 「그러나 · 따라서」 뒤에 주제가 있을 때가 많습니다.",
+   "The main idea is often in the last sentence or after 그러나 or 따라서."
+  ],
+  [
+   "맞는 내용이라도 한 부분만 말하면 주제가 아닙니다.",
+   "A true detail is not the main idea if it covers only one part."
+  ]
+ ],
+ "II-21": [
+  [
+   "빈칸 뒤에 나오는 사람들의 행동을 보고 알맞은 말을 고릅니다.",
+   "Use what people do after the blank to choose the expression."
+  ],
+  [
+   "관용 표현은 낱말 뜻을 그대로 옮기지 말고 통째로 외웁니다.",
+   "Learn idioms as a whole, not word by word."
+  ],
+  [
+   "좋은 뜻의 말인지 나쁜 뜻의 말인지 먼저 나눕니다.",
+   "First sort the options into positive and negative."
+  ]
+ ],
+ "II-22": [
+  [
+   "문제가 무엇이었고 어떻게 풀었는지 차례로 정리합니다.",
+   "Note what the problem was and how it was solved."
+  ],
+  [
+   "「일부 · 대부분 · 모두」를 바꾼 보기를 조심합니다.",
+   "Watch for options that change 일부, 대부분 or 모두."
+  ],
+  [
+   "누가 시작했는지, 누가 도움을 받았는지 확인합니다.",
+   "Check who started it and who was helped."
+  ]
+ ],
+ "II-23": [
+  [
+   "밑줄 친 부분 앞에서 무슨 일이 있었는지 봅니다. 까닭이 거기에 있습니다.",
+   "See what happened before the underlined part. The reason is there."
+  ],
+  [
+   "좋은 마음인지 힘든 마음인지 먼저 나누면 보기가 반으로 줄어듭니다.",
+   "Decide whether the feeling is positive or negative. That removes about half the options."
+  ],
+  [
+   "내가 느낄 마음이 아니라 글 속 「나」의 마음을 고릅니다.",
+   "Choose what the \"I\" in the text feels, not what you would feel."
+  ]
+ ],
+ "II-24": [
+  [
+   "겪은 일을 쓴 글에서 옛날 일과 지금 일을 나누어 읽습니다.",
+   "In a personal essay, separate the past from the present."
+  ],
+  [
+   "느낌을 나타내는 말보다 실제로 한 일을 보기와 견줍니다.",
+   "Compare actions, not feelings, with the options."
+  ],
+  [
+   "글에서 짐작할 수 있어도 쓰여 있지 않으면 고르지 않습니다.",
+   "Do not choose something you only guess from the text."
+  ]
+ ],
+ "II-25": [
+  [
+   "기사 제목은 조사와 서술어를 줄여 씁니다. 빠진 말을 채워 한 문장으로 읽습니다.",
+   "Headlines drop particles and verbs. Add them back and read a full sentence."
+  ],
+  [
+   "「 … 」 앞은 일어난 일, 뒤는 결과나 반응일 때가 많습니다.",
+   "Before the \"…\" is often the event, and after it the result or reaction."
+  ],
+  [
+   "「껑충 · 주춤 · 비상」 같은 비유가 좋은 뜻인지 나쁜 뜻인지 봅니다.",
+   "Decide whether picture words such as 껑충, 주춤 or 비상 are good or bad news."
+  ]
+ ],
+ "II-28": [
+  [
+   "빈칸 앞뒤 문장에 답과 같은 뜻의 말이 있습니다.",
+   "The sentences around the blank say the same thing in other words."
+  ],
+  [
+   "동물 · 기술 · 생활 이야기가 나와도 아는 지식으로 풀지 말고 글로 풉니다.",
+   "Whatever the subject, answer from the text and not from what you know."
+  ],
+  [
+   "까닭을 묻는지 결과를 묻는지 정한 뒤 보기를 봅니다.",
+   "Decide whether the blank needs a cause or a result before reading the options."
+  ]
+ ],
+ "II-32": [
+  [
+   "어려운 이름이 나오면 기호처럼 표시만 하고 넘어갑니다.",
+   "If a difficult name appears, just mark it and move on."
+  ],
+  [
+   "언제 · 누구를 위해 · 무엇을 했는지 세 가지를 정리합니다.",
+   "Note three things: when, for whom and what was done."
+  ],
+  [
+   "처음과 나중에 달라진 점이 보기로 잘 나옵니다.",
+   "What changed over time often appears in the options."
+  ]
+ ],
+ "II-35": [
+  [
+   "문제를 말한 뒤에 글쓴이가 내놓는 생각이 주제입니다.",
+   "The main idea is what the writer proposes after describing the problem."
+  ],
+  [
+   "「필요하다 · 중요하다 · -아야 한다」가 있는 문장을 찾습니다.",
+   "Find the sentence with 필요하다, 중요하다 or -아야 한다."
+  ],
+  [
+   "너무 넓은 보기와 너무 좁은 보기를 함께 지웁니다.",
+   "Cross out options that are too broad and too narrow."
+  ]
+ ],
+ "II-39": [
+  [
+   "넣을 문장에서 앞 내용을 가리키는 말(이 · 이러한 · 그 결과)을 찾습니다.",
+   "In the given sentence, find words that point back, such as 이, 이러한 or 그 결과."
+  ],
+  [
+   "글에서 이야기가 갑자기 건너뛰는 자리를 찾습니다.",
+   "Find the place in the text where the idea suddenly jumps."
+  ],
+  [
+   "넣은 뒤 앞 문장 · 넣은 문장 · 뒤 문장을 이어 읽습니다.",
+   "Then read the sentence before, the inserted one and the one after together."
+  ]
+ ],
+ "II-42": [
+  [
+   "소설입니다. 마음을 바로 말하지 않고 몸짓과 표정으로 보여 줍니다.",
+   "This is fiction. Feelings are shown through gestures and expressions."
+  ],
+  [
+   "밑줄 친 행동을 한 사람이 누구인지 먼저 확인합니다.",
+   "First make sure who does the underlined action."
+  ],
+  [
+   "바로 앞의 말이나 일이 그 마음의 까닭입니다.",
+   "The words or event just before it give the reason."
+  ]
+ ],
+ "II-43": [
+  [
+   "등장인물의 이름과 관계를 먼저 정리합니다.",
+   "First sort out the characters and how they are related."
+  ],
+  [
+   "누가 무엇을 가지고 있고 무엇을 했는지 바꾼 보기를 지웁니다.",
+   "Cross out options that change who has or does what."
+  ],
+  [
+   "분위기가 아니라 글에 나온 사실을 고릅니다.",
+   "Choose facts in the text, not the mood."
+  ]
+ ],
+ "II-44": [
+  [
+   "긴 설명문입니다. 빈칸이 있는 문장과 그 앞뒤만 먼저 읽습니다.",
+   "This is a long text. Read the sentence with the blank and its neighbours first."
+  ],
+  [
+   "「기존」과 「새로운」을 견주는 글이면 빈칸이 어느 쪽인지 정합니다.",
+   "If the text compares 기존 and 새로운, decide which side the blank is on."
+  ],
+  [
+   "고른 뒤 글 전체의 흐름과 맞는지 확인합니다.",
+   "After choosing, check it against the whole text."
+  ]
+ ],
+ "II-45": [
+  [
+   "한계와 해결을 모두 담은 보기를 찾습니다.",
+   "Look for an option that covers both the limit and the solution."
+  ],
+  [
+   "기술 이름이 아니라 그 기술이 왜 중요한지를 봅니다.",
+   "Focus on why the technology matters, not on its name."
+  ],
+  [
+   "글의 앞부분만 줄인 보기는 주제가 아닙니다.",
+   "An option that sums up only the first part is not the main idea."
+  ]
+ ],
+ "II-46": [
+  [
+   "글쓴이가 찬성하는지, 걱정하는지, 비판하는지 먼저 정합니다.",
+   "First decide whether the writer supports, worries about or criticises the subject."
+  ],
+  [
+   "「그러나 · 지적 · 우려 · 바람직하다」 같은 말에 태도가 드러납니다.",
+   "Words such as 그러나, 지적, 우려 and 바람직하다 reveal the stance."
+  ],
+  [
+   "보기의 끝말(강조하고 있다 · 비판하고 있다)과 앞 내용이 둘 다 맞아야 합니다.",
+   "Both the content and the final verb (강조하고 있다, 비판하고 있다) must be right."
+  ]
+ ],
+ "II-47": [
+  [
+   "글쓴이의 의견과 사실을 나누어 읽습니다. 보기는 사실을 물을 때가 많습니다.",
+   "Separate opinion from fact. The options usually ask about facts."
+  ],
+  [
+   "「못하고 있다 · 충분하지 않다」를 거꾸로 쓴 보기를 조심합니다.",
+   "Watch for options that reverse 못하고 있다 or 충분하지 않다."
+  ],
+  [
+   "어려운 낱말은 앞뒤 설명에서 뜻을 짐작합니다.",
+   "Guess difficult words from the explanation around them."
+  ]
+ ],
+ "II-48": [
+  [
+   "글이 끝나는 곳을 봅니다. 글쓴이가 바라는 것이 그곳에 있습니다.",
+   "Look at the ending. What the writer wants is there."
+  ],
+  [
+   "알리려고, 비판하려고, 제안하려고 가운데 무엇인지 고릅니다.",
+   "Decide whether the aim is to inform, criticise or suggest."
+  ],
+  [
+   "글 앞부분에 나온 배경은 목적이 아닙니다.",
+   "The background at the start is not the purpose."
+  ]
+ ],
+ "II-49": [
+  [
+   "좋은 점과 걱정되는 점 가운데 빈칸이 어느 쪽인지 정합니다.",
+   "Decide whether the blank belongs to the benefits or the concerns."
+  ],
+  [
+   "「그러나 · 하지만」 뒤에서 방향이 바뀌는지 확인합니다.",
+   "Check whether the direction changes after 그러나 or 하지만."
+  ],
+  [
+   "보기가 길면 앞쪽보다 끝의 동사부터 견줍니다.",
+   "If the options are long, compare the final verbs first."
+  ]
+ ],
+ "II-50": [
+  [
+   "제도나 기술의 기존 방식과 새 방식을 두 칸으로 나누어 적습니다.",
+   "Make two columns: the existing way and the new way."
+  ],
+  [
+   "두 방식의 특징을 서로 바꾼 보기를 지웁니다.",
+   "Cross out options that swap the features of the two."
+  ],
+  [
+   "「전면적으로 · 모든 · 전혀」처럼 센 말이 든 보기를 다시 확인합니다.",
+   "Double-check options with strong words such as 전면적으로, 모든 or 전혀."
+  ]
+ ]
+}
