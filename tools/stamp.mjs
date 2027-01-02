@@ -117,7 +117,7 @@ const ASSETS = [
 /* 자국이 박히는 파일. index.html 의 script·link 와, 모듈끼리 부르는 import. */
 /* glossary.js 도 자국을 박는 자리다 — 그 안의 GLOSS_LANGS 가 언어팩 주소를
    들고 있다. 생성물이라 build-glossary 를 돌린 뒤에 stamp 를 돌려야 한다. */
-const HOSTS = ['index.html', 'app.module.js', 'app.js', 'courses.js', 'sentences.js', 'glossary.js',
+const HOSTS = ['index.html', 'early.js', 'app.module.js', 'app.js', 'courses.js', 'sentences.js', 'glossary.js',
                'grammar-find.js', 'podcast.html', 'download/index.html', 'exam-room/index.html', 'exam-room.js', 'ox/index.html', 'ox.js'];
 
 const V = /\?v=[0-9a-f]{8}/g;
