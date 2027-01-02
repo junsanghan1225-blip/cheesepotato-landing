@@ -3586,11 +3586,10 @@ a.gp-use-src:hover { color:var(--orange); }
 
 /* ══ 내 코스 (배우기 첫 화면 맨 위) ════════════════════════════ */
 .my-card {
-  grid-column:1/-1; background:var(--surface); border:1.5px solid var(--orange);
+  grid-column:1/-1; background:var(--surface); border:1px solid var(--line);
   border-radius:var(--r-xl); padding:22px 24px; display:flex; flex-direction:column; gap:12px;
   box-shadow:0 1px 0 rgba(var(--ink-rgb),.08);
 }
-.my-card.my-empty { background:var(--tint); }
 .my-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
 .my-kicker { font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--orange-text, #A8470F); }   /* 연한 주황 칸 위 대비 4.0 → 5.2, 어두운 모드는 밝은 주황(2026-11-14 주간 점검) */
 .my-title { font-size:22px; font-weight:700; color:var(--ink); letter-spacing:-.035em; margin-top:4px; }
@@ -3639,7 +3638,7 @@ a.gp-use-src:hover { color:var(--orange); }
 .my-chip.wide { align-self:flex-start; }
 .my-chip:hover { border-color:rgba(var(--ink-rgb),.3); color:var(--ink); }
 .my-cta {
-  align-self:flex-start; background:var(--orange-deep); color:#fff; border:none; border-radius:8px;   /* 흰 글자 대비 2.2 → 5.7 (밝은 주황 위 흰 글자는 읽기 어려움). 어두운 모드 글자색은 아래 어두운 모드 규칙이 맡는다 */
+  align-self:flex-start; min-height:44px; background:var(--ink); color:var(--bg); border:none; border-radius:8px;   /* 틀 A: 주황 채움은 첫 화면 큰 단추 하나만(2027-01-02).   흰 글자 대비 2.2 → 5.7 (밝은 주황 위 흰 글자는 읽기 어려움). 어두운 모드 글자색은 아래 어두운 모드 규칙이 맡는다 */
   padding:11px 18px; font-size:14.5px; font-weight:700; cursor:pointer;
 }
 .my-link { background:none; border:none; color:var(--ink-3); font-size:13px; text-decoration:underline; cursor:pointer; padding:4px 0; }

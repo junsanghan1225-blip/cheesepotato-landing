@@ -39,7 +39,7 @@ const real = /ReferenceError|TypeError|SyntaxError|RangeError|is not defined|is 
 const browser = await chromium.launch({ executablePath: CHROMIUM });
 const bad = [];
 let n = 0;
-for (const W of [390, 1280]) {
+await Promise.all([390, 1280].map(async (W) => {   // 두 폭을 같이 — 차례로 하면 2분이 넘는다
   for (const r of ROUTES) {
     if (only && !r.includes(only)) continue;
     n++;
@@ -56,7 +56,7 @@ for (const W of [390, 1280]) {
     if (errs.length) bad.push({ W, r: r || '(첫 화면)', errs: [...new Set(errs)] });
     await page.close();
   }
-}
+}));
 await browser.close();
 server.close();
 if (!bad.length) { console.log(`스모크 통과 — 주소 ${n}곳(390 · 1280)에서 오류 0`); process.exit(0); }
