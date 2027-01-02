@@ -97,8 +97,7 @@
   }
   /* TOPIK 쓰기 문항 쪽에서 바로 쓰기(2026-11-25) — 글자 수(띄어쓰기 포함)를 세고, 앱과 같은 열쇠(cp-tw-draft-<문항 id>, 칸마다 글 배열)에 저장한다.
      그래서 「앱에서 이어 쓰기」를 누르면 앱 쓰기 화면이 이 글을 그대로 불러온다(app.module.js twDraftLoad) */
-  const pad = document.querySelector('.tw-pad[data-tw]');
-  if (pad) {
+  for (const pad of document.querySelectorAll('.tw-pad[data-tw]')) {   // 묶음 쪽에는 칸이 여러 개
     const key = 'cp-tw-draft-' + pad.dataset.tw, ins = [...pad.querySelectorAll('.tw-in')];
     const min = Number(pad.dataset.min) || 0, max = Number(pad.dataset.max) || 0, cnt = pad.querySelector('.tw-cnt'), num = cnt && cnt.querySelector('b');
     try { const v = JSON.parse(localStorage.getItem(key) || 'null'); if (Array.isArray(v)) ins.forEach((x, i) => { if (typeof v[i] === 'string') x.value = v[i]; }); } catch (e) {}
