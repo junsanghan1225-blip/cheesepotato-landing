@@ -61,7 +61,7 @@ ${style}
 .cmp tbody th { font-weight:600; color:var(--ink); width:48%; }
 .cmp td { color:var(--ink-2); width:26%; }
 .cmp .pro { color:var(--ink); }
-.cmp thead .pro { color:#C4551C; }
+.cmp thead .pro { color:var(--ink); }
 .cmp tr:last-child th, .cmp tr:last-child td { border-bottom:0; }
 @media (max-width:600px) { .cmp { font-size:13.5px; } .cmp { table-layout:fixed; } .cmp thead th:first-child { width:44%; } .cmp thead th:not(:first-child) { width:28%; } @media (max-width:600px) { .cmp { table-layout:fixed; width:100%; min-width:0; } .cmp th, .cmp td { overflow-wrap:anywhere; word-break:normal; padding:9px 7px; } }
 .cmp th, .cmp td { padding:9px 6px; overflow-wrap:anywhere; } .cmp tbody th { width:44%; } }

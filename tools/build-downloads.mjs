@@ -173,6 +173,7 @@ ${g.list.map(grRow).join('\n')}
     <a class="btn main" href="/?utm_source=tool&amp;utm_medium=topik_grammar_list#learn/sentence">${T('문법 연습하기 →', 'Practice grammar, free →')}</a>
     <a class="btn sub" href="/en/topik-reading/">${T('TOPIK 연습', 'Free TOPIK practice')}</a>
   </div>
+  <p class="bk">${T('책으로 풀기', 'Prefer a book?')} <a href="/shop/particles-workbook/?utm_source=tool&amp;utm_medium=topik_grammar_list">${T('한국어 조사 워크북', 'Korean Particles Workbook')} · PDF $9.90</a></p>
 </div>
 </main>
 ${siteFooterBlock({ mode: 'en' })}

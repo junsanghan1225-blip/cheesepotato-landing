@@ -24,7 +24,7 @@
     $('mkSub').textContent = `${sn[2]} ${romanGiven(gv.ko)}${gv.hj ? ` · ${sn[1]} ${gv.hj.map((x) => x[0]).join('')}` : ''}`;
     $('mkMean').textContent = `“${gv.en}”`;
     $('mkHj').innerHTML = gv.hj ? gv.hj.map((x) => `<span><b>${x[0]}</b>${x[1]}<small>${x[2]}</small></span>`).join('')
-      : `<span class="native">${'A native Korean word — no hanja (Chinese characters).'}</span>`;
+      : '<span class="native"><span class="l-ko">고유어 이름이라 한자가 없어요.</span><span class="l-en">A native Korean word, so there is no hanja.</span></span>';
     $('mkSeal').href = `/korean-name/`;
     draw();
   }
@@ -62,6 +62,9 @@
   bd.addEventListener('input', () => { bump = 0; paint(); });
   $('mkG').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; g = b.dataset.g; bump = 0;
     $('mkG').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); paint(); });
+  /* 이름을 넣고 누를 단추를 찾는 사람이 많았다(결과는 바로 아래에 나오는데 폰에서는 안 보인다) — 결과로 내려 주거나 빈 칸을 짚어 준다 */
+  const show = () => { if (!nm.value.trim()) { nm.focus(); return; } paint(); $('mkOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('mkGo').addEventListener('click', show); nm.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') show(); });
   $('mkAgain').addEventListener('click', () => { bump++; paint(); });
   $('mkSave').addEventListener('click', async () => { if (cur) K.save(await card(), 'my-korean-name', `If I were Korean, my name would be ${cur.sn[0] + cur.gv.ko}! everykoreans.com/my-korean-name`, 'mkAfter'); });
   $('mkSheet').addEventListener('click', () => { if (cur) location.href = `/hangul-worksheet/?ko=${encodeURIComponent(cur.sn[0] + cur.gv.ko)}`; });

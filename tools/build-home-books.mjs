@@ -82,6 +82,13 @@ if (!re.test(idx)) throw new Error('index.html 에 hm-books:start ~ hm-books:end
 const next = idx.replace(re, () => html);
 if (process.argv.includes('--check')) {
   if (next !== idx) { console.error('index.html 의 책 코너가 자료(docs/shop.json · blog.js)와 다르다 — node tools/build-home-books.mjs'); process.exit(1); }
+  /* 화면 속 책 안내 상자(BOOK_META)의 값 · 쪽수 · 이름이 shop.json 과 같은가 — 옛 쪽수가 몇 달 남아 있었다(2027-01-02) */
+  const app = fs.readFileSync(path.join(ROOT, 'app.module.js'), 'utf8').match(/const BOOK_META = \{[\s\S]*?\n\};/)[0];
+  const bad = [...app.matchAll(/'([\w-]+)': \['([\d.]+)', '(\d+)', '([^']+)'\]/g)].filter(([, id, px, n, ko]) => {
+    const k = SHOP.books.find((b) => b.id === id);
+    return !k || k.price !== px || k.title.ko !== ko || !JSON.stringify(k).includes(`"pages":"${n}쪽`);
+  }).map((m) => m[1]);
+  if (bad.length) { console.error('책 안내 상자(BOOK_META)가 docs/shop.json 과 다르다: ' + bad.join(' · ')); process.exit(1); }
   console.log('첫 화면 책 코너 검사 — 통과');
   process.exit(0);
 }
