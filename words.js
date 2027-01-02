@@ -168,11 +168,11 @@ export function wordsInit(D) {
   const { t, esc, TOPICS } = D;
   /* 과정 둘 — TOPIK I(1 · 2급) · TOPIK II(3~6급, 안 그래비티가 채우는 대로 늘어난다). 「오늘」 · 외우기 · 기록은 고른 과정만,
      찾기 · 낱말 화면 · 별표 · 복습은 둘 다 본다. VOCAB 은 지금 고른 과정의 목록이다(고르면 바뀐다). */
-  const TRACKS = { topik1: D.VOCAB || [], topik2: D.VOCAB2 || [] };
-  const ALL = [...TRACKS.topik1, ...TRACKS.topik2];
+  /* TOPIK II 목록(압축 323KB)은 나중에 붙인다(addTrack2) — 처음 온 사람의 「오늘」은 TOPIK I 낱말만으로 그려진다(2027-01-02). */
+  const TRACKS = { topik1: D.VOCAB || [], topik2: [] };
+  const ALL = [...TRACKS.topik1];
   const trackOf = (w) => (w.l >= 3 ? 'topik2' : 'topik1');
   const trackName = (k) => (k === 'topik2' ? 'TOPIK II' : 'TOPIK I');
-  if (!TRACKS.topik2.length) S.track = 'topik1';
   let VOCAB = TRACKS[S.track];
   function setTrack(k) { if (!TRACKS[k]?.length) return; S.track = k; save(); VOCAB = TRACKS[k]; }
   /* ── 내 길(운영자 결정 2026-09-29: TOPIK 공부하는 학생인지 아닌지로 확실히 나눈다) ────────────
@@ -185,7 +185,7 @@ export function wordsInit(D) {
   function myPath() {
     const lv = readJSON('cp_level');
     const p = lv?.goal === 'topik' ? 'topik' : 'gen';
-    if (p === 'topik') return { kind: 'topik', topic: `all:${(lv?.lv ?? 0) >= 6 && TRACKS.topik2.length ? 'topik2' : 'topik1'}` };
+    if (p === 'topik') return { kind: 'topik', topic: `all:${(lv?.lv ?? 0) >= 6 ? 'topik2' : 'topik1'}` };
     /* 일반 길 — 내 감자 레벨의 낱말(낱말마다 넣은 우리 레벨 v, tools/vocab-level.mjs). 테스트 전(L0)은 L1 첫 낱말부터.
        예전에 고른 여행 · EPS · 드라마(p:…)도 일반으로. */
     return { kind: 'level', topic: `lv:${Math.max(1, Math.min(7, lv?.lv ?? 1))}` };
@@ -194,7 +194,6 @@ export function wordsInit(D) {
   /* TOPIK II 예문은 처음엔 비어 있다 — 낱말 화면 · 카드가 그 낱말을 그릴 때 그 낱말이 든 조각(500개)만 받아 채우고
      다시 그린다. 받는 동안에도 예문 칸만 비고 나머지는 그대로 보인다. 예문으로 찾기(검색 7순위)는 받은 조각만 본다. */
   const EX_N = 500, exGot = new Set(), exWait = new Map();
-  TRACKS.topik2.forEach((w) => { if (!w.x) w.x = []; });
   const exOf = (w) => (D.loadEx2 && w.l >= 3 ? Math.floor(TRACKS.topik2.indexOf(w) / EX_N) : -1);
   function exLoad(k) {
     if (k < 0 || exGot.has(k)) return Promise.resolve(false);
@@ -213,6 +212,22 @@ export function wordsInit(D) {
   const byHead = new Map();
   ALL.forEach((w) => { if (!byHead.has(w.h)) byHead.set(w.h, w); });
   const order = new Map(ALL.map((w, i) => [idOf(w), i]));
+  let more = null;   // TOPIK II 를 받는 중(또는 다 받은) 약속 — 못 받으면 비워 다음에 다시 받는다
+  const addTrack2 = () => (more ??= D.loadVocab2().then((list) => {
+    list.forEach((w) => {
+      if (!w.x) w.x = [];
+      byId.set(idOf(w), w); if (!byHead.has(w.h)) byHead.set(w.h, w);
+      order.set(idOf(w), ALL.length); ALL.push(w); TRACKS.topik2.push(w);
+    });
+    IDX = null; HJ = null; groupCache.clear(); subCount.clear();   // TOPIK I 만으로 세어 둔 것은 버린다
+    const p = myPath(); if (p.kind === 'topik') setTrack(p.topic.slice(4));
+  }).catch((e) => { more = null; throw e; }));
+  /* TOPIK I 만으로 지금 그려도 맞는 화면인가 — 「오늘」 첫 화면이고, 내 길이 TOPIK I 안이고, 내 기록 · 별표에 TOPIK II 낱말이 없을 때. */
+  const topik1Enough = (sub) => {
+    const tp = myPath().topic;
+    return !sub && S.track === 'topik1' && (tp === 'all:topik1' || /^lv:[1-5]$/.test(tp)) &&
+      Object.keys(S.w).every((id) => byId.has(id)) && starIds().every((id) => byId.has(id));
+  };
   const mean = (w) => w.s || w.e;
   const topicOf = (id) => TOPICS.find((x) => x.id === id);
   const inTopic = (w, id) => w.t.some((x) => x.split('/')[0] === id);
@@ -347,6 +362,7 @@ export function wordsInit(D) {
   /* 「내 코스」가 읽는 짧은 요약(cp-words-sum) — 급수별 외운 수 · 전체 수 · 복습 · 연속 일수. 내 코스는 무거운 단어 자료를
      받지 않고 이것만 읽는다(운영자 요청: 내 코스에 단어 진도). 그릴 때마다 새로 쓴다. */
   function writeSum() {
+    if (!TRACKS.topik2.length) return;   // 아직 TOPIK I 뿐 — 반쪽 숫자를 남기지 않는다(곧 다시 그린다)
     try {
       const lv = {}, tot = {};
       const pv = {}, ptot = {};   // 우리 레벨(감자)별 — 일반 길의 「이 레벨 단어 목표」
@@ -1858,7 +1874,18 @@ export function wordsInit(D) {
   root.addEventListener('click', (ev) => { if (dragged && ev.target.closest('#wdCard')) { dragged = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
 
   /* 주소 → 화면. sub: '' | learn | review | star | stats | topic/<id>[/<n> | /topik1 | /topik2] | w/<낱말> | search/<검색어> | set/<낱말>.<낱말>… */
-  function show(sub) {
+  let showN = 0;
+  async function show(sub) {
+    if (TRACKS.topik2.length) showN++;
+    else {
+      const p = addTrack2();
+      if (topik1Enough(sub)) p.then(() => { if (!dlg) redraw(); }).catch(() => {});   // 먼저 그리고, 오면 한 번 더
+      else {
+        const my = ++showN;
+        await p;
+        if (my !== showN || root.closest('.hidden')) return;   // 받는 사이에 다른 곳을 눌렀다
+      }
+    }
     const [a, b, c] = String(sub || '').split('/');
     run = null; query = ''; sel = -1;
     D.track('단어열기');
@@ -1889,5 +1916,6 @@ export function wordsInit(D) {
     D.glossNeed().then(() => { IDX = null; if (query || view.tab === 'word') draw(); }).catch(() => {});
   }
   /* 기록을 서버와 맞춘 뒤(syncVocab) 새 기록으로 다시 그린다. 공부 판 도중이면 건드리지 않는다. */
-  return { show, redraw: () => { if (!root.closest('.hidden') && view.tab !== 'study') draw(); } };
+  const redraw = () => { if (!root.closest('.hidden') && view.tab !== 'study') draw(); };
+  return { show, redraw };
 }

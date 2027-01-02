@@ -364,7 +364,7 @@ const PT = () => PT_SETS[ptLevel] || PT_SETS.normal;
    번역이 다 들어오기 전에는 메뉴에 안 보인다(빈 사전이면 영어만 나와 헷갈린다). 미리 보기는 주소 끝에 ?i18n=all. */
 const LANGS = [['ko', '한국어', 'KO', 1], ['en', 'English', 'EN', 1], ['vi', 'Tiếng Việt', 'VI', 1], ['ja', '日本語', '日', 1], ['zh', '中文（简体）', '中', 1], ['id', 'Bahasa Indonesia', 'ID', 1], ['ne', 'नेपाली', 'NE', 1], ['my', 'မြန်မာ', 'MY', 1], ['ru', 'Русский', 'RU', 1], ['mn', 'Монгол', 'MN', 1], ['pt', 'Português', 'PT', 1], ['uz', 'Oʻzbekcha', 'UZ', 1]];   // 0 = 번역이 끝나기 전에는 메뉴에 안 보인다(?i18n=all 로만)
 const langShown = () => LANGS.filter((x) => x[3] || /[?&]i18n=all/.test(location.search));
-const I18N_URL = { vi: './i18n-vi.js?v=93acdcdf', ja: './i18n-ja.js?v=93acdcdf', zh: './i18n-zh.js?v=93acdcdf', id: './i18n-id.js?v=93acdcdf', ne: './i18n-ne.js?v=93acdcdf', my: './i18n-my.js?v=93acdcdf', ru: './i18n-ru.js?v=93acdcdf', mn: './i18n-mn.js?v=93acdcdf', pt: './i18n-pt.js?v=93acdcdf', uz: './i18n-uz.js?v=93acdcdf' };
+const I18N_URL = { vi: './i18n-vi.js?v=8803db1a', ja: './i18n-ja.js?v=8803db1a', zh: './i18n-zh.js?v=8803db1a', id: './i18n-id.js?v=8803db1a', ne: './i18n-ne.js?v=8803db1a', my: './i18n-my.js?v=8803db1a', ru: './i18n-ru.js?v=8803db1a', mn: './i18n-mn.js?v=8803db1a', pt: './i18n-pt.js?v=8803db1a', uz: './i18n-uz.js?v=8803db1a' };
 const trMemo = new Map();
 window.cpTr = (en) => {
   const L = window.cpI18n, s = String(en ?? '');
@@ -1161,6 +1161,7 @@ window.addEventListener('popstate', () => cpApply(location.hash.replace(/^#/, ''
    로그인하고 돌아온 흐름 같은 것이 정한 화면을 그대로 두어야 한다.
    모듈이 다 돌고 나서 불린다(그래야 cpOpen 이 있다). */
 window.cpStart = function () {
+  delete document.documentElement.dataset.go;   // early.js 가 가려 둔 첫 화면을 푼다
   const slug = location.hash.replace(/^#/, '');
   /* #leveltest — 정적 쪽(사전 · 문제 쪽) 아래의 「2분 레벨 테스트」 단추가 오는 자리. 화면이 아니라 팝업이라
      주소를 첫 화면으로 돌려놓고 테스트를 연다. */
